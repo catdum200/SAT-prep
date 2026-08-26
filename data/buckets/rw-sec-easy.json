@@ -31,23 +31,23 @@
     "skill": "Form, Structure, and Sense",
     "difficulty": "easy",
     "format": "mc",
-    "stimulus": "Two years ago the city replaced the dim amber lamps along the river path with bright white ones. Most residents welcomed the change. Ecologists were less certain: the bank beneath the path is lined with the mud nests of cliff swallows, and no one knew whether the birds would keep feeding at dusk under a brighter sky. The effect of the new lights on the swallows ______ still being measured.",
+    "stimulus": "Two years ago the city replaced the dim amber lamps along the river path with bright white ones. Most residents welcomed the change. Ecologists are less certain about it: the bank beneath the path is lined with the mud nests of cliff swallows, and no one yet knows whether the birds will keep feeding at dusk under a brighter sky. The effect of the new lights on the swallows ______ still being measured, and the ecologists do not expect results until next spring.",
     "blankToken": "______",
     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
     "choices": [
       "are",
       "is",
-      "were",
+      "was",
       "being"
     ],
     "answer": 1,
     "distractorNotes": [
-      "Incorrect. Subject-verb agreement error: 'are' is plural. It is attracted to the nearby plural nouns 'lights' and 'swallows,' but those nouns sit inside prepositional phrases and cannot be the subject. The subject is the singular 'effect.'",
-      "Correct. The subject of the sentence is the singular noun 'effect'; everything from 'of the new lights' through 'on the swallows' is a prepositional phrase modifying it. A singular subject takes the singular verb 'is,' and the present tense matches 'still being measured,' which describes work going on now.",
-      "Incorrect. Two problems, both disqualifying: 'were' is plural, so it disagrees with the singular subject 'effect,' and it is past tense, which contradicts 'still being measured' — the measuring is ongoing, not finished.",
+      "Incorrect. Subject-verb agreement error: 'are' is plural. It is attracted to the nearby plural nouns 'lights' and 'swallows,' but those nouns sit inside prepositional phrases and cannot be the subject. The subject is the singular noun 'effect.'",
+      "Correct. The subject of the sentence is the singular noun 'effect'; everything from 'of the new lights' through 'on the swallows' is a prepositional phrase modifying it. A singular subject takes the singular verb 'is,' and the present tense matches both 'still' and the present-tense clause the blank is joined to.",
+      "Incorrect. Tense error: 'was' is singular, so it agrees with 'effect,' but it puts the measuring in the past. The passage says the work is 'still' going on and pairs the blank with the present-tense clause 'the ecologists do not expect results until next spring,' so a past-tense verb contradicts its own sentence.",
       "Incorrect. 'Being' is a nonfinite form (a present participle) and cannot serve as a sentence's main verb on its own. With 'being' in the blank, the word group has no finite verb and is a fragment rather than a sentence."
     ],
-    "explanation": "To choose the verb, first strip away the modifiers and find the real subject. The sentence reads 'The effect of the new lights on the swallows ______ still being measured.' 'Of the new lights' and 'on the swallows' are prepositional phrases; a noun inside a prepositional phrase can never be the subject of the sentence. That leaves the singular noun 'effect' as the subject, so the verb must be singular. Tense matters too: the passage says the measuring is 'still' going on, so the verb must be present, not past. 'Is' satisfies both requirements. 'Are' and 'were' are plural forms pulled in by the nearby plural nouns 'lights' and 'swallows,' and 'were' adds a tense contradiction on top of the agreement error. 'Being' is a participle, not a finite verb, so it leaves the sentence without a main verb at all."
+    "explanation": "To choose the verb, first strip away the modifiers and find the real subject. The sentence reads 'The effect of the new lights on the swallows ______ still being measured.' 'Of the new lights' and 'on the swallows' are prepositional phrases, and a noun inside a prepositional phrase can never be the subject of a sentence. That leaves the singular noun 'effect' as the subject, so the verb must be singular — which eliminates the plural 'are,' pulled in by the nearby plural nouns 'lights' and 'swallows.' Tense matters too: the measuring is 'still' going on, and the clause joined to the blank, 'the ecologists do not expect results until next spring,' is in the present, so the past-tense 'was' clashes with its own sentence even though its number is right. 'Being' is a present participle, a nonfinite form that cannot work as a main verb, so it would leave the sentence with no finite verb at all. Only 'is' is both singular and present."
   },
   {
     "id": "rw-sec-easy-003",
@@ -61,18 +61,18 @@
     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
     "choices": [
       "clouds, which drift about fifty miles above the ground,",
-      "clouds which drift about fifty miles above the ground,",
+      "clouds—which drift about fifty miles above the ground,",
       "clouds, which drift about fifty miles above the ground",
       "clouds, which drift about fifty miles above the ground;"
     ],
     "answer": 0,
     "distractorNotes": [
       "Correct. 'Which drift about fifty miles above the ground' is a supplementary (nonessential) clause dropped into the middle of the sentence between the subject 'Noctilucent clouds' and the verb 'are.' A supplement in mid-sentence must be enclosed by a matching pair of punctuation marks, and here that pair is two commas.",
-      "Incorrect. Unpaired punctuation: the supplement is closed with a comma but never opened with one. The lone closing comma ends up sitting between the subject and the verb 'are,' a position where a single comma is not allowed.",
-      "Incorrect. Unpaired punctuation in the other direction: the supplement is opened with a comma but never closed, so the modifier runs straight into the main verb and the reader is given no signal that the interruption has ended.",
+      "Incorrect. Mismatched pair: the supplement opens with a dash but closes with a comma. A nonessential element set into the middle of a sentence must be enclosed by two marks of the same kind — two commas, two dashes, or two parentheses — never one of each.",
+      "Incorrect. Unpaired punctuation: the supplement is opened with a comma but never closed, so the modifier runs straight into the main verb 'are' and the reader is given no signal that the interruption has ended.",
       "Incorrect. Semicolon misuse: a semicolon must join two independent clauses, but 'are made of ice crystals that form in air far thinner than any at ground level' has no subject of its own and cannot stand alone. The semicolon also severs the subject from its verb."
     ],
-    "explanation": "The sentence's backbone is 'Noctilucent clouds are made of ice crystals that form in air far thinner than any at ground level.' The phrase 'which drift about fifty miles above the ground' adds extra information about the clouds and can be lifted out without damaging that backbone, which makes it a supplementary, or nonessential, element. Standard English requires a supplement in the middle of a sentence to be bracketed by a matching pair of marks — two commas, two dashes, or two parentheses. Only 'clouds, which drift about fifty miles above the ground,' supplies both commas. The versions with just one comma — closing but not opening, or opening but not closing — leave an unpaired mark stranded between the subject and the verb. Ending the supplement with a semicolon fails too, because a semicolon joins independent clauses, and what follows the blank is only the predicate 'are made of ice crystals...,' not a clause that could stand on its own."
+    "explanation": "The sentence's backbone is 'Noctilucent clouds are made of ice crystals that form in air far thinner than any at ground level.' The phrase 'which drift about fifty miles above the ground' adds extra information about the clouds and can be lifted out without damaging that backbone, which makes it a supplementary, or nonessential, element. Standard English requires a supplement in the middle of a sentence to be enclosed by a matching pair of marks — two commas, two dashes, or two parentheses. Only 'clouds, which drift about fifty miles above the ground,' supplies a matching pair. Opening with a dash and closing with a comma mixes two different marks, which is not permitted. Opening with a comma and never closing leaves the modifier colliding with the main verb, with nothing to mark the end of the interruption. Ending the supplement with a semicolon fails for a third reason: a semicolon joins independent clauses, and what follows the blank is only the predicate 'are made of ice crystals...,' not a clause that could stand on its own."
   },
   {
     "id": "rw-sec-easy-004",
@@ -106,7 +106,7 @@
     "skill": "Boundaries",
     "difficulty": "easy",
     "format": "mc",
-    "stimulus": "The Fennwick bakery has sold the same country loaf since it opened in 1948, and the recipe has never been written down. Bakers there learn it by working beside someone who already knows it. Every loaf begins from the same short list of ______ flour, water, salt, and a spoonful of the starter kept in the walk-in cooler.",
+    "stimulus": "The Fennwick bakery has sold the same country loaf since it opened in 1948, and the recipe has never been written down. Bakers there learn it by working beside someone who already knows it. Every loaf begins with the same short list of ______ flour, water, salt, and a spoonful of the starter kept in the walk-in cooler.",
     "blankToken": "______",
     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
     "choices": [
@@ -118,11 +118,11 @@
     "answer": 1,
     "distractorNotes": [
       "Incorrect. Sentence fragment: ending the sentence with a period leaves 'Flour, water, salt, and a spoonful of the starter kept in the walk-in cooler.' standing alone. That word group has no verb and is not a sentence.",
-      "Correct. 'Every loaf begins from the same short list of ingredients' is a complete sentence, and what follows is a list that specifies what those ingredients are. A colon after an independent clause is the standard mark for introducing a list or an explanation of what has just been said.",
+      "Correct. 'Every loaf begins with the same short list of ingredients' is a complete sentence, and what follows is a list that specifies what those ingredients are. A colon after an independent clause is the standard mark for introducing a list or an explanation of what has just been said.",
       "Incorrect. Missing punctuation: with no mark at all, the list collides with the clause it belongs to, producing 'the same short list of ingredients flour, water, salt.' Nothing signals to the reader that the naming of the items is beginning.",
       "Incorrect. Semicolon misuse: a semicolon joins two independent clauses, but 'flour, water, salt, and a spoonful of the starter kept in the walk-in cooler' is a string of noun phrases with no subject or verb and cannot stand as a sentence."
     ],
-    "explanation": "Look at what sits on each side of the blank. Before it is 'Every loaf begins from the same short list of ingredients,' which has a subject ('every loaf') and a verb ('begins') and could end there as a sentence. After it is 'flour, water, salt, and a spoonful of the starter kept in the walk-in cooler' — four noun phrases that name the ingredients just mentioned. That is a list, not a clause. A colon is the mark that follows a complete clause and introduces a list, example, or explanation, so 'ingredients:' is correct. A semicolon fails because it requires an independent clause on both sides, and the list is not one. A period fails because it strands the list as a fragment. Leaving out punctuation entirely fails because the list then runs into the clause with no boundary at all."
+    "explanation": "Look at what sits on each side of the blank. Before it is 'Every loaf begins with the same short list of ingredients,' which has a subject ('every loaf') and a verb ('begins') and could end there as a sentence. After it is 'flour, water, salt, and a spoonful of the starter kept in the walk-in cooler' — four noun phrases that name the ingredients just mentioned. That is a list, not a clause. A colon is the mark that follows a complete clause and introduces a list, example, or explanation, so 'ingredients:' is correct. A semicolon fails because it requires an independent clause on both sides, and the list is not one. A period fails because it strands the list as a fragment. Leaving out punctuation entirely fails because the list then runs into the clause with no boundary at all."
   },
   {
     "id": "rw-sec-easy-006",
@@ -231,7 +231,7 @@
     "skill": "Form, Structure, and Sense",
     "difficulty": "easy",
     "format": "mc",
-    "stimulus": "In the dye shed behind her studio, Marta Okonkwo makes every color she weaves with from plants she grows in the yard outside. Marigolds give her the deepest gold in her palette, and the process has not changed in fifteen years. To make it, she simmers the petals for an hour, strains the liquid through cheesecloth, and ______ the wet yarn in the pot overnight.",
+    "stimulus": "Marta Okonkwo grows the plants for her dyes in the yard behind her studio, and she brews every color she weaves with in a shed nearby. Marigolds give her the deepest gold in her palette, and her method for making it has not changed in fifteen years. To make that gold, she simmers the petals for an hour, strains the liquid through cheesecloth, and ______ the wet yarn in the pot overnight.",
     "blankToken": "______",
     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
     "choices": [

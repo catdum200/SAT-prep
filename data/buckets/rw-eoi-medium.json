@@ -1,0 +1,247 @@
+[
+  {
+    "id": "rw-eoi-medium-001",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Iron gall ink, used in European manuscripts for centuries, was made from oak galls, iron salts, and gum arabic.\n- Conservator Ines Marchetti examined the ink in 40 manuscripts held by a monastery library in Trier.\n- She used X-ray fluorescence, a technique that identifies the chemical elements in a material without removing any of it.\n- Older chemical tests identified those same elements but required scraping a small sample of ink from the page.\n- All 40 manuscripts came through Marchetti's examination intact.",
+    "prompt": "The student wants to explain an advantage of Marchetti's technique over the older chemical tests. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Iron gall ink, made from oak galls, iron salts, and gum arabic, was used in the 40 manuscripts Marchetti examined at a monastery library in Trier.",
+      "Unlike the older chemical tests, which required scraping a small sample of ink from the page, X-ray fluorescence identified the elements in Marchetti's manuscripts without removing any material, and all 40 came through her examination intact.",
+      "The older chemical tests identified the chemical elements in a manuscript's ink by scraping a small sample from the page.",
+      "Marchetti used X-ray fluorescence to identify the chemical elements in the ink of 40 manuscripts, and the older chemical tests identified those same elements as well."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Every detail here matches the notes, but the sentence supplies only background: what iron gall ink is made of and where Marchetti worked. Neither technique is mentioned, so no advantage of one over the other can emerge.",
+      "Correct. The goal requires a comparison whose outcome favors Marchetti's technique. This sentence names what the older tests demanded (scraping a sample off the page), states what X-ray fluorescence did instead (identified the elements without removing any material), and adds the payoff recorded in the notes (all 40 manuscripts survived intact). The word 'Unlike' sets the two methods against each other so the reader sees which one is preferable and why.",
+      "Incorrect. This accurately describes the older tests, but it presents only one side of the comparison. Because nothing is said about what X-ray fluorescence does differently, the reader has no basis for concluding that Marchetti's technique is better; a drawback named in isolation is not an advantage demonstrated.",
+      "Incorrect. This choice does name both techniques, but it stresses what they have in common, namely that both identify the same chemical elements, and it omits the scraping the older tests require. Presenting the two methods as equivalent is the opposite of showing that one has an advantage over the other."
+    ],
+    "explanation": "The stated goal is to show that Marchetti's technique is better than the older chemical tests, so the credited sentence has to put the two methods side by side and make clear how they differ to Marchetti's benefit. Choice B does exactly that: the older tests scraped ink off the page, X-ray fluorescence removed nothing, and the result was 40 manuscripts left intact. The other three sentences are all consistent with the notes but do different jobs. One gives background about the ink and the library and never mentions a technique at all. One describes only the older tests, leaving the comparison half-finished. One names both techniques but emphasizes their shared result, which flattens the very difference the student wants to highlight. Only the choice that contrasts the two methods and identifies the benefit accomplishes the goal."
+  },
+  {
+    "id": "rw-eoi-medium-002",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "A white roof reflects sunlight that a dark roof would absorb, so coating a roof white can lower the temperature inside the building beneath it. Over two summers, engineer Rosa Delgado tracked 60 houses in Tempe, Arizona, and found that white-coated roofs cut peak indoor temperatures by an average of four degrees Fahrenheit. The coating does not stay bright, however. Dust and grit dull the surface, and by the end of the second summer the reflective gain had shrunk by about a third. ______ Delgado calculated that even a dulled coating pays for itself in reduced cooling costs within four years.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Consequently,",
+      "In other words,",
+      "Meanwhile,",
+      "Even so,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. 'Consequently' marks an effect produced by what comes before it. A coating that has lost roughly a third of its reflective power is not what causes the coating to pay for itself; that loss works against the favorable conclusion rather than producing it, so a cause-and-effect link points the wrong way.",
+      "Incorrect. 'In other words' introduces a restatement of the preceding sentence in different language. The final sentence is not a rephrasing of the fading reflectivity; it reports a separate calculation about cost recovery, which is new information rather than the same information repeated.",
+      "Incorrect. 'Meanwhile' signals that two situations are unfolding at the same time or shifts attention to a parallel case. Delgado's cost calculation is not an event running alongside the dulling of the coating; it is a judgment she offers in spite of that dulling, which is a logical relationship rather than a temporal one.",
+      "Correct. The sentence before the blank concedes a drawback: dust and grit dull the coating, and about a third of the reflective gain disappears by the second summer. The sentence containing the blank then asserts that the coating is worth its cost anyway, within four years. Granting a point and then asserting something that holds despite it is exactly the relationship 'Even so' expresses."
+    ],
+    "explanation": "Read the two sentences on either side of the blank and name the relationship between them. Before the blank, the text reports bad news for white roofs: the coating dulls, and the benefit shrinks by roughly a third by the end of the second summer. After the blank, the text reports that the coating still pays for itself within four years. The second idea therefore survives the first rather than following from it, restating it, or occurring alongside it. 'Even so' is the concessive transition for exactly that pattern: it acknowledges the drawback just described and then asserts a claim that stands in spite of it. 'Consequently' would require the shrinking benefit to cause the favorable payback, 'In other words' would require the last sentence to repeat the previous one, and 'Meanwhile' would require two simultaneous developments. None of those descriptions fits, so 'Even so' is the only defensible choice."
+  },
+  {
+    "id": "rw-eoi-medium-003",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Composer Lucien Abara wrote \"Six Studies in Blue\" for solo piano in 1971.\n- Every movement of the piece is built from the same six-note figure.\n- On the piano, that figure is often buried inside dense chords.\n- In 1998, the Trelawny Quartet arranged the work for two violins, viola, and cello.\n- The arrangement hands the six-note figure to a different instrument in each movement.\n- Critics wrote that the rotation makes the figure far easier for a listener to follow.",
+    "prompt": "The student wants to explain how the Trelawny Quartet's arrangement changes a listener's experience of the six-note figure. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "In Abara's piano original the six-note figure is often buried inside dense chords, but the Trelawny Quartet's arrangement hands it to a different instrument in each movement, which critics say makes the figure far easier for a listener to follow.",
+      "Lucien Abara wrote \"Six Studies in Blue\" for solo piano in 1971, and the Trelawny Quartet arranged the work for two violins, viola, and cello in 1998.",
+      "Every movement of Abara's \"Six Studies in Blue\" is built from the same six-note figure, which on the piano is often buried inside dense chords.",
+      "In the Trelawny Quartet's arrangement of \"Six Studies in Blue,\" the six-note figure passes to a different instrument in each movement."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Explaining a change in experience requires a before, an after, and the difference between them. This sentence supplies all three: on the piano the figure is buried in dense chords; in the quartet arrangement it moves from instrument to instrument; and the consequence, according to critics, is that a listener can follow it far more easily. Nothing in it goes beyond the notes.",
+      "Incorrect. This is an accurate publication history, telling the reader who wrote the piece, for what forces, and when it was arranged. It never mentions the six-note figure and never mentions what anyone hears, and a chronology of dates and instruments cannot demonstrate a change in a listener's experience.",
+      "Incorrect. Everything in this sentence describes the piano original: the figure recurs in every movement and tends to be swallowed by dense chords. Because the arrangement never appears, the reader is given the starting point of the change but not the change itself, so no comparison is available.",
+      "Incorrect. This correctly reports the technique the arrangers used, but it stops at the technique. Rotating the figure among instruments is what the quartet does; the notes also record what that rotation does for a listener, and without that consequence the sentence describes a compositional decision rather than an altered experience."
+    ],
+    "explanation": "The goal names a specific rhetorical job: show how the arrangement changes what a listener experiences when the six-note figure goes by. Meeting it takes three pieces from the notes, and only choice A has all three. It states the original condition (the figure is buried in dense chords on the piano), the alteration (each movement gives the figure to a different instrument), and the effect on the listener (critics found the figure far easier to follow). The other choices are all faithful to the notes but incomplete in different ways: B offers dates and instrumentation only, C describes the piano version alone so no change is visible, and D names the arrangers' technique but omits its effect, which is precisely the part the goal asks for."
+  },
+  {
+    "id": "rw-eoi-medium-004",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Economists have long assumed that shoppers compare unit prices (the cost per liter or per kilogram) whenever a store prints them on the shelf tag. A field study in 24 supermarkets outside Lyon put that assumption to the test by enlarging the unit-price line on every tag in half of the stores. Register records told a discouraging story: shoppers in those stores chose the cheaper option no more often than shoppers in the stores with ordinary tags did. ______ when researchers stopped shoppers on their way out, most of them said the enlarged tags had been helpful.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Therefore,",
+      "Likewise,",
+      "However,",
+      "In short,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. 'Therefore' presents what follows as a consequence of what precedes. Shoppers' failure to buy cheaper items did not cause them to praise the enlarged tags, and it certainly does not lead logically to that praise; the two findings pull in opposite directions rather than one producing the other.",
+      "Incorrect. 'Likewise' signals that the second statement matches the first. Here the first reports that behavior did not change and the second reports that shoppers believed the change had helped them. Treating those as parallel findings erases the mismatch that gives the study its point.",
+      "Correct. The sentence before the blank reports what shoppers actually did, which is nothing different, and the sentence containing the blank reports what those same shoppers said, which is that the tags helped. Measured behavior and self-reported opinion conflict, and 'However' is the transition that marks that opposition.",
+      "Incorrect. 'In short' introduces a condensed summary of material already presented. The exit interviews are a second, separate source of evidence that the text has not yet mentioned, so the final sentence adds information rather than boiling down what came before."
+    ],
+    "explanation": "Identify what each of the two sentences reports. The sentence before the blank gives the behavioral result: register records show that shoppers facing enlarged unit-price tags bought the cheaper option no more often than anyone else. The sentence with the blank gives the interview result: those same shoppers said the enlarged tags were helpful. What people did and what people believed about what they did do not line up, and a transition is needed to flag that tension. 'However' does this. 'Therefore' would make the interview responses follow from the register data, 'Likewise' would claim the two results agree, and 'In short' would make the last sentence a summary of the first. Each of those misdescribes the relationship, so 'However' is the only defensible choice."
+  },
+  {
+    "id": "rw-eoi-medium-005",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- A cover crop is a plant grown between cash-crop seasons to keep soil from lying bare.\n- Agronomist Bekele Tessema divided a field in eastern Iowa into 12 plots, sowing rye on six and leaving six bare.\n- Over one winter he weighed the topsoil that each plot lost to runoff.\n- The rye plots lost 40 percent less topsoil than the bare plots did.\n- All 12 plots sit on gently sloping silt-loam soil.\n- The trial ran for a single winter, and steeper or sandier fields were not tested.",
+    "prompt": "The student wants to caution readers against generalizing from Tessema's result. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "A cover crop, such as the rye Tessema sowed on half of his plots, is a plant grown between cash-crop seasons to keep soil from lying bare.",
+      "Tessema divided an eastern Iowa field into 12 plots, sowed rye on six of them, left six bare, and weighed the topsoil that each plot lost to runoff over the winter.",
+      "The plots Tessema sowed with rye lost 40 percent less topsoil to runoff than the plots he left bare.",
+      "Because Tessema's trial ran for a single winter on plots that all sit on gently sloping silt-loam soil, its 40 percent reduction in topsoil loss may not carry over to the steeper or sandier fields he did not test."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is a definition. It tells a reader what a cover crop is and confirms that rye served as one in the trial, but it says nothing about what Tessema found or about how far his finding reaches. A term explained is not a result qualified.",
+      "Incorrect. This is an accurate account of the experimental design. Describing how the plots were divided and how the runoff was weighed conveys care and thoroughness, which if anything raises a reader's confidence in the result rather than tempering it, and the sentence never mentions the conditions the trial failed to cover.",
+      "Incorrect. This reports the headline finding with no qualification attached. It is exactly the unhedged claim that a caution would need to limit, so offering it alone leaves readers freer to generalize, not more careful about doing so.",
+      "Correct. A caution against generalizing has to name the finding and then identify the conditions under which it was obtained and might not hold. This sentence does both: it cites the 40 percent reduction, notes that the evidence comes from one winter on uniformly gentle silt-loam plots, and states that steeper and sandier fields went untested. Every element comes from the notes."
+    ],
+    "explanation": "The goal is not to report Tessema's finding but to warn readers against assuming it applies everywhere. That requires two moves: acknowledge the result, then point to the narrowness of the conditions that produced it. Choice D makes both moves, citing the 40 percent reduction and then noting that it rests on a single winter and a single soil and slope type, with steeper and sandier fields untested. The other three choices are all faithful to the notes but decline the assignment in different ways. Choice A defines a term. Choice B recounts the procedure, which tends to bolster confidence rather than qualify the finding. Choice C states the result flatly with no limits at all. Only D turns the notes about scope into an actual caution."
+  },
+  {
+    "id": "rw-eoi-medium-006",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "The choreographer Simone Aduba builds her pieces out of restrictions she sets before rehearsals begin. A dancer may be forbidden to lift a heel from the floor; a whole company may be confined to a taped square three meters on a side. Aduba insists that such rules are prompts rather than obstacles, on the theory that a body denied its habitual solutions is pushed to invent unfamiliar ones. ______ in her 2019 piece \"Ledger,\" six dancers barred from using their arms worked out a vocabulary of shoulder and hip signals that reviewers called a language of its own.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Nevertheless,",
+      "For instance,",
+      "By comparison,",
+      "Consequently,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. 'Nevertheless' introduces something that holds despite the preceding statement. The story of \"Ledger\" does not push back against Aduba's theory; dancers deprived of their arms invented a new movement vocabulary, which is precisely what her theory predicts, so there is no opposition for the transition to mark.",
+      "Correct. The sentence before the blank states Aduba's general principle: constraint forces a body to invent unfamiliar solutions. The sentence containing the blank presents one production, \"Ledger,\" in which a specific restriction produced a specific invention. Moving from a general claim to a single case that demonstrates it is what 'For instance' signals.",
+      "Incorrect. 'By comparison' asks the reader to weigh one case against another. Only one production is on the table here, and the preceding sentence offers a principle rather than a rival example, so there is nothing for \"Ledger\" to be measured against.",
+      "Incorrect. 'Consequently' would make the 2019 piece an effect of the statement before it. Aduba's theory about constraint did not bring \"Ledger\" into existence; the piece is offered as evidence supporting the theory. A cause-and-effect relation does hold inside the final sentence, between the ban on arms and the shoulder-and-hip vocabulary, but that internal logic is not the link between the two sentences."
+    ],
+    "explanation": "The sentence before the blank is a general claim, presented as Aduba's theory: a body denied its habitual solutions is pushed to invent unfamiliar ones. The sentence containing the blank narrows to one production, naming the year, the piece, the specific restriction, and the specific invention that followed. That is the classic general-to-specific move, and 'For instance' is the transition that announces an illustration. The distractors each require a relationship the passage does not supply: 'Nevertheless' needs the example to work against the claim, when it supports it; 'By comparison' needs a second case to weigh \"Ledger\" against; and 'Consequently' needs the theory to have caused the piece, when the piece is instead evidence for the theory. Notice that 'Consequently' is tempting because cause and effect do appear inside the last sentence, but a transition names the link between sentences, not the link inside one."
+  },
+  {
+    "id": "rw-eoi-medium-007",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Paleontologist Wren Halloway studies fossils from a sandstone quarry in Nova Scotia.\n- A body fossil is the preserved remains of an organism itself, such as a bone, a tooth, or a shell.\n- A trace fossil is a preserved record of an organism's activity, such as a burrow, a footprint, or a feeding scrape.\n- The quarry has yielded about 300 trace fossils and 11 body fossils.\n- Halloway has catalogued 40 distinct burrow shapes at the site.",
+    "prompt": "The student wants to explain the difference between the two kinds of fossils to an audience unfamiliar with paleontology. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Halloway has catalogued 40 distinct burrow shapes among the trace fossils at the Nova Scotia quarry.",
+      "The Nova Scotia quarry has yielded about 300 trace fossils but only 11 body fossils.",
+      "A body fossil is the preserved remains of an organism itself, such as a bone or a shell, whereas a trace fossil is a preserved record of an organism's activity, such as a burrow or a footprint.",
+      "A trace fossil is a preserved record of an organism's activity, such as a burrow or a footprint, and Halloway has found about 300 of them at the Nova Scotia quarry."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is a narrow finding about one site. It uses the term 'trace fossils' without explaining it and never mentions body fossils at all, so a reader new to the field learns a count of burrow shapes and nothing about the two categories the goal asks about.",
+      "Incorrect. This contrasts the two kinds of fossils by quantity, which may look like it satisfies the goal. But a difference in how many were found is not a difference in what they are, and the sentence never says what either term means, leaving the unfamiliar reader unable to picture either one.",
+      "Correct. The goal calls for a definition of each category, stated so that an outsider can tell them apart. This sentence defines both, gives a familiar example of each, and joins them with 'whereas,' which puts remains on one side and record of activity on the other. That contrast is the actual distinction between the two kinds of fossils.",
+      "Incorrect. This defines one of the two terms and then reports how many of that kind the quarry produced. Because body fossils are never defined, the reader has only half of the pair and cannot supply the missing half; a contrast requires both sides to be spelled out."
+    ],
+    "explanation": "Two features of the goal control the answer: the sentence must draw a distinction between body fossils and trace fossils, and it must do so for readers who do not already know the vocabulary. Choice C meets both conditions. It defines a body fossil as the remains of the organism, defines a trace fossil as the record of the organism's activity, illustrates each with a familiar example, and links them with 'whereas' so the contrast is explicit. The other choices fail in distinct ways: A reports a detail about burrow shapes without defining anything, B contrasts the two kinds only by number, which says nothing about what they are, and D defines trace fossils alone, leaving the other half of the comparison unexplained for an audience that cannot fill it in."
+  },
+  {
+    "id": "rw-eoi-medium-008",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "When the engineer Marta Lindqvist proposed paving a city's bus lanes with a light-colored composite instead of asphalt, transportation officials objected that heavy buses would chew through the unfamiliar surface within a few seasons. Three years of measurements have not borne the worry out. Across the network as a whole, the composite lanes have developed no more rutting than the asphalt lanes they replaced. ______ on the two routes that carry the heaviest bus traffic, the composite has rutted measurably less than the asphalt ever did.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "In fact,",
+      "However,",
+      "As a result,",
+      "Admittedly,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The sentence before the blank makes a modest claim: network-wide, the composite has rutted no more than asphalt. The sentence containing the blank makes a stronger claim pointing the same direction: on the busiest routes, the composite has rutted less. 'In fact' is the transition that introduces a sharper version of the point just made.",
+      "Incorrect. 'However' marks opposition. Both sentences favor the composite, one saying it performs no worse and the other saying it performs better, so there is no contrast for the transition to signal. The presence of two different results is not the same as a conflict between them.",
+      "Incorrect. 'As a result' would make the second finding an effect of the first. Performing no worse across the network does not cause the composite to outperform asphalt on two particular routes; both statements are findings drawn from the same three years of measurement, not a cause and its consequence.",
+      "Incorrect. 'Admittedly' concedes a point that works against the position being advanced. The final sentence strengthens the case for the composite rather than granting anything to the officials who predicted rapid wear, so a concessive transition misidentifies whose side the information helps."
+    ],
+    "explanation": "The passage sets up an objection, that heavy buses would quickly destroy the composite, and then answers it with measurements. The sentence before the blank gives the cautious version of the answer: across the network the composite rutted no more than asphalt. The sentence with the blank goes further in the same direction: on the two busiest routes, where wear should be worst, the composite rutted less than asphalt ever did. Because the second statement intensifies the first rather than opposing it, following from it, or conceding to the critics, 'In fact' is the transition that fits. 'However' requires a contrast that does not exist between two mutually supporting findings, 'As a result' requires one finding to produce the other, and 'Admittedly' requires the new information to undercut the writer's case, when it reinforces it."
+  },
+  {
+    "id": "rw-eoi-medium-009",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- In 1974, excavators at Tell Sarab uncovered 220 small clay tokens in a single storeroom.\n- The tokens are shaped as cones, spheres, and flat disks.\n- Historian Petra Nagel argues that the tokens were counters, used to keep track of quantities of grain.\n- Archaeologist Idris Farouk argues that the tokens were pieces from a board game.\n- Nagel and Farouk agree that all 220 tokens were made in a single workshop.",
+    "prompt": "The student wants to specify what the two scholars disagree about. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "In 1974, excavators at Tell Sarab uncovered 220 small clay tokens, shaped as cones, spheres, and flat disks, in a single storeroom.",
+      "Petra Nagel and Idris Farouk have each studied the 220 clay tokens that excavators uncovered at Tell Sarab in 1974.",
+      "Nagel and Farouk agree that all 220 of the clay tokens found at Tell Sarab were made in a single workshop.",
+      "Nagel and Farouk agree that the Tell Sarab tokens came from a single workshop, but they part ways over what the tokens were for: Nagel takes them for counters that tracked quantities of grain, while Farouk takes them for pieces from a board game."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is excavation background: when the tokens were found, how many there were, what shapes they take, and where they lay. No scholar is named and no claim is advanced, so there is no disagreement on the page for a reader to see.",
+      "Incorrect. This names both scholars but reports only that each has examined the same objects. Sharing a subject is not disagreeing about it, and the two competing interpretations that the notes record are left out entirely.",
+      "Incorrect. This reports accurately, but it reports the one thing the two scholars agree on. Identifying common ground is the opposite of specifying a dispute, and a reader given only this sentence would conclude that Nagel and Farouk are of one mind.",
+      "Correct. Specifying a disagreement means naming the question at issue and each side's answer to it. This sentence does that: the question is what the tokens were for, Nagel's answer is grain counters, and Farouk's is game pieces. Mentioning the workshop agreement first sharpens the contrast by isolating exactly where the two scholars diverge."
+    ],
+    "explanation": "The goal asks for something precise: not that the scholars disagree, but what they disagree about. A sentence that accomplishes it must identify the disputed question and state both positions. Choice D does so, framing the issue as the tokens' purpose and pairing Nagel's counters-for-grain reading against Farouk's game-pieces reading, with the shared workshop conclusion mentioned first so the point of divergence stands out. The other choices all draw on the notes without doing that work. Choice A supplies excavation background and mentions no scholar. Choice B establishes only that both scholars studied the same objects. Choice C states the point on which they agree, which leaves a reader with the opposite impression of the one the goal requires."
+  },
+  {
+    "id": "rw-eoi-medium-010",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Textbooks long explained the octopus's color changes by pointing to its eyes: the animal sees the background it is resting on and signals its skin to match. That account has an awkward problem. Behavioral tests have shown repeatedly that octopuses are colorblind. A team led by physiologist Rui Okafor has now found light-sensitive proteins in octopus skin itself, of the same family as the proteins lining the retina. On this evidence, the skin may not be waiting for instructions from the eyes at all. ______ it may be reading the surrounding light directly.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Therefore,",
+      "Instead,",
+      "Likewise,",
+      "For example,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. 'Therefore' presents the final sentence as a conclusion deduced from the one before it. But the preceding sentence is a denial, stating what the skin may not be doing, and ruling out one mechanism does not by itself establish any particular replacement. The text is swapping one explanation for another rather than deriving the second from the first.",
+      "Correct. The sentence before the blank rejects the textbook mechanism, saying the skin may not be waiting for signals from the eyes. The sentence containing the blank supplies the alternative: the skin may read light on its own. Following a rejected explanation with the one that takes its place is exactly what 'Instead' signals.",
+      "Incorrect. 'Likewise' claims that two things are alike or that a second case parallels the first. Here one sentence denies a mechanism and the next proposes a different mechanism; they are a discarded account and its substitute, not two comparable phenomena.",
+      "Incorrect. 'For example' introduces a specific instance of a general statement. Reading ambient light directly is not one illustration of the skin's not waiting for instructions from the eyes; it is a rival account of how the skin works, offered in place of the old one."
+    ],
+    "explanation": "Track the argument. The textbook explanation routes color change through the eyes, but octopuses are colorblind, and Okafor's team has found retina-like light-sensitive proteins in the skin. The sentence before the blank draws the negative half of the conclusion: the skin may not need instructions from the eyes. The sentence containing the blank supplies the positive half: the skin may sense light itself. That negative-then-substitute pattern is what 'Instead' is for. 'Therefore' would require the alternative to follow logically from the denial, but ruling out one mechanism does not name its replacement. 'Likewise' would require the two sentences to describe parallel phenomena. 'For example' would require the second sentence to illustrate the first rather than replace what the first rejects. Only 'Instead' names the actual relationship."
+  }
+]

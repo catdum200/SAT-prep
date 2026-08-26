@@ -1,0 +1,377 @@
+[
+  {
+    "id": "math-psda-hard-001",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Ratios, rates, proportional relationships, and units",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A pump discharges water at a constant rate of $r$ liters per second into a pipeline that carries the water to an empty reservoir. Because of leaks in the pipeline, only $80\\%$ of the water the pump discharges reaches the reservoir. The reservoir has a capacity of $k$ kiloliters, where $1$ kiloliter equals $1{,}000$ liters. Which of the following expressions gives the number of hours the pump must run in order to fill the reservoir?",
+    "choices": [
+      "$\\frac{2k}{9r}$",
+      "$\\frac{5k}{18r}$",
+      "$\\frac{25k}{72r}$",
+      "$\\frac{72k}{25r}$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This multiplies the leak-free time by $0.8$ instead of dividing by it. Losing water to leaks must make the job take longer, so the factor $0.8$ belongs in the denominator, not the numerator.",
+      "Incorrect. This is the time required if no water were lost: $\\frac{1{,}000k}{3{,}600r}=\\frac{5k}{18r}$. It ignores the statement that only $80\\%$ of the discharged water arrives.",
+      "Correct. The reservoir needs $1{,}000k$ liters, water arrives at $0.8r$ liters per second, and $1$ hour is $3{,}600$ seconds, so the time is $\\frac{1{,}000k}{(0.8r)(3{,}600)}=\\frac{25k}{72r}$ hours.",
+      "Incorrect. This is the reciprocal of the correct expression, which comes from dividing the rate by the volume instead of the volume by the rate. A check of units settles it: liters divided by liters per second gives seconds, not the other way around."
+    ],
+    "explanation": "Work in liters and seconds first, then convert to hours. The reservoir holds $k$ kiloliters, which is $1{,}000k$ liters. The pump discharges $r$ liters each second, but only $80\\%$ of that reaches the reservoir, so water accumulates at $0.8r$ liters per second. Time in seconds is volume divided by rate: $\\frac{1{,}000k}{0.8r}=\\frac{1{,}250k}{r}$ seconds. Since $1$ hour is $3{,}600$ seconds, divide by $3{,}600$: $\\frac{1{,}250k}{3{,}600r}=\\frac{25k}{72r}$ hours. Two structural checks confirm the form: doubling the capacity $k$ should double the time, and doubling the rate $r$ should halve it, which is exactly how $\\frac{25k}{72r}$ behaves.",
+    "verify": {
+      "code": "r, k = symbols('r k')  # plain symbols so the expression matches the choice values\nliters_needed = 1000*k\neffective_rate_per_second = Rational(80, 100)*r\nseconds = liters_needed/effective_rate_per_second\nresult = simplify(seconds/3600)",
+      "expect": "25*k/(72*r)",
+      "choiceValues": [
+        "2*k/(9*r)",
+        "5*k/(18*r)",
+        "25*k/(72*r)",
+        "72*k/(25*r)"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-002",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Percentages",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "At the start of the year, a ceramics studio increased the price of its glazing workshop by $25\\%$. Later that year the studio reduced the increased price by $p\\%$, and the resulting price was $10\\%$ less than the price had been before the increase. What is the value of $p$?",
+    "answerValue": 28,
+    "acceptedAnswers": [
+      "28"
+    ],
+    "explanation": "Let $x$ be the price before the increase. Successive percent changes multiply, so apply them one at a time as factors. Raising the price by $25\\%$ multiplies it by $1.25$, giving $1.25x$. Reducing that result by $p\\%$ multiplies it by $\\left(1-\\frac{p}{100}\\right)$. The final price is $10\\%$ less than $x$, which is $0.90x$. So $1.25x\\left(1-\\frac{p}{100}\\right)=0.90x$. Dividing both sides by $x$ gives $1.25\\left(1-\\frac{p}{100}\\right)=0.90$, so $1-\\frac{p}{100}=\\frac{0.90}{1.25}=0.72$, and $\\frac{p}{100}=0.28$, so $p=28$. It is tempting to answer $15$ by computing $25-10$, but percent changes do not add: the $p\\%$ discount is taken on the larger price $1.25x$, so it removes more money per percentage point than the increase added.",
+    "verify": {
+      "code": "p = symbols('p')\nx = symbols('x', positive=True)\nraised_price = x*Rational(125, 100)\nfinal_price = raised_price*(1 - p/100)\nresult = solve(Eq(final_price, x*Rational(90, 100)), p)[0]",
+      "expect": "28"
+    }
+  },
+  {
+    "id": "math-psda-hard-003",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Percentages",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In 2019, a regional cycling club had $3{,}200$ members, and $45\\%$ of those members held a competitive racing license. From 2019 to 2024, the club's total membership increased by $25\\%$, while the number of members holding a racing license increased by $60\\%$. By how many percentage points did the percent of members holding a racing license increase from 2019 to 2024?",
+    "choices": [
+      "$12.6$",
+      "$15$",
+      "$28$",
+      "$35$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Licensed members went from $1{,}440$ of $3{,}200$ ($45\\%$) to $2{,}304$ of $4{,}000$ ($57.6\\%$), an increase of $57.6-45=12.6$ percentage points.",
+      "Incorrect. This subtracts the $45\\%$ share from the $60\\%$ growth rate. Those two percents describe different things: one is a share of the membership, the other is a rate of growth in a count.",
+      "Incorrect. This is the percent increase in the share, not the increase in percentage points: $\\frac{57.6-45}{45}=0.28$. The question asks how many percentage points the share moved.",
+      "Incorrect. This subtracts the two growth rates, $60-25$, which would only measure how much faster the licensed group grew, not how the share itself changed."
+    ],
+    "explanation": "Percentage points measure the change in a share, so find the share in each year. In 2019 the club had $3{,}200$ members and $45\\%$ of them were licensed: $0.45\\times 3{,}200=1{,}440$ licensed members. In 2024 the membership is $25\\%$ larger: $3{,}200\\times 1.25=4{,}000$ members. The licensed count is $60\\%$ larger: $1{,}440\\times 1.60=2{,}304$. The 2024 share is $\\frac{2{,}304}{4{,}000}=0.576=57.6\\%$. The share therefore rose from $45\\%$ to $57.6\\%$, an increase of $57.6-45=12.6$ percentage points. Note that the share grows at all only because $60\\%>25\\%$; the licensed group grew faster than the club as a whole.",
+    "verify": {
+      "code": "members_2019 = 3200\nlicensed_2019 = Rational(45, 100)*members_2019\nmembers_2024 = members_2019*Rational(125, 100)\nlicensed_2024 = licensed_2019*Rational(160, 100)\nshare_2019 = 100*licensed_2019/members_2019\nshare_2024 = 100*licensed_2024/members_2024\nresult = simplify(share_2024 - share_2019)",
+      "expect": "12.6",
+      "choiceValues": [
+        "12.6",
+        "15",
+        "28",
+        "35"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-004",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "One-variable data: distributions and measures of center and spread",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The frequency table summarizes the number of nights stayed by each of the $60$ guests who checked out of a hostel last week. Ten additional guests are then added to the data set, and each of these guests stayed at least $5$ nights. What is the median number of nights stayed for all $70$ guests?",
+    "table": {
+      "caption": "Nights Stayed by 60 Hostel Guests",
+      "headers": [
+        "Number of nights",
+        "Number of guests"
+      ],
+      "rows": [
+        [
+          "1",
+          "14"
+        ],
+        [
+          "2",
+          "19"
+        ],
+        [
+          "3",
+          "11"
+        ],
+        [
+          "4",
+          "9"
+        ],
+        [
+          "5",
+          "7"
+        ]
+      ]
+    },
+    "choices": [
+      "$2$",
+      "$2.5$",
+      "$3$",
+      "$3.5$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the median of the original $60$ guests. Adding ten large values shifts the middle position upward, so the median must be recomputed.",
+      "Incorrect. This treats the $35$th and $36$th values as $2$ and $3$. The running total reaches $33$ at $2$ nights and $44$ at $3$ nights, so both the $35$th and the $36$th values are $3$.",
+      "Correct. With $70$ values the median is the mean of the $35$th and $36$th values. Running totals are $14$ through $1$ night, $33$ through $2$ nights, and $44$ through $3$ nights, so both are $3$, and the median is $3$.",
+      "Incorrect. This averages $3$ and $4$, which would require the $36$th value to be $4$. The value $4$ is not reached until position $45$."
+    ],
+    "explanation": "The key structural observation is that every added value is at least $5$, which is the largest value already in the table. So all ten new values sit at the top of the ordered list, and their exact sizes never matter; only the count matters. The data set now has $70$ values, so the median is the mean of the $35$th and $36$th values in order. Build running totals from the smallest value up: positions $1$ through $14$ are $1$ night; positions $15$ through $33$ are $2$ nights ($14+19=33$); positions $34$ through $44$ are $3$ nights ($33+11=44$). Positions $35$ and $36$ both fall in that last block, so both values are $3$, and the median is $\\frac{3+3}{2}=3$. (For comparison, the original $60$ values had median $2$, since the $30$th and $31$st values were both $2$.)",
+    "verify": {
+      "code": "base = [1]*14 + [2]*19 + [3]*11 + [4]*9 + [5]*7\ndef median(vals):\n    s = sorted(vals)\n    n = len(s)\n    if n % 2 == 0:\n        return Rational(s[n//2 - 1] + s[n//2], 2)\n    return Rational(s[n//2])\nm1 = median(base + [5]*10)\nm2 = median(base + [5, 6, 7, 8, 9, 10, 11, 12, 13, 14])\nm3 = median(base + [9]*10)\nresult = m1 if (m1 == m2 and m2 == m3) else None",
+      "expect": "3",
+      "choiceValues": [
+        "2",
+        "2.5",
+        "3",
+        "3.5"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-005",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "One-variable data: distributions and measures of center and spread",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "A nursery measured the height of every seedling in two greenhouses. The mean height of the seedlings in greenhouse A is $82$ millimeters, and the mean height of the seedlings in greenhouse B is $92$ millimeters. Taking the seedlings in the two greenhouses together as one data set, the mean height is $86.4$ millimeters. What fraction of all the seedlings in the two greenhouses are in greenhouse B?",
+    "answerValue": 0.44,
+    "acceptedAnswers": [
+      "11/25",
+      ".44",
+      "0.44"
+    ],
+    "answerNote": "Either the fraction 11/25 or the decimal .44 is credited.",
+    "explanation": "Let $a$ be the number of seedlings in greenhouse A and $b$ the number in greenhouse B. The total height in A is $82a$ and in B is $92b$, so the combined mean is $\\frac{82a+92b}{a+b}=86.4$. Multiply through: $82a+92b=86.4a+86.4b$. Collecting like terms gives $5.6b=4.4a$, so $\\frac{b}{a}=\\frac{4.4}{5.6}=\\frac{11}{14}$. The question asks for greenhouse B's share of the total, which is $\\frac{b}{a+b}$. Using $b=11$ parts and $a=14$ parts, that share is $\\frac{11}{11+14}=\\frac{11}{25}=0.44$. A useful check is the balance-point idea: $86.4$ sits $4.4$ above $82$ and $5.6$ below $92$, and the group means must balance in inverse proportion to those distances, so B carries the smaller share, $\\frac{4.4}{4.4+5.6}=0.44$.",
+    "verify": {
+      "code": "a, b = symbols('a b', positive=True)\ncombined_mean = Rational(864, 10)\nb_in_terms_of_a = solve(Eq(82*a + 92*b, combined_mean*(a + b)), b)[0]\nresult = simplify(b_in_terms_of_a/(a + b_in_terms_of_a))",
+      "expect": "11/25"
+    }
+  },
+  {
+    "id": "math-psda-hard-006",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Two-variable data: models and scatterplots",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "For each of $5$ exhibits at a science museum, the table gives the number of interactive stations at the exhibit, $x$, and the mean time visitors spent at the exhibit, $y$, in minutes. A line of best fit for these data has slope $2.5$. Such a line always passes through the point whose $x$-coordinate is the mean of the $x$-values and whose $y$-coordinate is the mean of the $y$-values. What is the $y$-coordinate of the point where this line of best fit crosses the $y$-axis?",
+    "table": {
+      "caption": "Interactive Stations and Mean Visit Time for 5 Exhibits",
+      "headers": [
+        "Interactive stations ($x$)",
+        "Mean time in minutes ($y$)"
+      ],
+      "rows": [
+        [
+          "2",
+          "23"
+        ],
+        [
+          "5",
+          "28"
+        ],
+        [
+          "6",
+          "34"
+        ],
+        [
+          "9",
+          "40"
+        ],
+        [
+          "13",
+          "50"
+        ]
+      ]
+    },
+    "choices": [
+      "$7$",
+      "$17.5$",
+      "$35$",
+      "$52.5$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is the mean of the $x$-values. It locates the point the line passes through horizontally, but it is not where the line meets the $y$-axis.",
+      "Correct. The line passes through $(7, 35)$, so $35=2.5(7)+b$, giving $b=35-17.5=17.5$.",
+      "Incorrect. This is the mean of the $y$-values. It is the height of the line at $x=7$, not at $x=0$; the line still has to be traced back $7$ units to the $y$-axis.",
+      "Incorrect. This adds $2.5(7)$ to the mean of the $y$-values instead of subtracting it, which moves in the wrong direction along a line with positive slope."
+    ],
+    "explanation": "The line of best fit has the form $y=2.5x+b$, and the stated property gives one point on it. The mean of the $x$-values is $\\frac{2+5+6+9+13}{5}=\\frac{35}{5}=7$. The mean of the $y$-values is $\\frac{23+28+34+40+50}{5}=\\frac{175}{5}=35$. So the line passes through $(7, 35)$. Substituting gives $35=2.5(7)+b$, so $35=17.5+b$ and $b=17.5$. The $y$-intercept is the point $(0, 17.5)$, so the $y$-coordinate asked for is $17.5$. Sanity check: at $x=13$ the model predicts $2.5(13)+17.5=50$, matching the last observation closely, as a good fit should.",
+    "verify": {
+      "code": "xs = [2, 5, 6, 9, 13]\nys = [23, 28, 34, 40, 50]\nx_mean = Rational(sum(xs), len(xs))\ny_mean = Rational(sum(ys), len(ys))\nslope = Rational(5, 2)\nb = symbols('b')\nresult = solve(Eq(y_mean, slope*x_mean + b), b)[0]",
+      "expect": "17.5",
+      "choiceValues": [
+        "7",
+        "17.5",
+        "35",
+        "52.5"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-007",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The table summarizes the $500$ visitors to a botanical garden during one week, classified by the type of day on which they visited and by whether they purchased a season pass. Some entries are not shown. One of the visitors who purchased a season pass is selected at random, and the probability that this visitor came on a weekend day is $\\frac{7}{10}$. How many of the weekend-day visitors did not purchase a season pass?",
+    "table": {
+      "caption": "Botanical Garden Visitors, One Week (entries marked ? are not shown)",
+      "headers": [
+        "Type of day",
+        "Purchased a season pass",
+        "Did not purchase a season pass",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Weekday",
+          "45",
+          "?",
+          "200"
+        ],
+        [
+          "Weekend day",
+          "?",
+          "?",
+          "300"
+        ],
+        [
+          "Total",
+          "?",
+          "?",
+          "500"
+        ]
+      ]
+    },
+    "choices": [
+      "$45$",
+      "$105$",
+      "$150$",
+      "$195$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is the number of weekday visitors who purchased a season pass, which is the count given in the table, not the count asked for.",
+      "Incorrect. This is the number of weekend-day visitors who did purchase a season pass. It is the correct intermediate value, but the question asks about weekend-day visitors who did not purchase one.",
+      "Incorrect. This is the total number of season passes sold, $45+105$. It answers a different question.",
+      "Correct. If $w$ weekend-day visitors bought passes, then $\\frac{w}{45+w}=\\frac{7}{10}$ gives $w=105$, and $300-105=195$ weekend-day visitors did not."
+    ],
+    "explanation": "The conditional probability is taken among season-pass buyers only, so its denominator is the number of passes sold, not $500$. Let $w$ be the number of weekend-day visitors who purchased a pass. Then the total number of pass buyers is $45+w$, and the probability that a randomly selected buyer came on a weekend day is $\\frac{w}{45+w}$. Setting this equal to $\\frac{7}{10}$ gives $10w=7(45+w)$, so $10w=315+7w$, $3w=315$, and $w=105$. The table shows $300$ weekend-day visitors in all, so the number of weekend-day visitors who did not purchase a pass is $300-105=195$. As a check, the completed table has $150$ pass buyers and $350$ non-buyers, and $155+195=350$.",
+    "verify": {
+      "code": "w = symbols('w', positive=True)\nweekday_pass = 45\nweekend_total = 300\nweekend_pass = solve(Eq(w/(weekday_pass + w), Rational(7, 10)), w)[0]\nresult = weekend_total - weekend_pass",
+      "expect": "195",
+      "choiceValues": [
+        "45",
+        "105",
+        "150",
+        "195"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-008",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Inference from sample statistics and margin of error",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A researcher selected a random sample of $40$ apple trees from an orchard containing $5{,}000$ trees and recorded this season's yield, in kilograms, for each tree in the sample. The mean yield of the sampled trees was $46.5$ kilograms, with an associated margin of error of $3.2$ kilograms at the $95\\%$ confidence level. Which of the following is the most appropriate plausible range for the total yield, in kilograms, of all $5{,}000$ trees in the orchard?",
+    "choices": [
+      "$43.3$ to $49.7$",
+      "$1{,}732$ to $1{,}988$",
+      "$216{,}500$ to $248{,}500$",
+      "$232{,}500$ to $248{,}500$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the plausible range for the mean yield of a single tree. The question asks for the total yield of the whole orchard, so the interval still has to be scaled up.",
+      "Incorrect. This scales the interval by the sample size, $40$, instead of by the orchard size. The sample size affects how wide the margin of error is, but the total being estimated covers all $5{,}000$ trees.",
+      "Correct. Plausible values of the mean run from $43.3$ to $49.7$ kilograms per tree, and multiplying each endpoint by $5{,}000$ gives $216{,}500$ to $248{,}500$ kilograms.",
+      "Incorrect. This uses $5{,}000\\times 46.5=232{,}500$ as the lower endpoint, adding the margin of error on one side only. A margin of error extends in both directions from the estimate."
+    ],
+    "explanation": "A margin of error of $3.2$ kilograms around a sample mean of $46.5$ kilograms means the plausible values for the mean yield per tree in the whole orchard run from $46.5-3.2=43.3$ to $46.5+3.2=49.7$ kilograms. The total yield of the orchard is $5{,}000$ times the mean yield per tree, so scale both endpoints by $5{,}000$: the lower endpoint is $5{,}000\\times 43.3=216{,}500$ kilograms and the upper endpoint is $5{,}000\\times 49.7=248{,}500$ kilograms. Two cautions: the sample size $40$ is what produced the margin of error and is not a multiplier here, and the interval must extend on both sides of the estimate, not just above it.",
+    "verify": {
+      "code": "sample_mean = Rational(465, 10)\nmargin_of_error = Rational(32, 10)\norchard_trees = 5000\nlow = orchard_trees*(sample_mean - margin_of_error)\nhigh = orchard_trees*(sample_mean + margin_of_error)\nresult = (low, high)",
+      "expect": "(216500, 248500)",
+      "choiceValues": [
+        "(43.3, 49.7)",
+        "(1732, 1988)",
+        "(216500, 248500)",
+        "(232500, 248500)"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-009",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Evaluating statistical claims: observational studies and experiments",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A researcher recruited $240$ volunteers from among the employees of one large software company. Each volunteer was randomly assigned to one of two groups: one group took a $20$-minute walk outdoors in the middle of each workday for six weeks, and the other group did not. At the end of the six weeks, the walking group's mean score on a standard afternoon-alertness assessment was significantly higher than that of the other group. Which of the following is the most appropriate conclusion from this study?",
+    "choices": [
+      "The midday walk caused an increase in afternoon alertness for all adults who work at a desk.",
+      "The midday walk caused an increase in afternoon alertness for the volunteers in the study, but this result should not be generalized to all employees of the company.",
+      "For the volunteers in the study, midday walking was associated with higher afternoon alertness, but no cause-and-effect relationship can be established.",
+      "The midday walk caused an increase in afternoon alertness for all employees of the company."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The volunteers all came from a single company and were not randomly selected from the much broader population of desk workers, so nothing about that population is supported here.",
+      "Correct. Random assignment to the two groups supports a cause-and-effect conclusion about the people studied, while the absence of random selection from any larger population limits that conclusion to those volunteers.",
+      "Incorrect. This under-reads the design. Because subjects were randomly assigned to the walking and non-walking groups, the two groups are comparable at the outset, and a cause-and-effect conclusion about these subjects is exactly what such an experiment supports.",
+      "Incorrect. Random assignment justifies the causal language, but the subjects were volunteers rather than a random sample of the company's employees, so employees who chose not to volunteer may differ in ways that affect the result."
+    ],
+    "explanation": "Two separate design features control what a study can claim. First, random ASSIGNMENT of subjects to treatment groups is what licenses cause-and-effect language: it makes the two groups comparable at the start, so a significant difference at the end is attributable to the treatment. Here the volunteers were randomly assigned, so this is an experiment and a causal conclusion about the subjects is supported. Second, random SELECTION of subjects from a population is what licenses generalizing the result to that population. Here the subjects were volunteers from one company, chosen by their own willingness to participate rather than at random, so the finding cannot be extended to all employees of the company, much less to desk workers generally. The conclusion that matches both features is causal but limited to the volunteers in the study.",
+    "verify": {
+      "code": "# Each choice is encoded as (relationship, population).\n# relationship: 1 = cause-and-effect claim, 0 = association only.\n# population: 0 = the volunteers studied, 1 = all employees, 2 = all desk workers.\nrandomly_assigned_to_groups = True      # stated in the stem\nrandomly_selected_from_population = False  # volunteers recruited from one company\nrelationship = 1 if randomly_assigned_to_groups else 0\npopulation = 1 if randomly_selected_from_population else 0\nresult = (relationship, population)",
+      "expect": "(1, 0)",
+      "choiceValues": [
+        "(1, 2)",
+        "(1, 0)",
+        "(0, 0)",
+        "(1, 1)"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-010",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Ratios, rates, proportional relationships, and units",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "Alloy X contains copper and zinc in a ratio of $3$ to $5$ by mass. Alloy Y contains copper and zinc in a ratio of $7$ to $3$ by mass. A metalworker melts together $400$ grams of alloy X and $x$ grams of alloy Y, producing a new alloy that is $50\\%$ copper by mass. What is the value of $x$?",
+    "answerValue": 250,
+    "acceptedAnswers": [
+      "250"
+    ],
+    "explanation": "Convert each ratio into a fraction of the total mass, then track copper. In alloy X the ratio $3$ to $5$ means copper is $\\frac{3}{3+5}=\\frac{3}{8}$ of the mass, so $400$ grams of alloy X contributes $\\frac{3}{8}(400)=150$ grams of copper. In alloy Y the ratio $7$ to $3$ means copper is $\\frac{7}{7+3}=\\frac{7}{10}$ of the mass, so $x$ grams of alloy Y contributes $0.7x$ grams of copper. The mixture has total mass $400+x$ grams and must be $50\\%$ copper, so $150+0.7x=0.5(400+x)$. Expanding gives $150+0.7x=200+0.5x$, so $0.2x=50$ and $x=250$. Check: $250$ grams of alloy Y carries $175$ grams of copper, total copper is $150+175=325$ grams, total mass is $650$ grams, and $\\frac{325}{650}=0.5$.",
+    "verify": {
+      "code": "x = symbols('x', positive=True)\ncopper_from_X = Rational(3, 3 + 5)*400\ncopper_from_Y = Rational(7, 7 + 3)*x\ntotal_mass = 400 + x\nresult = solve(Eq(copper_from_X + copper_from_Y, Rational(1, 2)*total_mass), x)[0]",
+      "expect": "250"
+    }
+  }
+]

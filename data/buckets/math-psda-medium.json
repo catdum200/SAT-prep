@@ -1,0 +1,393 @@
+[
+  {
+    "id": "math-psda-medium-001",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Ratios, rates, proportional relationships, and units",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A 3-D printer in a design studio extrudes filament at a constant rate of $35$ millimeters per second. A full spool holds $252$ meters of filament. If the printer runs without stopping, how many hours does it take to extrude the entire spool? (1 meter = 1,000 millimeters.)",
+    "choices": [
+      "$0.2$",
+      "$2$",
+      "$7.2$",
+      "$120$"
+    ],
+    "answer": 1,
+    "explanation": "The rate is given in millimeters per second, so first put the spool length in millimeters: 252 meters is $252 \\times 1000 = 252000$ millimeters. Dividing the length by the rate gives the time in seconds: $252000 \\div 35 = 7200$ seconds. Finally convert seconds to hours. There are $60 \\times 60 = 3600$ seconds in an hour, so the time is $7200 \\div 3600 = 2$ hours.",
+    "distractorNotes": [
+      "Incorrect. This is what comes of converting meters to millimeters with a factor of 100 instead of 1,000: $25200 \\div 35 = 720$ seconds, which is $0.2$ hour.",
+      "Correct. 252,000 millimeters divided by 35 millimeters per second is 7,200 seconds, and $7200 \\div 3600 = 2$ hours.",
+      "Incorrect. This is $252 \\div 35$, which skips the meters-to-millimeters conversion altogether (and would be a count of seconds, not hours, even if the units matched).",
+      "Incorrect. This is the time expressed in minutes: $7200$ seconds is $120$ minutes. The question asks for hours."
+    ],
+    "verify": {
+      "code": "rate_mm_per_second = 35\nspool_mm = 252 * 1000\nseconds = Rational(spool_mm, rate_mm_per_second)\nresult = seconds / 3600\n",
+      "expect": "2",
+      "choiceValues": [
+        "0.2",
+        "2",
+        "7.2",
+        "120"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-002",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Percentages",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "At the start of 2022, the Halvorsen Regional Theater raised the price of a standard admission ticket by $25\\%$. At the start of 2023, the theater lowered the price of a standard admission ticket by $12\\%$ of its 2022 price. The 2023 price is what percent greater than the price before the 2022 increase?",
+    "choices": [
+      "$10\\%$",
+      "$13\\%$",
+      "$22\\%$",
+      "$37\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Let $p$ be the price before the 2022 increase. Raising a price by $25\\%$ multiplies it by $1.25$, so the 2022 price is $1.25p$. Lowering that by $12\\%$ multiplies it by $0.88$, so the 2023 price is $0.88 \\times 1.25p = 1.1p$. Since $1.1p = p + 0.1p$, the 2023 price is $0.1$, or $10\\%$, greater than the original price. The key point is that successive percent changes multiply rather than add, because the second change is computed on the already-changed price.",
+    "distractorNotes": [
+      "Correct. The two changes compose as $1.25 \\times 0.88 = 1.1$, a net increase of $10\\%$.",
+      "Incorrect. $25 - 12 = 13$ treats both percents as applying to the same base. The $12\\%$ decrease is taken from the larger 2022 price, so it removes $0.12 \\times 1.25p = 0.15p$, not $0.12p$.",
+      "Incorrect. This applies the $12\\%$ decrease only to the amount of the increase: $0.25p$ reduced by $12\\%$ leaves $0.22p$. The decrease applies to the entire 2022 price, not just to the raise.",
+      "Incorrect. This adds the two percents, treating the 2023 decrease as though it were another increase."
+    ],
+    "verify": {
+      "code": "p = symbols('p', positive=True)\nprice_2022 = p * Rational(125, 100)\nprice_2023 = price_2022 * (1 - Rational(12, 100))\nresult = simplify((price_2023 - p) / p * 100)\n",
+      "expect": "10",
+      "choiceValues": [
+        "10",
+        "13",
+        "22",
+        "37"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-003",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "One-variable data: distributions and measures of center and spread",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "Last month seven volunteers at the Mount Auburn Preserve logged the following numbers of hours of trail work: $6$, $8$, $8$, $11$, $14$, $15$, $22$. An eighth volunteer, who logged $36$ hours, is then added to the list. For the new list of eight values, what is the mean minus the median?",
+    "choices": [
+      "$1$",
+      "$2.5$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": 1,
+    "explanation": "The seven original values sum to $84$, so the eight values sum to $84 + 36 = 120$ and the new mean is $120 \\div 8 = 15$ hours. The eight values in order are $6$, $8$, $8$, $11$, $14$, $15$, $22$, $36$; with an even number of values the median is the average of the fourth and fifth, $(11 + 14) \\div 2 = 12.5$ hours. The mean minus the median is therefore $15 - 12.5 = 2.5$. The single large value pulls the mean up sharply while moving the median only from $11$ to $12.5$, which is why the mean now sits above the median.",
+    "distractorNotes": [
+      "Incorrect. $1$ is the mean minus the median of the original seven values ($12 - 11$). The question asks about the new eight-value list.",
+      "Correct. The new mean is $15$, the new median is $12.5$, and $15 - 12.5 = 2.5$.",
+      "Incorrect. $3$ is the amount by which the mean increased when the eighth value was added ($15 - 12$), not the gap between the new mean and the new median.",
+      "Incorrect. $4$ pairs the new mean with the old median ($15 - 11$). Adding a value to a seven-value list shifts the median as well, to $12.5$."
+    ],
+    "verify": {
+      "code": "data = sorted([6, 8, 8, 11, 14, 15, 22] + [36])\nn = len(data)\nmean = Rational(sum(data), n)\nmedian = Rational(data[n // 2 - 1] + data[n // 2], 2)\nresult = mean - median\n",
+      "expect": "2.5",
+      "choiceValues": [
+        "1",
+        "2.5",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-004",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The table summarizes the $450$ trips taken through the Cedar Park bike-share program on one Saturday, classified by rider type and by trip length. If one of the trips lasting $30$ minutes or more is selected at random, what is the probability that the trip selected was taken by a member?",
+    "table": {
+      "caption": "Cedar Park Bike-Share Trips on One Saturday",
+      "headers": [
+        "Rider type",
+        "Less than 30 minutes",
+        "30 minutes or more",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Members",
+          "120",
+          "90",
+          "210"
+        ],
+        [
+          "Nonmembers",
+          "180",
+          "60",
+          "240"
+        ],
+        [
+          "Total",
+          "300",
+          "150",
+          "450"
+        ]
+      ]
+    },
+    "choices": [
+      "$\\frac{1}{5}$",
+      "$\\frac{3}{7}$",
+      "$\\frac{2}{5}$",
+      "$\\frac{3}{5}$"
+    ],
+    "answer": 3,
+    "explanation": "The phrase 'one of the trips lasting 30 minutes or more' restricts the selection to a single column of the table. That column holds $150$ trips: $90$ taken by members and $60$ taken by nonmembers. The probability that such a trip was taken by a member is therefore $\\frac{90}{150} = \\frac{3}{5}$. Neither the grand total of $450$ nor the members' row total of $210$ belongs in the denominator, because the condition has already narrowed the pool to the $150$ longer trips.",
+    "distractorNotes": [
+      "Incorrect. $\\frac{90}{450} = \\frac{1}{5}$ is the probability that a trip drawn from all $450$ trips is both a member trip and $30$ minutes or more. The stated condition already restricts the pool to $150$ trips.",
+      "Incorrect. $\\frac{90}{210} = \\frac{3}{7}$ conditions on the wrong category: it is the probability that a randomly selected member trip lasted $30$ minutes or more.",
+      "Incorrect. $\\frac{60}{150} = \\frac{2}{5}$ is the probability that the selected long trip was taken by a nonmember, the complement of what was asked.",
+      "Correct. Among the $150$ trips of $30$ minutes or more, $90$ were taken by members, and $\\frac{90}{150} = \\frac{3}{5}$."
+    ],
+    "verify": {
+      "code": "counts = {('member', 'short'): 120, ('member', 'long'): 90,\n          ('nonmember', 'short'): 180, ('nonmember', 'long'): 60}\nlong_total = sum(v for k, v in counts.items() if k[1] == 'long')\nresult = Rational(counts[('member', 'long')], long_total)\n",
+      "expect": "3/5",
+      "choiceValues": [
+        "1/5",
+        "3/7",
+        "2/5",
+        "3/5"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-005",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Inference from sample statistics and margin of error",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A waste-management agency selected a random sample of $900$ households in a city and recorded the mass of recyclable material each household set out in one week. The mean for the sample was $5.6$ kilograms, with an associated margin of error of $0.45$ kilogram at a $95\\%$ confidence level. Which of the following is the most plausible interval for the mean mass of recyclable material set out in one week by all households in the city?",
+    "choices": [
+      "$5.375$ kilograms to $5.825$ kilograms",
+      "$5.15$ kilograms to $6.05$ kilograms",
+      "$5.6$ kilograms to $6.05$ kilograms",
+      "$4.7$ kilograms to $6.5$ kilograms"
+    ],
+    "answer": 1,
+    "explanation": "A margin of error is the distance the interval extends on each side of the sample statistic, so the plausible interval runs from $5.6 - 0.45 = 5.15$ kilograms to $5.6 + 0.45 = 6.05$ kilograms. The margin of error is used once on each side: it is not halved, not doubled, and not applied on only one side. Note also what the interval describes: plausible values for the mean of all households in the city, not the range of masses for individual households.",
+    "distractorNotes": [
+      "Incorrect. This splits the margin of error, applying $0.225$ to each side. The reported margin of error is already the distance from the sample mean to each endpoint.",
+      "Correct. $5.6 - 0.45 = 5.15$ and $5.6 + 0.45 = 6.05$.",
+      "Incorrect. This adds the margin of error on the high side only, which would treat the sample mean as the smallest plausible value for the population mean.",
+      "Incorrect. This uses twice the margin of error, $0.9$, on each side."
+    ],
+    "verify": {
+      "code": "sample_mean = Rational(56, 10)\nmargin_of_error = Rational(45, 100)\nresult = (sample_mean - margin_of_error, sample_mean + margin_of_error)\n",
+      "expect": "(5.15, 6.05)",
+      "choiceValues": [
+        "(5.375, 5.825)",
+        "(5.15, 6.05)",
+        "(5.6, 6.05)",
+        "(4.7, 6.5)"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-006",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Evaluating statistical claims: observational studies and experiments",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A kinesiology lab recruited $240$ volunteers who responded to an advertisement posted around a university campus. Each volunteer was randomly assigned to one of two groups: one group performed a $10$-minute stretching routine after every workout, and the other performed no stretching. Over the next six weeks, the stretching group reported significantly less muscle soreness than the no-stretching group. Which of the following is the most appropriate conclusion from this study?",
+    "choices": [
+      "The stretching routine caused a reduction in reported muscle soreness for the volunteers in the study.",
+      "The stretching routine causes a reduction in reported muscle soreness for all adults.",
+      "Volunteers who chose to stretch were already less prone to muscle soreness than those who chose not to stretch.",
+      "For the volunteers in the study, stretching and reported muscle soreness were not associated."
+    ],
+    "answer": 0,
+    "explanation": "Two features of the design decide what may be concluded. First, the volunteers were randomly assigned to the two groups. Random assignment makes the groups comparable at the start, so a significant difference in outcomes can reasonably be attributed to the treatment itself; a cause-and-effect conclusion is available. Second, the participants were volunteers who answered an advertisement on one campus, not a random sample of any larger population. Without random selection, the result cannot be extended beyond the people who actually took part. Putting the two together, the study supports a causal conclusion, but only about the volunteers in the study.",
+    "distractorNotes": [
+      "Correct. Random assignment supports a cause-and-effect conclusion, and the absence of random selection from a larger population limits that conclusion to the study's own participants.",
+      "Incorrect. Generalizing to all adults would require that the participants be randomly selected from that population. These participants were self-selected volunteers from a single campus, so the causal claim cannot travel beyond the group studied.",
+      "Incorrect. The volunteers did not choose their groups; the lab assigned them at random. Random assignment is precisely the feature that rules out this sort of pre-existing difference between the groups as an explanation.",
+      "Incorrect. A significant difference between the two groups is evidence of an association, so this contradicts the reported result."
+    ],
+    "verify": {
+      "code": "# Facts stated in the stem, encoded as the study's design features.\nrandom_selection_from_population = False   # volunteers answered a campus ad\nrandom_assignment_to_groups = True         # groups assigned at random\nsignificant_difference = True              # stretching group reported less soreness\n\ngroups_self_selected = not random_assignment_to_groups\nsupports_causal = random_assignment_to_groups and significant_difference\ngeneralizes_to_all_adults = supports_causal and random_selection_from_population\n\n# Choices, in the order presented:\n#   1 causal, limited to the study's volunteers\n#   2 causal, extended to all adults\n#   3 pre-existing difference between self-selected groups\n#   4 no association\nif not significant_difference:\n    choice = 4\nelif groups_self_selected:\n    choice = 3\nelif generalizes_to_all_adults:\n    choice = 2\nelse:\n    choice = 1\nresult = Integer(choice)\n",
+      "expect": "1",
+      "choiceValues": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-007",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Two-variable data: models and scatterplots",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The table shows the number of trees planted by the Rosemont Tree Alliance in each of six years. Let $x$ be the number of years since 2015 and let $y$ be the number of trees planted that year. For these data, the line of best fit is $y = 34x + 210$. For $x = 4$, the number of trees predicted by the line of best fit is how much greater than the number of trees actually planted?",
+    "table": {
+      "caption": "Trees Planted by the Rosemont Tree Alliance",
+      "headers": [
+        "Years since 2015",
+        "Trees planted"
+      ],
+      "rows": [
+        [
+          "0",
+          "205"
+        ],
+        [
+          "1",
+          "248"
+        ],
+        [
+          "2",
+          "282"
+        ],
+        [
+          "3",
+          "318"
+        ],
+        [
+          "4",
+          "322"
+        ],
+        [
+          "5",
+          "395"
+        ]
+      ]
+    },
+    "choices": [
+      "$10$",
+      "$15$",
+      "$24$",
+      "$34$"
+    ],
+    "answer": 2,
+    "explanation": "Substitute $x = 4$ into the model: $y = 34(4) + 210 = 136 + 210 = 346$, so the line of best fit predicts $346$ trees. The row of the table for $x = 4$ records $322$ trees actually planted. The predicted number exceeds the actual number by $346 - 322 = 24$ trees, which is the vertical distance from that data point up to the line of best fit.",
+    "distractorNotes": [
+      "Incorrect. This pairs the model's value at $x = 3$, which is $34(3) + 210 = 312$, with the $322$ trees planted at $x = 4$ - an off-by-one slip in reading the table.",
+      "Incorrect. $15$ is the gap at $x = 5$, where the model predicts $34(5) + 210 = 380$ and $395$ trees were planted. The question asks about $x = 4$.",
+      "Correct. The model predicts $346$ trees at $x = 4$ and $322$ were planted, so the prediction is $24$ trees greater.",
+      "Incorrect. $34$ is the slope of the line of best fit, the modeled increase in trees planted per year, not the distance between the prediction and the data at $x = 4$."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nmodel = 34 * x + 210\nplanted = {0: 205, 1: 248, 2: 282, 3: 318, 4: 322, 5: 395}\npredicted = model.subs(x, 4)\nresult = predicted - planted[4]\n",
+      "expect": "24",
+      "choiceValues": [
+        "10",
+        "15",
+        "24",
+        "34"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-008",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Percentages",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The table shows the number of items in each of three categories catalogued at the Vellum Archive in 2018 and in 2023. Taking the three categories together, the number of items catalogued in 2023 is what percent greater than the number catalogued in 2018?",
+    "table": {
+      "caption": "Items Catalogued at the Vellum Archive",
+      "headers": [
+        "Category",
+        "2018",
+        "2023"
+      ],
+      "rows": [
+        [
+          "Maps",
+          "480",
+          "528"
+        ],
+        [
+          "Letters",
+          "1,250",
+          "1,400"
+        ],
+        [
+          "Photographs",
+          "2,270",
+          "2,672"
+        ]
+      ]
+    },
+    "choices": [
+      "$12\\%$",
+      "$13\\%$",
+      "$15\\%$",
+      "$115\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Total each column before taking any percent. For 2018, $480 + 1250 + 2270 = 4000$ items; for 2023, $528 + 1400 + 2672 = 4600$ items. The increase is $4600 - 4000 = 600$ items. A percent increase compares that increase to the original amount, so it is $600 \\div 4000 = 0.15$, which is $15\\%$.",
+    "distractorNotes": [
+      "Incorrect. $12\\%$ is the increase for the Letters category alone ($150 \\div 1250 = 0.12$). The question asks about all three categories combined, and the categories cannot be averaged or read one at a time.",
+      "Incorrect. This divides the increase by the 2023 total ($600 \\div 4600 \\approx 0.13$). Percent increase uses the earlier amount as the base.",
+      "Correct. The totals are $4000$ and $4600$, and $600 \\div 4000 = 15\\%$.",
+      "Incorrect. $4600$ is $115\\%$ of $4000$, but that is the new total as a percent of the old one. The percent by which it is greater is that value minus $100\\%$."
+    ],
+    "verify": {
+      "code": "total_2018 = 480 + 1250 + 2270\ntotal_2023 = 528 + 1400 + 2672\nresult = Rational(total_2023 - total_2018, total_2018) * 100\n",
+      "expect": "15",
+      "choiceValues": [
+        "12",
+        "13",
+        "15",
+        "115"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-009",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Ratios, rates, proportional relationships, and units",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "A greenhouse pumps nutrient solution to its growing beds at a constant rate of $250$ milliliters per minute. Each liter of the solution contains $8$ grams of dissolved fertilizer. At this rate, how many grams of dissolved fertilizer are delivered to the growing beds in $1$ hour? (1 liter = 1,000 milliliters.)",
+    "answerValue": 120,
+    "acceptedAnswers": [
+      "120",
+      "120.0"
+    ],
+    "explanation": "Work in stages so that the units line up. In one hour the pump delivers $250 \\times 60 = 15000$ milliliters of solution. Since 1,000 milliliters make a liter, that is $15000 \\div 1000 = 15$ liters. Each liter carries $8$ grams of dissolved fertilizer, so the hour delivers $15 \\times 8 = 120$ grams.",
+    "verify": {
+      "code": "ml_per_minute = 250\nminutes = 60\ngrams_per_liter = 8\nliters = Rational(ml_per_minute * minutes, 1000)\nresult = liters * grams_per_liter\n",
+      "expect": "120"
+    }
+  },
+  {
+    "id": "math-psda-medium-010",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "A film series at the Northfield Community Center was attended by $200$ people: $120$ students and $80$ people who were not students. A season pass was purchased by $90$ of the students and by $60$ of the attendees who were not students. If one of the season-pass purchasers is selected at random, what is the probability that the person selected was not a student?",
+    "answerValue": 0.4,
+    "acceptedAnswers": [
+      "2/5",
+      "0.4",
+      ".4"
+    ],
+    "answerNote": "Either the fraction 2/5 or the decimal .4 (or 0.4) is credited.",
+    "explanation": "The person is chosen only from among the season-pass purchasers, so start by counting them: $90 + 60 = 150$ purchasers. Of those $150$, exactly $60$ were not students, so the probability is $\\frac{60}{150} = \\frac{2}{5} = 0.4$. The $200$ attendees and the $80$ nonstudent attendees are not the denominator here; conditioning on 'purchased a season pass' shrinks the sample space to $150$ people.",
+    "verify": {
+      "code": "students_with_pass = 90\nnonstudents_with_pass = 60\npurchasers = students_with_pass + nonstudents_with_pass\nresult = Rational(nonstudents_with_pass, purchasers)\n",
+      "expect": "2/5"
+    }
+  }
+]

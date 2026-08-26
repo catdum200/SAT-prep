@@ -1,0 +1,246 @@
+[
+  {
+    "id": "math-geo-medium-001",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A cider company sells its cider in a cylindrical can with a volume of $330$ cubic centimeters. For a new product, the company designs a can whose diameter is $50\\%$ greater than the original can's diameter and whose height is $20\\%$ less than the original can's height. What is the volume, in cubic centimeters, of the new can?",
+    "choices": [
+      "$396$",
+      "$594$",
+      "$742.5$",
+      "$891$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This scales the radius linearly instead of squaring it: $330 \\times 1.5 \\times 0.8 = 396$. In the volume formula the radius appears as $r^2$, so a factor of $1.5$ on the radius becomes a factor of $1.5^2 = 2.25$ on the volume.",
+      "Correct. The radius grows by the factor $1.5$ and the height shrinks by the factor $0.8$, so the volume is multiplied by $1.5^2 \\times 0.8 = 1.8$, giving $1.8 \\times 330 = 594$.",
+      "Incorrect. This applies the radius change but ignores the height change: $330 \\times 1.5^2 = 742.5$. The shorter can holds less than that.",
+      "Incorrect. This squares the radius factor correctly but treats the height as $20\\%$ greater rather than $20\\%$ less: $330 \\times 2.25 \\times 1.2 = 891$."
+    ],
+    "explanation": "The volume of a cylinder is $V = \\pi r^2 h$. Increasing the diameter by $50\\%$ increases the radius by the same factor, so the new radius is $1.5r$; decreasing the height by $20\\%$ leaves $80\\%$ of it, so the new height is $0.8h$. The new volume is therefore $\\pi (1.5r)^2 (0.8h) = (1.5)^2(0.8)\\,\\pi r^2 h = 2.25 \\times 0.8 \\times V = 1.8V$. Because the original volume is $330$ cubic centimeters, the new volume is $1.8 \\times 330 = 594$ cubic centimeters. Notice that the actual values of $r$ and $h$ are never needed: only the scale factors matter, and a length factor of $1.5$ becomes an area factor of $1.5^2$ in the base of the cylinder.",
+    "verify": {
+      "code": "r, h = symbols('r h', positive=True)\nV_old = pi*r**2*h\n# diameter up 50% => radius factor 3/2; height down 20% => height factor 4/5\nV_new = pi*(Rational(3,2)*r)**2*(Rational(4,5)*h)\nresult = simplify(330 * V_new / V_old)",
+      "expect": "594",
+      "choiceValues": ["396", "594", "742.5", "891"]
+    }
+  },
+  {
+    "id": "math-geo-medium-002",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "In a drawing of a bridge truss, lines $m$ and $n$ are parallel and line $t$ intersects both of them. Two of the angles formed are interior angles lying on the same side of line $t$: one has measure $(3x + 10)^\\circ$ and the other has measure $(2x + 20)^\\circ$. What is the measure, in degrees, of the smaller of these two angles?",
+    "answerValue": 80,
+    "acceptedAnswers": ["80"],
+    "explanation": "When two parallel lines are cut by a transversal, interior angles on the same side of the transversal are supplementary, so their measures add to $180$. That gives $(3x + 10) + (2x + 20) = 180$, or $5x + 30 = 180$. Subtracting $30$ from both sides gives $5x = 150$, so $x = 30$. Now substitute back: the first angle measures $3(30) + 10 = 100$ degrees and the second measures $2(30) + 20 = 80$ degrees. As a check, $100 + 80 = 180$, as required. The question asks for the smaller of the two, which is $80$ degrees. A common misstep here is to stop at $x = 30$ or to set the two expressions equal to each other, but same-side interior angles are equal only in the special case where the transversal is perpendicular to both lines.",
+    "verify": {
+      "code": "x = symbols('x')\nang1 = 3*x + 10\nang2 = 2*x + 20\n# same-side interior angles between parallel lines are supplementary\nxv = solve(Eq(ang1 + ang2, 180), x)[0]\nresult = Min(ang1.subs(x, xv), ang2.subs(x, xv))",
+      "expect": "80"
+    }
+  },
+  {
+    "id": "math-geo-medium-003",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A pennant is cut in the shape of right triangle $ABC$, where angle $C$ is a right angle, $AC = 24$ inches, and $BC = 7$ inches. What is the value of $\\cos B$?",
+    "choices": [
+      "$\\frac{7}{25}$",
+      "$\\frac{7}{24}$",
+      "$\\frac{24}{25}$",
+      "$\\frac{25}{7}$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The hypotenuse is $AB = \\sqrt{24^2 + 7^2} = \\sqrt{625} = 25$, and cosine is the adjacent leg divided by the hypotenuse. The leg adjacent to angle $B$ is $\\overline{BC}$, so $\\cos B = \\frac{7}{25}$.",
+      "Incorrect. This divides the adjacent leg by the other leg, $\\frac{BC}{AC} = \\frac{7}{24}$, which is the reciprocal of $\\tan B$. Cosine puts the hypotenuse in the denominator, not the second leg.",
+      "Incorrect. This is $\\sin B = \\frac{AC}{AB} = \\frac{24}{25}$, which uses the leg opposite angle $B$ instead of the leg adjacent to it.",
+      "Incorrect. This inverts the correct ratio, using $\\frac{AB}{BC} = \\frac{25}{7}$. The cosine of an acute angle is always between $0$ and $1$, so a value greater than $1$ cannot be one."
+    ],
+    "explanation": "Angle $C$ is the right angle, so $\\overline{AB}$ is the hypotenuse and $\\overline{AC}$ and $\\overline{BC}$ are the legs. First find the hypotenuse with the Pythagorean theorem: $AB^2 = 24^2 + 7^2 = 576 + 49 = 625$, so $AB = 25$ inches. Next, sort the sides by their position relative to angle $B$: the leg $\\overline{BC}$ is one of the two sides forming angle $B$, so it is the adjacent leg, while $\\overline{AC}$ lies across from angle $B$, so it is the opposite leg. Cosine is the adjacent leg over the hypotenuse, so $\\cos B = \\frac{BC}{AB} = \\frac{7}{25}$. As a check, $\\sin B = \\frac{24}{25}$, and $\\left(\\frac{7}{25}\\right)^2 + \\left(\\frac{24}{25}\\right)^2 = \\frac{49 + 576}{625} = 1$, exactly as the Pythagorean identity requires.",
+    "verify": {
+      "code": "AC, BC = 24, 7\nAB = sqrt(AC**2 + BC**2)   # Pythagorean theorem gives the hypotenuse\n# angle B is formed by leg BC and hypotenuse AB, so BC is adjacent to B\nresult = simplify(Rational(BC)/AB)",
+      "expect": "7/25",
+      "choiceValues": ["7/25", "7/24", "24/25", "25/7"]
+    }
+  },
+  {
+    "id": "math-geo-medium-004",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A wheel of cheese is a right circular cylinder whose circular top face has a radius of $6$ inches. A wedge is cut from the wheel so that the top face of the wedge is a sector of that circle with a central angle of $\\frac{2\\pi}{3}$ radians. What is the perimeter, in inches, of the top face of the wedge?",
+    "choices": [
+      "$4\\pi$",
+      "$6 + 4\\pi$",
+      "$12 + 4\\pi$",
+      "$12 + 8\\pi$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is only the curved arc, $s = 6 \\cdot \\frac{2\\pi}{3} = 4\\pi$. The boundary of a sector also includes the two straight cut edges.",
+      "Incorrect. This adds only one radius to the arc. Cutting a wedge from a circle produces two straight edges, each of length $6$.",
+      "Correct. The boundary consists of two radii and the arc: $6 + 6 + 6 \\cdot \\frac{2\\pi}{3} = 12 + 4\\pi$.",
+      "Incorrect. This uses the diameter, $12$, in place of the radius in $s = r\\theta$, doubling the arc to $8\\pi$. In the arc-length formula $r$ must be the radius."
+    ],
+    "explanation": "The top face of the wedge is a sector, and its perimeter is made of three pieces: two straight radii and one curved arc. Each radius is $6$ inches, contributing $6 + 6 = 12$ inches. For the arc, use $s = r\\theta$ with $\\theta$ in radians: $s = 6 \\cdot \\frac{2\\pi}{3} = \\frac{12\\pi}{3} = 4\\pi$ inches. (Check: $\\frac{2\\pi}{3}$ radians is $120^\\circ$, one third of a full turn, and one third of the circumference $2\\pi(6) = 12\\pi$ is indeed $4\\pi$.) Adding the pieces gives a perimeter of $12 + 4\\pi$ inches, which is about $24.6$ inches.",
+    "verify": {
+      "code": "r = 6\ntheta = 2*pi/3\narc = r*theta          # s = r*theta, theta in radians\nresult = simplify(2*r + arc)",
+      "expect": "12 + 4*pi",
+      "choiceValues": ["4*pi", "6 + 4*pi", "12 + 4*pi", "12 + 8*pi"]
+    }
+  },
+  {
+    "id": "math-geo-medium-005",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "In the $xy$-plane, the graph of the equation $x^2 + y^2 + 8x - 12y = k$, where $k$ is a constant, is a circle with a radius of $10$. What is the value of $k$?",
+    "answerValue": 48,
+    "acceptedAnswers": ["48"],
+    "explanation": "Rewrite the equation in the standard form $(x - h)^2 + (y - m)^2 = r^2$ by completing the square in each variable. For the $x$ terms, $x^2 + 8x$ needs $\\left(\\frac{8}{2}\\right)^2 = 16$, since $x^2 + 8x + 16 = (x + 4)^2$. For the $y$ terms, $y^2 - 12y$ needs $\\left(\\frac{-12}{2}\\right)^2 = 36$, since $y^2 - 12y + 36 = (y - 6)^2$. Adding $16$ and $36$ to both sides gives $(x + 4)^2 + (y - 6)^2 = k + 16 + 36 = k + 52$. The right side must equal $r^2$, and the radius is $10$, so $k + 52 = 100$. Therefore $k = 48$. (The circle is centered at $(-4, 6)$.) The most common error is to set $k + 52$ equal to the radius $10$ instead of to $r^2 = 100$, or to subtract $16$ and $36$ rather than add them.",
+    "verify": {
+      "code": "x, y, k, a, b = symbols('x y k a b')\nlhs = x**2 + y**2 + 8*x - 12*y\n# find the center (a, b) by matching the linear coefficients of (x-a)^2 and (y-b)^2\nav = solve(Eq(expand((x - a)**2).coeff(x, 1), lhs.coeff(x, 1)), a)[0]\nbv = solve(Eq(expand((y - b)**2).coeff(y, 1), lhs.coeff(y, 1)), b)[0]\n# completing the square adds av**2 + bv**2 to both sides; the right side is then r^2\nresult = solve(Eq(k + av**2 + bv**2, 10**2), k)[0]",
+      "expect": "48"
+    }
+  },
+  {
+    "id": "math-geo-medium-006",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A quilter drafting a block works with two acute angles whose measures are $(2x + 7)^\\circ$ and $(3x + 8)^\\circ$, where $x$ is a constant. The sine of the first angle is equal to the cosine of the second angle. What is the value of $x$?",
+    "choices": [
+      "$-1$",
+      "$15$",
+      "$18$",
+      "$33$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This comes from reading $\\sin$ equals $\\cos$ as meaning the two angles are equal: $2x + 7 = 3x + 8$ gives $x = -1$. Sine and cosine are different functions, so equal outputs do not require equal inputs.",
+      "Correct. For acute angles, $\\sin(\\theta^\\circ) = \\cos((90 - \\theta)^\\circ)$, so the two angle measures must sum to $90$: $5x + 15 = 90$ gives $x = 15$.",
+      "Incorrect. This drops the constant when solving, treating $5x + 15 = 90$ as $5x = 90$. The $+15$ must be subtracted first.",
+      "Incorrect. This uses $180$ instead of $90$, as though the angles were supplementary: $5x + 15 = 180$ gives $x = 33$. The complementary-angle identity pairs sine with cosine at angles summing to $90^\\circ$."
+    ],
+    "explanation": "The complementary-angle identity says that for any acute angle, $\\sin(\\theta^\\circ) = \\cos((90 - \\theta)^\\circ)$: the sine of an angle equals the cosine of its complement. So if $\\sin\\big((2x + 7)^\\circ\\big) = \\cos\\big((3x + 8)^\\circ\\big)$ with both angles acute, the second angle must be the complement of the first: $(3x + 8) = 90 - (2x + 7)$. Equivalently, the two measures add to $90$: $(2x + 7) + (3x + 8) = 90$, so $5x + 15 = 90$, then $5x = 75$ and $x = 15$. Checking, the angles are $2(15) + 7 = 37$ degrees and $3(15) + 8 = 53$ degrees. They are both acute and they sum to $90$, and indeed $\\sin(37^\\circ) = \\cos(53^\\circ) \\approx 0.602$.",
+    "verify": {
+      "code": "x = symbols('x')\nA = 2*x + 7\nB = 3*x + 8\n# sin(A) = cos(B) for acute angles exactly when A + B = 90\nxv = solve(Eq(A + B, 90), x)[0]\nassert simplify(sin(A.subs(x, xv)*pi/180) - cos(B.subs(x, xv)*pi/180)) == 0\nresult = xv",
+      "expect": "15",
+      "choiceValues": ["-1", "15", "18", "33"]
+    }
+  },
+  {
+    "id": "math-geo-medium-007",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A pedestal for an outdoor sculpture is a single solid made of two pieces: a rectangular prism base that is $5$ feet long, $4$ feet wide, and $2$ feet tall, and a right circular cylinder of radius $3$ feet and height $2$ feet resting on top of the base. What is the total volume, in cubic feet, of the pedestal?",
+    "choices": [
+      "$40 + 6\\pi$",
+      "$40 + 12\\pi$",
+      "$40 + 18\\pi$",
+      "$40 + 72\\pi$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This uses the cone formula $\\frac{1}{3}\\pi r^2 h = 6\\pi$ for the top piece. The top is a cylinder, so no factor of $\\frac{1}{3}$ belongs there.",
+      "Incorrect. This uses $2\\pi r h = 12\\pi$, the lateral surface area of the cylinder, in place of its volume. Surface area is measured in square feet, not cubic feet.",
+      "Correct. The prism contributes $5 \\times 4 \\times 2 = 40$ cubic feet and the cylinder contributes $\\pi(3)^2(2) = 18\\pi$ cubic feet, for a total of $40 + 18\\pi$.",
+      "Incorrect. This uses $6$, the diameter, as the radius: $\\pi(6)^2(2) = 72\\pi$. The problem gives the radius directly as $3$ feet."
+    ],
+    "explanation": "Because the pedestal is one solid formed by stacking two shapes, its volume is the sum of the two volumes. The base is a rectangular prism, so its volume is length times width times height: $5 \\times 4 \\times 2 = 40$ cubic feet. The top is a right circular cylinder, so its volume is $\\pi r^2 h = \\pi (3)^2 (2) = 18\\pi$ cubic feet. Adding them gives $40 + 18\\pi$ cubic feet, which is approximately $40 + 56.5 = 96.5$ cubic feet. Note that the two pieces share a face, but that does not change the total: stacking does not remove any material, so no subtraction is needed.",
+    "verify": {
+      "code": "V_prism = 5*4*2\nV_cyl = pi*3**2*2\nresult = simplify(V_prism + V_cyl)",
+      "expect": "40 + 18*pi",
+      "choiceValues": ["40 + 6*pi", "40 + 12*pi", "40 + 18*pi", "40 + 72*pi"]
+    }
+  },
+  {
+    "id": "math-geo-medium-008",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "In triangle $RST$, point $U$ lies on side $\\overline{RS}$ and point $V$ lies on side $\\overline{RT}$ so that $\\overline{UV}$ is parallel to $\\overline{ST}$. If $RU = 8$, $US = 12$, and $ST = 25$, what is the length of $\\overline{UV}$?",
+    "answerValue": 10,
+    "acceptedAnswers": ["10"],
+    "explanation": "Because $\\overline{UV}$ is parallel to $\\overline{ST}$, angle $RUV$ and angle $RST$ are corresponding angles and are congruent, and the two triangles share angle $R$. By angle-angle, triangle $RUV$ is similar to triangle $RST$, with $U$ corresponding to $S$ and $V$ corresponding to $T$. In similar triangles, corresponding sides are in a constant ratio: $\\frac{UV}{ST} = \\frac{RU}{RS}$. The key step is that $RS$ is the whole side, not just the piece $RU$: $RS = RU + US = 8 + 12 = 20$. So $\\frac{UV}{25} = \\frac{8}{20} = \\frac{2}{5}$, which gives $UV = 25 \\cdot \\frac{2}{5} = 10$. A frequent error is to use the ratio $\\frac{RU}{US} = \\frac{8}{12}$, which compares two pieces of one side rather than a small triangle's side to the corresponding side of the large triangle.",
+    "verify": {
+      "code": "RU, US, ST = 8, 12, 25\nRS = RU + US\nUV = symbols('UV')\n# triangle RUV ~ triangle RST, so UV/ST = RU/RS\nresult = solve(Eq(UV/ST, Rational(RU, RS)), UV)[0]",
+      "expect": "10"
+    }
+  },
+  {
+    "id": "math-geo-medium-009",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A circular window has a straight decorative bar mounted across it, with both ends of the bar on the circle. The bar is $24$ inches long, and the shortest distance from the center of the window to the bar is $5$ inches. What is the diameter, in inches, of the window?",
+    "choices": [
+      "$12$",
+      "$13$",
+      "$24$",
+      "$26$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is half the length of the bar, $\\frac{24}{2} = 12$, which is one leg of the right triangle formed inside the window rather than a radius or a diameter.",
+      "Incorrect. This is the radius, $13$ inches. The question asks for the diameter, which is twice the radius.",
+      "Incorrect. This treats the bar itself as a diameter. A chord is a diameter only when it passes through the center, and this bar lies $5$ inches away from the center, so the window must be wider than $24$ inches.",
+      "Correct. The perpendicular from the center bisects the bar, creating a right triangle with legs $12$ and $5$ whose hypotenuse is a radius: $r = \\sqrt{12^2 + 5^2} = 13$, so the diameter is $2(13) = 26$ inches."
+    ],
+    "explanation": "The bar is a chord of the circle. Draw the segment from the center of the window perpendicular to the bar; its length is the shortest distance from the center to the bar, namely $5$ inches, and a perpendicular drawn from the center to a chord always bisects that chord. So it cuts the bar into two pieces of $\\frac{24}{2} = 12$ inches each. Now draw a radius from the center to one end of the bar. That radius, the $5$-inch perpendicular segment, and a $12$-inch half of the bar form a right triangle whose hypotenuse is the radius, so $r^2 = 5^2 + 12^2 = 25 + 144 = 169$ and $r = 13$ inches. The question asks for the diameter, so double the radius: $d = 2(13) = 26$ inches. A useful sanity check is that any chord not through the center must be shorter than the diameter, and $24 < 26$.",
+    "verify": {
+      "code": "chord = 24\ndist = 5\n# the perpendicular from the center bisects the chord, so half the chord and the\n# distance from the center are legs of a right triangle whose hypotenuse is the radius\nradius = sqrt(Rational(chord, 2)**2 + dist**2)\nresult = simplify(2*radius)",
+      "expect": "26",
+      "choiceValues": ["12", "13", "24", "26"]
+    }
+  },
+  {
+    "id": "math-geo-medium-010",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "In right triangle $JKL$, angle $K$ is a right angle, the length of the hypotenuse $\\overline{JL}$ is $20$, and $\\tan J = \\frac{3}{4}$. What is the length of $\\overline{KL}$?",
+    "choices": [
+      "$4$",
+      "$12$",
+      "$15$",
+      "$16$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is the scale factor $k$ found from $25k^2 = 400$, not a side length. It still has to be multiplied by $3$ to give $KL$.",
+      "Correct. Writing the legs as $KL = 3k$ and $JK = 4k$ gives $(3k)^2 + (4k)^2 = 20^2$, so $25k^2 = 400$ and $k = 4$, making $KL = 3(4) = 12$.",
+      "Incorrect. This multiplies the hypotenuse by $\\frac{3}{4}$, as if $\\tan J$ related a leg to the hypotenuse. Tangent is the ratio of the opposite leg to the adjacent leg, and both are legs.",
+      "Incorrect. This is $JK$, the leg adjacent to angle $J$, rather than $KL$, the leg opposite it. Since $\\tan J = \\frac{KL}{JK} = \\frac{3}{4}$ is less than $1$, $KL$ must be the shorter leg."
+    ],
+    "explanation": "Angle $K$ is the right angle, so the legs of the triangle are $\\overline{JK}$ and $\\overline{KL}$, and $\\overline{JL}$ is the hypotenuse. From angle $J$, the opposite leg is $\\overline{KL}$ and the adjacent leg is $\\overline{JK}$, so $\\tan J = \\frac{KL}{JK} = \\frac{3}{4}$. That ratio does not fix the sizes, only the proportion, so write $KL = 3k$ and $JK = 4k$ for some positive number $k$. Apply the Pythagorean theorem: $(3k)^2 + (4k)^2 = 20^2$, so $9k^2 + 16k^2 = 400$, giving $25k^2 = 400$, $k^2 = 16$, and $k = 4$. Therefore $KL = 3(4) = 12$ and $JK = 4(4) = 16$. As a check, $12^2 + 16^2 = 144 + 256 = 400 = 20^2$, so the triangle is a $3$-$4$-$5$ triangle scaled by $4$.",
+    "verify": {
+      "code": "k = symbols('k', positive=True)\n# tan J = KL/JK = 3/4, so KL = 3k and JK = 4k; hypotenuse JL = 20\nkv = solve(Eq((3*k)**2 + (4*k)**2, 20**2), k)[0]\nresult = 3*kv",
+      "expect": "12",
+      "choiceValues": ["4", "12", "15", "16"]
+    }
+  }
+]

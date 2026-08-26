@@ -1,0 +1,290 @@
+[
+  {
+    "id": "math-alg-easy-001",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 1 variable",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "If $7x - 5 = 30$, what is the value of $x$?",
+    "choices": [
+      "$\\frac{25}{7}$",
+      "$5$",
+      "$7$",
+      "$35$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This comes from subtracting 5 from both sides instead of adding it, giving $7x = 25$ and then $x = \\frac{25}{7}$. The $-5$ is removed by adding 5, not by subtracting it.",
+      "Correct. Adding 5 to both sides gives $7x = 35$, and dividing both sides by 7 gives $x = 5$.",
+      "Incorrect. This is $35$ divided by $5$ rather than by $7$. After isolating $7x = 35$, the number that must divide both sides is the coefficient 7, not the constant 5.",
+      "Incorrect. This is the value of $7x$, not of $x$. The final division by 7 was skipped."
+    ],
+    "explanation": "Isolate the term containing $x$, then divide by its coefficient.\n\nStart with $7x - 5 = 30$. Add 5 to both sides: $7x = 35$. Divide both sides by 7: $x = 5$.\n\nCheck by substituting: $7(5) - 5 = 35 - 5 = 30$, which matches the original equation. So $x = 5$.",
+    "verify": {
+      "code": "x = symbols('x')\nresult = solve(Eq(7*x - 5, 30), x)[0]",
+      "expect": "5",
+      "choiceValues": [
+        "25/7",
+        "5",
+        "7",
+        "35"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-002",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 1 variable",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "During a laboratory experiment, the temperature $T$, in degrees Celsius, of a saltwater solution satisfies the equation $3(T - 4) = 24$. What is the value of $T$?",
+    "answerValue": 12,
+    "acceptedAnswers": [
+      "12",
+      "12.0"
+    ],
+    "explanation": "Undo the multiplication first, then undo the subtraction.\n\nStart with $3(T - 4) = 24$. Divide both sides by 3: $T - 4 = 8$. Add 4 to both sides: $T = 12$.\n\n(The same result comes from distributing first: $3T - 12 = 24$, so $3T = 36$ and $T = 12$.)\n\nCheck by substituting: $3(12 - 4) = 3(8) = 24$, which matches. So $T = 12$.",
+    "verify": {
+      "code": "T = symbols('T')\nresult = solve(Eq(3*(T - 4), 24), T)[0]",
+      "expect": "12"
+    }
+  },
+  {
+    "id": "math-alg-easy-003",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 2 variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A community pool charges a flat entry fee plus an hourly charge for a locker. The total cost $C$, in dollars, of a visit lasting $h$ hours is given by $C = 6h + 10$. According to this model, by how many dollars does the total cost of a visit increase for each additional hour?",
+    "choices": [
+      "$4$",
+      "$6$",
+      "$10$",
+      "$16$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is $10 - 6$. Subtracting the two numbers in the model has no meaning here; the rate of increase is the coefficient of $h$ by itself.",
+      "Correct. The coefficient of $h$ is 6, so each additional hour adds 6 dollars to the total cost.",
+      "Incorrect. The constant 10 is the flat entry fee, which is charged once no matter how long the visit lasts. It is the value of $C$ when $h = 0$, not the hourly increase.",
+      "Incorrect. This is the total cost of a one-hour visit, $6(1) + 10 = 16$, which includes the one-time entry fee. The question asks only how much each extra hour adds."
+    ],
+    "explanation": "In a linear model of the form $C = mh + b$, the coefficient $m$ is the amount $C$ changes for each increase of 1 in $h$, and $b$ is the value of $C$ when $h = 0$.\n\nHere $C = 6h + 10$, so $m = 6$ and $b = 10$.\n\nTo see this concretely, compare two visits that differ by one hour. A 2-hour visit costs $6(2) + 10 = 22$ dollars, and a 3-hour visit costs $6(3) + 10 = 28$ dollars. The difference is $28 - 22 = 6$ dollars.\n\nSo the total cost increases by 6 dollars for each additional hour. (The 10 dollars is the flat entry fee, paid once.)",
+    "verify": {
+      "code": "h = symbols('h')\nC = 6*h + 10\nresult = simplify(C.subs(h, h + 1) - C)",
+      "expect": "6",
+      "choiceValues": [
+        "4",
+        "6",
+        "10",
+        "16"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-004",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear functions",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "In the $xy$-plane, the graph of the linear function $f$ passes through the points $(0, -4)$ and $(3, 5)$. What is the slope of the graph of $f$?",
+    "choices": [
+      "$-3$",
+      "$\\frac{1}{3}$",
+      "$3$",
+      "$9$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This comes from a sign slip in the numerator, computing $\\frac{-4 - 5}{3 - 0} = \\frac{-9}{3}$. The $y$-values must be subtracted in the same order as the $x$-values.",
+      "Incorrect. This is the reciprocal of the slope, from computing run over rise, $\\frac{3 - 0}{5 - (-4)} = \\frac{3}{9}$. Slope is rise over run.",
+      "Correct. The slope is $\\frac{5 - (-4)}{3 - 0} = \\frac{9}{3} = 3$.",
+      "Incorrect. This is the rise alone, $5 - (-4) = 9$. It was never divided by the run of 3."
+    ],
+    "explanation": "The slope of a line through $(x_1, y_1)$ and $(x_2, y_2)$ is $\\frac{y_2 - y_1}{x_2 - x_1}$.\n\nUsing $(x_1, y_1) = (0, -4)$ and $(x_2, y_2) = (3, 5)$:\n\nrise $= 5 - (-4) = 5 + 4 = 9$\n\nrun $= 3 - 0 = 3$\n\nslope $= \\frac{9}{3} = 3$.\n\nAs a check, the point $(0, -4)$ gives the $y$-intercept, so $f(x) = 3x - 4$; substituting $x = 3$ gives $3(3) - 4 = 5$, matching the second point. The slope is 3.",
+    "verify": {
+      "code": "x1, y1 = 0, -4\nx2, y2 = 3, 5\nresult = Rational(y2 - y1, x2 - x1)",
+      "expect": "3",
+      "choiceValues": [
+        "-3",
+        "1/3",
+        "3",
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-005",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear functions",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "The function $f$ is defined by $f(x) = \\frac{x}{4} + 3$. If $f(a) = 12$, what is the value of $a$?",
+    "answerValue": 36,
+    "acceptedAnswers": [
+      "36",
+      "36.0"
+    ],
+    "explanation": "The notation $f(a) = 12$ means that substituting $a$ for $x$ in the rule for $f$ produces 12.\n\nSubstitute: $\\frac{a}{4} + 3 = 12$.\n\nSubtract 3 from both sides: $\\frac{a}{4} = 9$.\n\nMultiply both sides by 4: $a = 36$.\n\nCheck: $f(36) = \\frac{36}{4} + 3 = 9 + 3 = 12$, as required. So $a = 36$.",
+    "verify": {
+      "code": "a = symbols('a')\nresult = solve(Eq(a/4 + 3, 12), a)[0]",
+      "expect": "36"
+    }
+  },
+  {
+    "id": "math-alg-easy-006",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Systems of two linear equations in two variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "At a craft fair, a pottery studio sold $m$ mugs and $b$ bowls, and these two counts satisfy the system of equations $m + b = 30$ and $m - b = 6$. How many mugs did the studio sell?",
+    "choices": [
+      "$6$",
+      "$12$",
+      "$18$",
+      "$24$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the difference $m - b$ read straight off the second equation. The difference alone is not the number of mugs; it still has to be combined with the total of 30.",
+      "Incorrect. This is $b$, the number of bowls, from subtracting the second equation from the first: $2b = 24$, so $b = 12$. The system was solved correctly but the wrong variable was reported.",
+      "Correct. Adding the two equations eliminates $b$ and gives $2m = 36$, so $m = 18$.",
+      "Incorrect. This is $30 - 6$, from subtracting the whole difference from the total. Adding the equations shows that it is $30 + 6$ that must be halved: $m = \\frac{36}{2} = 18$."
+    ],
+    "explanation": "The two equations share the same variables, so adding them eliminates $b$.\n\n$(m + b) + (m - b) = 30 + 6$\n\n$2m = 36$\n\n$m = 18$.\n\nSubstituting back into $m + b = 30$ gives $18 + b = 30$, so $b = 12$.\n\nCheck both equations: $18 + 12 = 30$ and $18 - 12 = 6$. The studio sold 18 mugs.",
+    "verify": {
+      "code": "m, b = symbols('m b')\nsol = solve([Eq(m + b, 30), Eq(m - b, 6)], [m, b])\nresult = sol[m]",
+      "expect": "18",
+      "choiceValues": [
+        "6",
+        "12",
+        "18",
+        "24"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-007",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Systems of two linear equations in two variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "In the $xy$-plane, the system of equations $y = 4x + 1$ and $y = kx - 3$, where $k$ is a constant, has no solution. What is the value of $k$?",
+    "choices": [
+      "$-4$",
+      "$-3$",
+      "$1$",
+      "$4$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is a sign error. Parallel lines have equal slopes, not opposite slopes, so $k$ must equal $4$, not $-4$.",
+      "Incorrect. This is the constant term of the second equation, $-3$, which is its $y$-intercept. The $y$-intercepts are what must differ; it is the slopes that must match.",
+      "Incorrect. This is the constant term of the first equation. It is a $y$-intercept, not a slope.",
+      "Correct. The lines must be parallel and distinct, so $k$ equals the slope $4$ of the first line."
+    ],
+    "explanation": "Two linear equations in slope-intercept form have no solution exactly when their graphs are parallel but not the same line: equal slopes and different $y$-intercepts.\n\nThe first equation, $y = 4x + 1$, has slope 4 and $y$-intercept 1. The second, $y = kx - 3$, has slope $k$ and $y$-intercept $-3$.\n\nSetting the slopes equal gives $k = 4$.\n\nCheck that this really produces no solution: with $k = 4$ the equations are $y = 4x + 1$ and $y = 4x - 3$. Setting the right sides equal gives $4x + 1 = 4x - 3$, so $1 = -3$, which is false for every $x$. The lines are parallel and never meet, so there is no solution.\n\n(If the $y$-intercepts had also been equal, the two equations would describe the same line and the system would have infinitely many solutions instead.) So $k = 4$.",
+    "verify": {
+      "code": "x, k = symbols('x k')\ndifference = expand((4*x + 1) - (k*x - 3))\nresult = solve(Eq(difference.coeff(x, 1), 0), k)[0]",
+      "expect": "4",
+      "choiceValues": [
+        "-4",
+        "-3",
+        "1",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-008",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 2 variables",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "In the $xy$-plane, the graph of the equation $4x + 5y = 60$ crosses the $x$-axis at the point $(a, 0)$. What is the value of $a$?",
+    "answerValue": 15,
+    "acceptedAnswers": [
+      "15",
+      "15.0"
+    ],
+    "explanation": "Every point on the $x$-axis has $y$-coordinate 0, so substitute $y = 0$ into the equation and solve for $x$.\n\n$4a + 5(0) = 60$\n\n$4a = 60$\n\nDivide both sides by 4: $a = 15$.\n\nCheck: $4(15) + 5(0) = 60 + 0 = 60$, so $(15, 0)$ is on the graph. So $a = 15$.\n\n(Setting $x = 0$ instead would give $5y = 60$ and $y = 12$, which locates the point where the graph crosses the $y$-axis, not the $x$-axis.)",
+    "verify": {
+      "code": "x, y = symbols('x y')\nresult = solve(Eq(4*x + 5*y, 60).subs(y, 0), x)[0]",
+      "expect": "15"
+    }
+  },
+  {
+    "id": "math-alg-easy-009",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear inequalities in 1 or 2 variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "What is the greatest value of $x$ that satisfies the inequality $4x + 9 \\le 41$?",
+    "choices": [
+      "$8$",
+      "$12.5$",
+      "$32$",
+      "$50$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Subtracting 9 gives $4x \\le 32$, and dividing by 4 gives $x \\le 8$, so the greatest allowed value is 8.",
+      "Incorrect. This is $\\frac{41 + 9}{4} = \\frac{50}{4}$, from adding 9 to both sides instead of subtracting it.",
+      "Incorrect. This is the value of $4x$, not of $x$. The final division by 4 was skipped.",
+      "Incorrect. This combines both errors: 9 was added to 41 instead of subtracted, and the result was never divided by 4."
+    ],
+    "explanation": "Solve the inequality the same way as the corresponding equation, keeping the direction of the inequality sign because every step multiplies or divides by a positive number.\n\n$4x + 9 \\le 41$\n\nSubtract 9 from both sides: $4x \\le 32$.\n\nDivide both sides by 4: $x \\le 8$.\n\nThe solutions are all numbers less than or equal to 8, so the greatest value of $x$ is 8. Because the sign is $\\le$ rather than $<$, the endpoint 8 is itself a solution: $4(8) + 9 = 41$, which satisfies $41 \\le 41$.",
+    "verify": {
+      "code": "x = symbols('x', real=True)\nsolution = solveset(4*x + 9 <= 41, x, S.Reals)\nresult = solution.sup",
+      "expect": "8",
+      "choiceValues": [
+        "8",
+        "12.5",
+        "32",
+        "50"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-010",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear inequalities in 1 or 2 variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "Amara is buying markers and sketchpads for an after-school art club. Markers cost 4 dollars each, sketchpads cost 7 dollars each, and she can spend no more than 100 dollars in total, so $4m + 7s \\le 100$, where $m$ is the number of markers and $s$ is the number of sketchpads she buys. If Amara buys 8 markers, what is the greatest number of sketchpads she can buy?",
+    "choices": [
+      "$9$",
+      "$10$",
+      "$14$",
+      "$17$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. After 8 markers, 68 dollars remain, and $\\frac{68}{7}$ is about 9.7, so at most 9 whole sketchpads fit in the budget.",
+      "Incorrect. This rounds $\\frac{68}{7} \\approx 9.7$ up to 10. Ten sketchpads would cost $4(8) + 7(10) = 102$ dollars, which exceeds the 100-dollar limit, so the quotient must be rounded down.",
+      "Incorrect. This is $\\frac{100}{7} \\approx 14.3$ rounded down, which ignores the 32 dollars already spent on the 8 markers.",
+      "Incorrect. This is $\\frac{68}{4}$: the money left over was divided by the price of a marker instead of the price of a sketchpad."
+    ],
+    "explanation": "Substitute $m = 8$ into the inequality and solve for $s$.\n\n$4(8) + 7s \\le 100$\n\n$32 + 7s \\le 100$\n\nSubtract 32 from both sides: $7s \\le 68$.\n\nDivide both sides by 7: $s \\le \\frac{68}{7}$, which is about 9.71.\n\nBecause $s$ counts sketchpads, it must be a whole number, so the largest possible value is 9.\n\nCheck: 9 sketchpads give a total of $4(8) + 7(9) = 32 + 63 = 95$ dollars, which is within the budget, while 10 sketchpads would give $32 + 70 = 102$ dollars, which is over it. The greatest number of sketchpads is 9.",
+    "verify": {
+      "code": "s = symbols('s')\nsolution = solveset(4*8 + 7*s <= 100, s, S.Reals)\nresult = floor(solution.sup)",
+      "expect": "9",
+      "choiceValues": [
+        "9",
+        "10",
+        "14",
+        "17"
+      ]
+    }
+  }
+]

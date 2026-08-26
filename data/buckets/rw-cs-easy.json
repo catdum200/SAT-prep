@@ -12,18 +12,18 @@
     "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
     "choices": [
       "invisible",
-      "weightless",
+      "motionless",
       "colorful",
       "harmless"
     ],
     "answer": 0,
     "distractorNotes": [
       "Correct. The colon means the final clause explains why divers failed to spot the cuttlefish, and the passage has already said the animal matches the color and texture around it. Against speckled gravel it blends in so completely that it can barely be seen, which is what 'nearly invisible' describes.",
-      "Incorrect. 'Weightless' describes buoyancy or mass, a physical property the passage never raises. It offers no explanation for why divers swimming overhead could not see the animal.",
+      "Incorrect. The passage credits the cuttlefish's concealment to its skin, which changes color and texture in under a second; it never says the animal holds still. Holding still would also do nothing to explain why the animal cannot be picked out from a bed of speckled gravel in particular.",
       "Incorrect. This reverses the logic of the passage. The point is that the cuttlefish matches its dull, speckled background; being colorful against that background would make the animal easier to spot, not harder.",
       "Incorrect. 'Harmless' concerns whether the animal poses a danger to divers, a subject the text never mentions. A diver can fail to notice a creature whether or not it is dangerous, so this does not complete the explanation the colon promises."
     ],
-    "explanation": "The blank sits after a colon, so it must complete an explanation of the preceding statement: divers swimming right over the cuttlefish 'often failed to spot them at all.' The earlier sentence supplies the reason, saying the animal can change both the color and the texture of its skin in under a second. Put together, the passage describes an animal that matches its surroundings so precisely that it cannot be picked out from them. 'Invisible' is the word for that, and 'nearly invisible' keeps the claim measured, since the animal is of course still there. 'Weightless' and 'harmless' name properties the passage never discusses, and 'colorful' would make the cuttlefish stand out against the speckled gravel rather than disappear into it."
+    "explanation": "The blank sits after a colon, so it must complete an explanation of the preceding statement: divers swimming right over the cuttlefish 'often failed to spot them at all.' The earlier sentence supplies the reason, saying the animal can change both the color and the texture of its skin in under a second. Put together, the passage describes an animal that matches its surroundings so precisely that it cannot be picked out from them. 'Invisible' is the word for that, and 'nearly invisible' keeps the claim measured, since the animal is of course still there. 'Motionless' names a behavior the text never describes, since the concealment it reports comes from the skin rather than from stillness. 'Harmless' shifts to whether the animal is dangerous, which has no bearing on whether it can be seen. 'Colorful' would make the cuttlefish stand out against the speckled gravel rather than disappear into it."
   },
   {
     "id": "rw-cs-easy-002",
@@ -38,18 +38,18 @@
     "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
     "choices": [
       "durable",
-      "inexpensive",
+      "controversial",
       "influential",
       "traditional"
     ],
     "answer": 2,
     "distractorNotes": [
       "Incorrect. Stoneware really is durable, which makes this choice tempting, but the sentence is about how critics now judge Brenner's work, not about how physically sturdy it is. Durability would also give no reason for art schools to change their curricula.",
-      "Incorrect. The passage never discusses what Brenner's vessels cost. Price is a different dimension from the critical standing the sentence is tracking, and calling the work inexpensive would not explain the shift in the field that the second half of the sentence reports.",
+      "Incorrect. This keeps the critics in the posture they have just left. The sentence describes a reversal, since critics who 'once dismissed' the medium now say something new about Brenner's work, and the clause that follows reports art schools adopting ceramics, which is a sign of acceptance rather than of an argument still under way.",
       "Correct. The sentence contrasts critics who 'once dismissed' the medium with the view they hold now, and it pairs that reversal with art schools adding ceramics. Both halves point to work that changed what other people do, which is what 'influential' means.",
       "Incorrect. This contradicts the passage. Brenner succeeded by defying what gallery owners expected of stoneware, and the result was a change in art-school curricula, so 'traditional' is the opposite of the recognition being described."
     ],
-    "explanation": "The final sentence is built on a reversal: critics 'once dismissed' Brenner's medium, and the blank names what they say about her work now. The clause that follows gives the strongest clue, since art schools adding ceramics to their fine-arts curricula shows that Brenner's work changed the practice of an entire field. 'Influential' names exactly that effect. 'Durable' and 'inexpensive' describe physical or economic properties of pottery rather than its critical reputation, and neither would explain why schools revised their programs. 'Traditional' runs against the passage, which presents Brenner as someone who broke with what gallery owners assumed stoneware could be."
+    "explanation": "The final sentence is built on a reversal: critics 'once dismissed' Brenner's medium, and the blank names what they say about her work now. The clause that follows gives the strongest clue, since art schools adding ceramics to their fine-arts curricula shows that Brenner's work changed the practice of an entire field. 'Influential' names exactly that effect. 'Durable' describes a physical property of stoneware rather than the standing of the work, and it would give art schools no reason to revise their programs. 'Controversial' keeps critics in the position the sentence says they have moved out of, and it sits badly beside schools taking the medium up. 'Traditional' runs against the passage, which presents Brenner as someone who broke with what gallery owners assumed stoneware could be."
   },
   {
     "id": "rw-cs-easy-003",
@@ -211,22 +211,22 @@
     "difficulty": "easy",
     "format": "mc",
     "stimulusNote": "The following texts are adapted from two recent essays about elementary school curricula.",
-    "stimulus": "Text 1\nSeveral school districts have dropped cursive handwriting from the elementary curriculum. Students now type nearly every assignment, and the hours once spent on penmanship can go to reading instead. Since almost no adult job requires cursive, the districts argue, keeping it on the schedule is a poor use of limited classroom time.\n\nText 2\nThe case against cursive treats handwriting as a job skill, which it no longer is. But researchers who study memory report that students who take notes by hand recall more of a lecture than students who type, apparently because writing by hand is slower and forces the writer to condense. Whatever becomes of cursive, schools should be careful about how quickly they move children away from the pen.",
-    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the districts' argument in Text 1?",
+    "stimulus": "Text 1\nSeveral school districts have dropped cursive handwriting from the elementary curriculum, and they were right to do so. Students type nearly every assignment now, and almost no adult job asks anyone to write in cursive. The hours once spent on penmanship drills can go to reading instead, which is a far better use of limited classroom time.\n\nText 2\nThe case against cursive treats handwriting as a job skill, which it no longer is. But researchers who study memory report that students who take notes by hand recall more of a lecture than students who type, apparently because writing by hand is slower and forces the writer to condense. Whatever becomes of cursive, schools should be careful about how quickly they move children away from the pen.",
+    "prompt": "Based on the texts, both authors would most likely agree with which statement?",
     "choices": [
-      "By accepting that cursive is not needed for work but cautioning that writing by hand may still support learning.",
-      "By insisting that most adult jobs still require employees to write in cursive.",
-      "By recommending that schools stop letting students type their assignments.",
-      "By questioning whether reading instruction deserves any classroom time at all."
+      "Almost no adult job now requires the ability to write in cursive.",
+      "Students who type their notes recall more of a lecture than students who write notes by hand.",
+      "Elementary schools should keep teaching cursive handwriting.",
+      "The hours freed by dropping cursive are best spent on reading instruction."
     ],
     "answer": 0,
     "distractorNotes": [
-      "Correct. Text 2 grants the districts' premise in its first sentence, agreeing that handwriting is no longer a job skill, and then raises a different consideration: note-taking research suggests writing by hand aids recall, so schools should be careful about abandoning the pen.",
-      "Incorrect. This contradicts Text 2's explicit concession that handwriting 'no longer is' a job skill. The author accepts the workplace point and objects on other grounds entirely.",
-      "Incorrect. This is more extreme than anything Text 2 says. The author counsels care about how quickly children are moved away from the pen, which is a call for caution, not a proposal to ban typing.",
-      "Incorrect. Text 2 never disputes the value of reading instruction. Reading appears only in Text 1, as the subject that would absorb the freed-up hours, and Text 2's concern is with what is lost when handwriting goes, not with what replaces it."
+      "Correct. Text 1 states it directly, saying almost no adult job asks anyone to write in cursive, and Text 2 grants the same point in its opening sentence, calling handwriting a job skill 'which it no longer is.' It is the one claim both authors put their names to.",
+      "Incorrect. This reverses the research Text 2 cites, which found that students who write notes by hand recall more than students who type. Text 1 never raises note-taking at all, so the statement is not merely unshared but contrary to the only text that addresses it.",
+      "Incorrect. Text 1 rejects this outright, calling the districts right to drop cursive. Text 2 does not supply the agreement either, since it sets cursive aside with 'Whatever becomes of cursive' and argues for care about handwriting in general rather than for keeping cursive on the schedule.",
+      "Incorrect. This is Text 1's view alone. Text 2 says nothing about what should fill the hours that penmanship used to occupy; its concern is what students lose when they stop writing by hand, not what replaces the practice."
     ],
-    "explanation": "Text 1's argument has one supporting reason: almost no adult job requires cursive, so class time spent on it is wasted. Text 2 responds by conceding that exact premise in its opening sentence, agreeing that handwriting is no longer a job skill. The word 'But' then introduces the author's real objection, which is that memory researchers find handwritten note-taking produces better recall than typing, because writing by hand is slower and forces the writer to condense. The closing sentence draws the practical lesson, urging schools to be careful about how fast they move children away from the pen. That combination of agreement on the premise and caution about the conclusion is the response. The other choices either deny the concession Text 2 actually makes, harden its caution into a ban on typing, or attack reading instruction, which Text 2 never mentions."
+    "explanation": "An agreement question asks for the one statement both texts support, so test each choice against both authors rather than against the more persuasive one. Text 1 argues that dropping cursive was right, on the grounds that students type nearly everything and almost no adult job calls for cursive. Text 2 opens by conceding that exact point: the case against cursive 'treats handwriting as a job skill, which it no longer is.' Both authors therefore accept that cursive is not needed for work, which makes that the shared claim. Their disagreement lies elsewhere, in what handwriting does for memory and how fast schools should move away from the pen. Of the other choices, one reverses the note-taking finding Text 2 reports, one is contradicted by Text 1 and left open by Text 2, and one belongs to Text 1 only, since Text 2 never discusses reading instruction."
   },
   {
     "id": "rw-cs-easy-010",
@@ -236,21 +236,21 @@
     "difficulty": "easy",
     "format": "mc",
     "stimulusNote": "The following texts are adapted from two recent articles about backyard bird feeding.",
-    "stimulus": "Text 1\nBackyard bird feeding is one of the most popular wildlife hobbies in North America. A survey of feeder owners in Vermont found that chickadees visiting stocked feeders survived the winter at higher rates than chickadees in nearby woods without feeders. Feeding birds, the survey's authors concluded, is a simple way for an ordinary household to help local wildlife.\n\nText 2\nWinter survival is only part of the picture. A feeder gathers dozens of birds onto a single perch, which is precisely the condition under which diseases such as avian conjunctivitis spread. In a three-year study of suburban yards, infection rates among finches rose as the number of feeders on a street increased. Helping birds through January may cost them something in March.",
+    "stimulus": "Text 1\nBackyard bird feeding is one of the most popular wildlife hobbies in North America. A survey of feeder owners in Vermont found that chickadees visiting stocked feeders survived the winter at higher rates than chickadees in nearby woods without feeders. Feeding birds, the survey's authors concluded, is a simple way for an ordinary household to help local wildlife.\n\nText 2\nThe Vermont survey compared two very different places. Feeders hang in yards, where houses, hedges, and fences break the wind; the woods used for comparison sit on open ridges. On a January night, shelter alone can decide whether a bird as small as a chickadee lives until morning. Until someone hangs feeders in the woods as well, the higher survival in the yards may say more about the yards than about the seed.",
     "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the conclusion drawn by the survey's authors in Text 1?",
     "choices": [
-      "By disputing the finding that chickadees at feeders survived the winter at higher rates.",
-      "By recommending that households put out feeders only during the summer months.",
-      "By noting that feeders can also spread disease, so their overall effect on birds is not clearly beneficial.",
-      "By arguing that avian conjunctivitis is more common in wooded areas than in suburban ones."
+      "By denying that the chickadees at feeders survived the winter at higher rates than those in the woods.",
+      "By warning that feeders crowd birds together and spread disease among them.",
+      "By suggesting that the shelter of the yards, rather than the feeders, may account for the survival gap.",
+      "By arguing that too few households feed birds for the practice to affect wildlife at all."
     ],
     "answer": 2,
     "distractorNotes": [
-      "Incorrect. Text 2 begins by accepting the survival result, calling it 'only part of the picture' rather than wrong. Its argument is that the survey leaves something out, not that the survey measured winter survival incorrectly.",
-      "Incorrect. Text 2 proposes no schedule for feeding. It identifies a cost, disease transmission at crowded feeders, without recommending a remedy, and its closing line about March suggests concern about the season after winter rather than a plan to feed in summer.",
-      "Correct. Text 2 accepts the winter survival benefit and then adds a harm the survey did not weigh: feeders concentrate birds, infection rates rise with feeder density, and help in January may cost birds something in March. That makes the simple conclusion 'feeding helps wildlife' incomplete.",
-      "Incorrect. This misstates Text 2's evidence. The three-year study looked at suburban yards and found infection rising with the density of feeders on a street; Text 2 makes no comparison between wooded and suburban areas at all."
+      "Incorrect. Text 2 never disputes the numbers. It takes the higher survival in yards as given and asks what produced it, arguing that the comparison was unfair rather than that the survival rates were measured wrongly.",
+      "Incorrect. Disease at crowded feeders is a familiar objection to bird feeding, but it is not the one this author makes. Text 2 argues entirely about where the two groups of birds were living and never mentions illness, so this choice supplies an argument from outside the text.",
+      "Correct. Text 2 points out that feeder birds were in yards sheltered by houses, hedges, and fences while the comparison birds were on open ridges, that shelter alone can decide a small bird's survival on a cold night, and that the result 'may say more about the yards than about the seed.' That is an alternative explanation for the very gap the survey's authors credit to feeding.",
+      "Incorrect. This contradicts Text 1, which calls backyard feeding one of the most popular wildlife hobbies in North America, and Text 2 raises no question about how many households take part."
     ],
-    "explanation": "The conclusion at issue in Text 1 is that feeding birds is a simple way for a household to help local wildlife, supported by a survey showing better winter survival for chickadees at feeders. Text 2 does not contest that survival finding. Its first sentence accepts it as 'only part of the picture,' then supplies the missing part: a feeder concentrates dozens of birds on one perch, exactly the condition in which diseases like avian conjunctivitis spread, and a three-year study found finch infection rates rising with feeder density. The final line, that help in January may cost birds something in March, states the upshot, which is that the benefit and the harm have to be weighed together before anyone calls feeding simply helpful. The other choices deny a finding Text 2 accepts, invent a seasonal recommendation it never makes, or reverse what its suburban study actually showed."
+    "explanation": "Text 1's conclusion is causal: chickadees at feeders survived the winter better, so feeding birds helps local wildlife. Text 2 accepts the survival gap and attacks the link between the gap and the feeders. Its argument is that the two groups of birds were not otherwise alike, since feeder birds sat in yards shielded by houses, hedges, and fences while the comparison birds sat on open ridges, and shelter by itself can decide whether a chickadee survives a January night. The closing line names the upshot: the result 'may say more about the yards than about the seed.' The response is therefore an alternative explanation for the survey's finding. The other choices deny data Text 2 accepts, import a disease argument the text never makes, or contradict Text 1's statement about how popular the hobby is."
   }
 ]

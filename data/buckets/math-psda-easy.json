@@ -1,0 +1,255 @@
+[
+  {
+    "id": "math-psda-easy-001",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Ratios, rates, proportional relationships, and units",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A ski lift cable moves at a constant speed of $3$ meters per second. How many meters does a point on the cable travel in $4$ minutes?",
+    "choices": [
+      "$12$",
+      "$180$",
+      "$240$",
+      "$720$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This multiplies $3$ meters per second by $4$ without converting minutes to seconds, treating the rate as $3$ meters per minute.",
+      "Incorrect. This finds the distance traveled in $1$ minute ($3 \\times 60 = 180$) and stops there instead of using all $4$ minutes.",
+      "Incorrect. This is the number of seconds in $4$ minutes, not a distance; the number of seconds still has to be multiplied by the speed.",
+      "Correct. There are $4 \\times 60 = 240$ seconds in $4$ minutes, and $3 \\times 240 = 720$ meters."
+    ],
+    "explanation": "The speed is given in meters per second, but the time is given in minutes, so convert the time first. Since $1$ minute $= 60$ seconds, $4$ minutes $= 4 \\times 60 = 240$ seconds. Multiplying the rate by the time gives $\\frac{3 \\text{ meters}}{1 \\text{ second}} \\times 240 \\text{ seconds} = 720$ meters. The seconds unit cancels, leaving meters, which confirms the setup.",
+    "verify": {
+      "code": "speed_m_per_s = 3\nminutes = 4\nseconds = minutes * 60\nresult = speed_m_per_s * seconds",
+      "expect": "720",
+      "choiceValues": ["12", "180", "240", "720"]
+    }
+  },
+  {
+    "id": "math-psda-easy-002",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Percentages",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A community pottery studio raised its monthly membership fee from $40$ dollars to $50$ dollars. What was the percent increase in the monthly fee?",
+    "choices": [
+      "$10\\%$",
+      "$20\\%$",
+      "$25\\%$",
+      "$125\\%$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This reports the raw increase of $10$ dollars as if the dollar amount were already a percent.",
+      "Incorrect. This divides the $10$-dollar increase by the new fee, $\\frac{10}{50}$, instead of by the original fee.",
+      "Correct. The increase is $10$ dollars on an original fee of $40$ dollars, and $\\frac{10}{40} = 0.25$.",
+      "Incorrect. This is the new fee as a percent of the old fee, $\\frac{50}{40} = 1.25$; the percent increase is the part above $100\\%$."
+    ],
+    "explanation": "Percent increase compares the amount of the increase to the ORIGINAL amount. The increase is $50 - 40 = 10$ dollars. Divide by the original fee: $\\frac{10}{40} = 0.25$. Converting to a percent, $0.25 \\times 100\\% = 25\\%$. Check: $25\\%$ of $40$ is $10$, and $40 + 10 = 50$, the new fee.",
+    "verify": {
+      "code": "old_fee = 40\nnew_fee = 50\nincrease = new_fee - old_fee\nresult = Rational(increase, old_fee) * 100",
+      "expect": "25",
+      "choiceValues": ["10", "20", "25", "125"]
+    }
+  },
+  {
+    "id": "math-psda-easy-003",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Percentages",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "A hardware store sells a folding ladder for $80$ dollars. During a spring sale, the price of the ladder is reduced by $15\\%$. What is the sale price of the ladder, in dollars?",
+    "answerValue": 68,
+    "acceptedAnswers": ["68"],
+    "explanation": "A reduction of $15\\%$ leaves $100\\% - 15\\% = 85\\%$ of the regular price, so the sale price is $0.85 \\times 80 = 68$ dollars. Counting the discount separately gives the same result: the amount taken off is $0.15 \\times 80 = 12$ dollars, and $80 - 12 = 68$ dollars.",
+    "verify": {
+      "code": "regular_price = 80\ndiscount_rate = Rational(15, 100)\nresult = regular_price * (1 - discount_rate)",
+      "expect": "68"
+    }
+  },
+  {
+    "id": "math-psda-easy-004",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "One-variable data: distributions and measures of center and spread",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "At a student sculpture show, five judges gave one entry the scores $8$, $10$, $12$, $14$, and $16$ points. The mean of these five scores is $12$. A sixth judge then gave the same entry a score of $24$ points. What is the mean of all six scores?",
+    "choices": [
+      "$12$",
+      "$13$",
+      "$14$",
+      "$18$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This assumes the mean is unchanged, but the new score of $24$ is above the old mean, so the mean must rise.",
+      "Incorrect. This is the MEDIAN of the six scores, $\\frac{12 + 14}{2} = 13$, not the mean.",
+      "Correct. The six scores total $84$, and $\\frac{84}{6} = 14$.",
+      "Incorrect. This averages the old mean and the new score, $\\frac{12 + 24}{2} = 18$, which wrongly gives the single new score the same weight as all five earlier scores combined."
+    ],
+    "explanation": "The mean is the sum of the values divided by how many values there are. The five original scores sum to $8 + 10 + 12 + 14 + 16 = 60$ (consistent with a mean of $12$, since $5 \\times 12 = 60$). Adding the sixth score gives a new sum of $60 + 24 = 84$ over $6$ values, so the new mean is $\\frac{84}{6} = 14$. The mean increased because the added value, $24$, is greater than the original mean of $12$.",
+    "verify": {
+      "code": "scores = [8, 10, 12, 14, 16]\nscores.append(24)\nresult = Rational(sum(scores), len(scores))",
+      "expect": "14",
+      "choiceValues": ["12", "13", "14", "18"]
+    }
+  },
+  {
+    "id": "math-psda-easy-005",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "One-variable data: distributions and measures of center and spread",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "A meteorology club recorded the daily high temperature, in degrees Fahrenheit, on eight days in March: $41$, $55$, $47$, $38$, $52$, $44$, $49$, $43$. What is the range of these eight temperatures, in degrees Fahrenheit?",
+    "answerValue": 17,
+    "acceptedAnswers": ["17"],
+    "explanation": "The range of a data set is the greatest value minus the least value. Scanning the list, the greatest temperature is $55$ and the least is $38$. So the range is $55 - 38 = 17$ degrees Fahrenheit. (The range measures spread only; it does not depend on the six values in between.)",
+    "verify": {
+      "code": "temps = [41, 55, 47, 38, 52, 44, 49, 43]\nresult = max(temps) - min(temps)",
+      "expect": "17"
+    }
+  },
+  {
+    "id": "math-psda-easy-006",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Two-variable data: models and scatterplots",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A chemist plotted the mass $y$, in grams, of a growing crystal against the number of days $x$ the crystal had been in solution. The line of best fit for the scatterplot is given by the equation $y = 6.5x + 4$. According to this line of best fit, what is the predicted mass, in grams, of the crystal after $8$ days?",
+    "choices": [
+      "$10.5$",
+      "$52$",
+      "$56$",
+      "$84$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This adds the slope and the intercept, $6.5 + 4$, instead of substituting $x = 8$ into the equation.",
+      "Incorrect. This computes $6.5 \\times 8$ but drops the constant term $4$, the predicted mass at day $0$.",
+      "Correct. Substituting $x = 8$ gives $y = 6.5(8) + 4 = 52 + 4 = 56$ grams.",
+      "Incorrect. This adds before multiplying, $(6.5 + 4) \\times 8 = 84$, violating the order of operations."
+    ],
+    "explanation": "The line of best fit lets you predict $y$ from $x$ by substitution. Here $x$ is the number of days, so substitute $x = 8$ into $y = 6.5x + 4$: $y = 6.5(8) + 4$. First multiply: $6.5 \\times 8 = 52$. Then add the constant: $52 + 4 = 56$. The predicted mass after $8$ days is $56$ grams.",
+    "verify": {
+      "code": "x = symbols('x')\nline_of_best_fit = Rational(65, 10) * x + 4\nresult = line_of_best_fit.subs(x, 8)",
+      "expect": "56",
+      "choiceValues": ["10.5", "52", "56", "84"]
+    }
+  },
+  {
+    "id": "math-psda-easy-007",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "easy",
+    "format": "mc",
+    "table": {
+      "caption": "Participants in the Colwyn Regional Bird Count, by Habitat Surveyed and Experience",
+      "headers": ["Habitat surveyed", "First-time participant", "Returning participant", "Total"],
+      "rows": [
+        ["Wetland", "18", "42", "60"],
+        ["Woodland", "72", "118", "190"],
+        ["Total", "90", "160", "250"]
+      ]
+    },
+    "prompt": "The table summarizes the $250$ people who took part in the Colwyn Regional Bird Count. If one of the participants who surveyed the wetland is selected at random, what is the probability that the person selected is a first-time participant?",
+    "choices": [
+      "$\\frac{18}{250}$",
+      "$\\frac{18}{90}$",
+      "$\\frac{18}{60}$",
+      "$\\frac{60}{250}$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This divides by the total of all $250$ participants, which answers the unconditional question 'first-time AND wetland,' not the conditional one.",
+      "Incorrect. This divides by $90$, the total number of first-time participants, reversing the condition: it gives the probability of wetland GIVEN first-time.",
+      "Correct. The condition restricts the group to the $60$ wetland participants, $18$ of whom are first-time participants.",
+      "Incorrect. This is the probability that a randomly chosen participant surveyed the wetland; it ignores the first-time column entirely."
+    ],
+    "explanation": "The phrase 'one of the participants who surveyed the wetland' restricts attention to the Wetland row only, so the denominator is the wetland total, $60$, not $250$. Of those $60$ wetland participants, $18$ were first-time participants, so that is the numerator. The probability is $\\frac{18}{60}$, which simplifies to $\\frac{3}{10}$, or $0.3$. In a conditional probability read from a two-way table, the group named by the condition supplies the denominator.",
+    "verify": {
+      "code": "wetland_first_time = 18\nwetland_returning = 42\nwetland_total = wetland_first_time + wetland_returning\nresult = Rational(wetland_first_time, wetland_total)",
+      "expect": "3/10",
+      "choiceValues": ["18/250", "18/90", "18/60", "60/250"]
+    }
+  },
+  {
+    "id": "math-psda-easy-008",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Ratios, rates, proportional relationships, and units",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "A recipe for tempera paint calls for pigment and binder in a ratio of $3$ to $8$ by volume. An artist measures out $24$ milliliters of pigment. How many milliliters of binder should the artist use to keep this ratio?",
+    "answerValue": 64,
+    "acceptedAnswers": ["64"],
+    "explanation": "Set up a proportion that keeps pigment over binder constant. If $b$ is the milliliters of binder, then $\\frac{3}{8} = \\frac{24}{b}$. Cross multiplying gives $3b = 8 \\times 24 = 192$, so $b = \\frac{192}{3} = 64$ milliliters. A quicker route: $24$ milliliters of pigment is $24 \\div 3 = 8$ times the $3$ parts in the ratio, so the binder is $8 \\times 8 = 64$ milliliters.",
+    "verify": {
+      "code": "b = symbols('b')\npigment = 24\nresult = solve(Eq(Rational(3, 8), pigment / b), b)[0]",
+      "expect": "64"
+    }
+  },
+  {
+    "id": "math-psda-easy-009",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Inference from sample statistics and margin of error",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A polling group surveyed a random sample of $600$ residents of Kelby County. Based on the sample, the group estimated that $42\\%$ of all county residents had visited the county fair at least once, with an associated margin of error of $3$ percentage points. Which interval is the most appropriate conclusion about the percent of all Kelby County residents who have visited the fair at least once?",
+    "choices": [
+      "$39\\%$ to $45\\%$",
+      "$41\\%$ to $43\\%$",
+      "$36\\%$ to $48\\%$",
+      "$42\\%$ to $45\\%$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The interval runs one margin of error below and one above the estimate: $42 - 3 = 39$ and $42 + 3 = 45$.",
+      "Incorrect. This extends only $1$ percentage point on each side of the estimate, ignoring the stated margin of error of $3$ percentage points.",
+      "Incorrect. This doubles the margin of error, applying $6$ percentage points on each side instead of $3$.",
+      "Incorrect. This adds the margin of error only above the estimate; the margin extends in both directions from $42\\%$."
+    ],
+    "explanation": "A margin of error describes how far the true population value is likely to fall from the sample estimate, in EITHER direction. The estimate is $42\\%$ and the margin of error is $3$ percentage points, so the plausible interval runs from $42 - 3 = 39$ percent to $42 + 3 = 45$ percent. It is therefore most appropriate to conclude that between $39\\%$ and $45\\%$ of all Kelby County residents have visited the fair at least once. The interval is a statement about the whole county, not about the $600$ people surveyed, because the sample was randomly selected from county residents.",
+    "verify": {
+      "code": "estimate = 42\nmargin_of_error = 3\nlower = estimate - margin_of_error\nupper = estimate + margin_of_error\nresult = (lower, upper)",
+      "expect": "(39, 45)",
+      "choiceValues": ["(39, 45)", "(41, 43)", "(36, 48)", "(42, 45)"]
+    }
+  },
+  {
+    "id": "math-psda-easy-010",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Evaluating statistical claims: observational studies and experiments",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "The Ardsley Public Library's summer reading program has $500$ members. A librarian selected $80$ of those members at random from the program's membership list and asked each of them how many books they had finished during the summer. The results of this study are most appropriate to generalize to which of the following groups?",
+    "choices": [
+      "The $80$ program members who were asked",
+      "All $500$ members of the summer reading program",
+      "All patrons of the Ardsley Public Library",
+      "All residents of Ardsley"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The $80$ surveyed members are the sample. Their answers are known directly, so no generalizing is needed; the point of random sampling is to reach beyond the sample.",
+      "Correct. The sample was selected at random from the program's membership list, so that membership list, all $500$ members, is exactly the population the results represent.",
+      "Incorrect. Library patrons who never joined the summer reading program had no chance of being selected, so the study says nothing about them.",
+      "Incorrect. This group is far wider than the list the sample was drawn from; most Ardsley residents may not use the library at all."
+    ],
+    "explanation": "Results from a study can be generalized to the population that the sample was randomly drawn from, and no further. Here the librarian drew the $80$ people at random from the summer reading program's membership list of $500$ people. Every one of those $500$ members had an equal chance of being chosen, so the sample is representative of that group, and conclusions apply to all $500$ program members. Groups outside that list, such as library patrons who did not join the program or Ardsley residents generally, had no chance of being selected, so the study supports no conclusions about them. (Note also that this is an observational study, so it could not support a cause-and-effect claim even about the $500$ members.)",
+    "verify": {
+      "code": "import random\nrandom.seed(7)\nroster = list(range(1, 501))\nsample = random.sample(roster, 80)\nframe = roster if set(sample) <= set(roster) else sample\nresult = len(frame)",
+      "expect": "500",
+      "choiceValues": ["80", "500", null, null]
+    }
+  }
+]

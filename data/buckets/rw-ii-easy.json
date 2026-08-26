@@ -167,19 +167,19 @@
     },
     "prompt": "Which choice best describes data from the table that support Vetch's claim?",
     "choices": [
-      "After the program, households in Dunmore set out more recycling on average than households in Kestrel Hill did.",
+      "Households in Dunmore set out more recycling on average than households in Ashgrove did, both before and after the program.",
       "Households in Pell Street set out 11 pounds both before and after the program, showing that the postcards made no difference.",
       "Every neighborhood in the study set out more recycling after the program than it had before.",
       "In each neighborhood that received postcards the average rose by at least 6 pounds, while neither neighborhood without postcards rose by more than 1 pound."
     ],
     "answer": 3,
     "distractorNotes": [
-      "Incorrect. The statement is accurate, since Dunmore's 21 pounds exceeds Kestrel Hill's 14, but it does not support the claim. Dunmore already set out more than Kestrel Hill before the program began, 14 pounds against 13, so comparing the two after-values reflects a gap that existed beforehand rather than an effect of the postcards.",
+      "Incorrect. The statement reads the table correctly, since Dunmore's 14 pounds exceeds Ashgrove's 12 before the program and its 21 exceeds Ashgrove's 18 after. But Ashgrove and Dunmore both received postcards, so a comparison between them holds the mailing constant and cannot show what the mailing did.",
       "Incorrect. This misreads the table's second column. Pell Street is one of the neighborhoods that received no postcards, so its unchanged average is what the comparison group is supposed to show. Treating it as evidence that the postcards failed attributes the mailing to a neighborhood that never got it.",
       "Incorrect. This misstates the numbers. Pell Street held steady at 11 pounds, so not every neighborhood increased. The claim also would not help Vetch even if it were accurate, since a rise everywhere, including in neighborhoods without postcards, would suggest some other cause.",
       "Correct. This reads the table accurately and compares the right quantity. Ashgrove rose from 12 to 18 pounds and Dunmore from 14 to 21, gains of 6 and 7 pounds. Kestrel Hill rose only from 13 to 14, and Pell Street did not move at all. Because the comparison is between the changes in the two groups, it isolates what the postcards could have caused and so supports Vetch's claim."
     ],
-    "explanation": "Vetch claims the postcards caused more recycling, so supporting data must show the mailed neighborhoods changing differently from the unmailed ones. Start with the changes. Ashgrove went from 12 to 18 pounds, a gain of 6, and Dunmore went from 14 to 21, a gain of 7; both received postcards. Kestrel Hill gained 1 pound, from 13 to 14, and Pell Street stayed at 11; neither received postcards. That contrast, large gains only where postcards arrived, is what choice D reports, and it is the only choice that both matches the table and bears on the claim. Choice A is arithmetically true but compares after-values across neighborhoods that already differed at the start, so it shows a preexisting gap, not an effect. Choice B misidentifies Pell Street as a postcard neighborhood; its flat total is in fact part of the evidence for Vetch, since it is a comparison neighborhood. Choice C contradicts the table outright, because Pell Street did not increase."
+    "explanation": "Vetch claims the postcards caused more recycling, so supporting data must show the mailed neighborhoods changing differently from the unmailed ones. Start with the changes. Ashgrove went from 12 to 18 pounds, a gain of 6, and Dunmore went from 14 to 21, a gain of 7; both received postcards. Kestrel Hill gained 1 pound, from 13 to 14, and Pell Street stayed at 11; neither received postcards. That contrast, large gains only where postcards arrived, is what choice D reports, and it is the only choice that both matches the table and bears on the claim. Choice A is a true reading of the table, but Ashgrove and Dunmore both received postcards, so setting them against each other compares two treated neighborhoods and reveals nothing about the postcards' effect. Choice B misidentifies Pell Street as a postcard neighborhood; its flat total is in fact part of the evidence for Vetch, since it is a comparison neighborhood. Choice C contradicts the table outright, because Pell Street did not increase."
   },
   {
     "id": "rw-ii-easy-007",
@@ -253,7 +253,7 @@
     "prompt": "Which choice most logically completes the text?",
     "choices": [
       "an activity so unpleasant that he avoided sitting down to write whenever he could.",
-      "easier to finish when he worked on several different poems during the same week.",
+      "a task he found easier when he worked on several different poems during the same week.",
       "a long accumulation of very small adjustments rather than a single act of composition.",
       "less important to him than the reactions of the readers who eventually saw the poem."
     ],
@@ -273,7 +273,7 @@
     "skill": "Inferences",
     "difficulty": "easy",
     "format": "mc",
-    "stimulus": "Emperor penguins survive the Antarctic winter by packing themselves into dense huddles. Researchers tracking one colony found that a bird standing on the outer edge of a huddle loses body heat several times faster than a bird near the center. The huddle is not still, however. Birds at the windward edge shuffle repeatedly along the outside and tuck themselves into the sheltered downwind side, a movement that slowly carries the whole group across the ice. Because every bird in the colony takes turns on the edge and turns in the middle, surviving the winter appears to depend on ______",
+    "stimulus": "Emperor penguins survive the Antarctic winter by packing themselves into dense huddles. Researchers tracking one colony found that a bird standing on the outer edge of a huddle loses body heat several times faster than a bird near the center. The huddle is not still, however. Birds at the windward edge shuffle repeatedly along the outside and tuck themselves into the sheltered downwind side, a movement that slowly carries the whole group across the ice. Because every bird in the colony spends time on the exposed edge and time in the sheltered middle, surviving the winter appears to depend on ______",
     "blankToken": "______",
     "prompt": "Which choice most logically completes the text?",
     "choices": [
@@ -289,7 +289,7 @@
       "Incorrect. This invents a physiological mechanism the text never describes. The passage explains warmth through position within the huddle and through rotation, not through any internal capacity to generate extra heat on demand.",
       "Incorrect. This introduces a claim about colony size from year to year, which the text never addresses. The passage tracks one colony through one winter and says nothing about how its numbers change over time."
     ],
-    "explanation": "The sentence containing the blank begins with 'Because every bird in the colony takes turns on the edge and turns in the middle,' so the completion must follow from that rotation together with the facts established earlier. Those facts are that the outer edge is costly, since birds there lose heat several times faster than birds at the center, and that the shuffling from windward edge to downwind side keeps moving birds through both positions. Put together, the exposure is expensive but nobody bears it continuously; it is passed around. Choice A states exactly that and is forced by the passage. Choice B contradicts the text, which says the shuffling moves the whole group across the ice. Choice C supplies an internal heat-generating ability the passage never mentions, substituting physiology for the positional explanation the text actually gives. Choice D shifts to year-over-year colony growth, a topic outside the passage entirely."
+    "explanation": "The sentence containing the blank begins with 'Because every bird in the colony spends time on the exposed edge and time in the sheltered middle,' so the completion must follow from that rotation together with the facts established earlier. Those facts are that the outer edge is costly, since birds there lose heat several times faster than birds at the center, and that the shuffling from windward edge to downwind side keeps moving birds through both positions. Put together, the exposure is expensive but nobody bears it continuously; it is passed around. Choice A states exactly that and is forced by the passage. Choice B contradicts the text, which says the shuffling moves the whole group across the ice. Choice C supplies an internal heat-generating ability the passage never mentions, substituting physiology for the positional explanation the text actually gives. Choice D shifts to year-over-year colony growth, a topic outside the passage entirely."
   },
   {
     "id": "rw-ii-easy-010",
@@ -302,18 +302,18 @@
     "blankToken": "______",
     "prompt": "Which choice most logically completes the text?",
     "choices": [
-      "raised the cost of renting a stall for a single Saturday.",
+      "produced a modest gain in customers, as it did for the vendors present every Saturday.",
       "caused a substantial decline in the market's overall sales.",
       "convinced shoppers that unfamiliar vendors sell lower-quality goods.",
       "reduced the number of shoppers who wander past their stalls by chance."
     ],
     "answer": 3,
     "distractorNotes": [
-      "Incorrect. This contradicts a stated detail. The fee is described as a flat 40 dollars charged to every vendor, and the passage gives no indication that the chalkboard changed it.",
-      "Incorrect. This contradicts the passage as well, though on a different point. The text says total sales 'changed very little.' The chalkboard redistributed customers between two kinds of vendors rather than shrinking the market.",
+      "Incorrect. This attaches the wrong group's result to the occasional vendors. The modest gain belongs to the vendors who set up every Saturday; the passage says the vendors who come only once or twice a month reported a sharp drop in customers, so this choice reverses their outcome.",
+      "Incorrect. This shifts from the occasional vendors to the market as a whole and then contradicts the text, which says total sales 'changed very little.' The chalkboard redistributed customers between two kinds of vendors rather than shrinking the market.",
       "Incorrect. This goes well beyond the evidence. The shoppers explained only that they use the board to plan a route; nothing in the text reports any judgment about the quality of unfamiliar vendors' goods. Shoppers who simply never walk past a stall may think nothing at all about what it sells.",
       "Correct. Shoppers now plan a route before entering, which means they walk toward stalls they have already decided to visit. A vendor who appears only once or twice a month is unlikely to be on a shopper's plan, so that vendor's customers had been coming largely from unplanned encounters. Losing those encounters explains the sharp drop these vendors reported, and it fits the modest gain for weekly vendors, who are the ones shoppers plan around."
     ],
-    "explanation": "The blank must be completed by whatever the pattern in the passage actually explains. Three facts constrain it. Total sales barely moved, so the board did not shrink the market. Vendors who come every Saturday gained slightly while vendors who come once or twice a month lost sharply, so customers shifted between groups. And shoppers said they use the board to plan a route before entering. A shopper following a plan walks to particular stalls rather than drifting among all of them, and the stalls on a plan will be the familiar weekly ones. Occasional vendors therefore lose the chance encounters they had relied on, which is choice D. Choice A contradicts the flat 40-dollar fee stated in the first sentence. Choice B contradicts the statement that total sales changed very little. Choice C leaps from a routing habit to a belief about product quality, an inference the survey responses do not license."
+    "explanation": "The blank must be completed by whatever the pattern in the passage actually explains. Three facts constrain it. Total sales barely moved, so the board did not shrink the market. Vendors who come every Saturday gained slightly while vendors who come once or twice a month lost sharply, so customers shifted between groups. And shoppers said they use the board to plan a route before entering. A shopper following a plan walks to particular stalls rather than drifting among all of them, and the stalls on a plan will be the familiar weekly ones. Occasional vendors therefore lose the chance encounters they had relied on, which is choice D. Choice A gives the occasional vendors the outcome the text assigns to the other group, since it is the every-Saturday vendors who reported a modest gain while the occasional vendors reported a sharp drop. Choice B leaves the occasional vendors for the market as a whole and contradicts the statement that total sales changed very little. Choice C leaps from a routing habit to a belief about product quality, an inference the survey responses do not license."
   }
 ]

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "math-alg-medium-001",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in one variable",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "If $\\frac{3(x + 4)}{5} - 2 = \\frac{x}{2}$, what is the value of $x$?",
+    "choices": [
+      "$-22$",
+      "$-4$",
+      "$4$",
+      "$12$"
+    ],
+    "answer": 1,
+    "explanation": "Clear the fractions first. The denominators are 5 and 2, so multiply every term on both sides by 10: $10 \\cdot \\frac{3(x+4)}{5} = 6(x+4)$, $10 \\cdot 2 = 20$, and $10 \\cdot \\frac{x}{2} = 5x$. The equation becomes $6(x + 4) - 20 = 5x$. Distributing gives $6x + 24 - 20 = 5x$, so $6x + 4 = 5x$. Subtracting $6x$ from both sides gives $4 = -x$, so $x = -4$. Check by substituting: the left side is $\\frac{3(-4 + 4)}{5} - 2 = \\frac{0}{5} - 2 = -2$, and the right side is $\\frac{-4}{2} = -2$. The two sides agree, so $x = -4$.",
+    "distractorNotes": [
+      "Multiplied every term by 10 except the $-2$, producing $6(x+4) - 2 = 5x$ and therefore $6x + 22 = 5x$, or $x = -22$.",
+      "Correct. Multiplying through by the common denominator 10 gives $6(x+4) - 20 = 5x$, which simplifies to $6x + 4 = 5x$ and $x = -4$.",
+      "Correct work through $6x + 4 = 5x$, then a sign slip at the last step: $4 = -x$ was read as $x = 4$ instead of $x = -4$.",
+      "Distributed incorrectly, treating $3(x + 4)$ as $3x + 4$. That gives $2(3x + 4) - 20 = 5x$, so $6x - 12 = 5x$ and $x = 12$."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nresult = solve(Eq(Rational(3, 5)*(x + 4) - 2, x/2), x)[0]",
+      "expect": "-4",
+      "choiceValues": [
+        "-22",
+        "-4",
+        "4",
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-medium-002",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in one variable",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "At the start of a monitoring period, the Ridgeway bike-share dock holds 48 bicycles, and riders remove bicycles from it at a constant rate of 3 per hour. At that same moment, the Halsted dock holds 12 bicycles, and bicycles are returned to it at a constant rate of 6 per hour. At the moment the two docks hold the same number of bicycles, how many bicycles does each dock hold?",
+    "choices": [
+      "$4$",
+      "$30$",
+      "$36$",
+      "$60$"
+    ],
+    "answer": 2,
+    "explanation": "Let $h$ be the number of hours after the start of the monitoring period. Ridgeway holds $48 - 3h$ bicycles and Halsted holds $12 + 6h$ bicycles. Setting these equal gives $48 - 3h = 12 + 6h$. Adding $3h$ to both sides gives $48 = 12 + 9h$, and subtracting 12 gives $36 = 9h$, so $h = 4$. The question asks for the number of bicycles, not the number of hours, so substitute $h = 4$ back in: Ridgeway holds $48 - 3(4) = 36$ and Halsted holds $12 + 6(4) = 36$. Each dock holds 36 bicycles.",
+    "distractorNotes": [
+      "This is $h = 4$, the number of hours until the counts match, not the number of bicycles the question asks for.",
+      "Comes from finding when Halsted alone reaches 48 bicycles ($12 + 6h = 48$, so $h = 6$) and then evaluating Ridgeway at that time: $48 - 3(6) = 30$. But at $h = 6$ the two counts are not equal.",
+      "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 bicycles.",
+      "Adds the two starting counts, $48 + 12$, instead of setting the two expressions equal."
+    ],
+    "verify": {
+      "code": "h = symbols('h')\nhours = solve(Eq(48 - 3*h, 12 + 6*h), h)[0]\nresult = 48 - 3*hours",
+      "expect": "36",
+      "choiceValues": [
+        "4",
+        "30",
+        "36",
+        "60"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-medium-003",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in two variables",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A structural engineer relates the load $L$, in kilonewtons, that a footbridge beam carries to the number of vertical supports $s$ under it using the equation $4(L + 3s) = 7L - 9$. Which of the following expresses $L$ in terms of $s$?",
+    "choices": [
+      "$L = s + 3$",
+      "$L = 4s - 3$",
+      "$L = 4s + 3$",
+      "$L = 12s + 3$"
+    ],
+    "answer": 2,
+    "explanation": "Start by distributing the 4 on the left side: $4L + 12s = 7L - 9$. Collect the $L$ terms on one side by subtracting $4L$ from both sides: $12s = 3L - 9$. Add 9 to both sides: $12s + 9 = 3L$. Finally divide every term by 3: $4s + 3 = L$, so $L = 4s + 3$. As a check, take $s = 2$: the formula gives $L = 11$, and substituting $L = 11$ and $s = 2$ into the original equation gives $4(11 + 6) = 68$ on the left and $7(11) - 9 = 68$ on the right.",
+    "distractorNotes": [
+      "Distributed the 4 only to $L$ and not to $3s$, giving $4L + 3s = 7L - 9$, hence $3s + 9 = 3L$ and $L = s + 3$.",
+      "Sign slip when moving the constant: wrote $3L = 12s - 9$ instead of $3L = 12s + 9$.",
+      "Correct. Distributing gives $4L + 12s = 7L - 9$, so $12s + 9 = 3L$ and $L = 4s + 3$.",
+      "Divided only the constant term by 3, leaving the $12s$ term undivided in $3L = 12s + 9$."
+    ],
+    "verify": {
+      "code": "L, s = symbols('L s')\nresult = solve(Eq(4*(L + 3*s), 7*L - 9), L)[0]",
+      "expect": "4*s + 3",
+      "choiceValues": [
+        "s + 3",
+        "4*s - 3",
+        "4*s + 3",
+        "12*s + 3"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-medium-004",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear functions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The Verdant Trail bike-repair co-op charges a flat intake fee plus an hourly labor rate, so the total charge $C$, in dollars, for a repair requiring $t$ hours of labor is given by $C = 9t + 14$. Next season the co-op will raise its hourly labor rate by 3 dollars and lower its flat intake fee by 5 dollars. Which equation gives the total charge $C$, in dollars, for a repair requiring $t$ hours of labor next season?",
+    "choices": [
+      "$C = 4t + 17$",
+      "$C = 6t + 9$",
+      "$C = 12t + 9$",
+      "$C = 12t + 19$"
+    ],
+    "answer": 2,
+    "explanation": "In $C = 9t + 14$, the coefficient of $t$ is the hourly labor rate, because it is the amount the charge increases for each additional hour, so the current rate is 9 dollars per hour. The constant term is the charge when $t = 0$, that is, the flat intake fee, so it is 14 dollars. Raising the hourly rate by 3 dollars changes the coefficient to $9 + 3 = 12$. Lowering the intake fee by 5 dollars changes the constant to $14 - 5 = 9$. The new model is therefore $C = 12t + 9$.",
+    "distractorNotes": [
+      "Applied each change to the wrong parameter, subtracting 5 from the hourly rate ($9 - 5 = 4$) and adding 3 to the intake fee ($14 + 3 = 17$).",
+      "Subtracted 3 from the hourly rate instead of adding it, and separately handled the fee correctly.",
+      "Correct. The rate 9 is the coefficient of $t$ and becomes 12; the fee 14 is the constant and becomes 9.",
+      "Raised the hourly rate correctly but added 5 to the intake fee instead of subtracting it."
+    ],
+    "verify": {
+      "code": "t = symbols('t')\nold_rate = 9\nold_fee = 14\nnew_rate = old_rate + 3\nnew_fee = old_fee - 5\nresult = new_rate*t + new_fee",
+      "expect": "12*t + 9",
+      "choiceValues": [
+        "4*t + 17",
+        "6*t + 9",
+        "12*t + 9",
+        "12*t + 19"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-medium-005",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear functions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The function $g$ is linear. If $g(-3) = 14$ and $g(5) = -2$, what is the value of $g(9)$?",
+    "choices": [
+      "$-18$",
+      "$-10$",
+      "$-4$",
+      "$6$"
+    ],
+    "answer": 1,
+    "explanation": "For a linear function the rate of change is constant, so compute it from the two given points $(-3, 14)$ and $(5, -2)$: the slope is $\\frac{-2 - 14}{5 - (-3)} = \\frac{-16}{8} = -2$. Writing $g(x) = -2x + b$ and using $g(5) = -2$ gives $-2 = -2(5) + b$, so $-2 = -10 + b$ and $b = 8$. Therefore $g(x) = -2x + 8$, and $g(9) = -2(9) + 8 = -18 + 8 = -10$. Equivalently, moving from $x = 5$ to $x = 9$ is 4 units, so the output changes by $4 \\cdot (-2) = -8$, giving $-2 + (-8) = -10$.",
+    "distractorNotes": [
+      "Treated the jump from $x = 5$ to $x = 9$ as another full step of the given interval, subtracting the entire change of 16 again: $-2 - 16 = -18$. The interval from 5 to 9 is only 4 units, not 8.",
+      "Correct. The slope is $-2$, so $g(x) = -2x + 8$ and $g(9) = -10$.",
+      "Inverted the slope, computing $\\frac{\\Delta x}{\\Delta y} = \\frac{8}{-16} = -\\frac{1}{2}$, then $-2 + \\left(-\\frac{1}{2}\\right)(4) = -4$.",
+      "Took the slope as $+2$ by ignoring the sign of the $-16$ change in output, then computed $-2 + 2(4) = 6$."
+    ],
+    "verify": {
+      "code": "m, b = symbols('m b')\nsol = solve([Eq(-3*m + b, 14), Eq(5*m + b, -2)], [m, b])\nresult = sol[m]*9 + sol[b]",
+      "expect": "-10",
+      "choiceValues": [
+        "-18",
+        "-10",
+        "-4",
+        "6"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-medium-006",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Systems of two linear equations in two variables",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "At a weekend craft fair, Ines sells hand-printed tote bags for 14 dollars each and screen-printed posters for 6 dollars each. On Saturday she sold 45 items in all and collected 470 dollars from these sales. How many tote bags did she sell?",
+    "choices": [
+      "$10$",
+      "$20$",
+      "$25$",
+      "$35$"
+    ],
+    "answer": 2,
+    "explanation": "Let $b$ be the number of tote bags and $p$ the number of posters. The item count gives $b + p = 45$, and the money collected gives $14b + 6p = 470$. Solve the first equation for $p$: $p = 45 - b$. Substitute into the second: $14b + 6(45 - b) = 470$, so $14b + 270 - 6b = 470$, which simplifies to $8b + 270 = 470$. Subtracting 270 gives $8b = 200$, so $b = 25$, and then $p = 45 - 25 = 20$. Check both conditions: $25 + 20 = 45$ items, and $25(14) + 20(6) = 350 + 120 = 470$ dollars.",
+    "distractorNotes": [
+      "Sign slip when distributing: wrote $14b + 6(45 - b)$ as $14b + 270 + 6b$, giving $20b = 200$ and $b = 10$.",
+      "This is $p$, the number of posters. The system was solved correctly but the wrong variable was reported. Swapping the two prices in the money equation also lands here.",
+      "Correct. Substitution gives $8b = 200$, so Ines sold 25 tote bags.",
+      "Made the distribution sign slip that yields $b = 10$, then reported $45 - 10 = 35$."
+    ],
+    "verify": {
+      "code": "b, p = symbols('b p')\nsol = solve([Eq(b + p, 45), Eq(14*b + 6*p, 470)], [b, p])\nresult = sol[b]",
+      "expect": "25",
+      "choiceValues": [
+        "10",
+        "20",
+        "25",
+        "35"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-medium-007",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Systems of two linear equations in two variables",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "In the system of equations $\\frac{1}{2}x + \\frac{3}{4}y = 5$ and $ax + by = 40$, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $a + b$?",
+    "explanation": "A system of two linear equations has infinitely many solutions exactly when the two equations describe the same line, which means one equation is a nonzero multiple of the other. Compare the constant terms to find the multiplier: $40 \\div 5 = 8$, so the second equation must be the first equation multiplied by 8. Multiplying the first equation by 8 term by term gives $8 \\cdot \\frac{1}{2}x = 4x$, $8 \\cdot \\frac{3}{4}y = 6y$, and $8 \\cdot 5 = 40$, so $4x + 6y = 40$. Matching coefficients, $a = 4$ and $b = 6$, and $a + b = 4 + 6 = 10$.",
+    "answerValue": 10,
+    "acceptedAnswers": [
+      "10"
+    ],
+    "verify": {
+      "code": "k = Rational(40, 5)\na = Rational(1, 2)*k\nb = Rational(3, 4)*k\nresult = a + b",
+      "expect": "10"
+    }
+  },
+  {
+    "id": "math-alg-medium-008",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Systems of two linear equations in two variables",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "In the system of equations $6x - 4y = 10$ and $kx + 6y = -3$, $k$ is a constant. If the system has no solution, what is the value of $k$?",
+    "choices": [
+      "$-9$",
+      "$-4$",
+      "$4$",
+      "$9$"
+    ],
+    "answer": 0,
+    "explanation": "A system of two linear equations has no solution when the two lines are parallel and distinct, that is, when they have equal slopes but different $y$-intercepts. Rewrite each equation in slope-intercept form. From $6x - 4y = 10$: $-4y = -6x + 10$, so $y = \\frac{3}{2}x - \\frac{5}{2}$. From $kx + 6y = -3$: $6y = -kx - 3$, so $y = -\\frac{k}{6}x - \\frac{1}{2}$. Setting the slopes equal gives $\\frac{3}{2} = -\\frac{k}{6}$, so $3 \\cdot 6 = -2k$, giving $18 = -2k$ and $k = -9$. Confirm the lines are distinct: with $k = -9$ the second line is $y = \\frac{3}{2}x - \\frac{1}{2}$, whose $y$-intercept $-\\frac{1}{2}$ differs from $-\\frac{5}{2}$. The lines are parallel and never meet, so the system has no solution.",
+    "distractorNotes": [
+      "Correct. Equal slopes require $\\frac{3}{2} = -\\frac{k}{6}$, so $k = -9$, and the $y$-intercepts differ, so the lines are parallel and distinct.",
+      "Paired each equation's $x$-coefficient with the other equation's $y$-coefficient, solving $\\frac{6}{k} = \\frac{6}{-4}$ instead of $\\frac{6}{k} = \\frac{-4}{6}$.",
+      "Same mismatched pairing of coefficients as the previous choice, with the negative sign dropped along the way.",
+      "Forgot the negative when isolating $y$ in $kx + 6y = -3$, treating the slope as $\\frac{k}{6}$ and solving $\\frac{3}{2} = \\frac{k}{6}$."
+    ],
+    "verify": {
+      "code": "k = symbols('k')\n# Parallel lines: the coefficient determinant of [[6, -4], [k, 6]] is zero.\nresult = solve(Eq(6*6 - (-4)*k, 0), k)[0]",
+      "expect": "-9",
+      "choiceValues": [
+        "-9",
+        "-4",
+        "4",
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-medium-009",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear inequalities in one or two variables",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A freight elevator in a bookbindery is rated to carry a total load of at most 1,500 pounds. An operator who weighs 165 pounds rides the elevator together with identical crates of paper weighing 62 pounds each. What is the greatest number of crates the operator can take up in a single trip?",
+    "choices": [
+      "$21$",
+      "$22$",
+      "$24$",
+      "$26$"
+    ],
+    "answer": 0,
+    "explanation": "Let $n$ be the number of crates. The total load is the operator's weight plus the weight of the crates, so the constraint is $165 + 62n \\le 1500$. Subtracting 165 from both sides gives $62n \\le 1335$, and dividing by 62 gives $n \\le \\frac{1335}{62} \\approx 21.5$. Because $n$ must be a whole number of crates, the greatest possible value is 21. Check: 21 crates give a total load of $165 + 21(62) = 165 + 1302 = 1467$ pounds, which is within the limit, while 22 crates give $165 + 22(62) = 1529$ pounds, which exceeds 1,500.",
+    "distractorNotes": [
+      "Correct. $165 + 62n \\le 1500$ gives $n \\le 21.5$, and the number of crates must be a whole number, so 21 is the greatest value.",
+      "Reached $n \\le 21.5$ correctly but rounded up. Rounding up here puts the load at 1,529 pounds, over the limit.",
+      "Ignored the operator's weight, solving $62n \\le 1500$ to get $n \\le 24.19$.",
+      "Added the operator's weight to the rating instead of subtracting it, solving $62n \\le 1665$ to get $n \\le 26.8$."
+    ],
+    "verify": {
+      "code": "n = symbols('n')\nmax_crates = solve(Eq(165 + 62*n, 1500), n)[0]\nresult = floor(max_crates)",
+      "expect": "21",
+      "choiceValues": [
+        "21",
+        "22",
+        "24",
+        "26"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-medium-010",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear inequalities in one or two variables",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "Selma buys two ingredients for her food truck: queso fresco, which costs 8 dollars per pound, and chorizo, which costs 12 dollars per pound. Her ingredient budget for the week is at most 300 dollars, and her recipes require at least 15 pounds of queso fresco. If she buys exactly 18 pounds of queso fresco this week, what is the greatest whole number of pounds of chorizo she can buy without exceeding her budget?",
+    "explanation": "Let $q$ be the pounds of queso fresco and $c$ the pounds of chorizo. The budget constraint is $8q + 12c \\le 300$, and the recipe constraint is $q \\ge 15$. Selma buys $q = 18$, which satisfies $18 \\ge 15$, so substitute it into the budget inequality: $8(18) + 12c \\le 300$, that is, $144 + 12c \\le 300$. Subtracting 144 from both sides gives $12c \\le 156$, and dividing by 12 gives $c \\le 13$. The greatest whole number of pounds of chorizo is therefore 13. Check: $144 + 12(13) = 144 + 156 = 300$, exactly the budget, while 14 pounds would cost $144 + 168 = 312$ dollars, over the budget.",
+    "answerValue": 13,
+    "acceptedAnswers": [
+      "13"
+    ],
+    "verify": {
+      "code": "c = symbols('c')\nmax_c = solve(Eq(8*18 + 12*c, 300), c)[0]\nresult = floor(max_c)",
+      "expect": "13"
+    }
+  }
+]

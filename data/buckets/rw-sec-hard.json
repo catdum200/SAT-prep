@@ -1,0 +1,262 @@
+[
+  {
+    "id": "rw-sec-hard-001",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 history of American stage design.",
+    "stimulus": "Production inventories from the Marlowe Theater are unusually complete: every flat, rope, and costume used between 1968 and 1979 is accounted for on a numbered card. Lighting is the exception. The fixtures Delia Ocampo hung for the 1974 revival that made her reputation—a bank of salvaged automobile headlamps, three follow spots rewired to burn at half power, and a mirror ball cut down from a hotel ______ nowhere on the cards, and none of them survive.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "ballroom, appear",
+      "ballroom appear",
+      "ballroom; appear",
+      "ballroom—appear"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The interrupting list is opened by a dash after \"reputation,\" and punctuation that brackets an interrupting element has to come in a matching pair: two commas, two dashes, or two parentheses. A comma cannot close what a dash opened. Worse, the supplement already contains commas of its own, so a comma here reads as one more item separator, and the reader has no signal that the interruption has ended and the main verb has begun.",
+      "Incorrect. With no mark at all, the supplement is never closed. The sentence reads as though the mirror ball was cut down from a hotel ballroom that itself does the appearing, and the subject \"The fixtures\" is left with no predicate. An element that interrupts a sentence needs a closing mark, not just an opening one.",
+      "Incorrect. A semicolon joins two word groups that could each stand alone as a sentence. Here the material to its left is a subject followed by an unfinished appositive, and the material to its right, \"appear nowhere on the cards,\" has no subject at all. Neither side is an independent clause, and the semicolon also fails to match the dash that opened the interruption.",
+      "Correct. Strip the interruption out and the sentence is short: \"The fixtures Delia Ocampo hung for the 1974 revival that made her reputation appear nowhere on the cards.\" The list of equipment is a supplementary appositive wedged between that subject and its verb, so it must be fenced off on both sides with matching marks. The opening mark is fixed in the text as a dash, so only a second dash closes the pair; the dash is also the one mark strong enough to be read over the commas inside the list."
+    ],
+    "explanation": "The difficulty here is finding the sentence's backbone. Everything between \"reputation\" and the blank is a list that renames \"The fixtures,\" and the main verb, \"appear,\" does not arrive until after the blank. A supplementary element inserted between a subject and its verb must be enclosed by two marks of the same kind. Because the text already supplies a dash as the opening mark, the closing mark must also be a dash. The dash is doubly appropriate here: the interruption contains internal commas, so a comma boundary would be swallowed by the list, while a dash stands out clearly enough to show where the interruption ends. Omitting punctuation leaves the fence half built, and a semicolon applies a rule about joining complete sentences to a place where there are no complete sentences to join."
+  },
+  {
+    "id": "rw-sec-hard-002",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 profile of a sculptor.",
+    "stimulus": "Ola Rensen has never bought a material for her work. Everything in her studio arrived by accident: a coil of ferry cable that washed up below the harbor road, panes of greenhouse glass left over when the municipal nursery closed, tar paper stripped from a barn her neighbor was pulling down. Critics like to read the practice as a protest against consumption, a description Rensen rejects. The three pieces in her current show, which took four years and no purchases at all, were built entirely ______ cable, glass, and paper, in whatever proportions the tide and the demolition crews happened to supply.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "from:",
+      "from,",
+      "from",
+      "from;"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. A colon may be used only after a word group that could stand alone as a sentence. \"The three pieces in her current show ... were built entirely from\" ends on a preposition and is not complete, so there is nothing for the colon to follow. The earlier sentence in the passage sets a trap: there a colon is correct because \"Everything in her studio arrived by accident\" is a complete clause. A list coming up is not by itself a reason to use a colon.",
+      "Incorrect. A comma cannot stand between a preposition and its object. \"From\" needs \"cable, glass, and paper\" as its object, and the comma severs the two, leaving \"from\" hanging and making \"cable\" look like the start of a series that begins out of nowhere.",
+      "Correct. \"From cable, glass, and paper\" is a single prepositional phrase: the preposition and the three nouns it governs belong together, and nothing may be inserted between them. The list is already punctuated correctly by the commas inside it, so the blank needs no mark at all. The test is whether the words before the blank form a complete sentence; they do not, which rules out every punctuation mark offered.",
+      "Incorrect. A semicolon requires an independent clause on each side of it. To its left is a clause that breaks off at a preposition, and to its right is a bare list of nouns. Neither could stand alone as a sentence, so the semicolon has nothing to join."
+    ],
+    "explanation": "Choosing punctuation for a list is not about the list; it is about the words that come before it. A colon, a semicolon, and a comma each carry a requirement about what stands on their left or right, and none of those requirements is met here. To the left of the blank the sentence stops at \"entirely from,\" which is not a complete thought, so the colon and the semicolon are both out. The comma fails for a more basic reason: \"from\" is a preposition, and a preposition cannot be cut off from the noun phrase it governs. What remains is the correct choice, no punctuation at all. The passage deliberately primes the wrong instinct by using a colon correctly a few lines earlier, after the complete clause \"Everything in her studio arrived by accident.\" The mark was right there because the clause was complete, not because a list followed."
+  },
+  {
+    "id": "rw-sec-hard-003",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 account of an oceanographic expedition.",
+    "stimulus": "The 1958 traverse of the Bering shelf is remembered less for what it found than for the roster its organizers managed to assemble in nine weeks. The ship's papers list the party in the order they signed on: Ana Villareal, a limnologist who had never worked at sea; Piotr Sarnecki, the only member who had ever mapped a river delta from the ______ and Cheng Ruolan, a graduate student whose Nenets was better than her Russian.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "air,",
+      "air;",
+      "air—",
+      "air"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Every item in this series is a name followed by a description, and each of those descriptions is already attached with a comma. A comma cannot also serve as the separator between items, because the reader cannot tell which commas divide the list and which belong inside an item. Here the comma makes \"and Cheng Ruolan, a graduate student ...\" look like a continuation of the description of Sarnecki. It is also inconsistent with the semicolon that separates the first two items.",
+      "Correct. When the items in a series contain internal commas, the items are separated by semicolons instead. The text has already fixed that pattern by separating Villareal from Sarnecki with a semicolon, and the separator before the final item, the one preceding \"and,\" must match. The semicolon marks the outer boundaries of the list so that the commas inside each item can do their own smaller job.",
+      "Incorrect. A dash marks an interruption or an abrupt break, not a division between items in a series. Setting off \"and Cheng Ruolan\" with a dash presents the third scientist as an afterthought rather than as the last member of an ordered list, and it clashes with the semicolon already used between the first two items, leaving the series divided by two different kinds of mark.",
+      "Incorrect. With no mark at all, the last two items fuse. The sentence reports that Sarnecki had mapped a river delta \"from the air and Cheng Ruolan,\" which is nonsense. A series needs a separator before its final item, and here that separator has simply been left out."
+    ],
+    "explanation": "This is a list of three people, and each entry has the same shape: a name, a comma, and a description of that person. Commas are therefore already in use inside the items, so they cannot also mark the divisions between items without creating ambiguity. Standard English handles this by promoting the separators to semicolons, and the passage has already committed to that pattern with the semicolon after \"at sea.\" Consistency then requires a semicolon in the blank as well, even though the final item begins with \"and.\" The dash would signal a break rather than a division and would leave the series punctuated two different ways; no punctuation at all fuses the third name onto the end of the second description. Notice that the colon earlier in the sentence is doing a different job: it introduces the list after a complete clause, and a colon can do that job only once, at the head of the series."
+  },
+  {
+    "id": "rw-sec-hard-004",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 essay on municipal law.",
+    "stimulus": "Ordinances outlive the conditions that produce them. For most of the nineteenth century the tanneries of Ferrisport drew their water from the Coll and returned it to the river black, and the borough answered the complaints of anglers with a blanket ban on fishing. By 1931 the last tannery had shut; within a decade trout were spawning above the weir again. Long after the tanneries had closed and the Coll had begun to run ______ residents to take so much as a minnow from any stretch of water inside the town limits.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "clear; the borough charter still forbade",
+      "clear, the borough charter still forbade",
+      "clear the borough charter still forbade",
+      "clear. The borough charter still forbade"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A semicolon joins two word groups that could each stand alone as a sentence. The material on its left starts with \"Long after\" and therefore cannot stand alone; it is a modifier waiting for a main clause. The semicolon is doing the one job it is not licensed to do here, attaching a subordinate clause to an independent one.",
+      "Correct. The word group that opens the sentence begins with the subordinator \"Long after,\" which makes everything through \"run clear\" a dependent adverbial clause, however complete its internal machinery looks. A dependent clause placed in front of the main clause is joined to it with a comma. The comma both marks the end of the introduction and hands the sentence over to the main clause, whose subject is \"charter\" and whose verb is \"forbade,\" so the sentence finally says what happened.",
+      "Incorrect. A long introductory adverbial clause has to be closed off before the main clause begins. Without the comma the reader runs \"the Coll had begun to run clear the borough charter still forbade residents\" together and has to back up to find where the introduction ended. The two coordinated verbs inside the \"Long after\" clause make that garden path especially easy to fall into.",
+      "Incorrect. The period cuts the subordinate clause loose from the only main clause in the sentence, leaving \"Long after the tanneries had closed and the Coll had begun to run clear\" standing by itself as a fragment. It has a subject and verbs, but \"Long after\" leaves it grammatically unfinished: it never says what happened long after."
+    ],
+    "explanation": "The trap is that the opening of the sentence sounds finished. \"The tanneries had closed and the Coll had begun to run clear\" is a pair of complete clauses, so the ear expects a full stop or a semicolon. But that whole stretch sits under \"Long after,\" a subordinator that turns everything following it into a modifier. A subordinate clause cannot stand alone, which eliminates the period, and it cannot be joined to a main clause by a semicolon, which eliminates that too. The rule that applies is the ordinary one for a fronted adverbial clause: separate it from the main clause with a comma. Omitting punctuation entirely leaves nothing to mark the handoff, so the reader carries \"the borough charter\" along as though it were still part of the \"Long after\" clause. Test the sentence by moving the introduction to the end: \"The borough charter still forbade residents to take so much as a minnow ... long after the tanneries had closed.\" Only one main clause was ever there."
+  },
+  {
+    "id": "rw-sec-hard-005",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2023 article about coastal engineering.",
+    "stimulus": "By its sixth meeting the harbor commission of Vraeby had stopped debating whether the seawall could be saved at all; the engineers' report, circulated in March, had settled that much. The commissioners had also stopped pretending that the delay was a technical one. What they had been avoiding since the first winter storm was ______ whether to charge the repair to the fishing cooperative that leases the quay or to the town that approved the original design in 1968.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "money:",
+      "money;",
+      "money",
+      "money."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Everything before the blank is a complete sentence in its own right: the subject is the noun clause \"What they had been avoiding since the first winter storm,\" the verb is \"was,\" and the complement is \"money.\" A colon may follow a complete clause in order to introduce the elaboration that fills it out, and that is exactly what the material after the blank does, spelling out which money question the commissioners were dodging.",
+      "Incorrect. A semicolon requires an independent clause on both sides. What follows the blank, \"whether to charge the repair to the fishing cooperative ... or to the town ...,\" is built on an infinitive and has no subject or finite verb; it could not stand alone as a sentence. The word \"whether\" makes it sound clause-like, but a \"whether to\" phrase is never an independent clause.",
+      "Incorrect. With no punctuation the sentence reads \"What they had been avoiding ... was money whether to charge the repair ...,\" and there is no grammatical link between \"money\" and the phrase that follows. A noun such as \"money\" cannot take a bare \"whether\" phrase as a complement; some mark is needed to introduce the elaboration.",
+      "Incorrect. The period leaves \"Whether to charge the repair to the fishing cooperative that leases the quay or to the town that approved the original design in 1968\" standing as its own sentence, and it is a fragment: an infinitive phrase with no subject and no finite verb, so it never asserts anything."
+    ],
+    "explanation": "Two things have to be checked before any of these marks can be chosen, and each choice fails on one of them. First, what stands to the left? Here it is a full independent clause, disguised by the fact that its subject is itself a clause, \"What they had been avoiding since the first winter storm.\" Second, what stands to the right? Not a sentence, but an infinitive phrase beginning with \"whether to charge,\" which explains what the vague word \"money\" actually means. A complete clause on the left plus an elaboration on the right is precisely the colon's job. A semicolon would need a full sentence on the right and does not have one; a period would strand that same phrase as a fragment; and leaving the blank empty gives \"money\" a dangling phrase with no grammatical connection to it. The word \"whether\" is the bait, since it opens many subordinate clauses, but \"whether to charge\" is nonfinite and can never stand on its own."
+  },
+  {
+    "id": "rw-sec-hard-006",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2018 report on an archaeological survey.",
+    "stimulus": "A drainage project beneath the abbey at Wrenholt turned up more than the engineers had bargained for. Sealed under the undercroft floor, in a chest packed with wool waste, ______ three lead seals, a bundle of tally sticks, and a psalter missing its first quire. The seals alone pushed the building's documented use back by roughly forty years, and the county has suspended the drainage work while the floor is lifted by hand.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "was",
+      "were",
+      "is",
+      "being"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. \"Was\" is singular, and it is chosen by ear from the singular nouns sitting closest to the blank, \"a chest\" and \"wool waste.\" Those nouns are inside prepositional phrases, and a noun inside a prepositional phrase can never be the subject of the sentence. The real subject arrives after the verb and is a compound of three items, so it is plural.",
+      "Correct. The sentence is inverted: the modifiers come first and the subject follows the verb. Turn it around and the agreement is audible: \"Three lead seals, a bundle of tally sticks, and a psalter ... were sealed under the undercroft floor.\" The subject is a compound of three nouns joined by \"and,\" which makes it plural, and the passage is set in the past, so the plural past-tense \"were\" is required.",
+      "Incorrect. \"Is\" fails twice over. It is singular, so it cannot agree with the compound subject that follows it, and it is present tense in a passage whose narrative verbs are all past: the project \"turned up\" the chest and the seals \"pushed\" the dating back. A present-tense verb here would report the discovery as something happening now.",
+      "Incorrect. \"Being\" is a present participle, not a finite verb, and a sentence needs a finite verb to make an assertion. Substituting it produces no sentence at all, only a long string of modifiers followed by a list of nouns, with nothing anywhere to say what happened."
+    ],
+    "explanation": "Inversion is what makes this hard: the sentence puts two modifying phrases first, then the verb, and only then the subject. Because the verb comes before the subject, there is nothing on its left to agree with, and the nearest nouns, \"a chest\" and \"wool waste,\" are both singular and both trapped inside prepositional phrases where a subject cannot live. Reorder the sentence into normal subject-verb order and the answer becomes obvious: \"Three lead seals, a bundle of tally sticks, and a psalter ... were sealed under the undercroft floor.\" A compound subject joined by \"and\" is plural, so the verb must be plural, which rules out both \"was\" and \"is.\" Tense settles the rest of the field: the surrounding sentences use \"turned up\" and \"pushed,\" so the verb belongs in the past. And \"being\" is not a candidate at all, since a participle cannot serve as a sentence's main verb."
+  },
+  {
+    "id": "rw-sec-hard-007",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 article about regional archives.",
+    "stimulus": "The Northern Counties Census of Manuscripts was meant to make eleven scattered collections searchable as a single catalog. Six years on, it has not, and the obstacle turns out to be a habit of cataloging rather than any failure of software. Each of the eleven repositories that agreed to contribute to the census still arranges ______ holdings by the name of the donor rather than by subject, so a researcher hunting for letters about the canal has to know in advance which family kept them.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "its",
+      "their",
+      "it",
+      "his or her"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The antecedent is \"Each,\" which is always singular no matter how large the group in the \"of\" phrase that follows it. The sentence describes what each individual repository does with the material it owns, so the singular possessive determiner \"its\" is required, and it matches the singular verb \"arranges\" that the sentence already uses.",
+      "Incorrect. \"Their\" is plural, and it is pulled in by the plural nouns nearby, \"repositories\" and \"collections.\" Neither is the antecedent. The subject of \"arranges\" is \"Each,\" and the passage confirms that reading with the singular verb form \"arranges,\" which the sentence has already fixed. A pronoun must agree with the word it stands for, not with the closest noun.",
+      "Incorrect. \"It\" is the subject or object form of the pronoun, but the blank sits in front of the noun \"holdings\" and needs a possessive determiner, the form that shows ownership. \"It holdings\" is not English; the possessive form of \"it\" is \"its,\" spelled without an apostrophe.",
+      "Incorrect. \"His or her\" is singular, so its number is not the problem; its person is. Those pronouns refer to human beings, and the antecedent here is \"Each of the eleven repositories,\" an institution rather than a person. English uses \"its\" for organizations and inanimate antecedents."
+    ],
+    "explanation": "The antecedent is \"Each,\" not \"repositories.\" Words such as \"each,\" \"every one,\" \"either,\" and \"neither\" are singular even when a plural noun follows them in an \"of\" phrase, and that plural noun is the loudest thing in the sentence, which is why \"their\" sounds tempting. The sentence itself supplies the proof: it says \"arranges,\" not \"arrange,\" so the writer has already treated the subject as singular, and the pronoun has to be consistent with that. Two further filters narrow the field. The blank comes directly before a noun, so the pronoun must be a possessive determiner, which eliminates the plain subject form \"it.\" And the thing doing the owning is a repository, an institution rather than a person, which eliminates the human pronouns \"his or her.\" Only \"its\" satisfies all three requirements: singular, possessive, and appropriate for a nonhuman antecedent."
+  },
+  {
+    "id": "rw-sec-hard-008",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2023 article about climate science.",
+    "stimulus": "When Iselin Marchetti began drilling the Rennick divide in 1994, she had a narrow question in mind and a two-year grant to answer it. The layers she wanted lay near the top of the core, well above the depths where the ice becomes difficult to read, and she told the funding board that the samples ______ the argument about the timing of the last regional warming within a year. The core turned out to be far messier than anyone had expected. The argument has now outlasted three of the instruments she designed to settle it.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "will settle",
+      "settle",
+      "would have settled",
+      "would settle"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. \"Will\" measures the future from the present moment rather than from the past moment of the telling. After the past-tense reporting verb \"told,\" the sequence of tenses requires the past form \"would.\" \"Will settle\" also asserts that the samples are still going to resolve the argument within a year, which the closing sentence flatly contradicts.",
+      "Incorrect. The simple present \"settle\" states a timeless general fact, which cannot be what a scientist told a funding board about one particular set of samples in 1994. It clashes with the past-tense frame established by \"began,\" \"had,\" and \"told,\" and the deadline \"within a year\" calls for a form that points forward from that past moment.",
+      "Incorrect. \"Would have settled\" is the perfect conditional, and it carries a counterfactual meaning: it implies an unstated condition that was never met, as in \"would have settled the argument if the core had been cleaner.\" Marchetti was not offering the funding board a hypothetical; she was making a straightforward prediction, and the perfect conditional misreports what she said.",
+      "Correct. The reporting verb is \"told,\" which fixes the vantage point in 1994. What Marchetti predicted was still in the future as of that past moment, and English expresses that future-in-the-past with \"would.\" \"She told the board that the samples would settle the argument within a year\" reports a past prediction without claiming anything about whether it came true, which is exactly right, since the last sentence tells us it did not."
+    ],
+    "explanation": "Everything hangs on the vantage point. The sentence reports speech that occurred in 1994, and the thing spoken about, the settling of the argument, lay in the future relative to that moment but in the past relative to now. English has a dedicated form for this: \"would\" plus the base verb, the future-in-the-past. \"Will settle\" would be correct inside the original quotation, \"These samples will settle the argument,\" but once the prediction is reported after the past-tense verb \"told,\" the tense shifts back and \"will\" becomes \"would.\" The other two options change the meaning rather than merely the timing. \"Would have settled\" turns a confident forecast into a counterfactual about a condition that never held, and the simple present \"settle\" recasts a one-time claim about specific ice cores as a standing general truth. The final sentence, which reports that the argument outlived the instruments, confirms that the passage is describing a prediction made and not kept, not one still pending."
+  },
+  {
+    "id": "rw-sec-hard-009",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 study of English guild records.",
+    "stimulus": "The charter granted to the pewterers of Grelbrook in 1613 reads more like a maintenance agreement than a trade privilege. In exchange for the exclusive right to cast and sell pewter inside the walls, the guild bound itself not only to keep the almshouse roof watertight but also ______ the clock on the market cross, an obligation that sent one member up the tower every third day for the next two centuries.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "winding",
+      "wound",
+      "to wind",
+      "having wound"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is faulty parallelism. \"Winding\" is a gerund, and pairing it with the infinitive \"to keep\" makes the two halves of \"not only ... but also\" structurally mismatched. A correlative conjunction is a promise that whatever follows the second half will have the same shape as what followed the first.",
+      "Incorrect. \"Wound\" is a finite past-tense verb, and the slot after \"but also\" calls for a phrase, not a tensed verb. Because \"not only\" was placed after \"bound itself,\" the correlative can only be pairing two things that follow \"bound itself,\" so \"wound\" is left with no subject to attach to and no way to coordinate with the infinitive across from it.",
+      "Correct. The correlative pair \"not only ... but also\" must join two elements of the same grammatical form. The first element is the infinitive phrase \"to keep the almshouse roof watertight,\" so the second must be an infinitive phrase as well: \"to wind the clock on the market cross.\" Both phrases then attach cleanly to \"bound itself,\" naming the two duties the guild took on.",
+      "Incorrect. \"Having wound\" is a perfect participle, so it is not parallel with the infinitive \"to keep,\" and its aspect also reverses the chronology: it would say the guild had already finished winding the clock before it took on the obligation, when the charter is describing a duty the guild was accepting for the future."
+    ],
+    "explanation": "\"Not only ... but also\" is a correlative conjunction, and correlatives impose a strict symmetry: the grammatical form that follows the second half has to match the form that followed the first. Locate the first element and the answer follows mechanically. Here \"not only\" is followed by \"to keep the almshouse roof watertight,\" an infinitive phrase, so \"but also\" must be followed by an infinitive phrase, \"to wind the clock on the market cross.\" A useful check is to read the sentence with each half on its own: \"the guild bound itself to keep the almshouse roof watertight\" and \"the guild bound itself to wind the clock on the market cross.\" Both work. Try the same test with the other choices and each collapses, because \"bound itself winding,\" \"bound itself wound,\" and \"bound itself having wound\" are not English. Notice also where \"not only\" sits. It comes after \"bound itself,\" which means the correlative cannot be pairing two whole predicates; it is pairing the two duties alone."
+  },
+  {
+    "id": "rw-sec-hard-010",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 essay about a nineteenth-century manuscript.",
+    "stimulus": "The ledger-sized volume that surfaced in a Halifax attic in 1961 records eleven years of a whaling family's accounts and, it appears, a good deal else. Roughly a third of its pages are given over to a private script of loops and dots that matches no shorthand system in the standard reference works. Written entirely in a cipher that no one has yet cracked, ______",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "three generations of scholars have failed to read the enciphered pages.",
+      "the volume's owner has never been identified.",
+      "the volume has defeated three generations of scholars.",
+      "there has been no successful reading of the enciphered pages."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. An introductory participial phrase attaches to the subject of the clause that follows it, and here that subject is \"three generations of scholars.\" The sentence therefore claims that the scholars, rather than the manuscript, were written in an uncracked cipher. The scholars are the ones doing the reading, not the thing that was written.",
+      "Incorrect. The word \"volume\" does appear, but only as the possessive \"volume's,\" which modifies the true subject, \"owner.\" A modifier cannot reach past the head noun to attach to a possessive in front of it, so the sentence says that the owner was written entirely in a cipher, which is impossible.",
+      "Correct. The introductory phrase describes something that was written in cipher, so the subject of the main clause must name that thing. Placing \"the volume\" in the subject position puts it directly beside the phrase that modifies it: the volume was written entirely in a cipher that no one has yet cracked, and the volume has defeated three generations of scholars.",
+      "Incorrect. \"There\" is an expletive, a placeholder that fills the subject slot without naming anything. That leaves the introductory phrase with no noun at all to modify, so the modifier dangles. The real content noun, \"reading,\" is buried in a prepositional phrase where a modifier cannot reach it, and in any case a reading is not what was written in cipher."
+    ],
+    "explanation": "A participial phrase at the front of a sentence modifies whatever noun occupies the subject slot immediately after it, so the first question is what the phrase is meant to describe. \"Written entirely in a cipher that no one has yet cracked\" can only describe the manuscript, so the main clause has to begin with a noun naming the manuscript. Only one option does. Each of the others fails in a different way. One puts human beings in the subject slot, making the scholars the thing written in cipher. Another offers \"volume\" only inside the possessive \"volume's,\" where it is modifying \"owner\" rather than acting as the subject, and modifiers cannot attach to a possessive that precedes the head noun. The last begins with the empty placeholder \"there,\" so no noun is available in the subject position at all and the modifier has nothing to land on. Note that the meaning of the sentence stays roughly the same across all four; what changes is whether the grammar says what the writer means."
+  }
+]

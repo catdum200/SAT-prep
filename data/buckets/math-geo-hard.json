@@ -1,0 +1,302 @@
+[
+  {
+    "id": "math-geo-hard-001",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A city planner models the rim of a circular fountain basin in the $xy$-plane with the equation $x^2 + y^2 - 12x + 6y + 20 = 0$, where each unit represents one meter. A straight walkway runs along the line $x = 9$ and crosses the rim at two points. What is the distance, in meters, between those two points?",
+    "choices": [
+      "$4$",
+      "$8$",
+      "$10$",
+      "$12$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is half the chord. The perpendicular from the center to the walkway splits the chord into two equal pieces of length $4$; the full chord is twice that.",
+      "Correct. Completing the square gives center $(6, -3)$ and radius $5$; the walkway is $3$ meters from the center, so each half of the chord is $\\sqrt{5^2 - 3^2} = 4$ and the whole chord is $8$.",
+      "Incorrect. This is the diameter, $2(5) = 10$, which would be the answer only if the walkway passed through the center $(6, -3)$. The line $x = 9$ misses the center by $3$ meters.",
+      "Incorrect. This comes from completing the square but leaving the constant $20$ on the left, so $r^2$ is read as $36 + 9 = 45$ instead of $36 + 9 - 20 = 25$; then $2\\sqrt{45 - 9} = 12$. The $+20$ must be subtracted when it moves to the right side."
+    ],
+    "explanation": "Rewrite the equation in standard form by completing the square in each variable. Group terms: $(x^2 - 12x) + (y^2 + 6y) = -20$. Half of $-12$ is $-6$ and $(-6)^2 = 36$; half of $6$ is $3$ and $3^2 = 9$. Adding $36$ and $9$ to both sides gives $(x - 6)^2 + (y + 3)^2 = -20 + 36 + 9 = 25$. So the rim is the circle with center $(6, -3)$ and radius $r = 5$. The walkway is the vertical line $x = 9$, whose distance from the center is $|9 - 6| = 3$. Drop a perpendicular from the center to the chord: it bisects the chord, forming a right triangle with hypotenuse $r = 5$ (a radius to an endpoint of the chord) and one leg $3$. The other leg, half the chord, is $\\sqrt{25 - 9} = 4$, so the full chord is $2(4) = 8$ meters. As a direct check, substituting $x = 9$ into the original equation gives $81 + y^2 - 108 + 6y + 20 = 0$, or $y^2 + 6y - 7 = 0$, which factors as $(y + 7)(y - 1) = 0$. The crossing points are $(9, -7)$ and $(9, 1)$, and the distance between them is $|1 - (-7)| = 8$.",
+    "verify": {
+      "code": "x, y = symbols('x y')\neq = Eq(x**2 + y**2 - 12*x + 6*y + 20, 0)\n# the walkway is the vertical line x = 9\nys = solve(eq.subs(x, 9), y)\nresult = simplify(Abs(ys[0] - ys[1]))",
+      "expect": "8",
+      "choiceValues": [
+        "4",
+        "8",
+        "10",
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-002",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A laboratory funnel is held with its vertex pointing straight down. The interior of the funnel is a right circular cone whose depth from the vertex up to the circular rim is $12$ centimeters and whose rim has a radius of $6$ centimeters. A technician pours in a solvent until it stands $8$ centimeters deep, measured from the vertex. What fraction of the funnel's interior volume is NOT occupied by the solvent?",
+    "choices": [
+      "$\\frac{1}{3}$",
+      "$\\frac{5}{9}$",
+      "$\\frac{8}{27}$",
+      "$\\frac{19}{27}$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This scales volume by the linear ratio: $1 - \\frac{8}{12} = \\frac{1}{3}$. Volume scales as the cube of the linear ratio, not the first power.",
+      "Incorrect. This squares the linear ratio: $1 - \\left(\\frac{2}{3}\\right)^2 = \\frac{5}{9}$. Squaring is the right move for surface area, but a volume needs the cube.",
+      "Incorrect. This is the fraction that IS filled, $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$. The question asks for the empty fraction, so subtract from $1$.",
+      "Correct. The solvent forms a cone similar to the whole funnel with linear ratio $\\frac{8}{12} = \\frac{2}{3}$, so it holds $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$ of the volume, leaving $1 - \\frac{8}{27} = \\frac{19}{27}$ empty."
+    ],
+    "explanation": "Because the funnel is a cone with its vertex down, the solvent itself forms a smaller cone that is similar to the whole funnel: every horizontal cross-section is a circle, and the radius grows in direct proportion to the height above the vertex. The linear scale factor is the ratio of depths, $\\frac{8}{12} = \\frac{2}{3}$. For similar solids, volumes scale as the cube of the linear ratio, so the solvent occupies $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$ of the funnel's interior volume. The empty fraction is therefore $1 - \\frac{8}{27} = \\frac{19}{27}$. If you prefer to compute the volumes directly: the rim radius is $6$ at depth $12$, so at depth $8$ the surface radius is $6 \\cdot \\frac{8}{12} = 4$. The full cone has volume $\\frac{1}{3}\\pi(6)^2(12) = 144\\pi$ and the solvent cone has volume $\\frac{1}{3}\\pi(4)^2(8) = \\frac{128\\pi}{3}$. The empty fraction is $\\frac{144\\pi - \\frac{128\\pi}{3}}{144\\pi} = \\frac{\\frac{304}{3}}{144} = \\frac{19}{27}$. Notice that the funnel is more than two-thirds empty even though it is filled to two-thirds of its depth, because the wide part of the cone is at the top.",
+    "verify": {
+      "code": "rim_r, depth, fill = 6, 12, 8\nV_full = Rational(1,3)*pi*rim_r**2*depth\n# the liquid is a similar cone: radius scales with depth\nr_liq = Rational(fill, depth)*rim_r\nV_liq = Rational(1,3)*pi*r_liq**2*fill\nresult = simplify((V_full - V_liq)/V_full)",
+      "expect": "19/27",
+      "choiceValues": [
+        "1/3",
+        "5/9",
+        "8/27",
+        "19/27"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-003",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In right triangle $JKL$, the right angle is at $K$, and the acute angle at $J$ satisfies $\\sin(J) = 2\\cos(J)$. What is the value of $\\sin(L)\\cos(L)$?",
+    "choices": [
+      "$\\frac{2}{5}$",
+      "$\\frac{\\sqrt{5}}{5}$",
+      "$\\frac{4}{5}$",
+      "$2$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. From $\\sin(J) = 2\\cos(J)$ the legs are in the ratio $2 : 1$, so with hypotenuse $\\sqrt{5}$ we get $\\sin(L) = \\frac{1}{\\sqrt{5}}$ and $\\cos(L) = \\frac{2}{\\sqrt{5}}$, whose product is $\\frac{2}{5}$.",
+      "Incorrect. $\\frac{\\sqrt{5}}{5} = \\frac{1}{\\sqrt{5}}$ is $\\sin(L)$ by itself. The question asks for the product $\\sin(L)\\cos(L)$, so it must still be multiplied by $\\cos(L) = \\frac{2}{\\sqrt{5}}$.",
+      "Incorrect. This uses the same leg twice, taking both $\\sin(L)$ and $\\cos(L)$ to be $\\frac{2}{\\sqrt{5}}$. In a right triangle the two acute angles use opposite legs, so one of the two factors must be $\\frac{1}{\\sqrt{5}}$.",
+      "Incorrect. This carries over the ratio $\\tan(J) = 2$ obtained from $\\sin(J) = 2\\cos(J)$. That ratio is a step along the way, not the requested product; since $\\sin(L)$ and $\\cos(L)$ are each less than $1$, their product cannot be $2$."
+    ],
+    "explanation": "Start with the given relation. Since $J$ is acute, $\\cos(J) \\neq 0$, so dividing $\\sin(J) = 2\\cos(J)$ by $\\cos(J)$ gives $\\tan(J) = 2$. That means the leg opposite $J$ is twice the leg adjacent to $J$. Set the adjacent leg to $1$ and the opposite leg to $2$; the hypotenuse is $\\sqrt{1^2 + 2^2} = \\sqrt{5}$, so $\\cos(J) = \\frac{1}{\\sqrt{5}}$ and $\\sin(J) = \\frac{2}{\\sqrt{5}}$. (You can confirm this satisfies $\\sin^2 + \\cos^2 = 1$: $\\frac{4}{5} + \\frac{1}{5} = 1$.) Because the right angle is at $K$, angles $J$ and $L$ are complementary: $J + L = 90^\\circ$. The complementary-angle identities then give $\\sin(L) = \\cos(J) = \\frac{1}{\\sqrt{5}}$ and $\\cos(L) = \\sin(J) = \\frac{2}{\\sqrt{5}}$. Multiplying, $\\sin(L)\\cos(L) = \\frac{1}{\\sqrt{5}} \\cdot \\frac{2}{\\sqrt{5}} = \\frac{2}{5}$. The structural shortcut is worth noticing: for complementary angles, $\\sin(L)\\cos(L) = \\cos(J)\\sin(J)$, so the product is the same for both acute angles of the triangle and you never need to identify which angle is which.",
+    "verify": {
+      "code": "k = symbols('k', positive=True)\n# J is acute with sin(J) = 2*cos(J); write cos(J) = k, sin(J) = 2k\nkv = solve(Eq(k**2 + (2*k)**2, 1), k)[0]\nsinJ, cosJ = 2*kv, kv\n# right angle at K means L = 90 - J, so sin(L) = cos(J) and cos(L) = sin(J)\nresult = simplify(cosJ*sinJ)",
+      "expect": "2/5",
+      "choiceValues": [
+        "2/5",
+        "sqrt(5)/5",
+        "4/5",
+        "2"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-004",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "A surveyor maps a triangular nature preserve with corners $A$, $B$, and $C$. Inside the preserve, the ray that bisects angle $B$ and the ray that bisects angle $C$ meet at point $P$. The measure of angle $BPC$ is $118^\\circ$. What is the measure, in degrees, of angle $A$?",
+    "answerValue": 56,
+    "acceptedAnswers": [
+      "56"
+    ],
+    "explanation": "Work with triangle $BPC$, whose angles at $B$ and $C$ are the halves created by the bisectors. Let $m\\angle A = a$, $m\\angle B = b$, and $m\\angle C = c$. The angle sum of triangle $ABC$ gives $a + b + c = 180$, so $b + c = 180 - a$. Inside triangle $BPC$, the angle at vertex $B$ is $\\frac{b}{2}$ and the angle at vertex $C$ is $\\frac{c}{2}$, so its angle sum gives $m\\angle BPC = 180 - \\frac{b}{2} - \\frac{c}{2} = 180 - \\frac{b + c}{2}$. Substituting $b + c = 180 - a$ yields $m\\angle BPC = 180 - \\frac{180 - a}{2} = 180 - 90 + \\frac{a}{2} = 90 + \\frac{a}{2}$. This is a useful general fact: the angle formed at the incenter by two angle bisectors is always $90^\\circ$ plus half the third angle. Now set it equal to the given measure: $90 + \\frac{a}{2} = 118$, so $\\frac{a}{2} = 28$ and $a = 56$. Check: if $m\\angle A = 56$, then $b + c = 124$, the half-angles total $62$, and $180 - 62 = 118$, matching the given angle. A common misstep is to assume $m\\angle BPC$ is simply $180 - a$, which would give $62$; the bisectors cut the base angles in half first, and that halving is what produces the extra $90^\\circ$ term.",
+    "verify": {
+      "code": "a = symbols('a')\n# angle sum of ABC: b + c = 180 - a; in triangle BPC the base angles are b/2 and c/2\nangle_BPC = 180 - (180 - a)/2\nresult = solve(Eq(angle_BPC, 118), a)[0]",
+      "expect": "56"
+    }
+  },
+  {
+    "id": "math-geo-hard-005",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A folding fan opens into a sector of a circle. Its two straight edges are radii of the circle, its curved edge is an arc of length $12\\pi$ centimeters, and the angle between the straight edges measures $\\frac{3\\pi}{5}$ radians. What is the area, in square centimeters, of the fan?",
+    "choices": [
+      "$60\\pi$",
+      "$120\\pi$",
+      "$240\\pi$",
+      "$400\\pi$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This treats $\\frac{3\\pi}{5}$ as the plain fraction $\\frac{3}{5}$ of a full turn, giving $12\\pi = \\frac{3}{5}(2\\pi r)$, so $r = 10$ and area $\\frac{3}{5}\\pi(10)^2 = 60\\pi$. A measure in radians is already an arc-to-radius ratio; it is not a fraction of the circle.",
+      "Correct. From $s = r\\theta$, $12\\pi = r \\cdot \\frac{3\\pi}{5}$ gives $r = 20$, and the sector area is $\\frac{1}{2}r^2\\theta = \\frac{1}{2}(400)\\left(\\frac{3\\pi}{5}\\right) = 120\\pi$.",
+      "Incorrect. This omits the factor of $\\frac{1}{2}$, computing $r^2\\theta = 400 \\cdot \\frac{3\\pi}{5} = 240\\pi$ (equivalently $rs$ instead of $\\frac{1}{2}rs$). The sector area formula in radians carries a $\\frac{1}{2}$, just as the triangle area formula does.",
+      "Incorrect. This is the area of the entire circle, $\\pi r^2 = \\pi(20)^2 = 400\\pi$. The fan is only part of that circle and must be multiplied by the fraction $\\frac{\\theta}{2\\pi} = \\frac{3}{10}$."
+    ],
+    "explanation": "In radian measure, arc length is $s = r\\theta$, where $\\theta$ is the central angle in radians. Here $s = 12\\pi$ and $\\theta = \\frac{3\\pi}{5}$, so $12\\pi = r \\cdot \\frac{3\\pi}{5}$. Solving, $r = 12\\pi \\cdot \\frac{5}{3\\pi} = 20$ centimeters; the $\\pi$ cancels, which is the signal that the angle was genuinely in radians. The area of a sector in radian measure is $A = \\frac{1}{2}r^2\\theta$, so $A = \\frac{1}{2}(20)^2\\left(\\frac{3\\pi}{5}\\right) = \\frac{1}{2}(400)\\left(\\frac{3\\pi}{5}\\right) = 200 \\cdot \\frac{3\\pi}{5} = 120\\pi$ square centimeters. Two checks are available. First, $A = \\frac{1}{2}rs = \\frac{1}{2}(20)(12\\pi) = 120\\pi$, the sector analogue of $\\frac{1}{2}(\\text{base})(\\text{height})$. Second, convert to degrees: $\\frac{3\\pi}{5}$ radians is $\\frac{3\\pi}{5} \\cdot \\frac{180}{\\pi} = 108^\\circ$, which is $\\frac{108}{360} = \\frac{3}{10}$ of the circle, and $\\frac{3}{10}\\pi(20)^2 = \\frac{3}{10}(400\\pi) = 120\\pi$.",
+    "verify": {
+      "code": "r = symbols('r', positive=True)\ntheta = 3*pi/5  # radians\nrv = solve(Eq(r*theta, 12*pi), r)[0]  # arc length s = r*theta\nresult = simplify(Rational(1,2)*rv**2*theta)",
+      "expect": "120*pi",
+      "choiceValues": [
+        "60*pi",
+        "120*pi",
+        "240*pi",
+        "400*pi"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-006",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A carpenter lays out a right triangle $ABC$ with the right angle at $C$. The altitude drawn from $C$ to hypotenuse $\\overline{AB}$ has length $6$ inches, and its foot divides $\\overline{AB}$ into two segments, one of which is $4$ times as long as the other. What is the length, in inches, of $\\overline{AB}$?",
+    "choices": [
+      "$3\\sqrt{5}$",
+      "$12$",
+      "$6\\sqrt{5}$",
+      "$15$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is a leg of the triangle, not the hypotenuse: the smaller right triangle formed by the altitude has legs $3$ and $6$, so its hypotenuse (which is side $\\overline{AC}$ of the original triangle) is $\\sqrt{9 + 36} = 3\\sqrt{5}$.",
+      "Incorrect. This is the longer of the two segments of the hypotenuse, $4(3) = 12$. The question asks for the entire hypotenuse, so the shorter segment of length $3$ must be added. (The same value results from mistaking the altitude for the median to the hypotenuse, which would give $2(6) = 12$; the median from the right angle equals half the hypotenuse, but the altitude generally does not.)",
+      "Incorrect. This is the other leg: the larger right triangle formed by the altitude has legs $6$ and $12$, so side $\\overline{BC}$ is $\\sqrt{36 + 144} = 6\\sqrt{5}$. It is a side of the triangle but not the hypotenuse.",
+      "Correct. If the shorter segment is $p$, the longer is $4p$, and the altitude is the geometric mean of the two segments: $6^2 = p(4p)$, so $p = 3$ and $\\overline{AB} = 3 + 12 = 15$."
+    ],
+    "explanation": "Call the foot of the altitude $D$, let $AD = p$ be the shorter piece of the hypotenuse, and let $DB = 4p$ be the longer piece. The altitude from the right angle creates two smaller triangles, $ACD$ and $CBD$, each similar to the original triangle $ABC$ and therefore to each other. Matching corresponding sides in triangles $ACD$ and $CBD$ gives $\\frac{AD}{CD} = \\frac{CD}{DB}$, so $CD^2 = AD \\cdot DB$: the altitude is the geometric mean of the two segments it creates. Substituting the given numbers, $6^2 = p \\cdot 4p$, so $36 = 4p^2$, $p^2 = 9$, and $p = 3$ (lengths are positive). The two segments are $3$ and $4(3) = 12$, so the hypotenuse is $AB = 3 + 12 = 15$ inches. Everything is consistent: the legs are $AC = \\sqrt{3^2 + 6^2} = 3\\sqrt{5}$ and $BC = \\sqrt{12^2 + 6^2} = 6\\sqrt{5}$, and $(3\\sqrt{5})^2 + (6\\sqrt{5})^2 = 45 + 180 = 225 = 15^2$. The insight that collapses the work is recognizing the geometric-mean relationship; without it, you would have to set up the Pythagorean theorem three times.",
+    "verify": {
+      "code": "p = symbols('p', positive=True)\n# altitude to the hypotenuse is the geometric mean of the two segments p and 4p\npv = solve(Eq(6**2, p*(4*p)), p)[0]\nresult = pv + 4*pv",
+      "expect": "15",
+      "choiceValues": [
+        "3*sqrt(5)",
+        "12",
+        "6*sqrt(5)",
+        "15"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-007",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "A gift shop packs a spherical glass ornament inside a cylindrical box so that the sphere touches both circular bases of the box and also touches the curved side of the box all the way around. The box has a volume of $54$ cubic inches. What is the volume, in cubic inches, of the space inside the box but outside the ornament?",
+    "answerValue": 18,
+    "acceptedAnswers": [
+      "18"
+    ],
+    "explanation": "Let $r$ be the radius of the sphere. Touching the curved side all the way around forces the cylinder's radius to equal $r$; touching both bases forces the cylinder's height to equal the sphere's diameter, $2r$. So the cylinder's volume is $V_{\\text{cyl}} = \\pi r^2(2r) = 2\\pi r^3$, and the sphere's volume is $V_{\\text{sph}} = \\frac{4}{3}\\pi r^3$. The key structural observation is that the ratio of these volumes does not depend on $r$ at all: $\\frac{V_{\\text{sph}}}{V_{\\text{cyl}}} = \\frac{\\frac{4}{3}\\pi r^3}{2\\pi r^3} = \\frac{2}{3}$. An inscribed sphere always fills exactly two-thirds of its circumscribing cylinder, so exactly one-third of the box is empty. The empty volume is therefore $\\frac{1}{3}(54) = 18$ cubic inches, and the radius never has to be computed. If you would rather compute it: $2\\pi r^3 = 54$ gives $r^3 = \\frac{27}{\\pi}$, so the sphere holds $\\frac{4}{3}\\pi \\cdot \\frac{27}{\\pi} = 36$ cubic inches and $54 - 36 = 18$ cubic inches remain. Note that $r = \\sqrt[3]{27/\\pi}$ is not a nice number, which is exactly why recognizing the fixed $2 : 3$ ratio is the efficient route.",
+    "verify": {
+      "code": "r = symbols('r', positive=True)\n# inscribed sphere: cylinder radius r, cylinder height 2r\nV_cyl = pi*r**2*(2*r)\nV_sph = Rational(4,3)*pi*r**3\nrv = solve(Eq(V_cyl, 54), r)[0]\nresult = simplify((V_cyl - V_sph).subs(r, rv))",
+      "expect": "18"
+    }
+  },
+  {
+    "id": "math-geo-hard-008",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A circular koi pond with center $O$ has a radius of $9$ meters. From a gate at point $P$ outside the pond, two straight stone paths run to the water's edge and are tangent to it, one touching at point $A$ and the other touching at point $B$. The two paths meet at $P$ at an angle of $50^\\circ$. What is the length, in meters, of the minor arc $AB$?",
+    "choices": [
+      "$\\frac{5\\pi}{2}$",
+      "$\\frac{13\\pi}{2}$",
+      "$\\frac{23\\pi}{2}$",
+      "$13\\pi$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This treats $50^\\circ$ as the central angle: $\\frac{50}{360}(18\\pi) = \\frac{5\\pi}{2}$. The $50^\\circ$ angle has its vertex at $P$, outside the circle, so it is not the angle $AOB$ that cuts off the arc.",
+      "Correct. A tangent is perpendicular to the radius at its point of contact, so quadrilateral $PAOB$ has angles $90^\\circ$, $90^\\circ$, $50^\\circ$, and $m\\angle AOB$; those sum to $360^\\circ$, giving $m\\angle AOB = 130^\\circ$ and arc length $\\frac{130}{360}(2\\pi \\cdot 9) = \\frac{13\\pi}{2}$.",
+      "Incorrect. This is the major arc, using the reflex angle $360 - 130 = 230$: $\\frac{230}{360}(18\\pi) = \\frac{23\\pi}{2}$. The minor arc is the shorter one, the piece of the edge between $A$ and $B$ on the side nearer the gate, and it corresponds to $130^\\circ$.",
+      "Incorrect. This uses $9$ as the diameter instead of the radius, so the circumference is taken to be $36\\pi$ rather than $18\\pi$: $\\frac{130}{360}(36\\pi) = 13\\pi$."
+    ],
+    "explanation": "The key fact is that a tangent line is perpendicular to the radius drawn to its point of contact, so $m\\angle OAP = m\\angle OBP = 90^\\circ$. Now look at quadrilateral $PAOB$, whose four angles are the one at $P$, the two right angles at $A$ and $B$, and the central angle $AOB$. The angles of any quadrilateral sum to $360^\\circ$, so $50 + 90 + 90 + m\\angle AOB = 360$, giving $m\\angle AOB = 130^\\circ$. (Equivalently, the two right angles use up $180^\\circ$, so the angle at the external point and the central angle are always supplementary: $180 - 50 = 130$.) The minor arc $AB$ is the arc cut off by this $130^\\circ$ central angle, so it is $\\frac{130}{360}$ of the circumference. The circumference is $2\\pi(9) = 18\\pi$ meters, so the minor arc measures $\\frac{130}{360}(18\\pi) = \\frac{13}{36}(18\\pi) = \\frac{13\\pi}{2}$ meters, about $20.4$ meters. A quick sanity check: $130^\\circ$ is a bit more than a third of the circle, and $\\frac{13\\pi}{2} \\approx 20.4$ is a bit more than a third of $18\\pi \\approx 56.5$.",
+    "verify": {
+      "code": "r = 9\nangle_P = 50\n# each path is tangent, so it meets the radius at its point of contact at 90 degrees;\n# the angles of quadrilateral PAOB total 360\ncentral = 360 - 90 - 90 - angle_P\ncircumference = 2*pi*r\nresult = simplify(Rational(central, 360)*circumference)",
+      "expect": "13*pi/2",
+      "choiceValues": [
+        "5*pi/2",
+        "13*pi/2",
+        "23*pi/2",
+        "13*pi"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-009",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A sailmaker cuts a triangular sail $ABC$. Point $D$ lies on side $\\overline{AB}$ and point $E$ lies on side $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$. Given that $AD = 6$ feet, $DB = 4$ feet, and the area of triangle $ADE$ is $45$ square feet, what is the area, in square feet, of quadrilateral $DBCE$?",
+    "choices": [
+      "$30$",
+      "$75$",
+      "$80$",
+      "$125$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This scales area by the linear ratio $\\frac{3}{5}$ instead of its square, giving $[ABC] = 45 \\cdot \\frac{5}{3} = 75$ and then $75 - 45 = 30$. Areas of similar figures scale by the square of the linear ratio.",
+      "Incorrect. This makes both errors at once: it scales by the linear ratio to get $[ABC] = 75$ and then reports the whole triangle rather than subtracting the area of triangle $ADE$.",
+      "Correct. Since $\\overline{DE} \\parallel \\overline{BC}$, triangle $ADE$ is similar to triangle $ABC$ with ratio $\\frac{AD}{AB} = \\frac{6}{10} = \\frac{3}{5}$, so $[ABC] = 45 \\div \\left(\\frac{3}{5}\\right)^2 = 125$ and $[DBCE] = 125 - 45 = 80$.",
+      "Incorrect. This is the area of the entire sail, triangle $ABC$. Quadrilateral $DBCE$ is what remains after triangle $ADE$ is removed, so subtract $45$."
+    ],
+    "explanation": "Because $\\overline{DE}$ is parallel to $\\overline{BC}$, the corresponding angles $\\angle ADE$ and $\\angle ABC$ are congruent, as are $\\angle AED$ and $\\angle ACB$; with the shared angle at $A$, triangle $ADE$ is similar to triangle $ABC$. The trap is choosing the right ratio: the similarity ratio compares full corresponding sides, so it is $\\frac{AD}{AB}$, not $\\frac{AD}{DB}$. Here $AB = AD + DB = 6 + 4 = 10$, so the ratio is $\\frac{6}{10} = \\frac{3}{5}$. Areas of similar figures scale by the square of the linear ratio, so $\\frac{[ADE]}{[ABC]} = \\left(\\frac{3}{5}\\right)^2 = \\frac{9}{25}$. Substituting $[ADE] = 45$ gives $\\frac{45}{[ABC]} = \\frac{9}{25}$, so $[ABC] = 45 \\cdot \\frac{25}{9} = 125$ square feet. Quadrilateral $DBCE$ is the part of the sail left when triangle $ADE$ is cut away, so $[DBCE] = [ABC] - [ADE] = 125 - 45 = 80$ square feet. As a sanity check, the quadrilateral should be the larger piece, since it corresponds to $1 - \\frac{9}{25} = \\frac{16}{25}$ of the sail, and indeed $\\frac{16}{25}(125) = 80$.",
+    "verify": {
+      "code": "A_ABC = symbols('A_ABC', positive=True)\nAD, DB = 6, 4\nk = Rational(AD, AD + DB)  # similarity ratio AD/AB since DE is parallel to BC\ntotal = solve(Eq(45, k**2 * A_ABC), A_ABC)[0]\nresult = simplify(total - 45)",
+      "expect": "80",
+      "choiceValues": [
+        "30",
+        "75",
+        "80",
+        "125"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-010",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A shipping crate has the shape of a rectangular box. Its base is a rectangle measuring $12$ inches by $9$ inches, and its height is $8$ inches. A straight rod is packed inside so that it runs from one corner of the base to the corner of the top face farthest from it. What is the sine of the acute angle formed at the rod's lower end by the rod and the diagonal of the base drawn from that same corner?",
+    "choices": [
+      "$\\frac{8}{17}$",
+      "$\\frac{8}{15}$",
+      "$\\frac{12}{17}$",
+      "$\\frac{15}{17}$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The base diagonal is $\\sqrt{12^2 + 9^2} = 15$, and the rod is $\\sqrt{15^2 + 8^2} = 17$; the leg opposite the angle is the $8$-inch vertical edge, so the sine is $\\frac{8}{17}$.",
+      "Incorrect. $\\frac{8}{15}$ is the tangent of the angle. It divides the opposite leg by the base diagonal, but the base diagonal is the adjacent leg; the hypotenuse of this right triangle is the rod, $17$.",
+      "Incorrect. This compares the rod with the $12$-inch edge of the base instead of with the base diagonal; $\\frac{12}{17}$ is the cosine of the angle between the rod and that edge. The angle asked about opens from the diagonal of the base, which has length $15$, not $12$.",
+      "Incorrect. $\\frac{15}{17}$ is the cosine of the angle: the base diagonal, $15$, is the leg adjacent to it. The sine needs the opposite leg, which is the $8$-inch height."
+    ],
+    "explanation": "Label the crate's bottom corners and let the rod run from corner $X$ to the top corner $Z$ that is farthest from $X$. Directly below $Z$ is the bottom corner $Y$ opposite $X$, so $\\overline{XY}$ is the diagonal of the base and $\\overline{YZ}$ is a vertical edge of length $8$. The structural observation is that a vertical edge is perpendicular to the base, so $\\angle XYZ$ is a right angle and $XYZ$ is a right triangle with the rod $\\overline{XZ}$ as its hypotenuse. That reduces the problem to two applications of the Pythagorean theorem. First, in the base rectangle, $XY = \\sqrt{12^2 + 9^2} = \\sqrt{144 + 81} = \\sqrt{225} = 15$ inches (a $3$-$4$-$5$ triangle scaled by $3$). Second, in triangle $XYZ$, $XZ = \\sqrt{15^2 + 8^2} = \\sqrt{225 + 64} = \\sqrt{289} = 17$ inches. The angle in question is $\\angle ZXY$, at the rod's lower end between the rod and the base diagonal. Its opposite leg is $\\overline{YZ} = 8$ and its hypotenuse is $\\overline{XZ} = 17$, so $\\sin(\\angle ZXY) = \\frac{8}{17}$. As a check, the cosine is $\\frac{15}{17}$ and $\\left(\\frac{8}{17}\\right)^2 + \\left(\\frac{15}{17}\\right)^2 = \\frac{64 + 225}{289} = 1$. Note that the sine came out to (height) divided by (long diagonal of the box), which is why the $12$ and the $9$ matter only through the base diagonal they produce.",
+    "verify": {
+      "code": "L, W, H = 12, 9, 8\nbase_diag = sqrt(L**2 + W**2)\n# a vertical edge is perpendicular to the base, so the rod, the base diagonal,\n# and that edge form a right triangle with the rod as the hypotenuse\nrod = sqrt(base_diag**2 + H**2)\nresult = simplify(H/rod)  # opposite over hypotenuse",
+      "expect": "8/17",
+      "choiceValues": [
+        "8/17",
+        "8/15",
+        "12/17",
+        "15/17"
+      ]
+    }
+  }
+]

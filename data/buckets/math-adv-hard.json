@@ -1,0 +1,304 @@
+[
+  {
+    "id": "math-adv-hard-001",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The expression $\\frac{6x^2 - 5x - 12}{2x + 3}$ can be written in the form $3x + a + \\frac{b}{2x + 3}$, where $a$ and $b$ are constants and $x \\neq -\\frac{3}{2}$. What is the value of $a + b$?",
+    "choices": [
+      "$-16$",
+      "$-4$",
+      "$2$",
+      "$16$"
+    ],
+    "answer": 2,
+    "explanation": "Multiply both sides of the identity by $2x + 3$ to clear the fraction: $6x^2 - 5x - 12 = (3x + a)(2x + 3) + b$. Expand the right side: $(3x + a)(2x + 3) = 6x^2 + 9x + 2ax + 3a$, so the right side is $6x^2 + (9 + 2a)x + (3a + b)$. Two polynomials are equal for all $x$ only if matching coefficients are equal. Matching the $x$-terms gives $9 + 2a = -5$, so $2a = -14$ and $a = -7$. Matching the constant terms gives $3a + b = -12$, and with $a = -7$ that is $-21 + b = -12$, so $b = 9$. Therefore $a + b = -7 + 9 = 2$. (Equivalently, long division of $6x^2 - 5x - 12$ by $2x + 3$ gives quotient $3x - 7$ with remainder $9$.)",
+    "distractorNotes": [
+      "Gets $a = -7$ but subtracts in the wrong order at the last step of the long division, computing $(-14x - 21) - (-14x - 12) = -9$ instead of $(-14x - 12) - (-14x - 21) = 9$. That gives $b = -9$, so $a + b = -7 + (-9) = -16$.",
+      "Substitutes $x = 0$ into the identity to get $\\frac{-12}{3} = -4$ and reports that as $a + b$. At $x = 0$ the identity actually gives $a + \\frac{b}{3} = -4$, not $a + b$.",
+      "Correct: matching coefficients gives $a = -7$ and $b = 9$, so $a + b = 2$.",
+      "Uses $a = +7$ (a sign error when solving $9 + 2a = -5$) with the correct $b = 9$, giving $16$."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nquot, rem = div(6*x**2 - 5*x - 12, 2*x + 3, x)\na = quot.coeff(x, 0)\nb = rem\nresult = a + b",
+      "expect": "2",
+      "choiceValues": [
+        "-16",
+        "-4",
+        "2",
+        "16"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-002",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In the expression $\\dfrac{\\frac{1}{x} - \\frac{1}{x + h}}{h}$, the quantities $x$, $x + h$, and $h$ are all nonzero. Which of the following is equivalent to this expression?",
+    "choices": [
+      "$\\frac{h}{x(x + h)}$",
+      "$\\frac{1}{x(x + h)}$",
+      "$-\\frac{1}{x(x + h)}$",
+      "$\\frac{2x + h}{hx(x + h)}$"
+    ],
+    "answer": 1,
+    "explanation": "Work on the numerator first. The common denominator of $\\frac{1}{x}$ and $\\frac{1}{x + h}$ is $x(x + h)$, so $\\frac{1}{x} - \\frac{1}{x + h} = \\frac{(x + h) - x}{x(x + h)} = \\frac{h}{x(x + h)}$. The two $x$ terms cancel in that numerator, leaving just $h$. Dividing by $h$ is the same as multiplying by $\\frac{1}{h}$, so the whole expression equals $\\frac{h}{x(x + h)} \\cdot \\frac{1}{h} = \\frac{1}{x(x + h)}$, since $h \\neq 0$. The structural point is that subtracting the fractions produces a factor of $h$ in the numerator, and that factor is exactly what the outer division by $h$ removes.",
+    "distractorNotes": [
+      "Combines the numerator correctly into $\\frac{h}{x(x + h)}$ but then forgets to divide the whole thing by $h$.",
+      "Correct: the numerator simplifies to $\\frac{h}{x(x + h)}$, and dividing by $h$ cancels that $h$.",
+      "Subtracts in the wrong order in the numerator, using $x - (x + h) = -h$ instead of $(x + h) - x = h$, which flips the sign.",
+      "Adds the two fractions instead of subtracting, getting $\\frac{(x + h) + x}{x(x + h)} = \\frac{2x + h}{x(x + h)}$, then divides by $h$."
+    ],
+    "verify": {
+      "code": "x, h = symbols('x h')\nresult = simplify((1/x - 1/(x + h))/h)",
+      "expect": "1/(x*(x + h))",
+      "choiceValues": [
+        "h/(x*(x + h))",
+        "1/(x*(x + h))",
+        "-1/(x*(x + h))",
+        "(2*x + h)/(h*x*(x + h))"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-003",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "An appraiser models the value of a rare violin, in dollars, as $V(t) = 8000(1.25)^{t/2}$, where $t$ is the number of years after 1975. Which of the following expressions gives the modeled value of the violin, in dollars, as a function of $d$, the number of decades after 1975?",
+    "choices": [
+      "$8000(1.25)^{d/5}$",
+      "$8000(1.25)^{5d}$",
+      "$8000(1.25)^{10d}$",
+      "$8000(1.25)^{20d}$"
+    ],
+    "answer": 1,
+    "explanation": "A decade is 10 years, so $d$ decades after 1975 corresponds to $t = 10d$ years after 1975. Substitute $t = 10d$ into the model: $V = 8000(1.25)^{(10d)/2} = 8000(1.25)^{5d}$. As a check on the meaning, the exponent $t/2$ increases by 1 every 2 years, so it increases by $10 \\div 2 = 5$ over one decade; the value is therefore multiplied by $(1.25)^5$ per decade, and $8000\\left((1.25)^5\\right)^d = 8000(1.25)^{5d}$.",
+    "distractorNotes": [
+      "Converts in the wrong direction, dividing by 10 instead of multiplying (and mishandling the $\\div 2$), as if a decade were a tenth of a year.",
+      "Correct: $t = 10d$, so $t/2 = 5d$ and $V = 8000(1.25)^{5d}$.",
+      "Substitutes $t = 10d$ but overlooks that the exponent is $t/2$, not $t$, so the exponent is twice as large as it should be.",
+      "Multiplies by 2 instead of dividing by 2 when handling the $t/2$ in the exponent, giving $20d$."
+    ],
+    "verify": {
+      "code": "t, d = symbols('t d')\nV = 8000*Rational(5, 4)**(t/2)\nresult = simplify(V.subs(t, 10*d))",
+      "expect": "8000*(5/4)**(5*d)",
+      "choiceValues": [
+        "8000*(5/4)**(d/5)",
+        "8000*(5/4)**(5*d)",
+        "8000*(5/4)**(10*d)",
+        "8000*(5/4)**(20*d)"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-004",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "What is the solution to the equation $\\sqrt{x + 20} - \\sqrt{x} = 2$?",
+    "answerValue": 16,
+    "acceptedAnswers": [
+      "16"
+    ],
+    "explanation": "Squaring immediately is messy because of the cross term, so isolate one radical first: $\\sqrt{x + 20} = 2 + \\sqrt{x}$. Now square both sides. The left side becomes $x + 20$. The right side is $(2 + \\sqrt{x})^2 = 4 + 4\\sqrt{x} + x$. So $x + 20 = 4 + 4\\sqrt{x} + x$. The $x$ terms cancel, leaving $20 = 4 + 4\\sqrt{x}$, so $4\\sqrt{x} = 16$ and $\\sqrt{x} = 4$. Squaring once more gives $x = 16$. Because squaring can introduce extraneous solutions, check it in the original equation: $\\sqrt{16 + 20} - \\sqrt{16} = \\sqrt{36} - 4 = 6 - 4 = 2$. The check works, so $x = 16$ is the solution, and it is the only one.",
+    "answerNote": "Only $16$ is credited; the check in the original equation confirms it is not extraneous.",
+    "verify": {
+      "code": "x = symbols('x', real=True)\ncandidates = solve(Eq(sqrt(x + 20) - sqrt(x), 2), x)\nvalid = [s for s in candidates if simplify(sqrt(s + 20) - sqrt(s) - 2) == 0]\nresult = valid[0]",
+      "expect": "16"
+    }
+  },
+  {
+    "id": "math-adv-hard-005",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In the $xy$-plane, the graph of $y = 2x^2 - 12x + c$, where $c$ is a constant, intersects the line $y = 4x - 21$ at exactly one point. What is the value of $c$?",
+    "choices": [
+      "$11$",
+      "$18$",
+      "$32$",
+      "$53$"
+    ],
+    "answer": 0,
+    "explanation": "At an intersection point the two expressions for $y$ are equal, so $2x^2 - 12x + c = 4x - 21$. Move everything to one side: $2x^2 - 12x - 4x + c + 21 = 0$, that is, $2x^2 - 16x + (c + 21) = 0$. The graphs meet at exactly one point precisely when this quadratic has exactly one real solution, which happens when its discriminant is zero. With $a = 2$, $b = -16$, and constant term $c + 21$, the discriminant is $(-16)^2 - 4(2)(c + 21) = 256 - 8(c + 21) = 256 - 8c - 168 = 88 - 8c$. Setting $88 - 8c = 0$ gives $c = 11$. (Checking: $2x^2 - 16x + 32 = 2(x - 4)^2$, a perfect square, so the single intersection is at $x = 4$.)",
+    "distractorNotes": [
+      "Correct: setting the discriminant of $2x^2 - 16x + (c + 21)$ to zero gives $88 - 8c = 0$, so $c = 11$.",
+      "Sets the discriminant of the parabola's own equation $2x^2 - 12x + c$ to zero ($144 - 8c = 0$), which is the condition for the parabola to touch the $x$-axis, not the given line.",
+      "Uses $b = -16$ correctly but forgets to carry the $+21$ into the constant term, solving $256 - 8c = 0$.",
+      "Subtracts instead of adds when moving $-21$ across, using constant term $c - 21$ and solving $256 - 8(c - 21) = 0$."
+    ],
+    "verify": {
+      "code": "x, c = symbols('x c')\ncombined = Poly(expand(2*x**2 - 12*x + c - (4*x - 21)), x)\nA, B, C0 = combined.all_coeffs()\nresult = solve(Eq(B**2 - 4*A*C0, 0), c)[0]",
+      "expect": "11",
+      "choiceValues": [
+        "11",
+        "18",
+        "32",
+        "53"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-006",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "What is the solution to the equation $\\frac{2}{x - 3} + \\frac{x}{x + 3} = \\frac{18}{x^2 - 9}$?",
+    "choices": [
+      "$-4$",
+      "$-3$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": 3,
+    "explanation": "Since $x^2 - 9 = (x - 3)(x + 3)$, the least common denominator is $(x - 3)(x + 3)$. Note first that $x = 3$ and $x = -3$ make a denominator zero, so neither can be a solution. Multiply every term by $(x - 3)(x + 3)$: $2(x + 3) + x(x - 3) = 18$. Expand: $2x + 6 + x^2 - 3x = 18$, so $x^2 - x + 6 = 18$ and $x^2 - x - 12 = 0$. Factor: $(x - 4)(x + 3) = 0$, giving $x = 4$ or $x = -3$. The value $x = -3$ is excluded from the domain, so it is extraneous and must be discarded. Checking $x = 4$: $\\frac{2}{1} + \\frac{4}{7} = 2 + \\frac{4}{7} = \\frac{18}{7}$, and $\\frac{18}{4^2 - 9} = \\frac{18}{7}$. So the only solution is $x = 4$.",
+    "distractorNotes": [
+      "Factors $x^2 - x - 12$ with the signs swapped as $(x + 4)(x - 3)$, gets $x = -4$ or $x = 3$, correctly rejects $3$ as outside the domain, and reports $-4$.",
+      "Solves the cleared equation correctly but reports the extraneous root; $x = -3$ makes $x + 3$ and $x^2 - 9$ equal to zero, so the original equation is undefined there.",
+      "Comes from the same sign-swapped factoring $(x + 4)(x - 3)$ and keeps $3$, which also makes $x - 3$ and $x^2 - 9$ zero.",
+      "Correct: clearing denominators gives $x^2 - x - 12 = 0$ with roots $4$ and $-3$; only $4$ is in the domain."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\ncleared = solve(Eq(2*(x + 3) + x*(x - 3), 18), x)\nvalid = [s for s in cleared if (s - 3) != 0 and (s + 3) != 0]\nresult = valid[0]",
+      "expect": "4",
+      "choiceValues": [
+        "-4",
+        "-3",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-007",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In the $xy$-plane, the graph of $x^2 + y^2 = 40$ intersects the graph of $y = x + 4$ at two points, $(x_1, y_1)$ and $(x_2, y_2)$. What is the value of $y_1 + y_2$?",
+    "choices": [
+      "$-4$",
+      "$0$",
+      "$4$",
+      "$8$"
+    ],
+    "answer": 2,
+    "explanation": "Substitute $y = x + 4$ into the first equation: $x^2 + (x + 4)^2 = 40$. Expanding gives $x^2 + x^2 + 8x + 16 = 40$, so $2x^2 + 8x - 24 = 0$, and dividing by 2 gives $x^2 + 4x - 12 = 0$. For a quadratic $x^2 + bx + c = 0$, the sum of the roots is $-b$, so $x_1 + x_2 = -4$ without ever finding the roots individually. Since each intersection point lies on the line, $y_1 = x_1 + 4$ and $y_2 = x_2 + 4$, so $y_1 + y_2 = (x_1 + x_2) + 8 = -4 + 8 = 4$. (Solving outright confirms this: the roots are $x = -6$ and $x = 2$, giving the points $(-6, -2)$ and $(2, 6)$, and $-2 + 6 = 4$.)",
+    "distractorNotes": [
+      "Computes $x_1 + x_2 = -4$ correctly and stops there, answering for the wrong variable.",
+      "Assumes the two intersection points must be reflections of each other across the $x$-axis because the circle is centered at the origin, so the $y$-values would cancel. The line is not vertical, so that symmetry does not apply.",
+      "Correct: $x_1 + x_2 = -4$, and $y_1 + y_2 = (x_1 + x_2) + 8 = 4$.",
+      "Uses $y_1 + y_2 = 4 + 4 = 8$, adding the two constant terms from the line but forgetting to add $x_1 + x_2$."
+    ],
+    "verify": {
+      "code": "x, y = symbols('x y')\nsols = solve([Eq(x**2 + y**2, 40), Eq(y, x + 4)], [x, y], dict=True)\nresult = sum(s[y] for s in sols)",
+      "expect": "4",
+      "choiceValues": [
+        "-4",
+        "0",
+        "4",
+        "8"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-008",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The function $f$ is defined by $f(x) = (x - 3)(x + 7)$, and the function $g$ is defined by $g(x) = f(x - 2) + 5$. What is the minimum value of $g(x)$?",
+    "choices": [
+      "$-30$",
+      "$-25$",
+      "$-20$",
+      "$-16$"
+    ],
+    "answer": 2,
+    "explanation": "The zeros of $f$ are $x = 3$ and $x = -7$, and a parabola is symmetric about its vertex, so the vertex of $f$ is at $x = \\frac{3 + (-7)}{2} = -2$, where $f(-2) = (-2 - 3)(-2 + 7) = (-5)(5) = -25$. That is the minimum value of $f$. The rule $g(x) = f(x - 2) + 5$ shifts the graph of $f$ right 2 units and up 5 units. A horizontal shift slides the vertex sideways but does not change its height, while the vertical shift raises every output by 5. So the minimum value of $g$ is $-25 + 5 = -20$. Direct expansion confirms it: $g(x) = ((x - 2) - 3)((x - 2) + 7) + 5 = (x - 5)(x + 5) + 5 = x^2 - 25 + 5 = x^2 - 20$, whose minimum is $-20$ at $x = 0$.",
+    "distractorNotes": [
+      "Applies the vertical shift in the wrong direction, computing $-25 - 5$ instead of $-25 + 5$.",
+      "Finds the minimum of $f$ correctly but ignores the $+5$, treating the two graphs as having the same minimum value.",
+      "Correct: the horizontal shift leaves the minimum height unchanged, and the $+5$ raises it from $-25$ to $-20$.",
+      "Evaluates $g$ at the vertex of $f$ rather than at the shifted vertex: $g(-2) = f(-4) + 5 = (-7)(3) + 5 = -16$. That is a value of $g$, but not its minimum."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nf = (x - 3)*(x + 7)\ng = expand(f.subs(x, x - 2) + 5)\nxv = solve(Eq(diff(g, x), 0), x)[0]\nresult = g.subs(x, xv)",
+      "expect": "-20",
+      "choiceValues": [
+        "-30",
+        "-25",
+        "-20",
+        "-16"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-009",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The polynomial function $q$ is defined by $q(x) = x^3 + kx^2 - 11x + 30$, where $k$ is a constant. In the $xy$-plane, the graph of $y = q(x)$ crosses the $x$-axis at $x = 2$. What is the greatest zero of $q$?",
+    "choices": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": 3,
+    "explanation": "Crossing the $x$-axis at $x = 2$ means $q(2) = 0$. Substitute: $q(2) = 8 + 4k - 22 + 30 = 16 + 4k$. Setting $16 + 4k = 0$ gives $k = -4$, so $q(x) = x^3 - 4x^2 - 11x + 30$. Because $q(2) = 0$, $x - 2$ is a factor. Dividing gives $q(x) = (x - 2)(x^2 - 2x - 15)$, which can be checked by expanding. Factor the quadratic: $x^2 - 2x - 15 = (x - 5)(x + 3)$, since $-5 \\cdot 3 = -15$ and $-5 + 3 = -2$. So $q(x) = (x - 2)(x - 5)(x + 3)$ and the zeros are $2$, $5$, and $-3$. The greatest of these is $5$.",
+    "distractorNotes": [
+      "Stops at the zero given in the problem, assuming that a stated zero must be the largest one.",
+      "Factors $x^2 - 2x - 15$ with the signs reversed as $(x + 5)(x - 3)$, producing zeros $-5$ and $3$, whose greatest is $3$.",
+      "Reports $|k| = 4$; $k$ is a coefficient in the rule for $q$, not a zero of $q$. Indeed $q(4) = 64 - 64 - 44 + 30 = -14 \\neq 0$.",
+      "Correct: $k = -4$, $q(x) = (x - 2)(x - 5)(x + 3)$, and the zeros $2$, $5$, and $-3$ have greatest value $5$."
+    ],
+    "verify": {
+      "code": "x, k = symbols('x k')\nq = x**3 + k*x**2 - 11*x + 30\nkval = solve(Eq(q.subs(x, 2), 0), k)[0]\nzeros = solve(Eq(q.subs(k, kval), 0), x)\nresult = max(zeros)",
+      "expect": "5",
+      "choiceValues": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-010",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "A pottery studio's daily profit, in hundreds of dollars, is modeled by the quadratic function $P$, where $x$ is the number of kiln firings scheduled that day. The studio's modeled profit is the same when $x = 2$ as when $x = 10$, namely $P(2) = P(10) = 14$, and the maximum value of $P$ is $30$. What is the value of $P(4)$?",
+    "answerValue": 26,
+    "acceptedAnswers": [
+      "26"
+    ],
+    "explanation": "A parabola is symmetric about the vertical line through its vertex, so any two inputs with the same output are equally far from that line. Since $P(2) = P(10)$, the axis of symmetry is at $x = \\frac{2 + 10}{2} = 6$, and because $P$ has a maximum value, its vertex is $(6, 30)$. Write $P$ in vertex form: $P(x) = a(x - 6)^2 + 30$. Use the known point $P(2) = 14$ to find $a$: $a(2 - 6)^2 + 30 = 14$, so $16a = -16$ and $a = -1$. (The negative value of $a$ is consistent with $P$ having a maximum.) Then $P(x) = -(x - 6)^2 + 30$, so $P(4) = -(4 - 6)^2 + 30 = -4 + 30 = 26$.",
+    "answerNote": "The answer is in hundreds of dollars, matching the units of the model; enter 26.",
+    "verify": {
+      "code": "x, a = symbols('x a')\nxv = Rational(2 + 10, 2)\naval = solve(Eq(a*(2 - xv)**2 + 30, 14), a)[0]\nP = aval*(x - xv)**2 + 30\nresult = P.subs(x, 4)",
+      "expect": "26"
+    }
+  }
+]

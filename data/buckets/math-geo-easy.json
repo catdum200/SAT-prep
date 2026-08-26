@@ -1,0 +1,302 @@
+[
+  {
+    "id": "math-geo-easy-001",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A rectangular banner for a school art show measures $12$ feet by $8$ feet. A square measuring $3$ feet on each side is cut out of the banner and removed, leaving an opening. What is the area, in square feet, of the banner that remains?",
+    "choices": [
+      "$84$",
+      "$87$",
+      "$93$",
+      "$96$"
+    ],
+    "answer": 1,
+    "explanation": "The full banner is a rectangle, so its area is $12 \\times 8 = 96$ square feet. The piece removed is a square with side length $3$ feet, so its area is $3 \\times 3 = 9$ square feet. The remaining area is the area of the whole banner minus the area of the removed square: $96 - 9 = 87$ square feet.",
+    "distractorNotes": [
+      "Subtracts the perimeter of the square, $4 \\times 3 = 12$, instead of its area: $96 - 12 = 84$.",
+      "Correct. $12 \\times 8 = 96$ square feet for the whole banner, minus $3 \\times 3 = 9$ square feet for the removed square, gives $87$ square feet.",
+      "Subtracts the side length $3$ rather than the area $9$: $96 - 3 = 93$.",
+      "The area of the whole banner, with the removed square never subtracted."
+    ],
+    "verify": {
+      "code": "banner = 12*8\nwindow = 3*3\nresult = banner - window",
+      "expect": "87",
+      "choiceValues": [
+        "84",
+        "87",
+        "93",
+        "96"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-002",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A cylindrical water tank has a radius of $5$ feet and a height of $8$ feet. A second cylindrical water tank has the same height as the first but twice the radius. What is the volume, in cubic feet, of the second tank?",
+    "choices": [
+      "$200\\pi$",
+      "$400\\pi$",
+      "$800\\pi$",
+      "$1{,}600\\pi$"
+    ],
+    "answer": 2,
+    "explanation": "The volume of a cylinder is $V = \\pi r^2 h$. The second tank has radius $2 \\times 5 = 10$ feet and height $8$ feet, so its volume is $\\pi (10)^2 (8) = \\pi (100)(8) = 800\\pi$ cubic feet. Notice that doubling only the radius multiplies the volume by $2^2 = 4$: the first tank holds $\\pi (5)^2 (8) = 200\\pi$ cubic feet, and $4 \\times 200\\pi = 800\\pi$.",
+    "distractorNotes": [
+      "The volume of the first tank, $\\pi(5)^2(8) = 200\\pi$, rather than the second.",
+      "Doubles the volume of the first tank instead of doubling the radius; because the radius is squared, doubling the radius multiplies the volume by $4$, not $2$.",
+      "Correct. With $r = 10$ and $h = 8$, $V = \\pi(10)^2(8) = 800\\pi$ cubic feet.",
+      "Doubles the height as well as the radius, giving $\\pi(10)^2(16) = 1{,}600\\pi$; the problem states the heights are the same."
+    ],
+    "verify": {
+      "code": "r1 = 5\nh = 8\nr2 = 2*r1\nresult = simplify(pi*r2**2*h)",
+      "expect": "800*pi",
+      "choiceValues": [
+        "200*pi",
+        "400*pi",
+        "800*pi",
+        "1600*pi"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-003",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "On a city map, Maple Street and Birch Street are parallel, and Central Avenue crosses both of them. Central Avenue meets Maple Street at point $P$ and meets Birch Street at point $Q$. Point $A$ is on Maple Street and point $B$ is on Birch Street, and $A$ and $B$ lie on the same side of Central Avenue. If the measure of angle $APQ$ is $118^\\circ$, what is the measure of angle $PQB$?",
+    "choices": [
+      "$28^\\circ$",
+      "$59^\\circ$",
+      "$62^\\circ$",
+      "$118^\\circ$"
+    ],
+    "answer": 2,
+    "explanation": "Angle $APQ$ and angle $PQB$ both lie between the two parallel streets, and because $A$ and $B$ are on the same side of Central Avenue, the two angles are same-side interior angles for the transversal Central Avenue. Same-side interior angles formed by a transversal cutting two parallel lines are supplementary, so their measures add to $180^\\circ$. Therefore $118^\\circ + m\\angle PQB = 180^\\circ$, which gives $m\\angle PQB = 180^\\circ - 118^\\circ = 62^\\circ$.",
+    "distractorNotes": [
+      "Comes from $118 - 90 = 28$, treating the two angles as complementary. Same-side interior angles on parallel lines are supplementary, so the given angle must be subtracted from $180^\\circ$, not $90^\\circ$.",
+      "Halves the given angle, $118 \\div 2 = 59$, as though the transversal bisected it.",
+      "Correct. The angles are same-side interior angles, so they are supplementary: $180^\\circ - 118^\\circ = 62^\\circ$.",
+      "Treats the angles as congruent, which would be true for alternate interior or corresponding angles but not for two interior angles on the same side of the transversal."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\n# same-side interior angles on parallel lines are supplementary\ngiven = 118\nresult = solve(Eq(given + x, 180), x)[0]",
+      "expect": "62",
+      "choiceValues": [
+        "28",
+        "59",
+        "62",
+        "118"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-004",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A sailmaker cuts two similar triangular sails, sail $KLM$ and sail $RST$, where vertex $K$ corresponds to vertex $R$, vertex $L$ corresponds to vertex $S$, and vertex $M$ corresponds to vertex $T$. In sail $KLM$, $KL = 8$ feet and $LM = 12$ feet. In sail $RST$, $RS = 10$ feet. What is the length, in feet, of $ST$?",
+    "choices": [
+      "$9.6$",
+      "$14$",
+      "$15$",
+      "$18$"
+    ],
+    "answer": 2,
+    "explanation": "In similar triangles, corresponding sides are proportional. Side $KL$ corresponds to side $RS$, and side $LM$ corresponds to side $ST$, so $\\frac{KL}{LM} = \\frac{RS}{ST}$, or $\\frac{8}{12} = \\frac{10}{ST}$. Cross multiplying gives $8 \\cdot ST = 12 \\cdot 10 = 120$, so $ST = 15$ feet. As a check, the scale factor from sail $KLM$ to sail $RST$ is $\\frac{10}{8} = 1.25$, and $12 \\times 1.25 = 15$.",
+    "distractorNotes": [
+      "Inverts the scale factor, computing $12 \\times \\frac{8}{10} = 9.6$, which shrinks the sail instead of enlarging it.",
+      "Adds the difference between corresponding sides instead of scaling: $10 - 8 = 2$, then $12 + 2 = 14$. Similar figures scale by multiplication, not addition.",
+      "Correct. $\\frac{8}{12} = \\frac{10}{ST}$ gives $ST = 15$ feet.",
+      "Multiplies by $\\frac{12}{8} = 1.5$, the ratio of two sides within the first sail, instead of by the similarity ratio $\\frac{10}{8}$."
+    ],
+    "verify": {
+      "code": "ST = symbols('ST', positive=True)\nKL, LM, RS = 8, 12, 10\nresult = solve(Eq(Rational(KL, LM), RS/ST), ST)[0]",
+      "expect": "15",
+      "choiceValues": [
+        "9.6",
+        "14",
+        "15",
+        "18"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-005",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "A utility pole $7$ meters tall stands perpendicular to level ground. A straight support cable runs from the top of the pole to a stake in the ground $24$ meters from the base of the pole. What is the length, in meters, of the cable?",
+    "answerValue": 25,
+    "acceptedAnswers": [
+      "25"
+    ],
+    "explanation": "The pole, the ground, and the cable form a right triangle whose right angle is at the base of the pole. The legs measure $7$ meters and $24$ meters, and the cable is the hypotenuse. By the Pythagorean theorem, $7^2 + 24^2 = c^2$, so $49 + 576 = c^2$ and $c^2 = 625$. Taking the positive square root, $c = 25$. The cable is $25$ meters long.",
+    "verify": {
+      "code": "c = symbols('c', positive=True)\nleg1, leg2 = 7, 24\nresult = solve(Eq(leg1**2 + leg2**2, c**2), c)[0]",
+      "expect": "25"
+    }
+  },
+  {
+    "id": "math-geo-easy-006",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A jeweler shapes a pendant as right triangle $PQR$, where angle $R$ measures $90^\\circ$ and angle $P$ measures $30^\\circ$. The hypotenuse $\\overline{PQ}$ measures $14$ millimeters. What is the length, in millimeters, of $\\overline{QR}$?",
+    "choices": [
+      "$7$",
+      "$7\\sqrt{2}$",
+      "$7\\sqrt{3}$",
+      "$28$"
+    ],
+    "answer": 0,
+    "explanation": "Because angle $R$ is the right angle, $\\overline{PQ}$ is the hypotenuse and $\\overline{QR}$ is the leg opposite angle $P$. In a right triangle, $\\sin(P) = \\frac{\\text{opposite}}{\\text{hypotenuse}}$, so $\\sin(30^\\circ) = \\frac{QR}{14}$. Since $\\sin(30^\\circ) = \\frac{1}{2}$, $\\frac{QR}{14} = \\frac{1}{2}$ and $QR = 7$ millimeters. Equivalently, in a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle the side opposite the $30^\\circ$ angle is half the hypotenuse.",
+    "distractorNotes": [
+      "Correct. $QR = 14 \\sin(30^\\circ) = 14 \\cdot \\frac{1}{2} = 7$ millimeters.",
+      "Treats the triangle as a $45^\\circ$-$45^\\circ$-$90^\\circ$ triangle, giving a leg of $\\frac{14}{\\sqrt{2}} = 7\\sqrt{2}$.",
+      "Finds the leg opposite the $60^\\circ$ angle, $\\overline{PR}$, rather than the leg opposite the $30^\\circ$ angle.",
+      "Doubles the hypotenuse instead of halving it; the leg opposite $30^\\circ$ is half the hypotenuse, not twice it."
+    ],
+    "verify": {
+      "code": "QR = symbols('QR', positive=True)\nhyp = 14\nresult = solve(Eq(sin(rad(30)), QR/hyp), QR)[0]",
+      "expect": "7",
+      "choiceValues": [
+        "7",
+        "7*sqrt(2)",
+        "7*sqrt(3)",
+        "28"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-007",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "In right triangle $FGH$, angle $H$ is a right angle. If $\\sin(F) = \\frac{8}{17}$, what is the value of $\\cos(G)$?",
+    "choices": [
+      "$\\frac{8}{17}$",
+      "$\\frac{8}{15}$",
+      "$\\frac{15}{17}$",
+      "$\\frac{17}{8}$"
+    ],
+    "answer": 0,
+    "explanation": "The three angles of a triangle add to $180^\\circ$, and angle $H$ measures $90^\\circ$, so angle $F$ and angle $G$ are complementary: $G = 90^\\circ - F$. The complementary-angle identity says $\\cos(90^\\circ - x) = \\sin(x)$, so $\\cos(G) = \\cos(90^\\circ - F) = \\sin(F) = \\frac{8}{17}$. Seen through side lengths: $\\sin(F) = \\frac{GH}{FG} = \\frac{8}{17}$, and $\\overline{GH}$ is the leg adjacent to angle $G$, so $\\cos(G) = \\frac{GH}{FG} = \\frac{8}{17}$ as well.",
+    "distractorNotes": [
+      "Correct. Angles $F$ and $G$ are complementary, so $\\cos(G) = \\sin(F) = \\frac{8}{17}$.",
+      "Uses the tangent ratio: with legs $8$ and $15$, $\\frac{8}{15}$ is $\\tan(F)$, not $\\cos(G)$.",
+      "Computes $\\cos(F)$, the cosine of the other acute angle, by finding the third side $15$ and dividing by the hypotenuse.",
+      "Inverts the ratio, giving $\\frac{17}{8}$; a sine or cosine of an acute angle is always less than $1$."
+    ],
+    "verify": {
+      "code": "F = asin(Rational(8, 17))\nG = pi/2 - F   # angle H is 90 degrees, so F and G are complementary\nresult = simplify(cos(G))",
+      "expect": "8/17",
+      "choiceValues": [
+        "8/17",
+        "8/15",
+        "15/17",
+        "17/8"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-008",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "A camera at an observatory travels along a circular track of radius $15$ meters. During one observation the camera moves along an arc of the track corresponding to a central angle of $\\frac{2}{5}$ radians. What is the length, in meters, of that arc?",
+    "answerValue": 6,
+    "acceptedAnswers": [
+      "6"
+    ],
+    "explanation": "When a central angle is measured in radians, the length of the intercepted arc is $s = r\\theta$, where $r$ is the radius. Here $r = 15$ meters and $\\theta = \\frac{2}{5}$ radians, so $s = 15 \\cdot \\frac{2}{5} = \\frac{30}{5} = 6$ meters. No conversion is needed because the angle is already in radians.",
+    "verify": {
+      "code": "r = 15\ntheta = Rational(2, 5)\nresult = simplify(r*theta)   # arc length s = r*theta, theta in radians",
+      "expect": "6"
+    }
+  },
+  {
+    "id": "math-geo-easy-009",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A circular community garden has a radius of $12$ meters. One wedge-shaped plot in the garden is a sector with a central angle of $30^\\circ$. What is the area, in square meters, of that plot?",
+    "choices": [
+      "$2\\pi$",
+      "$12\\pi$",
+      "$48\\pi$",
+      "$144\\pi$"
+    ],
+    "answer": 1,
+    "explanation": "A sector's area is the same fraction of the circle's area as its central angle is of $360^\\circ$. Here that fraction is $\\frac{30}{360} = \\frac{1}{12}$. The whole circle has area $\\pi r^2 = \\pi (12)^2 = 144\\pi$ square meters, so the sector has area $\\frac{1}{12} \\cdot 144\\pi = 12\\pi$ square meters.",
+    "distractorNotes": [
+      "Computes the arc length of the sector, $\\frac{1}{12} \\cdot 2\\pi(12) = 2\\pi$ meters, instead of its area.",
+      "Correct. $\\frac{30}{360} \\cdot \\pi(12)^2 = \\frac{1}{12} \\cdot 144\\pi = 12\\pi$ square meters.",
+      "Uses the fraction $\\frac{1}{3}$ instead of $\\frac{30}{360} = \\frac{1}{12}$, as if the central angle were $120^\\circ$.",
+      "The area of the entire circular garden, without taking the sector's fraction of it."
+    ],
+    "verify": {
+      "code": "r = 12\nangle = 30\nresult = simplify(Rational(angle, 360)*pi*r**2)",
+      "expect": "12*pi",
+      "choiceValues": [
+        "2*pi",
+        "12*pi",
+        "48*pi",
+        "144*pi"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-010",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "In the $xy$-plane, the region a radio station can reach is modeled by the circle with equation $(x - 3)^2 + (y + 5)^2 = 49$, where $x$ and $y$ are measured in miles. What is the radius, in miles, of this circle?",
+    "choices": [
+      "$3.5$",
+      "$7$",
+      "$14$",
+      "$49$"
+    ],
+    "answer": 1,
+    "explanation": "The standard form of a circle's equation is $(x - h)^2 + (y - k)^2 = r^2$, where $(h, k)$ is the center and $r$ is the radius. Matching the given equation to this form, $r^2 = 49$. Taking the positive square root gives $r = \\sqrt{49} = 7$ miles. (The center is $(3, -5)$, but that is not what the question asks for.)",
+    "distractorNotes": [
+      "Halves the radius, as though $7$ were the diameter.",
+      "Correct. $r^2 = 49$, so $r = \\sqrt{49} = 7$ miles.",
+      "Doubles the radius, reporting the diameter instead of the radius.",
+      "Reads $49$ as the radius, forgetting that the right side of the standard form equals $r^2$, not $r$."
+    ],
+    "verify": {
+      "code": "x, y = symbols('x y')\n# expand the stem's circle into general form, then complete the square to recover r\ngeneral = expand((x - 3)**2 + (y + 5)**2 - 49)\nh = -general.coeff(x, 1)/2\nk = -general.coeff(y, 1)/2\nc = general.subs({x: 0, y: 0})\nresult = sqrt(h**2 + k**2 - c)",
+      "expect": "7",
+      "choiceValues": [
+        "3.5",
+        "7",
+        "14",
+        "49"
+      ]
+    }
+  }
+]

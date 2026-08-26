@@ -1,0 +1,299 @@
+[
+  {
+    "id": "math-adv-easy-001",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "Which expression is equivalent to $(x + 4)(x - 9)$?",
+    "choices": [
+      "$x^2 + 5x - 36$",
+      "$x^2 - 13x - 36$",
+      "$x^2 - 5x - 36$",
+      "$x^2 - 5x + 36$"
+    ],
+    "answer": 2,
+    "explanation": "Multiply the two binomials term by term. First terms: $x \\cdot x = x^2$. Outer terms: $x \\cdot (-9) = -9x$. Inner terms: $4 \\cdot x = 4x$. Last terms: $4 \\cdot (-9) = -36$. Combining the two middle terms gives $-9x + 4x = -5x$, so the product is $x^2 - 5x - 36$.",
+    "distractorNotes": [
+      "Reverses the signs of the middle terms, using $9x - 4x = +5x$ instead of $-9x + 4x = -5x$.",
+      "Treats both middle terms as negative, adding $-9x$ and $-4x$ to get $-13x$; the inner product is $+4x$ because $4$ is positive.",
+      "Correct: $x^2 - 9x + 4x - 36 = x^2 - 5x - 36$.",
+      "Correct middle term but takes $(4)(-9)$ as $+36$; a positive times a negative is negative."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nresult = expand((x + 4)*(x - 9))",
+      "expect": "x**2 - 5*x - 36",
+      "choiceValues": [
+        "x**2 + 5*x - 36",
+        "x**2 - 13*x - 36",
+        "x**2 - 5*x - 36",
+        "x**2 - 5*x + 36"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-easy-002",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "The expression $\\frac{12x^5}{3x^2}$, where $x \\neq 0$, is equivalent to which of the following?",
+    "choices": [
+      "$4x^7$",
+      "$4x^3$",
+      "$9x^3$",
+      "$4x^{10}$"
+    ],
+    "answer": 1,
+    "explanation": "Divide the coefficients and the powers of $x$ separately. The coefficients give $\\frac{12}{3} = 4$. For the variable, dividing powers with the same base means subtracting exponents: $\\frac{x^5}{x^2} = x^{5-2} = x^3$. So the quotient is $4x^3$.",
+    "distractorNotes": [
+      "Adds the exponents ($5 + 2 = 7$) instead of subtracting them; exponents are added when powers are multiplied, not divided.",
+      "Correct: $\\frac{12}{3} = 4$ and $x^{5-2} = x^3$.",
+      "Subtracts the coefficients ($12 - 3 = 9$) instead of dividing them.",
+      "Multiplies the exponents ($5 \\cdot 2 = 10$); that rule applies to a power raised to a power."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nresult = simplify(12*x**5 / (3*x**2))",
+      "expect": "4*x**3",
+      "choiceValues": [
+        "4*x**7",
+        "4*x**3",
+        "9*x**3",
+        "4*x**10"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-easy-003",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "Which expression is equivalent to $x^3 - 4x$?",
+    "choices": [
+      "$x(x^2 + 4)$",
+      "$(x - 2)(x + 2)$",
+      "$x(x + 2)^2$",
+      "$x(x - 2)(x + 2)$"
+    ],
+    "answer": 3,
+    "explanation": "Both terms share a factor of $x$, so factor it out first: $x^3 - 4x = x(x^2 - 4)$. The expression $x^2 - 4$ is a difference of two squares, since $x^2 - 4 = x^2 - 2^2$, and a difference of squares factors as $(x - 2)(x + 2)$. Therefore $x^3 - 4x = x(x - 2)(x + 2)$. (Expanding confirms it: $x(x^2 - 4) = x^3 - 4x$.) In factored form the zeros of the expression are visible immediately: $x = 0$, $x = 2$, and $x = -2$.",
+    "distractorNotes": [
+      "Sign error inside the parentheses: $x(x^2 + 4)$ expands to $x^3 + 4x$, not $x^3 - 4x$.",
+      "Factors $x^2 - 4$ correctly but drops the common factor of $x$; this product expands to only $x^2 - 4$.",
+      "Treats $x^2 - 4$ as a perfect square; $(x + 2)^2 = x^2 + 4x + 4$, which is not $x^2 - 4$.",
+      "Correct: factor out $x$, then apply the difference of squares to $x^2 - 4$."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nresult = factor(x**3 - 4*x)",
+      "expect": "x*(x - 2)*(x + 2)",
+      "choiceValues": [
+        "x*(x**2 + 4)",
+        "(x - 2)*(x + 2)",
+        "x*(x + 2)**2",
+        "x*(x - 2)*(x + 2)"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-easy-004",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "What is the solution to the equation $\\sqrt{2x - 1} = 5$?",
+    "choices": [
+      "$3$",
+      "$12.5$",
+      "$13$",
+      "$26$"
+    ],
+    "answer": 2,
+    "explanation": "Square both sides to undo the radical: $(\\sqrt{2x - 1})^2 = 5^2$, so $2x - 1 = 25$. Adding $1$ to both sides gives $2x = 26$, and dividing by $2$ gives $x = 13$. Squaring can introduce extraneous solutions, so check: $\\sqrt{2(13) - 1} = \\sqrt{25} = 5$, which matches the original equation, so $x = 13$ is a genuine solution.",
+    "distractorNotes": [
+      "Sets $2x - 1 = 5$ without squaring, solving the radicand equal to the right side instead of its square.",
+      "Squares correctly but ignores the $-1$, solving $2x = 25$.",
+      "Correct: $2x - 1 = 25$ gives $2x = 26$, so $x = 13$, and the check confirms it.",
+      "Stops at $2x = 26$ and reports $26$ without dividing by the coefficient $2$."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nsols = solve(Eq(sqrt(2*x - 1), 5), x)\nresult = sols[0]",
+      "expect": "13",
+      "choiceValues": [
+        "3",
+        "12.5",
+        "13",
+        "26"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-easy-005",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "Which ordered pair $(x, y)$ is a solution to the system of equations $y = x^2 - 4$ and $y = 5$?",
+    "choices": [
+      "$(1, -3)$",
+      "$(3, 5)$",
+      "$(5, 21)$",
+      "$(9, 5)$"
+    ],
+    "answer": 1,
+    "explanation": "The second equation fixes $y = 5$, so substitute $5$ for $y$ in the first equation: $5 = x^2 - 4$. Adding $4$ to both sides gives $x^2 = 9$, so $x = 3$ or $x = -3$. The solutions of the system are therefore $(3, 5)$ and $(-3, 5)$; of these, only $(3, 5)$ appears among the choices. Checking it: $3^2 - 4 = 9 - 4 = 5$, and $y = 5$, so both equations hold.",
+    "distractorNotes": [
+      "Satisfies $y = x^2 - 4$ (since $1 - 4 = -3$) but not $y = 5$; a solution must satisfy both equations.",
+      "Correct: substituting $y = 5$ gives $x^2 = 9$, and $x = 3$ produces the pair $(3, 5)$.",
+      "Satisfies $y = x^2 - 4$ (since $25 - 4 = 21$) but ignores the requirement that $y = 5$.",
+      "Comes from solving $x^2 = 9$ and then reporting $x^2$ or from adding rather than taking a square root; $9^2 - 4 = 77$, not $5$."
+    ],
+    "verify": {
+      "code": "x, y = symbols('x y')\nsols = solve([Eq(y, x**2 - 4), Eq(y, 5)], [x, y])\nresult = [s for s in sols if s[0] > 0][0]",
+      "expect": "(3, 5)",
+      "choiceValues": [
+        "(1, -3)",
+        "(3, 5)",
+        "(5, 21)",
+        "(9, 5)"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-easy-006",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A botanist counts 12 fern plants in a nature preserve at the start of a study. The number of fern plants triples each year after that. Which function models $P(t)$, the number of fern plants $t$ years after the start of the study?",
+    "choices": [
+      "$P(t) = 12(3)^t$",
+      "$P(t) = 3(12)^t$",
+      "$P(t) = 12 + 3t$",
+      "$P(t) = 36t$"
+    ],
+    "answer": 0,
+    "explanation": "A quantity that is multiplied by the same factor in each equal time period is exponential, with the form $P(t) = a(b)^t$, where $a$ is the value at $t = 0$ and $b$ is the growth factor per year. The study starts with 12 plants, so $a = 12$. Tripling each year means $b = 3$. Hence $P(t) = 12(3)^t$. Check: $P(0) = 12(1) = 12$ plants at the start, and $P(1) = 12(3) = 36$ plants after one year, which is triple the starting count.",
+    "distractorNotes": [
+      "Correct: the starting value 12 is the coefficient and the tripling factor 3 is the base.",
+      "Swaps the starting value and the growth factor; this gives $P(0) = 3$, not 12 plants at the start.",
+      "Models a constant increase of 3 plants per year (linear growth) rather than multiplication by 3 each year.",
+      "Uses the one-year total 36 as a constant rate of change; this is linear and gives $P(0) = 0$."
+    ],
+    "verify": {
+      "code": "t = symbols('t')\na, b = symbols('a b', positive=True)\nsol = solve([Eq(a, 12), Eq(a*b, 3*12)], [a, b], dict=True)[0]\nresult = sol[a]*sol[b]**t",
+      "expect": "12*3**t",
+      "choiceValues": [
+        "12*3**t",
+        "3*12**t",
+        "12 + 3*t",
+        "36*t"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-easy-007",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "The daily operating cost, in dollars, of the Harborview Bakery is modeled by the function $C(x) = (x - 40)^2 + 250$, where $x$ is the number of loaves baked in a day. What is the minimum daily operating cost, in dollars?",
+    "choices": [
+      "$40$",
+      "$210$",
+      "$250$",
+      "$1850$"
+    ],
+    "answer": 2,
+    "explanation": "The function is written in vertex form, $C(x) = a(x - h)^2 + k$, with $a = 1$, $h = 40$, and $k = 250$, so the vertex of its graph is $(40, 250)$. Because $a = 1$ is positive, the parabola opens upward and the vertex is the lowest point. Equivalently, $(x - 40)^2$ is a square, so it is never negative and equals its smallest value, $0$, when $x = 40$. At that point $C(40) = 0 + 250 = 250$. The minimum daily operating cost is 250 dollars.",
+    "distractorNotes": [
+      "Reports the number of loaves at the minimum (the $x$-coordinate of the vertex) instead of the cost.",
+      "Subtracts 40 from 250; the 40 is a horizontal shift, not an amount removed from the cost.",
+      "Correct: $(x - 40)^2 \\geq 0$, so the least value of $C$ is $250$, reached at $x = 40$.",
+      "Evaluates $C(0) = (0 - 40)^2 + 250 = 1600 + 250$, assuming the minimum occurs at $x = 0$."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nC = (x - 40)**2 + 250\nxv = solve(Eq(diff(C, x), 0), x)[0]\nresult = C.subs(x, xv)",
+      "expect": "250",
+      "choiceValues": [
+        "40",
+        "210",
+        "250",
+        "1850"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-easy-008",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "The functions $f$ and $g$ are defined by $f(x) = x^2 + 6$ and $g(x) = 3x - 1$. What is the value of $f(g(2))$?",
+    "choices": [
+      "$10$",
+      "$25$",
+      "$29$",
+      "$31$"
+    ],
+    "answer": 3,
+    "explanation": "Work from the inside out. First evaluate the inner function: $g(2) = 3(2) - 1 = 6 - 1 = 5$. Then use that output as the input of $f$: $f(5) = 5^2 + 6 = 25 + 6 = 31$. So $f(g(2)) = 31$.",
+    "distractorNotes": [
+      "Substitutes 2 directly into $f$, giving $2^2 + 6 = 10$, and never applies $g$.",
+      "Finds $g(2) = 5$ and squares it but drops the $+6$ in the rule for $f$.",
+      "Computes $g(f(2))$ instead: $f(2) = 10$, then $3(10) - 1 = 29$. The order of composition matters.",
+      "Correct: $g(2) = 5$, and $f(5) = 5^2 + 6 = 31$."
+    ],
+    "verify": {
+      "code": "x = symbols('x')\nf = x**2 + 6\ng = 3*x - 1\ninner = g.subs(x, 2)\nresult = f.subs(x, inner)",
+      "expect": "31",
+      "choiceValues": [
+        "10",
+        "25",
+        "29",
+        "31"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-easy-009",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "At the start of a survey, a pond contains 6400 mayfly larvae. The number of larvae decreases by half each week. How many mayfly larvae are in the pond 3 weeks after the start of the survey?",
+    "answerValue": 800,
+    "acceptedAnswers": ["800"],
+    "explanation": "Halving each week is exponential decay with a decay factor of $\\frac{1}{2}$ per week, so the number of larvae after $t$ weeks is $N(t) = 6400\\left(\\frac{1}{2}\\right)^t$. After 3 weeks, $N(3) = 6400\\left(\\frac{1}{2}\\right)^3 = 6400 \\cdot \\frac{1}{8} = 800$. Counting week by week confirms it: 6400 becomes 3200 after one week, 1600 after two weeks, and 800 after three weeks.",
+    "verify": {
+      "code": "t = symbols('t')\nN = 6400 * Rational(1, 2)**t\nresult = N.subs(t, 3)",
+      "expect": "800"
+    }
+  },
+  {
+    "id": "math-adv-easy-010",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "The equation $2x^2 - 50 = 0$ has two solutions. What is the positive solution?",
+    "answerValue": 5,
+    "acceptedAnswers": ["5"],
+    "answerNote": "Only the positive solution, 5, is credited; the other solution is -5.",
+    "explanation": "Isolate the squared term. Adding $50$ to both sides gives $2x^2 = 50$, and dividing both sides by $2$ gives $x^2 = 25$. A number whose square is $25$ is $5$ or $-5$, so the two solutions are $x = 5$ and $x = -5$. The question asks for the positive one, so the answer is $5$. Check: $2(5)^2 - 50 = 2(25) - 50 = 50 - 50 = 0$.",
+    "verify": {
+      "code": "x = symbols('x')\nsols = solve(Eq(2*x**2 - 50, 0), x)\nresult = max(sols)",
+      "expect": "5"
+    }
+  }
+]

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "math-adv-medium-001",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "Which of the following expressions is equivalent to $\\frac{10x^2 + 9x - 7}{5x + 7}$, where $x \\neq -\\frac{7}{5}$?",
+    "choices": [
+      "$2x - 1$",
+      "$2x + 1$",
+      "$5x - 1$",
+      "$10x - 1$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The numerator factors as $(5x + 7)(2x - 1)$, and since $x \\neq -\\frac{7}{5}$ the common factor $5x + 7$ divides out, leaving $2x - 1$.",
+      "Sign error in the factoring. $(5x + 7)(2x + 1) = 10x^2 + 19x + 7$, which is not the given numerator.",
+      "Comes from subtracting leading coefficients ($10 - 5 = 5$) instead of dividing them: the leading term of the quotient is $10x^2 \\div 5x = 2x$, not $5x$.",
+      "Comes from treating $10x^2 \\div 5x$ as $10x$, dividing the variable part but leaving the coefficient 10 undivided."
+    ],
+    "explanation": "The numerator is a quadratic, so look for a factorization of the form $(5x + 7)(ax + b)$. Matching the leading term, $5a = 10$, so $a = 2$; matching the constant term, $7b = -7$, so $b = -1$. Check the middle term: $(5x + 7)(2x - 1) = 10x^2 - 5x + 14x - 7 = 10x^2 + 9x - 7$, which matches. Therefore $\\frac{10x^2 + 9x - 7}{5x + 7} = \\frac{(5x + 7)(2x - 1)}{5x + 7}$. Because $x \\neq -\\frac{7}{5}$, the factor $5x + 7$ is not 0, so it cancels and the expression equals $2x - 1$. Long division gives the same result: $10x^2 \\div 5x = 2x$, and $2x(5x + 7) = 10x^2 + 14x$; subtracting leaves $-5x - 7$. Then $-5x \\div 5x = -1$, and $-1(5x + 7) = -5x - 7$, leaving remainder 0. The quotient is $2x - 1$.",
+    "verify": {
+      "code": "x = symbols('x')\nresult = cancel((10*x**2 + 9*x - 7)/(5*x + 7))",
+      "expect": "2*x - 1",
+      "choiceValues": [
+        "2*x - 1",
+        "2*x + 1",
+        "5*x - 1",
+        "10*x - 1"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-002",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A computer science student reports that a certain search routine performs $8 \\cdot 4^{3x}$ basic operations on an input described by the positive integer $x$. Which of the following expresses that count as a single power of 2?",
+    "choices": [
+      "$2^{3x+3}$",
+      "$2^{6x+3}$",
+      "$2^{15x}$",
+      "$2^{18x}$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Treats $4^{3x}$ as $2^{3x}$, forgetting that rewriting the base 4 as $2^2$ doubles the exponent.",
+      "Correct. $8 = 2^3$ and $4^{3x} = (2^2)^{3x} = 2^{6x}$, so the product is $2^3 \\cdot 2^{6x} = 2^{6x+3}$.",
+      "Comes from combining the bases first as $8 \\cdot 4 = 32 = 2^5$ and writing $32^{3x} = 2^{15x}$; only the 4, not the 8, is raised to the $3x$ power.",
+      "Comes from multiplying the exponents 3 and $6x$ when multiplying two powers of 2; powers of the same base are multiplied by adding exponents, not multiplying them."
+    ],
+    "explanation": "Write both factors as powers of 2. First, $8 = 2^3$. Second, $4 = 2^2$, so $4^{3x} = (2^2)^{3x} = 2^{2 \\cdot 3x} = 2^{6x}$. Multiplying powers of the same base adds the exponents: $8 \\cdot 4^{3x} = 2^3 \\cdot 2^{6x} = 2^{3 + 6x} = 2^{6x+3}$. A quick numerical check with $x = 1$: the original is $8 \\cdot 4^3 = 8 \\cdot 64 = 512$, and $2^{6(1)+3} = 2^9 = 512$.",
+    "verify": {
+      "code": "x = symbols('x')\nresult = powsimp(8*4**(3*x), force=True)",
+      "expect": "2**(6*x + 3)",
+      "choiceValues": [
+        "2**(3*x + 3)",
+        "2**(6*x + 3)",
+        "2**(15*x)",
+        "2**(18*x)"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-003",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "What is the solution to the equation $x = \\sqrt{2x + 24}$?",
+    "answerValue": 6,
+    "acceptedAnswers": [
+      "6"
+    ],
+    "answerNote": "Only 6 is credited; $-4$ satisfies the squared equation but not the original one.",
+    "explanation": "Square both sides to remove the radical: $x^2 = 2x + 24$. Rearranging gives $x^2 - 2x - 24 = 0$, which factors as $(x - 6)(x + 4) = 0$, so $x = 6$ or $x = -4$. Squaring can introduce extraneous solutions, so test each value in the original equation. For $x = 6$: $\\sqrt{2(6) + 24} = \\sqrt{36} = 6$, which equals the left side, so $x = 6$ works. For $x = -4$: $\\sqrt{2(-4) + 24} = \\sqrt{16} = 4$, but the left side is $-4$; the principal square root is never negative, so $x = -4$ is extraneous. The only solution is $x = 6$.",
+    "verify": {
+      "code": "x = symbols('x')\nsols = solve(Eq(x, sqrt(2*x + 24)), x)\nresult = sols[0]",
+      "expect": "6"
+    }
+  },
+  {
+    "id": "math-adv-medium-004",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The system of equations $y = x^2 - 4x$ and $y = x - 4$ has two solutions $(x, y)$. In the solution with the lesser value of $x$, what is the value of $y$?",
+    "choices": [
+      "$-3$",
+      "$0$",
+      "$1$",
+      "$4$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Substituting gives $x^2 - 4x = x - 4$, so $x^2 - 5x + 4 = 0$ and $(x - 1)(x - 4) = 0$. The lesser $x$-value is 1, and $y = 1 - 4 = -3$.",
+      "This is the $y$-value at the other solution, $(4, 0)$, rather than at the solution with the lesser $x$-value.",
+      "Reports the lesser $x$-value itself instead of the $y$-value that goes with it.",
+      "Reports the greater $x$-value; it is neither the requested coordinate nor the requested solution."
+    ],
+    "explanation": "Both equations give $y$ in terms of $x$, so a solution of the system must make the two right sides equal: $x^2 - 4x = x - 4$. Collect every term on one side: $x^2 - 5x + 4 = 0$. This factors as $(x - 1)(x - 4) = 0$, so $x = 1$ or $x = 4$. Those are the $x$-values of the two solutions, and the lesser one is $x = 1$. Substitute it into either equation to get $y$: the linear equation gives $y = 1 - 4 = -3$, and the quadratic gives $y = 1^2 - 4(1) = -3$, so the point $(1, -3)$ lies on both graphs and $y = -3$. (The other solution is $(4, 0)$.)",
+    "verify": {
+      "code": "x = symbols('x')\nxs = sorted(solve(Eq(x**2 - 4*x, x - 4), x))\nresult = (x - 4).subs(x, xs[0])",
+      "expect": "-3",
+      "choiceValues": [
+        "-3",
+        "0",
+        "1",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-005",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "At a street fair, the daily profit $P$, in dollars, that a food truck earns from selling salads at a price of $x$ dollars each is modeled by $P(x) = -2x^2 + 96x - 640$. According to this model, what is the greatest daily profit, in dollars, the truck can earn?",
+    "answerValue": 512,
+    "acceptedAnswers": [
+      "512"
+    ],
+    "explanation": "The model is a quadratic with a negative leading coefficient, so its graph is a downward-opening parabola and the maximum profit occurs at the vertex. The $x$-coordinate of the vertex is $x = -\\frac{b}{2a} = -\\frac{96}{2(-2)} = 24$, so the profit is greatest at a price of $24$ dollars per salad. Substituting: $P(24) = -2(24)^2 + 96(24) - 640 = -2(576) + 2304 - 640 = -1152 + 2304 - 640 = 512$. The greatest daily profit is $512$ dollars. (Completing the square confirms it: $P(x) = -2(x^2 - 48x) - 640 = -2(x - 24)^2 + 1152 - 640 = -2(x - 24)^2 + 512$, so the maximum value is 512.)",
+    "verify": {
+      "code": "x = symbols('x')\nP = -2*x**2 + 96*x - 640\nxvertex = solve(Eq(diff(P, x), 0), x)[0]\nresult = P.subs(x, xvertex)",
+      "expect": "512"
+    }
+  },
+  {
+    "id": "math-adv-medium-006",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The functions $f$ and $g$ are defined by $f(x) = x^2 - 3$ and $g(x) = x - 4$. The function $h$ is defined by $h(x) = f(g(x)) + 5$. Which of the following is equivalent to $h(x)$?",
+    "choices": [
+      "$x^2 + 18$",
+      "$x^2 - 8x + 8$",
+      "$x^2 + 8x + 18$",
+      "$x^2 - 8x + 18$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Comes from squaring $x - 4$ term by term as $x^2 + 16$, which drops the middle term $-8x$.",
+      "Comes from subtracting 5 instead of adding it: $(x - 4)^2 - 3 - 5 = x^2 - 8x + 8$.",
+      "Comes from expanding $(x - 4)^2$ as $x^2 + 8x + 16$, a sign error on the middle term: $x^2 + 8x + 16 - 3 + 5 = x^2 + 8x + 18$.",
+      "Correct. $h(x) = (x - 4)^2 - 3 + 5 = x^2 - 8x + 16 + 2 = x^2 - 8x + 18$."
+    ],
+    "explanation": "To find $f(g(x))$, substitute the entire expression for $g(x)$ in place of $x$ in $f$: $f(g(x)) = (x - 4)^2 - 3$. Expand the square: $(x - 4)^2 = x^2 - 8x + 16$, so $f(g(x)) = x^2 - 8x + 16 - 3 = x^2 - 8x + 13$. Then add 5: $h(x) = x^2 - 8x + 13 + 5 = x^2 - 8x + 18$. A check at $x = 0$: $g(0) = -4$, $f(-4) = 16 - 3 = 13$, and $13 + 5 = 18$, which matches the constant term of $x^2 - 8x + 18$.",
+    "verify": {
+      "code": "x = symbols('x')\nf = x**2 - 3\ng = x - 4\nresult = expand(f.subs(x, g) + 5)",
+      "expect": "x**2 - 8*x + 18",
+      "choiceValues": [
+        "x**2 + 18",
+        "x**2 - 8*x + 8",
+        "x**2 + 8*x + 18",
+        "x**2 - 8*x + 18"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-007",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The total number of downloads of an independent video game is modeled by $D(t) = 90 \\cdot 2^{t/3}$, where $D(t)$ is the number of downloads, in thousands, and $t$ is the number of months since the game was released. According to this model, how many months after release will the game reach a total of $1{,}440{,}000$ downloads?",
+    "choices": [
+      "$4$",
+      "$12$",
+      "$16$",
+      "$48$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Comes from solving $2^t = 16$, ignoring that the exponent in the model is $t/3$ rather than $t$.",
+      "Correct. $2^{t/3} = 1440/90 = 16 = 2^4$, so $t/3 = 4$ and $t = 12$.",
+      "Reports the ratio $1440 \\div 90 = 16$ itself instead of continuing on to solve for $t$.",
+      "Comes from multiplying the ratio 16 by 3 instead of solving $t/3 = 4$ for $t$."
+    ],
+    "explanation": "The model reports downloads in thousands, so a total of $1{,}440{,}000$ downloads means $D(t) = 1440$. Set the model equal to that value: $90 \\cdot 2^{t/3} = 1440$. Divide both sides by 90: $2^{t/3} = 16$. Since $16 = 2^4$, the exponents must be equal: $\\frac{t}{3} = 4$, so $t = 12$. The model predicts $1{,}440{,}000$ downloads 12 months after release. Sanity check: the factor $2^{t/3}$ doubles every 3 months, so the totals in thousands go 90, 180, 360, 720, 1440 at $t = 0, 3, 6, 9, 12$.",
+    "verify": {
+      "code": "t = symbols('t', positive=True)\nresult = solve(Eq(90*2**(t/3), 1440), t)[0]",
+      "expect": "12",
+      "choiceValues": [
+        "4",
+        "12",
+        "16",
+        "48"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-008",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The polynomial function $p$ is defined by $p(x) = (x + 3)(x - 2)^2(x - 5)$. In the $xy$-plane, the graph of $y = p(x)$ touches the $x$-axis at exactly one point without crossing it. What is the $x$-coordinate of that point?",
+    "choices": [
+      "$-3$",
+      "$-2$",
+      "$2$",
+      "$5$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "This is a zero of $p$, but the factor $x + 3$ appears once, so the graph changes sign and crosses the axis there.",
+      "Comes from misreading the factor $(x - 2)^2$ as producing a zero at $-2$; $p(-2) = (1)(16)(-7) = -112 \\neq 0$, so the graph is not on the axis there at all.",
+      "Correct. The factor $(x - 2)^2$ is squared, so $p$ does not change sign at $x = 2$ and the graph touches the axis without crossing.",
+      "This is a zero of $p$, but the factor $x - 5$ appears once, so the graph changes sign and crosses the axis there."
+    ],
+    "explanation": "The graph meets the $x$-axis at the zeros of $p$, which are $x = -3$, $x = 2$, and $x = 5$. What decides between touching and crossing is the multiplicity of each zero, that is, how many times its factor appears. The factors $x + 3$ and $x - 5$ each appear once (odd multiplicity), so $p$ changes sign as $x$ passes each of those values and the graph crosses the axis there. The factor $(x - 2)^2$ appears twice (even multiplicity); since a square is never negative, the sign of $p$ just to the left of 2 matches its sign just to the right, so the graph reaches the axis at $x = 2$ and turns back without crossing. For example, $p(1.9) = (4.9)(0.01)(-3.1) < 0$ and $p(2.1) = (5.1)(0.01)(-2.9) < 0$: same sign on both sides. The $x$-coordinate is 2.",
+    "verify": {
+      "code": "x = symbols('x')\np = (x + 3)*(x - 2)**2*(x - 5)\ntouch = [r for r, m in roots(Poly(expand(p), x)).items() if m % 2 == 0]\nresult = touch[0]",
+      "expect": "2",
+      "choiceValues": [
+        "-3",
+        "-2",
+        "2",
+        "5"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-009",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "The length of a rectangular mosaic tile is 5 inches more than twice its height, and the area of the tile is 12 square inches. What is the height of the tile, in inches?",
+    "answerValue": 1.5,
+    "acceptedAnswers": [
+      "3/2",
+      "1.5"
+    ],
+    "explanation": "Let $h$ be the height, in inches. The length is 5 more than twice the height, so the length is $2h + 5$ inches. Area is length times height, so $h(2h + 5) = 12$. Expanding gives $2h^2 + 5h = 12$, or $2h^2 + 5h - 12 = 0$. This factors as $(2h - 3)(h + 4) = 0$, so $h = \\frac{3}{2}$ or $h = -4$. A height must be positive, so $h = \\frac{3}{2} = 1.5$ inches. Check: the length is $2(1.5) + 5 = 8$ inches, and $8 \\times 1.5 = 12$ square inches, as required.",
+    "verify": {
+      "code": "h = symbols('h', positive=True)\nresult = solve(Eq(h*(2*h + 5), 12), h)[0]",
+      "expect": "3/2"
+    }
+  },
+  {
+    "id": "math-adv-medium-010",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "Which of the following is equivalent to $\\frac{1}{x - 4} - \\frac{8}{x^2 - 16}$, where $x > 4$?",
+    "choices": [
+      "$\\frac{-7}{x - 4}$",
+      "$\\frac{-7}{x^2 - 16}$",
+      "$\\frac{1}{x + 4}$",
+      "$\\frac{x + 12}{x^2 - 16}$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Comes from subtracting the numerators ($1 - 8 = -7$) and keeping the first denominator, even though the two fractions do not have the same denominator.",
+      "Comes from subtracting the numerators over the common denominator without first rewriting $\\frac{1}{x - 4}$ as $\\frac{x + 4}{x^2 - 16}$.",
+      "Correct. The numerator becomes $(x + 4) - 8 = x - 4$, which cancels with the factor $x - 4$ in the denominator, leaving $\\frac{1}{x + 4}$.",
+      "Comes from a sign slip in the numerator, adding 8 to $x + 4$ instead of subtracting it."
+    ],
+    "explanation": "Factor the second denominator as a difference of squares: $x^2 - 16 = (x - 4)(x + 4)$, so the common denominator is $(x - 4)(x + 4)$. Rewrite the first fraction with that denominator by multiplying numerator and denominator by $x + 4$: $\\frac{1}{x - 4} = \\frac{x + 4}{(x - 4)(x + 4)}$. Now subtract: $\\frac{x + 4}{(x - 4)(x + 4)} - \\frac{8}{(x - 4)(x + 4)} = \\frac{(x + 4) - 8}{(x - 4)(x + 4)} = \\frac{x - 4}{(x - 4)(x + 4)}$. Since $x > 4$, the factor $x - 4$ is not 0, so it cancels, leaving $\\frac{1}{x + 4}$. Check with $x = 5$: the original is $\\frac{1}{1} - \\frac{8}{9} = \\frac{1}{9}$, and $\\frac{1}{5 + 4} = \\frac{1}{9}$.",
+    "verify": {
+      "code": "x = symbols('x')\nresult = simplify(1/(x - 4) - 8/(x**2 - 16))",
+      "expect": "1/(x + 4)",
+      "choiceValues": [
+        "-7/(x - 4)",
+        "-7/(x**2 - 16)",
+        "1/(x + 4)",
+        "(x + 12)/(x**2 - 16)"
+      ]
+    }
+  }
+]
