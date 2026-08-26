@@ -42,6 +42,7 @@ class PracticeController {
     this.phase = 'question'; // 'question' | 'review' | 'break' | 'route'
     this.onKey = this.onKey.bind(this);
     this.onDocClick = this.onDocClick.bind(this);
+    this.positionNav = this.positionNav.bind(this);
   }
 
   async start() {
@@ -373,7 +374,7 @@ class PracticeController {
     document.body.appendChild(pop);
     this.navPopover = pop;
     this.positionNav();
-    window.addEventListener('resize', this.positionNav = this.positionNav.bind(this));
+    window.addEventListener('resize', this.positionNav);
   }
 
   positionNav() {
@@ -391,6 +392,7 @@ class PracticeController {
 
   closeNav() {
     if (!this.navPopover) return;
+    window.removeEventListener('resize', this.positionNav);
     this.navPopover.remove();
     this.navPopover = null;
   }

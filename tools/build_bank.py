@@ -242,6 +242,25 @@ def main() -> int:
     print()
     print("  " + "  ".join(f"{d}: {difficulty_counts.get(d, 0)}" for d in ("easy", "medium", "hard")))
 
+    # Answer-position balance. Numeric Math choices are conventionally listed in
+    # increasing order, so the key's position is decided by where the credited
+    # value falls among the distractors rather than chosen freely; some skew
+    # there is expected. A strong skew in Reading and Writing, where the choices
+    # have no natural order, would be a genuine flaw a guesser could exploit.
+    print()
+    for section in ("rw", "math"):
+        mc = [q for q in accepted if q["section"] == section and q.get("format") == "mc"]
+        if not mc:
+            continue
+        positions = Counter(q["answer"] for q in mc)
+        parts = " ".join(
+            f"{'ABCD'[i]}={positions.get(i, 0):>3} ({positions.get(i, 0) / len(mc):>4.0%})"
+            for i in range(4)
+        )
+        worst = max(abs(positions.get(i, 0) / len(mc) - 0.25) for i in range(4))
+        flag = "  <- skewed" if worst > 0.08 else ""
+        print(f"  answer position, {section:<4} (n={len(mc):>3}): {parts}{flag}")
+
     thin = [key for key, n in by_bucket.items() if n < 5]
     if thin:
         print(f"\n  Thin buckets (<5 questions): {len(thin)}")

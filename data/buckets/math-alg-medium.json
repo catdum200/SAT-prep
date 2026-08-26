@@ -204,15 +204,16 @@
     "skill": "Systems of two linear equations in two variables",
     "difficulty": "medium",
     "format": "spr",
-    "prompt": "In the system of equations $\\frac{1}{2}x + \\frac{3}{4}y = 5$ and $ax + by = 40$, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $a + b$?",
-    "explanation": "A system of two linear equations has infinitely many solutions exactly when the two equations describe the same line, which means one equation is a nonzero multiple of the other. Compare the constant terms to find the multiplier: $40 \\div 5 = 8$, so the second equation must be the first equation multiplied by 8. Multiplying the first equation by 8 term by term gives $8 \\cdot \\frac{1}{2}x = 4x$, $8 \\cdot \\frac{3}{4}y = 6y$, and $8 \\cdot 5 = 40$, so $4x + 6y = 40$. Matching coefficients, $a = 4$ and $b = 6$, and $a + b = 4 + 6 = 10$.",
-    "answerValue": 10,
+    "prompt": "In the $xy$-plane, the graph of the line $y = 3x - 4$ intersects the graph of the line $5x + 2y = 47$ at the point $(a, b)$. What is the value of $b$?",
+    "explanation": "The point of intersection is the ordered pair that satisfies both equations at once, so solve the system. The first equation is already solved for $y$, so substitute $3x - 4$ for $y$ in the second equation: $5x + 2(3x - 4) = 47$. Distributing the 2 gives $5x + 6x - 8 = 47$, and combining like terms gives $11x - 8 = 47$. Adding 8 to both sides gives $11x = 55$, so $x = 5$, which is the value of $a$. The question asks for $b$, the $y$-coordinate of the intersection point, so substitute $x = 5$ into the first equation: $y = 3(5) - 4 = 11$. Check the pair $(5, 11)$ in the second equation: $5(5) + 2(11) = 25 + 22 = 47$. Both equations are satisfied, so $b = 11$.",
+    "answerValue": 11,
     "acceptedAnswers": [
-      "10"
+      "11"
     ],
+    "answerNote": "The intersection point is $(5, 11)$. The question asks for the $y$-coordinate, so only 11 is credited; 5 is the $x$-coordinate $a$.",
     "verify": {
-      "code": "k = Rational(40, 5)\na = Rational(1, 2)*k\nb = Rational(3, 4)*k\nresult = a + b",
-      "expect": "10"
+      "code": "x, y = symbols('x y')\nsol = solve([Eq(y, 3*x - 4), Eq(5*x + 2*y, 47)], [x, y])\nresult = sol[y]",
+      "expect": "11"
     }
   },
   {

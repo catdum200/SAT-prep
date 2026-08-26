@@ -196,6 +196,53 @@ await step('no question repeats across the four modules', async () => {
   if (dupes.length) throw new Error(dupes.length + ' repeated: ' + dupes.slice(0, 3).join(', '));
 });
 
+console.log('\n== module composition ==');
+await step('assembled math modules hit the grid-in share', async () => {
+  const shares = await page.evaluate(async () => {
+    const bank = await import('/js/bank.js');
+    const out = [];
+    for (let i = 0; i < 6; i += 1) {
+      const mod = await bank.buildModule('math', {});
+      out.push(mod.filter(q => q.format === 'spr').length / mod.length);
+    }
+    return out;
+  });
+  const avg = shares.reduce((a, b) => a + b, 0) / shares.length;
+  // Target is 25%; allow a little slack for thin domain/difficulty buckets.
+  if (avg < 0.18 || avg > 0.32) throw new Error('average grid-in share ' + avg.toFixed(2));
+});
+
+await step('modules follow the domain blueprint', async () => {
+  const counts = await page.evaluate(async () => {
+    const bank = await import('/js/bank.js');
+    const mod = await bank.buildModule('math', {});
+    const by = {};
+    for (const q of mod) by[q.domain] = (by[q.domain] || 0) + 1;
+    return { by, n: mod.length };
+  });
+  if (counts.n !== 22) throw new Error('module size ' + counts.n);
+  const alg = counts.by['Algebra'] || 0;
+  const geo = counts.by['Geometry and Trigonometry'] || 0;
+  // Algebra is ~35% of Math, Geometry ~15%, so Algebra must outweigh Geometry.
+  if (!(alg > geo)) throw new Error('blueprint not applied: ' + JSON.stringify(counts.by));
+});
+
+await step('R&W modules run in the official domain order', async () => {
+  const order = await page.evaluate(async () => {
+    const bank = await import('/js/bank.js');
+    const mod = await bank.buildModule('rw', {});
+    return mod.map(q => q.domain);
+  });
+  const expected = ['Craft and Structure', 'Information and Ideas',
+    'Standard English Conventions', 'Expression of Ideas'];
+  const seen = [];
+  for (const d of order) if (seen[seen.length - 1] !== d) seen.push(d);
+  const filtered = expected.filter(d => seen.includes(d));
+  if (JSON.stringify(seen) !== JSON.stringify(filtered)) {
+    throw new Error('domains out of order: ' + seen.join(' -> '));
+  }
+});
+
 console.log('\n== non-adaptive full test ==');
 await step('full test has no routing stages', async () => {
   const kinds = await page.evaluate(async () => {

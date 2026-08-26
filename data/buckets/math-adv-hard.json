@@ -105,16 +105,16 @@
     "skill": "Nonlinear equations in one variable and systems of equations in two variables",
     "difficulty": "hard",
     "format": "spr",
-    "prompt": "What is the solution to the equation $\\sqrt{x + 20} - \\sqrt{x} = 2$?",
-    "answerValue": 16,
+    "prompt": "What is the solution to the equation $\\sqrt{x + 7} + \\sqrt{x - 5} = 6$?",
+    "answerValue": 9,
     "acceptedAnswers": [
-      "16"
+      "9"
     ],
-    "explanation": "Squaring immediately is messy because of the cross term, so isolate one radical first: $\\sqrt{x + 20} = 2 + \\sqrt{x}$. Now square both sides. The left side becomes $x + 20$. The right side is $(2 + \\sqrt{x})^2 = 4 + 4\\sqrt{x} + x$. So $x + 20 = 4 + 4\\sqrt{x} + x$. The $x$ terms cancel, leaving $20 = 4 + 4\\sqrt{x}$, so $4\\sqrt{x} = 16$ and $\\sqrt{x} = 4$. Squaring once more gives $x = 16$. Because squaring can introduce extraneous solutions, check it in the original equation: $\\sqrt{16 + 20} - \\sqrt{16} = \\sqrt{36} - 4 = 6 - 4 = 2$. The check works, so $x = 16$ is the solution, and it is the only one.",
-    "answerNote": "Only $16$ is credited; the check in the original equation confirms it is not extraneous.",
+    "explanation": "Squaring the equation as it stands leaves a cross term that still contains a radical, so isolate one radical first: $\\sqrt{x + 7} = 6 - \\sqrt{x - 5}$. Squaring both sides gives $x + 7 = 36 - 12\\sqrt{x - 5} + (x - 5)$, that is, $x + 7 = x + 31 - 12\\sqrt{x - 5}$. The $x$ terms cancel, leaving $12\\sqrt{x - 5} = 24$, so $\\sqrt{x - 5} = 2$, $x - 5 = 4$, and $x = 9$. Squaring can introduce extraneous solutions, so check in the original equation: $\\sqrt{9 + 7} + \\sqrt{9 - 5} = \\sqrt{16} + \\sqrt{4} = 4 + 2 = 6$. It works. A shortcut collapses the work: multiplying by the conjugate gives $\\left(\\sqrt{x + 7} - \\sqrt{x - 5}\\right)\\left(\\sqrt{x + 7} + \\sqrt{x - 5}\\right) = (x + 7) - (x - 5) = 12$. The second factor is the given left side, $6$, so the first factor must be $12 \\div 6 = 2$. Adding $\\sqrt{x + 7} - \\sqrt{x - 5} = 2$ to the original equation gives $2\\sqrt{x + 7} = 8$, so $\\sqrt{x + 7} = 4$ and $x = 9$ again. The solution is unique: on the domain $x \\geq 5$ both radicals grow as $x$ grows, so the left side equals $6$ for exactly one value of $x$.",
+    "answerNote": "Only $9$ is credited. The left side increases throughout the domain $x \\geq 5$, so there is no second value to enter.",
     "verify": {
-      "code": "x = symbols('x', real=True)\ncandidates = solve(Eq(sqrt(x + 20) - sqrt(x), 2), x)\nvalid = [s for s in candidates if simplify(sqrt(s + 20) - sqrt(s) - 2) == 0]\nresult = valid[0]",
-      "expect": "16"
+      "code": "x = symbols('x', real=True)\ncandidates = solve(Eq(sqrt(x + 7) + sqrt(x - 5), 6), x)\nvalid = [s for s in candidates if simplify(sqrt(s + 7) + sqrt(s - 5) - 6) == 0]\nresult = valid[0]",
+      "expect": "9"
     }
   },
   {
@@ -289,7 +289,7 @@
     "skill": "Nonlinear functions",
     "difficulty": "hard",
     "format": "spr",
-    "prompt": "A pottery studio's daily profit, in hundreds of dollars, is modeled by the quadratic function $P$, where $x$ is the number of kiln firings scheduled that day. The studio's modeled profit is the same when $x = 2$ as when $x = 10$, namely $P(2) = P(10) = 14$, and the maximum value of $P$ is $30$. What is the value of $P(4)$?",
+    "prompt": "A pottery studio's weekly profit, in hundreds of dollars, is modeled by the quadratic function $P$, where $x$ is the number of kiln firings scheduled that week. The studio's modeled profit is the same when $x = 2$ as when $x = 10$, namely $P(2) = P(10) = 14$, and the maximum value of $P$ is $30$. What is the value of $P(4)$?",
     "answerValue": 26,
     "acceptedAnswers": [
       "26"

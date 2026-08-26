@@ -291,23 +291,31 @@ function balanceSprShare(picked, sectionPool, used, rng) {
   if (current === target) return;
 
   const swapIn = (fromFormat, toFormat) => {
-    const candidateIdx = picked.findIndex((q) => q.format === fromFormat);
-    if (candidateIdx === -1) return false;
-    const target_ = picked[candidateIdx];
-
-    const replacement = shuffle(
-      sectionPool.filter((q) => q.format === toFormat
-        && !used.has(q.id)
-        && q.domain === target_.domain
-        && q.difficulty === target_.difficulty),
+    // Try every candidate, not just the first: a given domain/difficulty pair
+    // may have no counterpart in the other format, and giving up on the first
+    // miss would leave the module short of the target share.
+    const candidates = shuffle(
+      picked.map((q, i) => ({ q, i })).filter(({ q }) => q.format === fromFormat),
       rng,
-    )[0];
+    );
 
-    if (!replacement) return false;
-    used.delete(target_.id);
-    used.add(replacement.id);
-    picked[candidateIdx] = replacement;
-    return true;
+    for (const { q: current, i } of candidates) {
+      const replacement = shuffle(
+        sectionPool.filter((c) => c.format === toFormat
+          && !used.has(c.id)
+          && c.domain === current.domain
+          && c.difficulty === current.difficulty),
+        rng,
+      )[0];
+
+      if (replacement) {
+        used.delete(current.id);
+        used.add(replacement.id);
+        picked[i] = replacement;
+        return true;
+      }
+    }
+    return false;
   };
 
   let guard = 0;
