@@ -229,6 +229,10 @@ programmatically, 362 assertions passing across nine suites.**
 
 ## Adding questions
 
+The bank is deliberately built to grow. Each `data/buckets/*.json` file holds
+one section x domain x difficulty slice, so an expansion pass is additive: write
+more items into an existing bucket, or add a new bucket file, and rebuild.
+
 Write a JSON array to `data/buckets/<section>-<domain>-<difficulty>.json`
 following [`docs/QUESTION_SCHEMA.md`](docs/QUESTION_SCHEMA.md), then:
 
@@ -237,9 +241,16 @@ python3 tools/build_bank.py
 ```
 
 Validation runs on every build: schema conformance, unique ids, no duplicate
-choice text, no near-duplicate items, balanced `$` math delimiters, R&W stimulus
-length, and the full Math verification pass. Rejected items land in
-`data/quarantine.json` with reasons instead of silently shipping.
+choice text, no near-duplicate items, balanced `$` math delimiters in every
+rendered field, R&W stimulus length, answer-position balance, and the full Math
+verification pass. Rejected items land in `data/quarantine.json` with reasons
+instead of silently shipping.
+
+`.workflows/` holds the scripts used to author and audit the current bank —
+`bank.js` writes and then independently re-verifies a slice of buckets,
+`rebalance.js` flattens answer-key positions. They document how the bank was
+produced and are the starting point for the next expansion pass; the app itself
+does not read them.
 
 ## What this app does not claim
 
