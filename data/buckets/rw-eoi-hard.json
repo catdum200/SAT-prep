@@ -1,0 +1,247 @@
+[
+  {
+    "id": "rw-eoi-hard-001",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Thousands of blue glass beads have been excavated at Kabwena, an Iron Age settlement, and were long assumed to have been made there.\n- Chemist Dara Rahimi measured lead isotope ratios in 60 of the beads.\n- The ratios match ore deposits roughly 4,000 kilometers from Kabwena and rule out every deposit near the site.\n- Excavators have also found furnaces and glassworking debris at Kabwena itself.\n- In this period, ingots of raw glass were traded over long distances and were routinely remelted and shaped far from where the glass had been produced.",
+    "prompt": "The student wants to explain why Rahimi's measurements do not by themselves show that the beads were made outside Kabwena. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Rahimi measured lead isotope ratios in 60 blue glass beads from Kabwena and matched them to ore deposits roughly 4,000 kilometers away, ruling out every deposit near the site.",
+      "Thousands of blue glass beads from Kabwena were long assumed to be local products, but Rahimi's isotope ratios point instead to ore deposits some 4,000 kilometers from the settlement.",
+      "Excavators have found furnaces and glassworking debris at Kabwena, and in this period ingots of raw glass were traded over long distances and routinely remelted far from where the glass had been produced.",
+      "Because raw glass of this period traveled as ingots and was routinely remelted far from where it was produced, beads shaped in Kabwena's own furnaces could carry lead from the deposits 4,000 kilometers away that Rahimi's ratios identify."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The sentence reports Rahimi's result accurately and in full, but reporting a result is not the same as showing what it fails to establish. A reader given only this sentence would take the distant match as settling where the beads were made, which is the reverse of the impression the student wants to create.",
+      "Incorrect. Every detail is consistent with the notes, but the sentence is built as a refutation: 'long assumed' is set against 'point instead.' It casts the isotope ratios as the evidence that finally overturns local manufacture, whereas the student's goal is to explain why those ratios stop short of doing so.",
+      "Incorrect. These are precisely the two facts that keep local manufacture in play, yet the sentence never mentions Rahimi's measurements and so never indicates what the facts are supposed to bear on. Assembling the premises is not the same as drawing the inference; the reader is left to supply the connection the student was asked to make.",
+      "Correct. The goal requires showing that a distant lead source is compatible with beads made at Kabwena. This sentence names the fact that breaks the inference (glass traveled as ingots and was remelted elsewhere), applies it directly to Kabwena's own furnaces, and folds in Rahimi's ratios as the finding being reinterpreted. A reader sees both what was measured and why the measurement leaves the place of manufacture open."
+    ],
+    "explanation": "The goal is not to report Rahimi's finding and not to weigh in on where the beads were made; it is to explain why the finding leaves that question open. The chemistry establishes only where the lead came from. The notes supply the fact that separates the origin of the raw material from the place of manufacture: glass moved as ingots and was remelted far away, and Kabwena had furnaces of its own. Choice D puts those pieces together and states the consequence, so the reader can see that distant lead and local bead-making are compatible. The other three sentences all draw on the notes but do other jobs. One states the result without questioning it. One frames the result as the decisive refutation of local origin, arguing the opposite of the assigned point. One lists the reconciling facts but never ties them to the measurements, leaving the argument unmade. Only the choice that both invokes the measurements and supplies the reason they are inconclusive accomplishes the goal."
+  },
+  {
+    "id": "rw-eoi-hard-002",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Historians long described the printing trade of eighteenth-century Lyon as a craft of small family workshops, each employing a master, a journeyman, and perhaps an apprentice. Ledgers recovered from the city's guild archive have unsettled that account. One shop on the rue Mercière paid wages to nineteen people in 1743, a figure already far beyond anything the traditional picture allows. ______ that shop was no anomaly: of the seventeen Lyon printing houses whose 1743 ledgers survive, eleven employed more than fifteen workers.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "For example,",
+      "In fact,",
+      "By contrast,",
+      "Consequently,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. 'For example' moves from a general statement to a particular case that falls under it. Here the movement runs the other way: the sentence before the blank describes one shop, and the sentence after the blank reports a survey of seventeen shops that the rue Mercière shop is itself one instance of. A tally covering eleven of seventeen houses cannot be an example of a single house.",
+      "Correct. The sentence before the blank presents one payroll and leaves open the obvious objection that a single shop might be unusual. The sentence after the blank forecloses that objection and pushes the same point further: not one large shop but a majority of the documented ones. 'In fact' is the transition for a follow-up claim that runs in the same direction as what precedes and states it more strongly.",
+      "Incorrect. 'By contrast' requires the two sentences to pull apart, and these pull together. Both the rue Mercière payroll and the survey of seventeen houses cut against the picture of tiny family workshops. The only contrast in the passage is between the archive evidence as a whole and the historians' old account, and that contrast has already been drawn before the blank.",
+      "Incorrect. 'Consequently' would make the survey of seventeen ledgers an effect of the rue Mercière payroll, but one shop's wage records did not cause eleven other shops to employ more than fifteen workers, nor did they cause their ledgers to survive. The two sentences report parallel evidence; neither produces the other."
+    ],
+    "explanation": "The passage builds a case against a traditional view. The sentence before the blank offers the first piece of evidence, a single shop with nineteen employees, and that evidence has a visible weakness: one shop proves little. The sentence containing the blank removes the weakness by widening the sample, and its opening clause, 'that shop was no anomaly,' announces that it is reinforcing rather than illustrating, opposing, or following from what came before. 'In fact' marks exactly that escalation. 'For example' fails because the broader survey is not an instance of the single shop; if anything the relationship is the reverse. 'By contrast' fails because the two sentences agree. 'Consequently' fails because there is no causal chain running from one shop's wage bill to the staffing of eleven others."
+  },
+  {
+    "id": "rw-eoi-hard-003",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Two teams measured how much carbon is stored in the soil of restored prairie plots in the same county.\n- The Halloran team reported an average of 42 tonnes of carbon per hectare.\n- The Tessaro team reported an average of 68 tonnes of carbon per hectare.\n- The Halloran team took soil cores to a depth of 30 centimeters; the Tessaro team took cores to a depth of 100 centimeters.\n- Both teams studied plots that had been restored between 1995 and 2000.\n- Both teams used the same laboratory procedure to measure the carbon in each core.",
+    "prompt": "The student wants to identify a difference in the teams' methods that could account for the difference in their results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Working in the same county, the Halloran team reported an average of 42 tonnes of carbon per hectare in restored prairie soil, while the Tessaro team reported an average of 68 tonnes per hectare.",
+      "The Halloran team cored only to 30 centimeters while the Tessaro team cored to 100 centimeters, so Tessaro's higher figure of 68 tonnes per hectare may include carbon lying deeper than Halloran's cores ever reached.",
+      "The Halloran team took its soil cores to a depth of 30 centimeters, and the Tessaro team took its cores to a depth of 100 centimeters.",
+      "Because both teams studied plots restored between 1995 and 2000, the two decades the soil had to accumulate carbon may explain why the Tessaro team recorded as much as 68 tonnes per hectare."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This sentence states the discrepancy cleanly, and stating a discrepancy is a necessary first step, but the goal asks for something further: a methodological difference that could produce it. Nothing here distinguishes what the two teams did, so the numbers are left as an unexplained puzzle.",
+      "Correct. The goal has two parts, and this sentence satisfies both. It names the one procedural difference the notes record, coring depth, and then connects that difference to the specific results, explaining how a deeper core could capture carbon a shallower one misses. Because the notes also establish that the teams shared a county, a restoration window, and a laboratory procedure, depth is the variable actually available to do the explaining, and this sentence is the only one that uses it.",
+      "Incorrect. This does isolate the relevant difference, but it stops there. The reader is told the coring depths and never told what they might account for, since neither the 42-tonne figure nor the 68-tonne figure appears. A difference in method explains a difference in results only when the two are put side by side, and this sentence supplies just one of them.",
+      "Incorrect. Everything asserted is true of the notes, and the reasoning even sounds mechanistic. The flaw is that the restoration window is something the two teams had in common. A factor shared by both studies is present in both results and therefore cannot make one figure larger than the other. Attractive as it is, an explanation that applies equally to Halloran cannot explain why Tessaro differed from Halloran."
+    ],
+    "explanation": "To explain a difference between two results, a writer needs a variable on which the two studies differed. The notes are organized to make this a matter of elimination: the county is shared, the restoration years are shared, and the laboratory procedure is shared, which leaves coring depth as the only recorded difference. Choice B names that difference and links it to the reported figures, showing how 100-centimeter cores could pick up carbon that 30-centimeter cores never sampled. Choice A gives the two figures without a cause. Choice C gives the cause without the figures, so it never explains anything. Choice D reaches for the age of the plots, which is genuinely in the notes but is common to both teams; a constant cannot account for a difference. Recognizing that constraint, rather than simply finding a true statement about method, is what the item asks for."
+  },
+  {
+    "id": "rw-eoi-hard-004",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "To test whether medieval scribes in northern Iberia were trained in distinct local traditions, the paleographer Rosalia Benet compared the way scribes formed a single letter, the looped 'd', across 340 charters. Her measurements sort the charters into four clusters that align closely with four monasteries, which she takes as evidence that each house taught a hand of its own. ______ a single letterform is a slender basis for so large a claim, and Benet says so herself; she argues only that clustering this sharp is unlikely to have arisen by chance and that the pattern deserves a fuller test.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Admittedly,",
+      "Consequently,",
+      "Likewise,",
+      "In short,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The sentence before the blank presents Benet's evidence and the conclusion she draws from it. The sentence containing the blank turns around and grants a weakness in that very case, noting that one letterform is thin support and that Benet acknowledges as much, before limiting the claim to something the evidence can carry. Conceding a point that cuts against the position you have just presented, and then narrowing the position accordingly, is the move 'Admittedly' announces.",
+      "Incorrect. 'Consequently' would make the concession a result of the evidence, but the clustering of 340 charters did not cause a single letterform to be a slender basis for a claim. That limitation follows from the design of the study, which was fixed before any measurement was taken. The sentence qualifies the conclusion rather than deriving anything from it.",
+      "Incorrect. 'Likewise' signals that a second item behaves as the first did, so it needs two parallel cases. Only one study is under discussion, and the sentence after the blank does not add a similar finding; it pushes back on the strength of the finding already reported. An addition that agrees is precisely what this sentence is not.",
+      "Incorrect. 'In short' promises a compressed restatement of what has already been said. The sentence instead introduces material that has not appeared: an evaluation of how much weight one letterform can bear, Benet's own acknowledgment of that limit, and a scaled-down version of her claim. A summary cannot contain what the passage has not yet asserted."
+    ],
+    "explanation": "The passage first builds Benet's case and then immediately qualifies it. That qualification is not an objection raised against her from outside; the sentence says that Benet says so herself and then restates what she actually claims, which is the weaker and more defensible proposition that the clustering is unlikely to be accidental. A writer who grants a limitation in order to keep an argument within bounds uses a concessive transition, and 'Admittedly' is the concessive option here. The other three name relations the passage does not contain. 'Consequently' asserts a causal link from the evidence to its own limitation, which is backwards, since the limitation comes from the study's narrow design. 'Likewise' needs a second parallel case and there is none. 'In short' needs the sentence to recap earlier material, but the concession, Benet's acknowledgment, and the narrowed claim are all new."
+  },
+  {
+    "id": "rw-eoi-hard-005",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Radiocarbon dating estimates the age of an object from the amount of carbon-14 remaining in its organic material.\n- Conservator Piotr Anand wanted to date the wooden panel behind a painted altarpiece without cutting a sample large enough to leave a visible scar.\n- Standard radiocarbon dating of wood requires a sample of several hundred milligrams.\n- Anand adapted an accelerator method that returns a date from a sample of less than one milligram.\n- Using it, he dated one disputed altarpiece's panel to between 1410 and 1450, a range that excludes the workshop to which the piece had been attributed.",
+    "prompt": "The student wants to introduce Anand's work to an audience already familiar with radiocarbon dating. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Radiocarbon dating estimates the age of an object from the amount of carbon-14 remaining in its organic material, and the conservator Piotr Anand has used it to date the wooden panel behind a painted altarpiece.",
+      "Piotr Anand wanted to date the wooden panel behind a painted altarpiece without cutting a sample large enough to leave a visible scar.",
+      "To date a panel without leaving a visible scar, the conservator Piotr Anand adapted an accelerator method that returns a date from less than a milligram of wood, rather than the several hundred milligrams standard radiocarbon dating requires.",
+      "Piotr Anand dated the wooden panel of a disputed altarpiece to between 1410 and 1450, a range that excludes the workshop to which the piece had been attributed."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The first half of this sentence defines radiocarbon dating, which is exactly the information the specified audience already has. Spending the introduction on shared background leaves room for only the vaguest statement of what Anand did, and readers who know the technique learn nothing they did not already know.",
+      "Incorrect. This states Anand's problem and stops. An introduction that names a goal without indicating how it was met tells the audience what Anand wanted, not what his work is. Readers familiar with radiocarbon dating would immediately recognize the constraint described here and would be waiting for the part this sentence omits.",
+      "Correct. For an audience that already knows how radiocarbon dating works, the news is what Anand changed. This sentence gives the problem (dating a panel without visible damage), the innovation (an accelerator method), and the figure that makes the innovation legible to an informed reader (under one milligram against several hundred). It uses the audience's existing knowledge as a baseline instead of restating it.",
+      "Incorrect. This reports the payoff of Anand's work rather than introducing the work itself. A finding about one altarpiece's attribution presupposes that the reader already knows what Anand did and why it was difficult; presented on its own, it is a conclusion in search of an introduction."
+    ],
+    "explanation": "The audience is stipulated, and the stipulation is what makes the item hard: readers already understand radiocarbon dating, so an effective introduction must skip the definition and lead with what is new. Choice C does this. It states the constraint Anand faced, names the method he adapted, and quantifies the difference in sample size, a contrast that means something only to someone who knows the standard technique. The other three choices each misjudge the situation in a different way. One opens with a definition the audience does not need. One names Anand's aim but never says what he did about it. One jumps to the result, a revised attribution, which cannot orient a reader who has not yet been told what the work consisted of. Matching the content to the audience, not simply reporting true information from the notes, is what accomplishes the goal."
+  },
+  {
+    "id": "rw-eoi-hard-006",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "The engineer Selam Wondimu argues that a city's water network survives a burst main not because its pipes are strong but because, at any given hour, most of them carry far less than their maximum flow. That unused capacity is what allows the system to route around a failure. During a heat wave, when demand rises everywhere at once, the unused capacity vanishes, and a single break can drain a reservoir before crews reach it. ______ what protects the network is not the pipes themselves but the slack in them, and slack is a condition that comes and goes.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "For example,",
+      "Consequently,",
+      "Nevertheless,",
+      "In other words,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. 'For example' introduces a particular case that illustrates a general statement, but the sentence after the blank is the most general in the passage. The illustration has already been given, in the heat wave sentence; what follows the blank pulls back from that case rather than supplying another one.",
+      "Incorrect. 'Consequently' would present the closing sentence as a conclusion newly derived from the heat wave scenario. It is not new: the passage opened with the claim that the network survives 'not because its pipes are strong but because' capacity goes unused. A sentence cannot be the consequence of the evidence offered for it when the passage asserted it first.",
+      "Incorrect. 'Nevertheless' requires the closing sentence to hold in spite of what precedes, and nothing here is being resisted. The sentence agrees with every claim in the passage, restating Wondimu's position in the very terms the passage has been using.",
+      "Correct. The final sentence introduces no fact that the passage has not already supplied. It compresses Wondimu's argument, the point about unused capacity, and the heat wave case into a single formulation: protection lies in the slack, and slack is temporary. Recasting material already stated into clearer or more compact terms is the function of 'In other words.'"
+    ],
+    "explanation": "Test the closing sentence for new information and none appears. That the pipes themselves are not the source of protection is Wondimu's opening claim; that the protective margin is unused capacity is the second sentence; that the margin can disappear is the heat wave sentence. The closing sentence gathers all three into one statement, which is what a restatement transition is for, so 'In other words' is correct. The distractors each demand a relation the passage cannot supply. 'For example' would require a specific case, but the sentence is broader than what precedes it, not narrower. 'Consequently' would require the idea to be derived here for the first time, but it was asserted at the outset and the heat wave merely supports it. 'Nevertheless' would require friction between the sentences, and there is none. The insight the item rewards is noticing that the last sentence adds nothing but clarity."
+  },
+  {
+    "id": "rw-eoi-hard-007",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Steel bridge supports standing in salt water corrode because the steel gives up electrons to the surrounding water.\n- Engineers bolt blocks of zinc to the submerged steel.\n- Zinc gives up electrons more readily than steel does.\n- As long as the blocks stay attached, the water draws electrons from the zinc rather than from the steel.\n- The zinc blocks are eaten away over several years and are replaced during scheduled inspections.\n- The steel they protect is not eaten away while the blocks are in place.",
+    "prompt": "The student wants to explain why the wearing away of the zinc blocks is a sign that they are working rather than a sign of failure. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "The zinc blocks bolted to a bridge's submerged steel are eaten away by the surrounding salt water over several years and so must be replaced during scheduled inspections.",
+      "Because zinc gives up electrons more readily than steel does, salt water draws electrons from the bolted-on blocks instead of from the bridge; the blocks are eaten away over several years precisely because they are absorbing the corrosion that would otherwise consume the steel.",
+      "Steel bridge supports standing in salt water corrode because the steel gives up electrons to the surrounding water, and the zinc blocks bolted to those supports are meant to prevent that corrosion.",
+      "Zinc gives up electrons more readily than steel does, so as long as the blocks remain attached, the salt water draws electrons from the zinc rather than from the steel."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Everything here matches the notes, but the sentence casts the wearing away as a maintenance burden: the blocks are eaten away, and therefore crews must keep replacing them. That framing pushes a reader toward exactly the conclusion the student is trying to head off, that the disappearing zinc is a problem.",
+      "Correct. The goal turns on a reinterpretation, and this sentence performs it. It supplies the mechanism (zinc surrenders electrons more readily, so the water attacks the blocks first), then applies that mechanism to the phenomenon in question, stating that the blocks vanish because they are taking on corrosion that would otherwise reach the steel. The loss of zinc is thereby recast as the protection in operation.",
+      "Incorrect. This sentence describes the problem and announces the blocks' purpose, but it never mentions that the blocks are consumed. Since the wearing away is the very fact the student needs to reinterpret, a sentence that leaves it out cannot make it look like anything, favorable or otherwise.",
+      "Incorrect. The mechanism is stated correctly and completely, yet the sentence stops one step short. It explains what happens while the blocks remain attached and says nothing about why they do not remain attached indefinitely. A reader could accept every word and still take the shrinking blocks as evidence that the system is breaking down, which is the misreading the student set out to correct."
+    ],
+    "explanation": "The student's goal is interpretive rather than descriptive: a fact that looks like decay has to be shown to be the design working as intended. That requires two things in one sentence, the electrochemical mechanism and an explicit link from that mechanism to the disappearance of the zinc. Choice B provides both, saying that the blocks are consumed because they are absorbing corrosion that would otherwise attack the steel. Each other choice is true to the notes but incomplete in a different way. Choice A mentions the consumption and frames it as an ongoing cost, the opposite emphasis. Choice C gives the purpose but omits the consumption entirely. Choice D gives the mechanism but never connects it to the consumption, so the appearance of failure is left standing. Only Choice B changes what the wearing away means."
+  },
+  {
+    "id": "rw-eoi-hard-008",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Seeds bound for a long-term storage vault are dried to a moisture content of about five percent before they are frozen. The drying is not a convenience but a precondition. Water left inside a seed forms ice crystals as the temperature falls, and those crystals puncture the very cell membranes the seed will need if it is ever sown. ______ a vault could hold a collection safely for two centuries and return, at the end of them, nothing that would grow.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Otherwise,",
+      "Likewise,",
+      "In the meantime,",
+      "Even so,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The passage establishes drying as a requirement and explains the damage that undried seeds suffer when frozen. The sentence after the blank states what would follow if that requirement were not met: a vault that preserves its seeds perfectly and still holds nothing viable. 'Otherwise' is the transition that means 'if that condition is not satisfied,' which is exactly the relation between the two sentences.",
+      "Incorrect. 'Likewise' introduces a second case that parallels the first, and the passage offers only one process. The final sentence does not add a comparable example; it traces the consequence of skipping a step the passage has just described.",
+      "Incorrect. 'In the meantime' marks an interval during which something else occurs while an expected event is pending. Nothing in the passage is pending. The final sentence describes a hypothetical failure, not an activity filling a stretch of time, and the two centuries it mentions are the duration of storage rather than a wait for some other outcome.",
+      "Incorrect. 'Even so' concedes what precedes and then asserts something that holds despite it. That would make the passage say that seeds could be dried and frozen properly and still be dead after two centuries, which contradicts the passage's premise that drying prevents the crystal damage. The final sentence describes what happens without the drying, not in spite of it."
+    ],
+    "explanation": "The passage sets up a conditional structure. Drying is called a precondition, and the mechanism explains why: unremoved water becomes ice, and ice ruptures the membranes on which germination depends. The last sentence supplies the outcome when the precondition fails, and its sting lies in the contrast between perfect storage and a worthless collection. 'Otherwise' is the word that carries 'if this is not done.' The distractors misidentify the link. 'Likewise' would need a second parallel process. 'In the meantime' would need something in progress or awaited. 'Even so' would make the ruin occur despite the drying, reversing the passage's logic, since the drying is what prevents the ruin. Only 'Otherwise' preserves the conditional relation the passage has built."
+  },
+  {
+    "id": "rw-eoi-hard-009",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Historian Yusra Adeyemi studies the decline of Brackwell, a canal town in the English Midlands.\n- The standard account blames the railway that reached Brackwell in 1846 and drew freight away from the canal.\n- Adeyemi argues instead that the town's decline was already under way and was caused by the silting of the canal basin.\n- Dredging records show that the basin's usable depth fell by more than half between 1838 and 1845.\n- The canal company's toll receipts show freight tonnage through Brackwell falling steadily from 1839 onward.\n- Brackwell's recorded population dropped sharply during the 1850s.",
+    "prompt": "The student wants to present Adeyemi's argument and cite the evidence that traffic through Brackwell was already falling before the railway opened. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Adeyemi argues that Brackwell's decline began before the railway arrived in 1846 and was caused by the silting of the canal basin, whose usable depth fell by more than half between 1838 and 1845.",
+      "The standard account blames the railway that reached Brackwell in 1846 for drawing freight off the canal, but Adeyemi traces the town's decline to the silting of the canal basin; Brackwell's recorded population dropped sharply during the 1850s.",
+      "Against the standard account, which blames the railway that opened in 1846, Adeyemi argues that Brackwell was already failing: the canal company's toll receipts record freight tonnage through the town falling steadily from 1839, seven years before the first train ran.",
+      "The standard account blames the railway that reached Brackwell in 1846 for drawing freight away from the canal, but Adeyemi points instead to the silting of the canal basin."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The claim is stated correctly and the evidence is real, but the dredging records document the depth of the basin, not the movement of goods through the town. They show that a possible cause was in place before 1846; they do not show that traffic was already falling, which is the specific point the student was asked to support.",
+      "Incorrect. Both halves of this sentence are accurate, yet the evidence offered is dated to the 1850s, after the railway opened. A decline recorded only after the supposed trigger is exactly what the standard account predicts, so this figure cannot distinguish Adeyemi's position from the one she is arguing against. The evidence sits on the wrong side of the year that matters.",
+      "Correct. The sentence names both positions, states Adeyemi's claim about timing, and then supplies the one piece of evidence in the notes that is a measure of traffic and predates the railway. Freight tonnage falling from 1839 is a decline in the very thing the railway is said to have taken away, and the phrase 'seven years before the first train ran' makes the chronological point explicit.",
+      "Incorrect. This is an accurate summary of the disagreement and nothing more. The student was asked for the argument together with its supporting evidence, and no dredging record, toll receipt, or population figure appears here. A contrast between two interpretations leaves a reader with no reason to prefer either."
+    ],
+    "explanation": "The goal names a precise evidentiary target: not any support for Adeyemi, but support for the claim that traffic was already falling before 1846. Three tests follow from that. The evidence must measure traffic, it must come from before 1846, and it must be attached to Adeyemi's argument. Only the toll receipts satisfy the first two, since they record freight tonnage and begin in 1839, and only Choice C uses them. Choice A cites the dredging records, which measure the basin's depth rather than the flow of goods and therefore establish an available cause rather than an early decline. Choice B cites the population drop of the 1850s, which comes after the railway and is equally consistent with the account Adeyemi rejects. Choice D states the disagreement but offers no evidence at all. Matching the evidence to the exact claim, rather than to the historian in general, is the work this item requires."
+  },
+  {
+    "id": "rw-eoi-hard-010",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "When a wildfire swept the Kanuka ridge in 2016, botanists expected both of the ridge's dominant shrubs to regrow from surviving roots, as each had done after earlier fires. The silver kanuka did just that: within three years, resprouted stems again covered most of the burned slope. ______ the golden kanuka, whose root systems came through the fire in equally good condition, put up almost no new stems at all; seedlings germinating from its buried seed bank, not resprouts, account for nearly every golden kanuka now growing on the ridge.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Similarly,",
+      "Consequently,",
+      "By contrast,",
+      "In particular,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the trap the passage sets. Both shrubs are again present on the ridge and both had roots that survived, so the two sentences look parallel. But the subject under discussion is the route each species took back, and on that point the species diverge: one returned from roots, the other almost entirely from seed. 'Similarly' would tell the reader the golden kanuka did what the silver kanuka did, which is what the sentence goes on to deny.",
+      "Incorrect. 'Consequently' would make the golden kanuka's failure to resprout an effect of the silver kanuka's success. The passage records no interaction between the two species, no competition for the slope, and no mechanism by which one shrub's stems would suppress the other's. The sentences report two independent observations.",
+      "Correct. The passage frames an expectation that both shrubs would regrow from roots, confirms it for the silver kanuka, and then reports the opposite outcome for the golden kanuka, which had equally healthy roots yet resprouted almost not at all and recovered from seed instead. Setting a second case against the first on the very point at issue is what 'By contrast' signals, and the clause about the intact roots underscores that the difference is not explained by fire damage.",
+      "Incorrect. 'In particular' narrows to a specific instance of a statement just made, so the golden kanuka would have to be an example of the silver kanuka's behavior. It is a separate species behaving in the opposite way. The sentence widens the picture and complicates it rather than zooming in on what preceded."
+    ],
+    "explanation": "The item rewards identifying what the two sentences are actually comparing. Read loosely, the passage seems to describe two shrubs that both came back after a fire, and 'Similarly' looks natural. Read closely, the passage is about the mechanism of recovery: the botanists' expectation was regrowth from surviving roots, the silver kanuka met it, and the golden kanuka did not, recovering from its seed bank instead even though its roots were undamaged. That is an opposition on the exact dimension under discussion, so 'By contrast' is correct. 'Similarly' asserts the agreement the sentence spends its length denying. 'Consequently' invents a causal link between two species that the passage never connects. 'In particular' would require the golden kanuka to be an instance of the silver kanuka's pattern rather than a departure from it."
+  }
+]

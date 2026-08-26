@@ -36,6 +36,9 @@ Original questions written to College Board's published content framework, laid
 out by section → domain → difficulty. Real questions are copyrighted and none
 are reproduced here.
 
+240 original questions — 10 per domain per difficulty tier, evenly across all
+eight domains and all three tiers, with Math at exactly 25% grid-in.
+
 | | Domains | Format |
 |---|---|---|
 | Reading & Writing | Craft and Structure · Information and Ideas · Standard English Conventions · Expression of Ideas | 100% multiple choice, 4 options |
@@ -174,9 +177,12 @@ tools/
   verify_math.py      programmatic answer-key verification
   build_bank.py       validate + assemble the bank
 tests/
+  syntax.test.mjs     every module parses as ESM
   grading.test.mjs    grading, scaling, routing
   expr.test.mjs       expression evaluator
-  smoke.test.mjs      full browser walkthrough
+  smoke.test.mjs      full browser walkthrough + offline assertion
+  math.test.mjs       math rendering, calculator, grid-in, timing
+  adaptive.test.mjs   routing, stage order, score bounding
 docs/
   FRAMEWORK.md        transcribed College Board blueprint tables
   QUESTION_SCHEMA.md  question format contract
@@ -185,15 +191,23 @@ docs/
 ## Tests
 
 ```
+node tests/syntax.test.mjs      # every module parses as an ES module
 node tests/expr.test.mjs        # expression evaluator
 node tests/grading.test.mjs     # grading, scaling, adaptive routing
 python3 tools/verify_math.py    # every Math answer key
-python3 serve.py 8123 &         # smoke test needs a server
-node tests/smoke.test.mjs       # full browser walkthrough
+python3 tools/build_bank.py --report --strict   # bank validation, writes nothing
+
+python3 serve.py 8123 &         # the browser suites need a server
+node tests/smoke.test.mjs       # full walkthrough + offline assertion
+node tests/math.test.mjs        # math rendering, calculator, grid-in, timing
+node tests/adaptive.test.mjs    # routing, stage order, score bounding
 ```
 
-The smoke test needs Playwright (`npm install playwright`); it uses whatever
-Chromium is already installed rather than downloading one.
+The browser suites need Playwright (`npm install playwright`); they use
+whatever Chromium is already installed rather than downloading one.
+
+Current state: 240 questions, 0 rejected, 120/120 Math answer keys verified,
+and 185 assertions passing across the six suites.
 
 ## Adding questions
 

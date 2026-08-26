@@ -133,12 +133,20 @@ def validate_structure(q: dict) -> list[str]:
                 problems.append(f"stimulus is {words} words, over {MAX_STIMULUS_WORDS}")
 
     # Unbalanced math delimiters render as literal dollar signs in the UI.
-    for field in ("prompt", "explanation", "stimulus"):
-        text = q.get(field)
-        if not text:
-            continue
-        without_escapes = str(text).replace("\\$", "")
-        if without_escapes.count("$") % 2 != 0:
+    # Every field below is passed through the math renderer, so all of them
+    # have to balance - not just the prompt.
+    texts = []
+    for field in ("prompt", "explanation", "stimulus", "stimulusNote", "answerNote"):
+        if q.get(field):
+            texts.append((field, str(q[field])))
+    for i, choice in enumerate(q.get("choices") or []):
+        texts.append((f"choices[{i}]", str(choice)))
+    for i, note in enumerate(q.get("distractorNotes") or []):
+        if note:
+            texts.append((f"distractorNotes[{i}]", str(note)))
+
+    for field, text in texts:
+        if text.replace("\\$", "").count("$") % 2 != 0:
             problems.append(f"unbalanced $ math delimiters in {field}")
 
     return problems

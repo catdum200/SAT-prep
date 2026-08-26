@@ -111,51 +111,55 @@
       "headers": [
         "Rider type",
         "Less than 30 minutes",
-        "30 minutes or more",
+        "30 to 59 minutes",
+        "60 minutes or more",
         "Total"
       ],
       "rows": [
         [
           "Members",
           "120",
-          "90",
+          "60",
+          "30",
           "210"
         ],
         [
           "Nonmembers",
           "180",
-          "60",
+          "45",
+          "15",
           "240"
         ],
         [
           "Total",
           "300",
-          "150",
+          "105",
+          "45",
           "450"
         ]
       ]
     },
     "choices": [
       "$\\frac{1}{5}$",
-      "$\\frac{3}{7}$",
       "$\\frac{2}{5}$",
+      "$\\frac{4}{7}$",
       "$\\frac{3}{5}$"
     ],
     "answer": 3,
-    "explanation": "The phrase 'one of the trips lasting 30 minutes or more' restricts the selection to a single column of the table. That column holds $150$ trips: $90$ taken by members and $60$ taken by nonmembers. The probability that such a trip was taken by a member is therefore $\\frac{90}{150} = \\frac{3}{5}$. Neither the grand total of $450$ nor the members' row total of $210$ belongs in the denominator, because the condition has already narrowed the pool to the $150$ longer trips.",
+    "explanation": "Lasting $30$ minutes or more covers two columns of the table: the trips of $30$ to $59$ minutes and the trips of $60$ minutes or more. Together those columns hold $105 + 45 = 150$ trips, and $60 + 30 = 90$ of them were taken by members. Because the trip is selected only from among those $150$ trips, the probability that it was taken by a member is $\\frac{90}{150} = \\frac{3}{5}$. The grand total of $450$ and the members' row total of $210$ play no part here: the stated condition has already narrowed the sample space to the $150$ longer trips.",
     "distractorNotes": [
-      "Incorrect. $\\frac{90}{450} = \\frac{1}{5}$ is the probability that a trip drawn from all $450$ trips is both a member trip and $30$ minutes or more. The stated condition already restricts the pool to $150$ trips.",
-      "Incorrect. $\\frac{90}{210} = \\frac{3}{7}$ conditions on the wrong category: it is the probability that a randomly selected member trip lasted $30$ minutes or more.",
-      "Incorrect. $\\frac{60}{150} = \\frac{2}{5}$ is the probability that the selected long trip was taken by a nonmember, the complement of what was asked.",
-      "Correct. Among the $150$ trips of $30$ minutes or more, $90$ were taken by members, and $\\frac{90}{150} = \\frac{3}{5}$."
+      "Incorrect. $\\frac{90}{450} = \\frac{1}{5}$ is the probability that a trip drawn from all $450$ trips both was taken by a member and lasted $30$ minutes or more. The condition in the question has already narrowed the pool to $150$ trips.",
+      "Incorrect. $\\frac{60}{150} = \\frac{2}{5}$ is the probability that one of the longer trips was taken by a nonmember, since $45 + 15 = 60$ of them were. That is the complement of what was asked.",
+      "Incorrect. $\\frac{60}{105} = \\frac{4}{7}$ uses only the $30$-to-$59$-minute column. Trips of $60$ minutes or more also last $30$ minutes or more, so those $45$ trips belong in the denominator and their $30$ member trips in the numerator.",
+      "Correct. There are $105 + 45 = 150$ trips of $30$ minutes or more, of which $60 + 30 = 90$ were taken by members, and $\\frac{90}{150} = \\frac{3}{5}$."
     ],
     "verify": {
-      "code": "counts = {('member', 'short'): 120, ('member', 'long'): 90,\n          ('nonmember', 'short'): 180, ('nonmember', 'long'): 60}\nlong_total = sum(v for k, v in counts.items() if k[1] == 'long')\nresult = Rational(counts[('member', 'long')], long_total)\n",
+      "code": "counts = {('member', 'under30'): 120, ('member', '30to59'): 60, ('member', '60plus'): 30,\n          ('nonmember', 'under30'): 180, ('nonmember', '30to59'): 45, ('nonmember', '60plus'): 15}\nlong_bands = ('30to59', '60plus')\nlong_total = sum(v for (rider, band), v in counts.items() if band in long_bands)\nmember_long = sum(v for (rider, band), v in counts.items() if band in long_bands and rider == 'member')\nresult = Rational(member_long, long_total)\n",
       "expect": "3/5",
       "choiceValues": [
         "1/5",
-        "3/7",
         "2/5",
+        "4/7",
         "3/5"
       ]
     }
@@ -167,29 +171,29 @@
     "skill": "Inference from sample statistics and margin of error",
     "difficulty": "medium",
     "format": "mc",
-    "prompt": "A waste-management agency selected a random sample of $900$ households in a city and recorded the mass of recyclable material each household set out in one week. The mean for the sample was $5.6$ kilograms, with an associated margin of error of $0.45$ kilogram at a $95\\%$ confidence level. Which of the following is the most plausible interval for the mean mass of recyclable material set out in one week by all households in the city?",
+    "prompt": "A waste-management agency selected a random sample of $900$ households in a city and recorded the mass of recyclable material each household set out in one week. The mean for the sample was $5.6$ kilograms, with an associated margin of error of $0.45$ kilogram at a $95\\%$ confidence level. Which of the following is the most appropriate conclusion from these results?",
     "choices": [
-      "$5.375$ kilograms to $5.825$ kilograms",
-      "$5.15$ kilograms to $6.05$ kilograms",
-      "$5.6$ kilograms to $6.05$ kilograms",
-      "$4.7$ kilograms to $6.5$ kilograms"
+      "It is plausible that the mean mass of recyclable material set out in one week by all households in the city is between $5.15$ kilograms and $6.05$ kilograms.",
+      "It is plausible that the mean mass of recyclable material set out in one week by all households in the city is between $5.375$ kilograms and $5.825$ kilograms.",
+      "Every household in the city set out between $5.15$ kilograms and $6.05$ kilograms of recyclable material in one week.",
+      "It is plausible that the mean mass of recyclable material set out in one week by all households in the state is between $5.15$ kilograms and $6.05$ kilograms."
     ],
-    "answer": 1,
-    "explanation": "A margin of error is the distance the interval extends on each side of the sample statistic, so the plausible interval runs from $5.6 - 0.45 = 5.15$ kilograms to $5.6 + 0.45 = 6.05$ kilograms. The margin of error is used once on each side: it is not halved, not doubled, and not applied on only one side. Note also what the interval describes: plausible values for the mean of all households in the city, not the range of masses for individual households.",
+    "answer": 0,
+    "explanation": "Two things have to be settled: the endpoints of the interval and what the interval is about. A margin of error reaches the same distance on each side of the sample statistic, so the plausible interval runs from $5.6 - 0.45 = 5.15$ kilograms to $5.6 + 0.45 = 6.05$ kilograms; the margin of error is used once on each side, neither halved nor doubled. That interval estimates the mean of the population that was actually sampled, namely all households in the city. It is not a range that every individual household falls inside, and it says nothing about households outside the city, since none were sampled.",
     "distractorNotes": [
+      "Correct. The interval is $5.6 \\pm 0.45$, that is, $5.15$ to $6.05$ kilograms, and it gives plausible values for the mean of the population sampled: all households in the city.",
       "Incorrect. This splits the margin of error, applying $0.225$ to each side. The reported margin of error is already the distance from the sample mean to each endpoint.",
-      "Correct. $5.6 - 0.45 = 5.15$ and $5.6 + 0.45 = 6.05$.",
-      "Incorrect. This adds the margin of error on the high side only, which would treat the sample mean as the smallest plausible value for the population mean.",
-      "Incorrect. This uses twice the margin of error, $0.9$, on each side."
+      "Incorrect. The endpoints are right, but the interval estimates the mean for all households, not the amount set out by each one. Individual households can easily fall outside $5.15$ to $6.05$ kilograms.",
+      "Incorrect. The endpoints are right, but the sample was drawn only from households in this one city, so the estimate cannot be extended to households elsewhere in the state."
     ],
     "verify": {
-      "code": "sample_mean = Rational(56, 10)\nmargin_of_error = Rational(45, 100)\nresult = (sample_mean - margin_of_error, sample_mean + margin_of_error)\n",
-      "expect": "(5.15, 6.05)",
+      "code": "sample_mean = Rational(56, 10)\nmargin_of_error = Rational(45, 100)\nlow = sample_mean - margin_of_error\nhigh = sample_mean + margin_of_error\n# Each choice as (low endpoint, high endpoint, group the interval is claimed to describe).\nchoices = [(low, high, 'mean for all city households'),\n           (sample_mean - margin_of_error / 2, sample_mean + margin_of_error / 2, 'mean for all city households'),\n           (low, high, 'every individual city household'),\n           (low, high, 'mean for all state households')]\nvalid = [i + 1 for i, (lo, hi, about) in enumerate(choices)\n         if lo == low and hi == high and about == 'mean for all city households']\nresult = Integer(valid[0])\n",
+      "expect": "1",
       "choiceValues": [
-        "(5.375, 5.825)",
-        "(5.15, 6.05)",
-        "(5.6, 6.05)",
-        "(4.7, 6.5)"
+        "1",
+        "2",
+        "3",
+        "4"
       ]
     }
   },
@@ -200,23 +204,23 @@
     "skill": "Evaluating statistical claims: observational studies and experiments",
     "difficulty": "medium",
     "format": "mc",
-    "prompt": "A kinesiology lab recruited $240$ volunteers who responded to an advertisement posted around a university campus. Each volunteer was randomly assigned to one of two groups: one group performed a $10$-minute stretching routine after every workout, and the other performed no stretching. Over the next six weeks, the stretching group reported significantly less muscle soreness than the no-stretching group. Which of the following is the most appropriate conclusion from this study?",
+    "prompt": "A city parks department selected a random sample of $350$ of the $4{,}200$ residents enrolled in its community garden program. Each resident in the sample was asked how many hours per week they spend gardening and how many servings of vegetables they eat per day. Residents who reported more hours of gardening also tended to report more servings of vegetables. Which of the following is the most appropriate conclusion from this study?",
     "choices": [
-      "The stretching routine caused a reduction in reported muscle soreness for the volunteers in the study.",
-      "The stretching routine causes a reduction in reported muscle soreness for all adults.",
-      "Volunteers who chose to stretch were already less prone to muscle soreness than those who chose not to stretch.",
-      "For the volunteers in the study, stretching and reported muscle soreness were not associated."
+      "There is an association between hours spent gardening and servings of vegetables eaten among the residents enrolled in the program, but the study does not establish that gardening more causes a resident to eat more vegetables.",
+      "Gardening more hours per week causes residents enrolled in the program to eat more servings of vegetables per day.",
+      "There is an association between hours spent gardening and servings of vegetables eaten among the $350$ residents surveyed, but the result should not be extended to the other residents enrolled in the program.",
+      "There is no association between hours spent gardening and servings of vegetables eaten among the residents enrolled in the program."
     ],
     "answer": 0,
-    "explanation": "Two features of the design decide what may be concluded. First, the volunteers were randomly assigned to the two groups. Random assignment makes the groups comparable at the start, so a significant difference in outcomes can reasonably be attributed to the treatment itself; a cause-and-effect conclusion is available. Second, the participants were volunteers who answered an advertisement on one campus, not a random sample of any larger population. Without random selection, the result cannot be extended beyond the people who actually took part. Putting the two together, the study supports a causal conclusion, but only about the volunteers in the study.",
+    "explanation": "Two features of the design decide what may be concluded. First, nothing was assigned to anyone: the department simply recorded how much each resident already gardened and how many vegetables that resident already ate. An observational study like this can show that two variables move together, but it cannot rule out some other explanation for the pattern, such as a general interest in fresh food that raises both numbers at once. So no cause-and-effect conclusion is available. Second, the $350$ residents were randomly selected from the $4{,}200$ residents enrolled in the program, and random selection is exactly what licenses extending a result from a sample to the population it was drawn from. The appropriate conclusion is therefore an association among the enrolled residents, with no claim of causation.",
     "distractorNotes": [
-      "Correct. Random assignment supports a cause-and-effect conclusion, and the absence of random selection from a larger population limits that conclusion to the study's own participants.",
-      "Incorrect. Generalizing to all adults would require that the participants be randomly selected from that population. These participants were self-selected volunteers from a single campus, so the causal claim cannot travel beyond the group studied.",
-      "Incorrect. The volunteers did not choose their groups; the lab assigned them at random. Random assignment is precisely the feature that rules out this sort of pre-existing difference between the groups as an explanation.",
-      "Incorrect. A significant difference between the two groups is evidence of an association, so this contradicts the reported result."
+      "Correct. Random selection from the enrolled residents supports generalizing the association to that group, while the absence of any randomly assigned treatment rules out a cause-and-effect conclusion.",
+      "Incorrect. Establishing causation requires an experiment in which the treatment is randomly assigned. Here the residents chose their own gardening hours, so a variable such as overall interest in fresh food could be producing both reported numbers.",
+      "Incorrect. This understates what the sample supports. The $350$ residents were randomly selected from the $4{,}200$ enrolled, which is precisely the condition that allows the finding to be extended to all of the enrolled residents.",
+      "Incorrect. Residents who reported more gardening hours also tended to report more servings of vegetables, and that pattern is an association. This choice contradicts the reported result."
     ],
     "verify": {
-      "code": "# Facts stated in the stem, encoded as the study's design features.\nrandom_selection_from_population = False   # volunteers answered a campus ad\nrandom_assignment_to_groups = True         # groups assigned at random\nsignificant_difference = True              # stretching group reported less soreness\n\ngroups_self_selected = not random_assignment_to_groups\nsupports_causal = random_assignment_to_groups and significant_difference\ngeneralizes_to_all_adults = supports_causal and random_selection_from_population\n\n# Choices, in the order presented:\n#   1 causal, limited to the study's volunteers\n#   2 causal, extended to all adults\n#   3 pre-existing difference between self-selected groups\n#   4 no association\nif not significant_difference:\n    choice = 4\nelif groups_self_selected:\n    choice = 3\nelif generalizes_to_all_adults:\n    choice = 2\nelse:\n    choice = 1\nresult = Integer(choice)\n",
+      "code": "# Design features, read off the stem.\nrandom_selection_from_program = True    # 350 of the 4,200 enrolled, selected at random\nrandom_assignment_of_treatment = False  # nothing was assigned; behavior was only recorded\nassociation_observed = True             # more gardening went with more vegetable servings\n\nsupports_causation = random_assignment_of_treatment and association_observed\ngeneralizes_to_program = random_selection_from_program\n\n# Choices, in the order presented:\n#   1 association among all enrolled residents, no causal claim\n#   2 causal claim about enrolled residents\n#   3 association limited to the 350 surveyed\n#   4 no association\nif not association_observed:\n    choice = 4\nelif supports_causation:\n    choice = 2\nelif generalizes_to_program:\n    choice = 1\nelse:\n    choice = 3\nresult = Integer(choice)\n",
       "expect": "1",
       "choiceValues": [
         "1",
@@ -357,15 +361,15 @@
     "skill": "Ratios, rates, proportional relationships, and units",
     "difficulty": "medium",
     "format": "spr",
-    "prompt": "A greenhouse pumps nutrient solution to its growing beds at a constant rate of $250$ milliliters per minute. Each liter of the solution contains $8$ grams of dissolved fertilizer. At this rate, how many grams of dissolved fertilizer are delivered to the growing beds in $1$ hour? (1 liter = 1,000 milliliters.)",
+    "prompt": "On a scale drawing of a community garden, a length of $2$ centimeters represents an actual length of $5$ meters. On the drawing, a rectangular flower bed measures $6$ centimeters by $3.2$ centimeters. What is the area, in square meters, of the actual flower bed?",
     "answerValue": 120,
     "acceptedAnswers": [
       "120",
       "120.0"
     ],
-    "explanation": "Work in stages so that the units line up. In one hour the pump delivers $250 \\times 60 = 15000$ milliliters of solution. Since 1,000 milliliters make a liter, that is $15000 \\div 1000 = 15$ liters. Each liter carries $8$ grams of dissolved fertilizer, so the hour delivers $15 \\times 8 = 120$ grams.",
+    "explanation": "The scale converts each length on the drawing to an actual length: $2$ centimeters stands for $5$ meters, so $1$ centimeter stands for $2.5$ meters. The $6$-centimeter side of the flower bed is therefore $6 \\times 2.5 = 15$ meters long, and the $3.2$-centimeter side is $3.2 \\times 2.5 = 8$ meters long. The area of the actual flower bed is $15 \\times 8 = 120$ square meters. Convert each dimension before multiplying; the drawing's area of $6 \\times 3.2 = 19.2$ square centimeters cannot be scaled up by $2.5$, because the scale factor applies to each of the two dimensions.",
     "verify": {
-      "code": "ml_per_minute = 250\nminutes = 60\ngrams_per_liter = 8\nliters = Rational(ml_per_minute * minutes, 1000)\nresult = liters * grams_per_liter\n",
+      "code": "meters_per_centimeter = Rational(5, 2)\ndrawing_length_cm = Rational(6)\ndrawing_width_cm = Rational(32, 10)\nactual_length_m = drawing_length_cm * meters_per_centimeter\nactual_width_m = drawing_width_cm * meters_per_centimeter\nresult = actual_length_m * actual_width_m\n",
       "expect": "120"
     }
   },
@@ -376,18 +380,19 @@
     "skill": "Probability and conditional probability",
     "difficulty": "medium",
     "format": "spr",
-    "prompt": "A film series at the Northfield Community Center was attended by $200$ people: $120$ students and $80$ people who were not students. A season pass was purchased by $90$ of the students and by $60$ of the attendees who were not students. If one of the season-pass purchasers is selected at random, what is the probability that the person selected was not a student?",
-    "answerValue": 0.4,
+    "prompt": "A greenhouse planted $500$ seeds: $300$ basil seeds and the rest cilantro seeds. Of the basil seeds, $12\\%$ did not sprout, and of the cilantro seeds, $6\\%$ did not sprout. If one of the seeds that did not sprout is selected at random, what is the probability that the seed selected is a cilantro seed?",
+    "answerValue": 0.25,
     "acceptedAnswers": [
-      "2/5",
-      "0.4",
-      ".4"
+      "1/4",
+      "0.25",
+      ".25",
+      "12/48"
     ],
-    "answerNote": "Either the fraction 2/5 or the decimal .4 (or 0.4) is credited.",
-    "explanation": "The person is chosen only from among the season-pass purchasers, so start by counting them: $90 + 60 = 150$ purchasers. Of those $150$, exactly $60$ were not students, so the probability is $\\frac{60}{150} = \\frac{2}{5} = 0.4$. The $200$ attendees and the $80$ nonstudent attendees are not the denominator here; conditioning on 'purchased a season pass' shrinks the sample space to $150$ people.",
+    "answerNote": "Any entry equal to 1/4 is credited, including .25 and 0.25.",
+    "explanation": "Count the seeds that did not sprout, one kind at a time. Of the $300$ basil seeds, $12\\%$ did not sprout: $0.12 \\times 300 = 36$ seeds. The rest of the seeds are cilantro, $500 - 300 = 200$ of them, and $6\\%$ of those did not sprout: $0.06 \\times 200 = 12$ seeds. So $36 + 12 = 48$ seeds did not sprout in all. The seed is drawn only from those $48$, so the probability that it is a cilantro seed is $\\frac{12}{48} = \\frac{1}{4} = 0.25$. The denominator is $48$, not $200$ and not $500$: conditioning on 'did not sprout' shrinks the sample space to the seeds that failed.",
     "verify": {
-      "code": "students_with_pass = 90\nnonstudents_with_pass = 60\npurchasers = students_with_pass + nonstudents_with_pass\nresult = Rational(nonstudents_with_pass, purchasers)\n",
-      "expect": "2/5"
+      "code": "total_seeds = 500\nbasil_seeds = 300\ncilantro_seeds = total_seeds - basil_seeds\nbasil_failed = Rational(12, 100) * basil_seeds\ncilantro_failed = Rational(6, 100) * cilantro_seeds\nresult = cilantro_failed / (basil_failed + cilantro_failed)\n",
+      "expect": "1/4"
     }
   }
 ]

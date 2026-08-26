@@ -6,8 +6,8 @@
     "skill": "Boundaries",
     "difficulty": "medium",
     "format": "mc",
-    "stimulusNote": "The following text is adapted from a 2019 profile of a film composer.",
-    "stimulus": "When the Accra Film Archive reopened in 2016, its inaugural exhibition was devoted to Idris Amankwah, a composer who scored more than thirty silent features in the 1930s and whose reels were long presumed destroyed. They had in fact survived in a cousin's cellar, stacked beside jars of preserved fruit. Amankwah, whose name appears in no standard reference work on West African ______ sellout crowds to revival screenings on three continents.",
+    "stimulusNote": "The following text is adapted from a 2019 profile of a filmmaker.",
+    "stimulus": "When the Accra Film Archive reopened in 2016, its inaugural exhibition was devoted to Idris Amankwah, a director who made more than thirty features in the 1930s and whose reels were long presumed destroyed. They had in fact survived in a cousin's cellar, stacked beside jars of preserved fruit. Amankwah, whose name appears in no standard reference work on West African ______ sellout crowds to revival screenings on three continents.",
     "blankToken": "______",
     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
     "choices": [
@@ -148,12 +148,12 @@
     ],
     "answer": 1,
     "distractorNotes": [
-      "Incorrect. \"Depend\" is the plural form, and it agrees with nothing in the sentence. It is drawn to \"stores,\" the plural noun sitting closest to the blank, but that noun is the subject of the relative clause \"at which the estuary's buried carbon stores accumulate,\" not the subject of the main clause.",
+      "Incorrect. \"Depend\" is the plural form, but the subject of the main clause, \"rate,\" is singular. The choice is baited by \"stores,\" the plural noun sitting closest to the blank, but that noun is the subject of the relative clause \"at which the estuary's buried carbon stores accumulate,\" not the subject of the main clause.",
       "Correct. The subject of the main clause is the singular noun \"rate.\" Everything between it and the blank is a relative clause modifying \"rate,\" so it cannot change the verb's number. The singular subject takes the singular verb \"depends.\"",
       "Incorrect. \"Depending\" is a present participle, not a finite verb. Substituting it leaves the word group with no main verb at all, turning the first half of the sentence into a fragment that never asserts anything about the rate.",
       "Incorrect. \"Have depended\" is plural, so it disagrees with the singular subject \"rate,\" and its present perfect aspect also misreports the meaning: the sentence states a standing general relationship between storm frequency and burial rate, not something that accumulated over a past stretch of time."
     ],
-    "explanation": "The subject and verb are pulled apart by an intervening relative clause, which is what makes the agreement hard to hear. Strip the clause out: \"The rate ... depends heavily on how often winter storms churn the seabed.\" The subject is \"rate,\" singular, so the verb must be singular. The plural noun \"stores\" is the nearest noun to the blank and the loudest one, but it belongs to the relative clause \"at which the estuary's buried carbon stores accumulate,\" where it is already serving as that clause's own subject; a noun cannot be the subject of two verbs at once. That rules out both plural forms. \"Depending\" fails for a different reason entirely: it is a participle, and a sentence needs a finite verb."
+    "explanation": "The subject and verb are pulled apart by an intervening relative clause, which is what makes the agreement hard to hear. Strip the clause out: \"The rate ... depends heavily on how often winter storms churn the seabed.\" The subject is \"rate,\" singular, so the verb must be singular. The plural noun \"stores\" is the nearest noun to the blank and the loudest one, but it belongs to the relative clause \"at which the estuary's buried carbon stores accumulate,\" where it is already the subject of \"accumulate\"; a noun sealed inside a relative clause that way cannot also serve as the subject of the main clause. That rules out both plural forms. \"Depending\" fails for a different reason entirely: it is a participle, and a sentence needs a finite verb."
   },
   {
     "id": "rw-sec-medium-007",
@@ -163,7 +163,7 @@
     "difficulty": "medium",
     "format": "mc",
     "stimulusNote": "The following text is adapted from a 2022 article about mapmaking.",
-    "stimulus": "For eighty years the National Cartographic Institute has printed a paper index of every place-name entered by field surveyors, a set of volumes heavy enough to warp the shelves of the reading room that houses them. Last spring the Institute announced that ______ index would move online in 2027 and that the reading room, cleared of all but a few reference works, would be converted into a scanning lab.",
+    "stimulus": "For eighty years the National Cartographic Institute has printed a paper index of every place-name entered by field surveyors, a set of volumes heavy enough to warp the shelves of the reading room that houses them. Last spring, in a circular sent to the field surveyors and the county clerks who supply the entries, the Institute announced that ______ index would move online in 2027 and that the reading room, cleared of all but a few reference works, would be converted into a scanning lab.",
     "blankToken": "______",
     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
     "choices": [
@@ -174,12 +174,12 @@
     ],
     "answer": 2,
     "distractorNotes": [
-      "Incorrect. \"Their\" is plural, but the index belongs to the National Cartographic Institute, a single organization. The plural nouns nearby — \"volumes,\" \"surveyors,\" \"shelves\" — make the plural pronoun sound natural, but none of them is what the pronoun stands for.",
+      "Incorrect. \"Their\" is plural, but the index belongs to the National Cartographic Institute, a single organization. The plural nouns crowded in just before the blank — \"surveyors,\" \"clerks,\" \"volumes\" — make the plural pronoun sound natural, but none of them is what the pronoun stands for.",
       "Incorrect. \"It's\" is the contraction of \"it is,\" not a possessive. Expanding it produces \"the Institute announced that it is index would move online,\" which is not a sentence. The possessive form of \"it\" takes no apostrophe.",
       "Correct. The pronoun stands in for the singular antecedent \"the Institute\" and modifies the noun \"index,\" so it must be the singular possessive determiner \"its.\"",
       "Incorrect. \"Theirs\" is an independent possessive pronoun: it replaces a whole noun phrase, as in \"the index is theirs,\" and cannot be placed in front of a noun. It is also plural, so it would disagree with the singular antecedent even in a position where it could stand."
     ],
-    "explanation": "Ask two questions in order. What does the pronoun refer back to, and what job does it do in its own clause? The antecedent is \"the Institute,\" which announced the change — one organization, so the pronoun must be singular. That eliminates the two plural forms even though the surrounding sentence is crowded with plural nouns. The pronoun's job is to modify the noun \"index,\" which calls for a possessive determiner rather than a stand-alone possessive pronoun, so \"theirs\" would be wrong in this slot regardless of number. Between the two remaining singular forms, \"it's\" is a contraction of \"it is\" and expands into nonsense here. \"Its,\" the possessive of \"it,\" is what the sentence needs."
+    "explanation": "Ask two questions in order. What does the pronoun refer back to, and what job does it do in its own clause? Reading backward past the plural nouns stacked in front of it, the antecedent is \"the Institute,\" the thing that announced the change — one organization, so the pronoun must be singular. That eliminates the two plural forms even though the words nearest the blank are all plural. The pronoun's job is to modify the noun \"index,\" which calls for a possessive determiner rather than a stand-alone possessive pronoun, so \"theirs\" would be wrong in this slot regardless of number. Between the two remaining singular forms, \"it's\" is a contraction of \"it is\" and expands into nonsense here. \"Its,\" the possessive of \"it,\" is what the sentence needs."
   },
   {
     "id": "rw-sec-medium-008",
@@ -215,7 +215,7 @@
     "difficulty": "medium",
     "format": "mc",
     "stimulusNote": "The following text is adapted from a 2018 study of nineteenth-century horticulture.",
-    "stimulus": "Between 1851 and 1889, more than two hundred independent nurseries in the Hudson Valley issued seed catalogs, most of them printed on a single folded sheet. Historian Rosalind Yeo has traced a typographic convention running through nearly all of them: a variety bred on the premises is set in italic, while one bought from a wholesaler is set in roman. The ______ locally bred varieties can therefore be tallied without reading a single description.",
+    "stimulus": "Between 1851 and 1889, more than two hundred independent nurseries in the Hudson Valley issued seed catalogs, most of them printed on a single folded sheet. Historian Rosalind Yeo has traced a typographic convention running through nearly all of them: a variety bred on the premises is set in italic, while one bought from a wholesaler is set in roman. The ______ locally bred varieties can therefore be tallied across the whole surviving group of catalogs without reading a single description.",
     "blankToken": "______",
     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
     "choices": [
@@ -227,11 +227,11 @@
     "answer": 2,
     "distractorNotes": [
       "Incorrect. \"Nurseries\" is the plain plural, with no possessive marking at all, but the varieties belong to the nurseries. Without an apostrophe the phrase \"The nurseries locally bred varieties\" sets two nouns side by side with no grammatical link between them.",
-      "Incorrect. \"Nursery's\" is the singular possessive, which would point to one particular nursery. The passage has established more than two hundred of them and the sentence is summing up the whole group, so a singular possessive misstates the count and leaves \"The nursery's\" with no identifiable referent.",
+      "Incorrect. \"Nursery's\" is the singular possessive, which points to one particular nursery. The sentence tallies varieties \"across the whole surviving group of catalogs,\" so the possessor is every nursery in the study rather than any single one, and \"The nursery's\" is left with no identifiable referent.",
       "Correct. The varieties belong to the nurseries, so a possessive is required, and the possessor is plural. A plural noun that already ends in -s forms its possessive by adding an apostrophe after the s: \"nurseries'.\"",
       "Incorrect. \"Nurseries's\" adds both an apostrophe and a second s to a plural that already ends in -s. That doubled ending is not a standard form; regular plurals ending in -s take the apostrophe alone."
     ],
-    "explanation": "Two decisions are folded into this blank. First, does the word need to be possessive? The varieties are the ones the nurseries bred themselves, so yes — a plain plural leaves \"nurseries\" and \"varieties\" jammed together with nothing to relate them. Second, is the possessor singular or plural? The passage counts more than two hundred nurseries and the final sentence generalizes across all of them, so the possessor is plural. That combination — plural and possessive — has one standard spelling. Because the plural \"nurseries\" already ends in -s, the possessive is formed by adding an apostrophe after that s and nothing else, giving \"nurseries'.\""
+    "explanation": "Two decisions are folded into this blank. First, does the word need to be possessive? The varieties are the ones the nurseries bred themselves, so yes — a plain plural leaves \"nurseries\" and \"varieties\" jammed together with nothing to relate them. Second, is the possessor singular or plural? The sentence tallies varieties across the whole surviving group of catalogs, which the passage has already counted at more than two hundred, so the possessor is plural. That combination — plural and possessive — has one standard spelling. Because the plural \"nurseries\" already ends in -s, the possessive is formed by adding an apostrophe after that s and nothing else, giving \"nurseries'.\""
   },
   {
     "id": "rw-sec-medium-010",

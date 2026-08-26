@@ -3,7 +3,7 @@
     "id": "math-alg-medium-001",
     "section": "math",
     "domain": "Algebra",
-    "skill": "Linear equations in one variable",
+    "skill": "Linear equations in 1 variable",
     "difficulty": "medium",
     "format": "mc",
     "prompt": "If $\\frac{3(x + 4)}{5} - 2 = \\frac{x}{2}$, what is the value of $x$?",
@@ -18,7 +18,7 @@
     "distractorNotes": [
       "Multiplied every term by 10 except the $-2$, producing $6(x+4) - 2 = 5x$ and therefore $6x + 22 = 5x$, or $x = -22$.",
       "Correct. Multiplying through by the common denominator 10 gives $6(x+4) - 20 = 5x$, which simplifies to $6x + 4 = 5x$ and $x = -4$.",
-      "Correct work through $6x + 4 = 5x$, then a sign slip at the last step: $4 = -x$ was read as $x = 4$ instead of $x = -4$.",
+      "Carried the work correctly through $6x + 4 = 5x$, then slipped on the sign at the last step, reading $4 = -x$ as $x = 4$ instead of $x = -4$.",
       "Distributed incorrectly, treating $3(x + 4)$ as $3x + 4$. That gives $2(3x + 4) - 20 = 5x$, so $6x - 12 = 5x$ and $x = 12$."
     ],
     "verify": {
@@ -36,10 +36,10 @@
     "id": "math-alg-medium-002",
     "section": "math",
     "domain": "Algebra",
-    "skill": "Linear equations in one variable",
+    "skill": "Linear equations in 1 variable",
     "difficulty": "medium",
     "format": "mc",
-    "prompt": "At the start of a monitoring period, the Ridgeway bike-share dock holds 48 bicycles, and riders remove bicycles from it at a constant rate of 3 per hour. At that same moment, the Halsted dock holds 12 bicycles, and bicycles are returned to it at a constant rate of 6 per hour. At the moment the two docks hold the same number of bicycles, how many bicycles does each dock hold?",
+    "prompt": "At 9 a.m., the east garage of a transit center holds 48 cars, and cars leave it at a constant rate of 3 per hour. At that same moment, the west garage holds 12 cars, and cars arrive at it at a constant rate of 6 per hour. At the moment the two garages hold the same number of cars, how many cars does each garage hold?",
     "choices": [
       "$4$",
       "$30$",
@@ -47,11 +47,11 @@
       "$60$"
     ],
     "answer": 2,
-    "explanation": "Let $h$ be the number of hours after the start of the monitoring period. Ridgeway holds $48 - 3h$ bicycles and Halsted holds $12 + 6h$ bicycles. Setting these equal gives $48 - 3h = 12 + 6h$. Adding $3h$ to both sides gives $48 = 12 + 9h$, and subtracting 12 gives $36 = 9h$, so $h = 4$. The question asks for the number of bicycles, not the number of hours, so substitute $h = 4$ back in: Ridgeway holds $48 - 3(4) = 36$ and Halsted holds $12 + 6(4) = 36$. Each dock holds 36 bicycles.",
+    "explanation": "Let $h$ be the number of hours after 9 a.m. The east garage holds $48 - 3h$ cars and the west garage holds $12 + 6h$ cars. Setting these equal gives $48 - 3h = 12 + 6h$. Adding $3h$ to both sides gives $48 = 12 + 9h$, and subtracting 12 gives $36 = 9h$, so $h = 4$. The question asks for the number of cars, not the number of hours, so substitute $h = 4$ back in: the east garage holds $48 - 3(4) = 36$ and the west garage holds $12 + 6(4) = 36$. Each garage holds 36 cars.",
     "distractorNotes": [
-      "This is $h = 4$, the number of hours until the counts match, not the number of bicycles the question asks for.",
-      "Comes from finding when Halsted alone reaches 48 bicycles ($12 + 6h = 48$, so $h = 6$) and then evaluating Ridgeway at that time: $48 - 3(6) = 30$. But at $h = 6$ the two counts are not equal.",
-      "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 bicycles.",
+      "This is $h = 4$, the number of hours until the two counts match, not the number of cars the question asks for.",
+      "Comes from finding when the west garage alone reaches 48 cars ($12 + 6h = 48$, so $h = 6$) and then evaluating the east garage at that time: $48 - 3(6) = 30$. But at $h = 6$ the two counts are not equal.",
+      "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 cars.",
       "Adds the two starting counts, $48 + 12$, instead of setting the two expressions equal."
     ],
     "verify": {
@@ -69,7 +69,7 @@
     "id": "math-alg-medium-003",
     "section": "math",
     "domain": "Algebra",
-    "skill": "Linear equations in two variables",
+    "skill": "Linear equations in 2 variables",
     "difficulty": "medium",
     "format": "mc",
     "prompt": "A structural engineer relates the load $L$, in kilonewtons, that a footbridge beam carries to the number of vertical supports $s$ under it using the equation $4(L + 3s) = 7L - 9$. Which of the following expresses $L$ in terms of $s$?",
@@ -105,29 +105,29 @@
     "skill": "Linear functions",
     "difficulty": "medium",
     "format": "mc",
-    "prompt": "The Verdant Trail bike-repair co-op charges a flat intake fee plus an hourly labor rate, so the total charge $C$, in dollars, for a repair requiring $t$ hours of labor is given by $C = 9t + 14$. Next season the co-op will raise its hourly labor rate by 3 dollars and lower its flat intake fee by 5 dollars. Which equation gives the total charge $C$, in dollars, for a repair requiring $t$ hours of labor next season?",
+    "prompt": "A machine shop packs identical steel brackets into a carton for shipping. The total shipping weight $W$, in ounces, of a carton holding $n$ brackets is given by $W = 9n + 14$. The shop will switch to a bracket that weighs 3 ounces more each and to a carton that weighs 5 ounces less when empty. Which equation gives the total shipping weight $W$, in ounces, of a carton holding $n$ brackets after the switch?",
     "choices": [
-      "$C = 4t + 17$",
-      "$C = 6t + 9$",
-      "$C = 12t + 9$",
-      "$C = 12t + 19$"
+      "$W = 4n + 17$",
+      "$W = 6n + 9$",
+      "$W = 12n + 9$",
+      "$W = 12n + 19$"
     ],
     "answer": 2,
-    "explanation": "In $C = 9t + 14$, the coefficient of $t$ is the hourly labor rate, because it is the amount the charge increases for each additional hour, so the current rate is 9 dollars per hour. The constant term is the charge when $t = 0$, that is, the flat intake fee, so it is 14 dollars. Raising the hourly rate by 3 dollars changes the coefficient to $9 + 3 = 12$. Lowering the intake fee by 5 dollars changes the constant to $14 - 5 = 9$. The new model is therefore $C = 12t + 9$.",
+    "explanation": "In $W = 9n + 14$, the coefficient of $n$ is the weight of one bracket, because it is the amount the total weight increases for each additional bracket packed, so each bracket weighs 9 ounces. The constant term is the total weight when $n = 0$, that is, the weight of the empty carton, so the carton weighs 14 ounces. A bracket that weighs 3 ounces more changes the coefficient to $9 + 3 = 12$. A carton that weighs 5 ounces less changes the constant to $14 - 5 = 9$. The new model is therefore $W = 12n + 9$.",
     "distractorNotes": [
-      "Applied each change to the wrong parameter, subtracting 5 from the hourly rate ($9 - 5 = 4$) and adding 3 to the intake fee ($14 + 3 = 17$).",
-      "Subtracted 3 from the hourly rate instead of adding it, and separately handled the fee correctly.",
-      "Correct. The rate 9 is the coefficient of $t$ and becomes 12; the fee 14 is the constant and becomes 9.",
-      "Raised the hourly rate correctly but added 5 to the intake fee instead of subtracting it."
+      "Applied each change to the wrong parameter, subtracting 5 from the per-bracket weight ($9 - 5 = 4$) and adding 3 to the empty-carton weight ($14 + 3 = 17$).",
+      "Subtracted 3 from the per-bracket weight instead of adding it ($9 - 3 = 6$), while changing the carton weight correctly.",
+      "Correct. The 9 is the per-bracket weight and becomes 12; the 14 is the empty-carton weight and becomes 9.",
+      "Increased the per-bracket weight correctly but added 5 to the empty-carton weight instead of subtracting it ($14 + 5 = 19$)."
     ],
     "verify": {
-      "code": "t = symbols('t')\nold_rate = 9\nold_fee = 14\nnew_rate = old_rate + 3\nnew_fee = old_fee - 5\nresult = new_rate*t + new_fee",
-      "expect": "12*t + 9",
+      "code": "n = symbols('n')\nold_per_bracket = 9\nold_carton = 14\nnew_per_bracket = old_per_bracket + 3\nnew_carton = old_carton - 5\nresult = new_per_bracket*n + new_carton",
+      "expect": "12*n + 9",
       "choiceValues": [
-        "4*t + 17",
-        "6*t + 9",
-        "12*t + 9",
-        "12*t + 19"
+        "4*n + 17",
+        "6*n + 9",
+        "12*n + 9",
+        "12*n + 19"
       ]
     }
   },
@@ -171,7 +171,7 @@
     "skill": "Systems of two linear equations in two variables",
     "difficulty": "medium",
     "format": "mc",
-    "prompt": "At a weekend craft fair, Ines sells hand-printed tote bags for 14 dollars each and screen-printed posters for 6 dollars each. On Saturday she sold 45 items in all and collected 470 dollars from these sales. How many tote bags did she sell?",
+    "prompt": "At a farmers' market stand, Ines sells jars of wildflower honey for 14 dollars each and loaves of rye bread for 6 dollars each. On Saturday she sold 45 of these items in all and collected 470 dollars from these sales. How many jars of honey did she sell?",
     "choices": [
       "$10$",
       "$20$",
@@ -179,15 +179,15 @@
       "$35$"
     ],
     "answer": 2,
-    "explanation": "Let $b$ be the number of tote bags and $p$ the number of posters. The item count gives $b + p = 45$, and the money collected gives $14b + 6p = 470$. Solve the first equation for $p$: $p = 45 - b$. Substitute into the second: $14b + 6(45 - b) = 470$, so $14b + 270 - 6b = 470$, which simplifies to $8b + 270 = 470$. Subtracting 270 gives $8b = 200$, so $b = 25$, and then $p = 45 - 25 = 20$. Check both conditions: $25 + 20 = 45$ items, and $25(14) + 20(6) = 350 + 120 = 470$ dollars.",
+    "explanation": "Let $j$ be the number of jars of honey and $r$ the number of loaves of rye bread. The item count gives $j + r = 45$, and the money collected gives $14j + 6r = 470$. Solve the first equation for $r$: $r = 45 - j$. Substitute into the second: $14j + 6(45 - j) = 470$, so $14j + 270 - 6j = 470$, which simplifies to $8j + 270 = 470$. Subtracting 270 gives $8j = 200$, so $j = 25$, and then $r = 45 - 25 = 20$. Check both conditions: $25 + 20 = 45$ items, and $25(14) + 20(6) = 350 + 120 = 470$ dollars.",
     "distractorNotes": [
-      "Sign slip when distributing: wrote $14b + 6(45 - b)$ as $14b + 270 + 6b$, giving $20b = 200$ and $b = 10$.",
-      "This is $p$, the number of posters. The system was solved correctly but the wrong variable was reported. Swapping the two prices in the money equation also lands here.",
-      "Correct. Substitution gives $8b = 200$, so Ines sold 25 tote bags.",
-      "Made the distribution sign slip that yields $b = 10$, then reported $45 - 10 = 35$."
+      "Sign slip when distributing: wrote $14j + 6(45 - j)$ as $14j + 270 + 6j$, giving $20j + 270 = 470$ and $j = 10$.",
+      "This is $r$, the number of loaves. The system was solved correctly but the wrong variable was reported. Swapping the two prices in the money equation also lands here.",
+      "Correct. Substitution gives $8j = 200$, so Ines sold 25 jars of honey.",
+      "Made the distribution sign slip that yields $j = 10$, then reported $45 - 10 = 35$."
     ],
     "verify": {
-      "code": "b, p = symbols('b p')\nsol = solve([Eq(b + p, 45), Eq(14*b + 6*p, 470)], [b, p])\nresult = sol[b]",
+      "code": "j, r = symbols('j r')\nsol = solve([Eq(j + r, 45), Eq(14*j + 6*r, 470)], [j, r])\nresult = sol[j]",
       "expect": "25",
       "choiceValues": [
         "10",
@@ -222,29 +222,29 @@
     "skill": "Systems of two linear equations in two variables",
     "difficulty": "medium",
     "format": "mc",
-    "prompt": "In the system of equations $6x - 4y = 10$ and $kx + 6y = -3$, $k$ is a constant. If the system has no solution, what is the value of $k$?",
+    "prompt": "In the system of equations $10x - 4y = 7$ and $kx + 10y = 3$, $k$ is a constant. If the system has no solution, what is the value of $k$?",
     "choices": [
-      "$-9$",
+      "$-25$",
       "$-4$",
       "$4$",
-      "$9$"
+      "$25$"
     ],
     "answer": 0,
-    "explanation": "A system of two linear equations has no solution when the two lines are parallel and distinct, that is, when they have equal slopes but different $y$-intercepts. Rewrite each equation in slope-intercept form. From $6x - 4y = 10$: $-4y = -6x + 10$, so $y = \\frac{3}{2}x - \\frac{5}{2}$. From $kx + 6y = -3$: $6y = -kx - 3$, so $y = -\\frac{k}{6}x - \\frac{1}{2}$. Setting the slopes equal gives $\\frac{3}{2} = -\\frac{k}{6}$, so $3 \\cdot 6 = -2k$, giving $18 = -2k$ and $k = -9$. Confirm the lines are distinct: with $k = -9$ the second line is $y = \\frac{3}{2}x - \\frac{1}{2}$, whose $y$-intercept $-\\frac{1}{2}$ differs from $-\\frac{5}{2}$. The lines are parallel and never meet, so the system has no solution.",
+    "explanation": "A system of two linear equations has no solution when the two lines are parallel and distinct, that is, when they have equal slopes but different $y$-intercepts. Rewrite each equation in slope-intercept form. From $10x - 4y = 7$: $-4y = -10x + 7$, so $y = \\frac{5}{2}x - \\frac{7}{4}$. From $kx + 10y = 3$: $10y = -kx + 3$, so $y = -\\frac{k}{10}x + \\frac{3}{10}$. Setting the slopes equal gives $\\frac{5}{2} = -\\frac{k}{10}$, and multiplying both sides by 10 gives $25 = -k$, so $k = -25$. Confirm the lines are distinct: with $k = -25$ the second line is $y = \\frac{5}{2}x + \\frac{3}{10}$, whose $y$-intercept $\\frac{3}{10}$ differs from $-\\frac{7}{4}$. The lines are parallel and never meet, so the system has no solution.",
     "distractorNotes": [
-      "Correct. Equal slopes require $\\frac{3}{2} = -\\frac{k}{6}$, so $k = -9$, and the $y$-intercepts differ, so the lines are parallel and distinct.",
-      "Paired each equation's $x$-coefficient with the other equation's $y$-coefficient, solving $\\frac{6}{k} = \\frac{6}{-4}$ instead of $\\frac{6}{k} = \\frac{-4}{6}$.",
-      "Same mismatched pairing of coefficients as the previous choice, with the negative sign dropped along the way.",
-      "Forgot the negative when isolating $y$ in $kx + 6y = -3$, treating the slope as $\\frac{k}{6}$ and solving $\\frac{3}{2} = \\frac{k}{6}$."
+      "Correct. Equal slopes require $\\frac{5}{2} = -\\frac{k}{10}$, so $k = -25$, and the $y$-intercepts $-\\frac{7}{4}$ and $\\frac{3}{10}$ differ, so the lines are parallel and distinct.",
+      "Matched each equation's $x$-coefficient with the other equation's $y$-coefficient, solving $\\frac{10}{k} = \\frac{10}{-4}$ instead of $\\frac{10}{k} = \\frac{-4}{10}$.",
+      "The same mismatched pairing as in the previous choice, with the negative sign on $-4$ dropped: solving $\\frac{10}{k} = \\frac{10}{4}$ gives $k = 4$.",
+      "Dropped the negative when isolating $y$ in $kx + 10y = 3$, taking the slope to be $\\frac{k}{10}$ and solving $\\frac{5}{2} = \\frac{k}{10}$."
     ],
     "verify": {
-      "code": "k = symbols('k')\n# Parallel lines: the coefficient determinant of [[6, -4], [k, 6]] is zero.\nresult = solve(Eq(6*6 - (-4)*k, 0), k)[0]",
-      "expect": "-9",
+      "code": "k = symbols('k')\n# Parallel lines: the coefficient determinant of [[10, -4], [k, 10]] is zero.\nresult = solve(Eq(10*10 - (-4)*k, 0), k)[0]",
+      "expect": "-25",
       "choiceValues": [
-        "-9",
+        "-25",
         "-4",
         "4",
-        "9"
+        "25"
       ]
     }
   },
@@ -252,10 +252,10 @@
     "id": "math-alg-medium-009",
     "section": "math",
     "domain": "Algebra",
-    "skill": "Linear inequalities in one or two variables",
+    "skill": "Linear inequalities in 1 or 2 variables",
     "difficulty": "medium",
     "format": "mc",
-    "prompt": "A freight elevator in a bookbindery is rated to carry a total load of at most 1,500 pounds. An operator who weighs 165 pounds rides the elevator together with identical crates of paper weighing 62 pounds each. What is the greatest number of crates the operator can take up in a single trip?",
+    "prompt": "A rolling scaffold platform in a bookbindery is rated to support a total load of at most 1,500 pounds. A worker who weighs 165 pounds stands on the platform together with identical crates of paper weighing 62 pounds each. What is the greatest number of crates that can be on the platform with the worker?",
     "choices": [
       "$21$",
       "$22$",
@@ -263,12 +263,12 @@
       "$26$"
     ],
     "answer": 0,
-    "explanation": "Let $n$ be the number of crates. The total load is the operator's weight plus the weight of the crates, so the constraint is $165 + 62n \\le 1500$. Subtracting 165 from both sides gives $62n \\le 1335$, and dividing by 62 gives $n \\le \\frac{1335}{62} \\approx 21.5$. Because $n$ must be a whole number of crates, the greatest possible value is 21. Check: 21 crates give a total load of $165 + 21(62) = 165 + 1302 = 1467$ pounds, which is within the limit, while 22 crates give $165 + 22(62) = 1529$ pounds, which exceeds 1,500.",
+    "explanation": "Let $n$ be the number of crates. The total load is the worker's weight plus the weight of the crates, so the constraint is $165 + 62n \\le 1500$. Subtracting 165 from both sides gives $62n \\le 1335$, and dividing by 62 gives $n \\le \\frac{1335}{62} \\approx 21.5$. Because $n$ must be a whole number of crates, the greatest possible value is 21. Check: 21 crates give a total load of $165 + 21(62) = 165 + 1302 = 1467$ pounds, which is within the limit, while 22 crates give $165 + 22(62) = 1529$ pounds, which exceeds 1,500.",
     "distractorNotes": [
       "Correct. $165 + 62n \\le 1500$ gives $n \\le 21.5$, and the number of crates must be a whole number, so 21 is the greatest value.",
       "Reached $n \\le 21.5$ correctly but rounded up. Rounding up here puts the load at 1,529 pounds, over the limit.",
-      "Ignored the operator's weight, solving $62n \\le 1500$ to get $n \\le 24.19$.",
-      "Added the operator's weight to the rating instead of subtracting it, solving $62n \\le 1665$ to get $n \\le 26.8$."
+      "Ignored the worker's weight, solving $62n \\le 1500$ to get $n \\le 24.19$.",
+      "Added the worker's weight to the rating instead of subtracting it, solving $62n \\le 1665$ to get $n \\le 26.8$."
     ],
     "verify": {
       "code": "n = symbols('n')\nmax_crates = solve(Eq(165 + 62*n, 1500), n)[0]\nresult = floor(max_crates)",
@@ -285,18 +285,18 @@
     "id": "math-alg-medium-010",
     "section": "math",
     "domain": "Algebra",
-    "skill": "Linear inequalities in one or two variables",
+    "skill": "Linear inequalities in 1 or 2 variables",
     "difficulty": "medium",
     "format": "spr",
-    "prompt": "Selma buys two ingredients for her food truck: queso fresco, which costs 8 dollars per pound, and chorizo, which costs 12 dollars per pound. Her ingredient budget for the week is at most 300 dollars, and her recipes require at least 15 pounds of queso fresco. If she buys exactly 18 pounds of queso fresco this week, what is the greatest whole number of pounds of chorizo she can buy without exceeding her budget?",
-    "explanation": "Let $q$ be the pounds of queso fresco and $c$ the pounds of chorizo. The budget constraint is $8q + 12c \\le 300$, and the recipe constraint is $q \\ge 15$. Selma buys $q = 18$, which satisfies $18 \\ge 15$, so substitute it into the budget inequality: $8(18) + 12c \\le 300$, that is, $144 + 12c \\le 300$. Subtracting 144 from both sides gives $12c \\le 156$, and dividing by 12 gives $c \\le 13$. The greatest whole number of pounds of chorizo is therefore 13. Check: $144 + 12(13) = 144 + 156 = 300$, exactly the budget, while 14 pounds would cost $144 + 168 = 312$ dollars, over the budget.",
-    "answerValue": 13,
+    "prompt": "A climbing gym offers two ways to pay for time on the walls. With the punch-card plan, a climber pays a one-time 40 dollar card fee plus 22 dollars for each visit. With the drop-in plan, a climber pays 30 dollars for each visit and no card fee. What is the least number of visits for which the total cost of the punch-card plan is less than the total cost of the drop-in plan?",
+    "explanation": "Let $v$ be the number of visits. The punch-card plan costs $40 + 22v$ dollars in total, and the drop-in plan costs $30v$ dollars, so the condition is $40 + 22v < 30v$. Subtracting $22v$ from both sides gives $40 < 8v$, and dividing both sides by 8 gives $5 < v$, that is, $v > 5$. The number of visits must be a whole number, and $v = 5$ does not satisfy the strict inequality, so the least value is $v = 6$. Check: at 5 visits the plans cost $40 + 22(5) = 150$ dollars and $30(5) = 150$ dollars, which are equal rather than less; at 6 visits they cost $40 + 22(6) = 172$ dollars and $30(6) = 180$ dollars, so the punch-card plan is the cheaper one.",
+    "answerValue": 6,
     "acceptedAnswers": [
-      "13"
+      "6"
     ],
     "verify": {
-      "code": "c = symbols('c')\nmax_c = solve(Eq(8*18 + 12*c, 300), c)[0]\nresult = floor(max_c)",
-      "expect": "13"
+      "code": "v = symbols('v')\nbreak_even = solve(Eq(40 + 22*v, 30*v), v)[0]\nresult = floor(break_even) + 1",
+      "expect": "6"
     }
   }
 ]

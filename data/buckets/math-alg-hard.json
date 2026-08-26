@@ -124,29 +124,29 @@
     "skill": "Systems of two linear equations in two variables",
     "difficulty": "hard",
     "format": "mc",
-    "prompt": "The system of equations $6x - 4y = 10$ and $-9x + cy = d$ has infinitely many solutions, where $c$ and $d$ are constants. What is the value of $c + d$?",
+    "prompt": "The system of equations $\\frac{2}{3}x + \\frac{1}{4}y = 5$ and $8x + cy = d$ has infinitely many solutions, where $c$ and $d$ are constants. What is the value of $\\frac{d}{c}$?",
     "choices": [
-      "$-21$",
-      "$-9$",
-      "$9$",
-      "$16$"
+      "$\\frac{1}{20}$",
+      "$\\frac{5}{3}$",
+      "$20$",
+      "$240$"
     ],
-    "answer": 1,
+    "answer": 2,
     "distractorNotes": [
-      "Incorrect. This scales the constant term correctly to $d = -15$ but flips the sign when scaling the $y$-coefficient, giving $c = -6$ and $c + d = -21$. Multiplying $-4$ by $-\\frac{3}{2}$ yields $+6$, since a negative times a negative is positive.",
-      "Correct. Multiplying the first equation by $-\\frac{3}{2}$ turns $6x$ into $-9x$, so $c = -4 \\left(-\\frac{3}{2}\\right) = 6$ and $d = 10 \\left(-\\frac{3}{2}\\right) = -15$, and $6 + (-15) = -9$.",
-      "Incorrect. This uses $\\frac{3}{2}$ instead of $-\\frac{3}{2}$ as the multiplier, giving $c = -6$ and $d = 15$. The multiplier must turn $6x$ into $-9x$, and $6 \\cdot \\frac{3}{2} = 9$, not $-9$, so the multiplier is negative.",
-      "Incorrect. This scales the $y$-coefficient to get $c = 6$ but leaves the constant term unchanged at $d = 10$. Every term of the equation, including the constant on the right side, must be multiplied by the same factor."
+      "Incorrect. This is $\\frac{c}{d}$, the reciprocal of what the question asks for. The scaling gives $c = 3$ and $d = 60$, so the requested ratio is $\\frac{60}{3} = 20$, not $\\frac{3}{60}$.",
+      "Incorrect. This scales the $y$-coefficient to $c = 3$ but leaves the constant term at $d = 5$, giving $\\frac{5}{3}$. Every term of the equation is multiplied by the same factor of 12, including the constant on the right side, so $d = 60$.",
+      "Correct. Multiplying $\\frac{2}{3}x + \\frac{1}{4}y = 5$ through by 12 gives $8x + 3y = 60$, so $c = 3$, $d = 60$, and $\\frac{d}{c} = 20$.",
+      "Incorrect. This scales the constant term to $d = 60$ but leaves $c$ at the unscaled $\\frac{1}{4}$, giving $60 \\div \\frac{1}{4} = 240$. The $y$-coefficient must be multiplied by 12 as well, making $c = 3$."
     ],
-    "explanation": "Two linear equations in two variables have infinitely many solutions exactly when one equation is a nonzero multiple of the other, so the two equations describe the same line.\n\nThe $x$-coefficients tell you the multiplier. To turn $6x$ into $-9x$, multiply by\n\n$\\frac{-9}{6} = -\\frac{3}{2}$.\n\nApply that same multiplier to every term of $6x - 4y = 10$:\n\n$-\\frac{3}{2}(6x) = -9x$, which matches.\n\n$-\\frac{3}{2}(-4y) = 6y$, so $c = 6$.\n\n$-\\frac{3}{2}(10) = -15$, so $d = -15$.\n\nTherefore $c + d = 6 + (-15) = -9$.\n\nCheck: the second equation becomes $-9x + 6y = -15$. Dividing it by $-\\frac{3}{2}$ returns $6x - 4y = 10$, the first equation, so every solution of one is a solution of the other.",
+    "explanation": "Two linear equations in two variables have infinitely many solutions exactly when one equation is a nonzero multiple of the other, so the two equations describe the same line.\n\nThe $x$-coefficients reveal the multiplier. To turn $\\frac{2}{3}x$ into $8x$, multiply by\n\n$8 \\div \\frac{2}{3} = 8 \\cdot \\frac{3}{2} = 12$.\n\nApply that same multiplier to every term of $\\frac{2}{3}x + \\frac{1}{4}y = 5$:\n\n$12 \\cdot \\frac{2}{3}x = 8x$, which matches.\n\n$12 \\cdot \\frac{1}{4}y = 3y$, so $c = 3$.\n\n$12 \\cdot 5 = 60$, so $d = 60$.\n\nTherefore $\\frac{d}{c} = \\frac{60}{3} = 20$.\n\nThere is a structural shortcut worth seeing. Whatever the multiplier $t$ turns out to be, $c = \\frac{1}{4}t$ and $d = 5t$, so\n\n$\\frac{d}{c} = \\frac{5t}{\\frac{1}{4}t} = \\frac{5}{\\frac{1}{4}} = 20$.\n\nThe $t$ cancels. The ratio $\\frac{d}{c}$ is therefore fixed by the first equation alone and does not depend on how the second equation happens to be scaled, which is why the $8x$ never really mattered.",
     "verify": {
-      "code": "t, c, d = symbols('t c d')\nsol = solve([Eq(t*6, -9), Eq(t*(-4), c), Eq(t*10, d)], [t, c, d], dict=True)[0]\nresult = sol[c] + sol[d]",
-      "expect": "-9",
+      "code": "t, c, d = symbols('t c d')\nsol = solve([Eq(t*Rational(2, 3), 8), Eq(t*Rational(1, 4), c), Eq(t*5, d)], [t, c, d], dict=True)[0]\nresult = simplify(sol[d] / sol[c])",
+      "expect": "20",
       "choiceValues": [
-        "-21",
-        "-9",
-        "9",
-        "16"
+        "1/20",
+        "5/3",
+        "20",
+        "240"
       ]
     }
   },
@@ -157,16 +157,16 @@
     "skill": "Systems of two linear equations in two variables",
     "difficulty": "hard",
     "format": "spr",
-    "prompt": "A community theater's fundraising drive sold two kinds of memberships: standard memberships at 45 dollars each and patron memberships at 120 dollars each. The number of standard memberships sold was 8 more than 4 times the number of patron memberships sold, and the drive collected a total of 4,560 dollars from memberships. How many memberships did the drive sell in all?",
-    "answerValue": 78,
+    "prompt": "A wholesaler sells crates of apples and crates of pears, each at a fixed price. An order of 7 crates of apples and 4 crates of pears costs 258 dollars. An order of 4 crates of apples and 7 crates of pears costs 237 dollars. What is the cost, in dollars, of an order of 1 crate of apples and 1 crate of pears?",
+    "answerValue": 45,
     "acceptedAnswers": [
-      "78",
-      "78.0"
+      "45",
+      "45.0"
     ],
-    "explanation": "Name the two unknowns and translate each sentence into an equation.\n\nLet $s$ be the number of standard memberships and $p$ the number of patron memberships.\n\n\"The number of standard memberships was 8 more than 4 times the number of patron memberships\" gives $s = 4p + 8$.\n\n\"The drive collected 4,560 dollars\" gives $45s + 120p = 4560$.\n\nSubstitute the first equation into the second:\n\n$45(4p + 8) + 120p = 4560$\n\n$180p + 360 + 120p = 4560$\n\n$300p + 360 = 4560$\n\n$300p = 4200$, so $p = 14$.\n\nThen $s = 4(14) + 8 = 64$.\n\nThe question asks for the total number of memberships, not for either variable alone:\n\n$s + p = 64 + 14 = 78$.\n\nCheck the revenue: $45(64) + 120(14) = 2880 + 1680 = 4560$, as required. So 78 memberships were sold.",
+    "explanation": "Let $a$ be the price of one crate of apples and $p$ the price of one crate of pears, both in dollars. The two orders give\n\n$7a + 4p = 258$\n\n$4a + 7p = 237$.\n\nThe question asks for $a + p$, not for $a$ and $p$ separately, and the system is symmetric: the second equation's coefficients are the first equation's coefficients swapped. Adding the two equations exploits that symmetry.\n\n$(7a + 4a) + (4p + 7p) = 258 + 237$\n\n$11a + 11p = 495$\n\n$11(a + p) = 495$\n\n$a + p = 45$.\n\nSo one crate of apples together with one crate of pears costs 45 dollars, and neither individual price ever had to be found.\n\nIf you do want them, subtracting the second equation from the first gives $3a - 3p = 21$, so $a - p = 7$. Combined with $a + p = 45$ that yields $a = 26$ and $p = 19$. Check both orders: $7(26) + 4(19) = 182 + 76 = 258$, and $4(26) + 7(19) = 104 + 133 = 237$. Both match, and $26 + 19 = 45$.",
     "verify": {
-      "code": "s, p = symbols('s p')\nsol = solve([Eq(s, 4*p + 8), Eq(45*s + 120*p, 4560)], [s, p], dict=True)[0]\nresult = sol[s] + sol[p]",
-      "expect": "78"
+      "code": "a, p = symbols('a p')\nsol = solve([Eq(7*a + 4*p, 258), Eq(4*a + 7*p, 237)], [a, p], dict=True)[0]\nresult = sol[a] + sol[p]",
+      "expect": "45"
     }
   },
   {
@@ -176,29 +176,29 @@
     "skill": "Linear inequalities in 1 or 2 variables",
     "difficulty": "hard",
     "format": "mc",
-    "prompt": "A courier is loading a bicycle trailer with exactly 24 parcels. Each parcel is either a hardcover book weighing 0.8 kilograms or a paperback weighing 0.5 kilograms. The combined weight of the 24 parcels must be at most 15.6 kilograms. What is the greatest possible number of hardcover books in the load?",
+    "prompt": "A courier is loading a bicycle trailer with parcels. Each parcel is either a hardcover book weighing 0.8 kilograms or a paperback weighing 0.5 kilograms. The trailer holds at most 24 parcels, the combined weight of the load must be at most 15.6 kilograms, and the load must include at least 6 paperbacks. What is the greatest possible number of hardcover books in the load?",
     "choices": [
       "$12$",
-      "$16$",
-      "$19$",
-      "$24$"
+      "$15$",
+      "$18$",
+      "$19$"
     ],
-    "answer": 0,
+    "answer": 1,
     "distractorNotes": [
-      "Correct. With $h$ hardcovers and $24 - h$ paperbacks, $0.8h + 0.5(24 - h) \\le 15.6$ gives $0.3h + 12 \\le 15.6$, so $h \\le 12$.",
-      "Incorrect. This starts from the all-hardcover weight of 19.2 kilograms and divides the 3.6-kilogram excess by 0.5, the paperback weight, getting 8 swaps and $24 - 8 = 16$. Replacing a hardcover with a paperback saves the difference, $0.8 - 0.5 = 0.3$ kilograms, not the full paperback weight.",
-      "Incorrect. This divides the 3.6-kilogram excess by 0.8, the hardcover weight, getting 4.5 and rounding to 5 swaps for $24 - 5 = 19$. Each swap removes a hardcover but adds a paperback, so the net saving is 0.3 kilograms per swap.",
-      "Incorrect. This swaps the two weights when setting up the inequality: $0.5h + 0.8(24 - h) \\le 15.6$ reverses the direction to $h \\ge 12$, and the largest number of parcels available is 24. The 0.8-kilogram weight belongs to the hardcovers being counted."
+      "Incorrect. This reads the trailer as holding exactly 24 parcels, so that $0.8h + 0.5(24 - h) \\le 15.6$ and $h \\le 12$. The trailer holds at most 24 parcels, so the load may be smaller; leaving space empty rather than filling it with paperbacks is what frees up weight for hardcovers.",
+      "Correct. Extra paperbacks only consume weight, so use the minimum of 6, which weigh 3 kilograms. Then $0.8h \\le 15.6 - 3 = 12.6$, so $h \\le 15.75$ and $h = 15$; the parcel count $15 + 6 = 21$ is within 24.",
+      "Incorrect. This uses only the parcel-count limit, loading 24 parcels of which 6 are the required paperbacks. That load weighs $18(0.8) + 6(0.5) = 14.4 + 3 = 17.4$ kilograms, well over the 15.6-kilogram limit.",
+      "Incorrect. This ignores the requirement of at least 6 paperbacks and spends the whole weight allowance on hardcovers: $\\frac{15.6}{0.8} = 19.5$, rounded down to 19. The 6 required paperbacks weigh 3 kilograms, leaving only 12.6 kilograms for hardcovers."
     ],
-    "explanation": "Let $h$ be the number of hardcover books. Since the trailer holds exactly 24 parcels, the number of paperbacks is $24 - h$.\n\nThe weight condition is\n\n$0.8h + 0.5(24 - h) \\le 15.6$.\n\nDistribute: $0.8h + 12 - 0.5h \\le 15.6$.\n\nCombine like terms: $0.3h + 12 \\le 15.6$.\n\nSubtract 12: $0.3h \\le 3.6$.\n\nDivide by 0.3 (a positive number, so the inequality direction is unchanged): $h \\le 12$.\n\nSince $h$ must be a whole number, the greatest possible value is $h = 12$.\n\nA faster route to the same place: 24 hardcovers would weigh $24(0.8) = 19.2$ kilograms, which is $3.6$ kilograms too heavy. Each hardcover replaced by a paperback saves $0.8 - 0.5 = 0.3$ kilograms, so $\\frac{3.6}{0.3} = 12$ replacements are needed, leaving $24 - 12 = 12$ hardcovers.\n\nCheck: 12 hardcovers and 12 paperbacks weigh $12(0.8) + 12(0.5) = 9.6 + 6 = 15.6$ kilograms, exactly at the limit; a 13th hardcover would push the load to 15.9 kilograms.",
+    "explanation": "Let $h$ be the number of hardcover books and $p$ the number of paperbacks. Three conditions constrain the load:\n\n$h + p \\le 24$ (the trailer's capacity)\n\n$0.8h + 0.5p \\le 15.6$ (the weight limit)\n\n$p \\ge 6$ (the required paperbacks)\n\nThe key decision is what to do with $p$. Every paperback beyond the sixth uses up weight and space without adding a hardcover, so to make $h$ as large as possible take $p$ as small as the constraints allow: $p = 6$.\n\nThose 6 paperbacks weigh $6(0.5) = 3$ kilograms, leaving $15.6 - 3 = 12.6$ kilograms for the hardcovers:\n\n$0.8h \\le 12.6$\n\n$h \\le 15.75$.\n\nSince $h$ is a whole number, $h \\le 15$.\n\nNow check the capacity condition, which has not been used yet: $15 + 6 = 21 \\le 24$, so the trailer has room to spare. That constraint is not the binding one here; the weight limit is.\n\nCheck the boundary. A load of 15 hardcovers and 6 paperbacks weighs $15(0.8) + 6(0.5) = 12 + 3 = 15$ kilograms, within the limit. Adding a 16th hardcover would bring the load to $15.8$ kilograms, over the limit, and no rearrangement helps because 6 paperbacks are already the fewest allowed. So the greatest possible number of hardcover books is 15.",
     "verify": {
-      "code": "h = symbols('h')\nboundary = solve(Eq(Rational(4, 5)*h + Rational(1, 2)*(24 - h), Rational(78, 5)), h)[0]\nresult = floor(boundary)",
-      "expect": "12",
+      "code": "w_hard, w_paper, cap = Rational(4, 5), Rational(1, 2), Rational(78, 5)\nfeasible = [h for h in range(25) for p in range(6, 25)\n            if h + p <= 24 and w_hard*h + w_paper*p <= cap]\nresult = max(feasible)",
+      "expect": "15",
       "choiceValues": [
         "12",
-        "16",
-        "19",
-        "24"
+        "15",
+        "18",
+        "19"
       ]
     }
   },
@@ -242,16 +242,16 @@
     "skill": "Linear functions",
     "difficulty": "hard",
     "format": "spr",
-    "prompt": "A freight elevator inside a grain silo descends at a constant speed. Its height above the ground floor is a linear function of the time elapsed since it began descending. After 12 seconds the elevator is 54 feet above the ground floor, and after 30 seconds it is 18 feet above the ground floor. How many seconds after it begins descending does the elevator reach the ground floor?",
-    "answerValue": 39,
+    "prompt": "In the xy-plane, the graph of the linear function $f$ has its $x$-intercept at $(p, 0)$ and its $y$-intercept at $(0, 5p)$, where $p$ is a positive constant. If $f(3) = -7$, what is the value of $p$?",
+    "answerValue": 1.6,
     "acceptedAnswers": [
-      "39",
-      "39.0"
+      "8/5",
+      "1.6"
     ],
-    "explanation": "Model the height as $H(t) = mt + k$, where $t$ is the number of seconds since the descent began and $H$ is the height in feet.\n\nFind the rate of change from the two given readings:\n\n$m = \\frac{18 - 54}{30 - 12} = \\frac{-36}{18} = -2$ feet per second.\n\nThe negative sign confirms the elevator is descending, at 2 feet per second.\n\nFind the starting height using $H(12) = 54$:\n\n$54 = -2(12) + k = -24 + k$, so $k = 78$ feet.\n\nThe model is $H(t) = -2t + 78$. The elevator reaches the ground floor when $H(t) = 0$:\n\n$-2t + 78 = 0$\n\n$2t = 78$\n\n$t = 39$ seconds.\n\nA quicker route: at $t = 30$ the elevator is 18 feet up, and at 2 feet per second it needs $\\frac{18}{2} = 9$ more seconds, so $30 + 9 = 39$ seconds. Either way, the answer is 39.",
+    "explanation": "The two intercepts are enough to find the slope, and the parameter $p$ cancels when you do.\n\nThe graph passes through $(p, 0)$ and $(0, 5p)$, so its slope is\n\n$m = \\frac{5p - 0}{0 - p} = \\frac{5p}{-p} = -5$.\n\nThe $p$ divides out. No matter what positive value $p$ takes, the line has slope $-5$; that observation is what collapses the rest of the work.\n\nSince the $y$-intercept is $(0, 5p)$, the function is\n\n$f(x) = -5x + 5p$.\n\nNow use the given value $f(3) = -7$:\n\n$-5(3) + 5p = -7$\n\n$-15 + 5p = -7$\n\n$5p = 8$\n\n$p = \\frac{8}{5} = 1.6$.\n\nThis is positive, as the problem requires.\n\nCheck: with $p = 1.6$ the intercepts are $(1.6, 0)$ and $(0, 8)$, so the line is $f(x) = -5x + 8$. Its $x$-intercept is $x = \\frac{8}{5} = 1.6 = p$, its $y$-intercept is $8 = 5(1.6)$, and $f(3) = -15 + 8 = -7$. Everything matches. Either $8/5$ or $1.6$ is credited.",
     "verify": {
-      "code": "m, k, t = symbols('m k t')\nsol = solve([Eq(12*m + k, 54), Eq(30*m + k, 18)], [m, k], dict=True)[0]\nheight = (m*t + k).subs(sol)\nresult = solve(Eq(height, 0), t)[0]",
-      "expect": "39"
+      "code": "x, p = symbols('x p')\nslope = (5*p - 0) / (0 - p)\nf = slope*(x - p)\nresult = solve(Eq(f.subs(x, 3), -7), p)[0]",
+      "expect": "8/5"
     }
   },
   {

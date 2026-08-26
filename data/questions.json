@@ -1,7 +1,7 @@
 {
- "version": 5,
+ "version": 6,
  "generated": true,
- "count": 230,
+ "count": 240,
  "questions": [
   {
    "id": "math-adv-easy-001",
@@ -321,7 +321,7 @@
    "answer": 2,
    "explanation": "Multiply both sides of the identity by $2x + 3$ to clear the fraction: $6x^2 - 5x - 12 = (3x + a)(2x + 3) + b$. Expand the right side: $(3x + a)(2x + 3) = 6x^2 + 9x + 2ax + 3a$, so the right side is $6x^2 + (9 + 2a)x + (3a + b)$. Two polynomials are equal for all $x$ only if matching coefficients are equal. Matching the $x$-terms gives $9 + 2a = -5$, so $2a = -14$ and $a = -7$. Matching the constant terms gives $3a + b = -12$, and with $a = -7$ that is $-21 + b = -12$, so $b = 9$. Therefore $a + b = -7 + 9 = 2$. (Equivalently, long division of $6x^2 - 5x - 12$ by $2x + 3$ gives quotient $3x - 7$ with remainder $9$.)",
    "distractorNotes": [
-    "Finds $a = -7$ but slips a sign on the remainder, using $-12 - 21 = -33$ style arithmetic instead of $-12 + 21 = 9$ and landing on $b = -9$; then $a + b = -16$.",
+    "Gets $a = -7$ but subtracts in the wrong order at the last step of the long division, computing $(-14x - 21) - (-14x - 12) = -9$ instead of $(-14x - 12) - (-14x - 21) = 9$. That gives $b = -9$, so $a + b = -7 + (-9) = -16$.",
     "Substitutes $x = 0$ into the identity to get $\\frac{-12}{3} = -4$ and reports that as $a + b$. At $x = 0$ the identity actually gives $a + \\frac{b}{3} = -4$, not $a + b$.",
     "Correct: matching coefficients gives $a = -7$ and $b = 9$, so $a + b = 2$.",
     "Uses $a = +7$ (a sign error when solving $9 + 2a = -5$) with the correct $b = 9$, giving $16$."
@@ -377,29 +377,29 @@
    "skill": "Equivalent expressions",
    "difficulty": "hard",
    "format": "mc",
-   "prompt": "An appraiser models the value of a rare violin, in dollars, as $V(t) = 8000(1.25)^{t/2}$, where $t$ is the number of years after 1975. Which of the following expressions gives the modeled value of the violin, in dollars, as a function of $d$, the number of decades after 1975?",
+   "prompt": "A sample of a radioactive isotope decays so that its mass, in grams, is modeled by $m(t) = 640\\left(\\frac{1}{2}\\right)^{t/24}$, where $t$ is the number of hours since the sample was first measured. The same model can be written in the form $m(t) = 640(1 - r)^{t/12}$, where $r$ is a constant. What is the value of $r$?",
    "choices": [
-    "$8000(1.25)^{d/5}$",
-    "$8000(1.25)^{5d}$",
-    "$8000(1.25)^{10d}$",
-    "$8000(1.25)^{20d}$"
+    "$\\frac{\\sqrt{2}}{2}$",
+    "$1 - \\frac{\\sqrt{2}}{2}$",
+    "$\\frac{1}{2}$",
+    "$\\frac{3}{4}$"
    ],
    "answer": 1,
-   "explanation": "A decade is 10 years, so $d$ decades after 1975 corresponds to $t = 10d$ years after 1975. Substitute $t = 10d$ into the model: $V = 8000(1.25)^{(10d)/2} = 8000(1.25)^{5d}$. As a check on the meaning, the exponent $t/2$ increases by 1 every 2 years, so it increases by $10 \\div 2 = 5$ over one decade; the value is therefore multiplied by $(1.25)^5$ per decade, and $8000\\left((1.25)^5\\right)^d = 8000(1.25)^{5d}$.",
+   "explanation": "The two forms must agree for every value of $t$, so compare them over one 12-hour period by substituting $t = 12$. The second form gives $640(1 - r)^{12/12} = 640(1 - r)$. The first form gives $640\\left(\\frac{1}{2}\\right)^{12/24} = 640\\left(\\frac{1}{2}\\right)^{1/2}$. Setting these equal and dividing by 640 gives $1 - r = \\left(\\frac{1}{2}\\right)^{1/2} = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$. The structural point is that 12 hours is half of the 24-hour halving period, and decay is multiplicative, so the 12-hour factor is the square root of $\\frac{1}{2}$, not half of $\\frac{1}{2}$. Solving for $r$ gives $r = 1 - \\frac{\\sqrt{2}}{2} \\approx 0.293$. Check: applying the factor $\\frac{\\sqrt{2}}{2}$ twice gives $\\left(\\frac{\\sqrt{2}}{2}\\right)^2 = \\frac{2}{4} = \\frac{1}{2}$, the correct factor for 24 hours.",
    "distractorNotes": [
-    "Converts in the wrong direction, dividing by 10 instead of multiplying (and mishandling the $\\div 2$), as if a decade were a tenth of a year.",
-    "Correct: $t = 10d$, so $t/2 = 5d$ and $V = 8000(1.25)^{5d}$.",
-    "Substitutes $t = 10d$ but overlooks that the exponent is $t/2$, not $t$, so the exponent is twice as large as it should be.",
-    "Multiplies by 2 instead of dividing by 2 when handling the $t/2$ in the exponent, giving $20d$."
+    "Finds the 12-hour decay factor $\\frac{\\sqrt{2}}{2}$ correctly but reports the factor itself. In the form $(1 - r)^{t/12}$ the factor is $1 - r$, so $r$ is what is left after subtracting the factor from 1.",
+    "Correct: substituting $t = 12$ gives $1 - r = \\left(\\frac{1}{2}\\right)^{1/2} = \\frac{\\sqrt{2}}{2}$, so $r = 1 - \\frac{\\sqrt{2}}{2}$.",
+    "Reasons that because 12 hours is half of the 24-hour halving time, half the mass is lost in 12 hours. Halving the time period takes the square root of the decay factor, not half of the amount lost.",
+    "Inverts the ratio of the exponents, using $\\left(\\frac{1}{2}\\right)^{24/12} = \\frac{1}{4}$ as the 12-hour factor and reporting $r = 1 - \\frac{1}{4} = \\frac{3}{4}$. That factor describes 48 hours, not 12."
    ],
    "verify": {
-    "code": "t, d = symbols('t d')\nV = 8000*Rational(5, 4)**(t/2)\nresult = simplify(V.subs(t, 10*d))",
-    "expect": "8000*(5/4)**(5*d)",
+    "code": "r, t = symbols('r t')\nmodel = 640*Rational(1, 2)**(t/24)\nrewritten = 640*(1 - r)**(t/12)\nresult = solve(Eq(rewritten.subs(t, 12), model.subs(t, 12)), r)[0]",
+    "expect": "1 - sqrt(2)/2",
     "choiceValues": [
-     "8000*(5/4)**(d/5)",
-     "8000*(5/4)**(5*d)",
-     "8000*(5/4)**(10*d)",
-     "8000*(5/4)**(20*d)"
+     "sqrt(2)/2",
+     "1 - sqrt(2)/2",
+     "1/2",
+     "3/4"
     ]
    }
   },
@@ -613,29 +613,29 @@
    "skill": "Equivalent expressions",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "Which of the following expressions is equivalent to $\\frac{6x^2 + 11x - 35}{2x + 7}$, where $x \\neq -\\frac{7}{2}$?",
+   "prompt": "Which of the following expressions is equivalent to $\\frac{10x^2 + 9x - 7}{5x + 7}$, where $x \\neq -\\frac{7}{5}$?",
    "choices": [
-    "$3x - 5$",
-    "$3x + 5$",
-    "$4x - 5$",
-    "$6x - 5$"
+    "$2x - 1$",
+    "$2x + 1$",
+    "$5x - 1$",
+    "$10x - 1$"
    ],
    "answer": 0,
    "distractorNotes": [
-    "Correct. The numerator factors as $(2x + 7)(3x - 5)$, and since $x \\neq -\\frac{7}{2}$ the common factor $2x + 7$ divides out, leaving $3x - 5$.",
-    "Sign error in the factoring. $(2x + 7)(3x + 5) = 6x^2 + 29x + 35$, which is not the given numerator.",
-    "Comes from subtracting leading coefficients ($6 - 2 = 4$) instead of dividing them: the leading term of the quotient is $6x^2 \\div 2x = 3x$, not $4x$.",
-    "Comes from treating $6x^2 \\div 2x$ as $6x$, dividing the variable part but leaving the coefficient 6 undivided."
+    "Correct. The numerator factors as $(5x + 7)(2x - 1)$, and since $x \\neq -\\frac{7}{5}$ the common factor $5x + 7$ divides out, leaving $2x - 1$.",
+    "Sign error in the factoring. $(5x + 7)(2x + 1) = 10x^2 + 19x + 7$, which is not the given numerator.",
+    "Comes from subtracting leading coefficients ($10 - 5 = 5$) instead of dividing them: the leading term of the quotient is $10x^2 \\div 5x = 2x$, not $5x$.",
+    "Comes from treating $10x^2 \\div 5x$ as $10x$, dividing the variable part but leaving the coefficient 10 undivided."
    ],
-   "explanation": "The numerator is a quadratic, so look for a factorization of the form $(2x + 7)(ax + b)$. Matching the leading term, $2a = 6$, so $a = 3$; matching the constant term, $7b = -35$, so $b = -5$. Check the middle term: $(2x + 7)(3x - 5) = 6x^2 - 10x + 21x - 35 = 6x^2 + 11x - 35$, which matches. Therefore $\\frac{6x^2 + 11x - 35}{2x + 7} = \\frac{(2x + 7)(3x - 5)}{2x + 7}$. Because $x \\neq -\\frac{7}{2}$, the factor $2x + 7$ is not 0, so it cancels and the expression equals $3x - 5$. Long division gives the same result: $6x^2 \\div 2x = 3x$, and $3x(2x + 7) = 6x^2 + 21x$; subtracting leaves $-10x - 35$. Then $-10x \\div 2x = -5$, and $-5(2x + 7) = -10x - 35$, leaving remainder 0. The quotient is $3x - 5$.",
+   "explanation": "The numerator is a quadratic, so look for a factorization of the form $(5x + 7)(ax + b)$. Matching the leading term, $5a = 10$, so $a = 2$; matching the constant term, $7b = -7$, so $b = -1$. Check the middle term: $(5x + 7)(2x - 1) = 10x^2 - 5x + 14x - 7 = 10x^2 + 9x - 7$, which matches. Therefore $\\frac{10x^2 + 9x - 7}{5x + 7} = \\frac{(5x + 7)(2x - 1)}{5x + 7}$. Because $x \\neq -\\frac{7}{5}$, the factor $5x + 7$ is not 0, so it cancels and the expression equals $2x - 1$. Long division gives the same result: $10x^2 \\div 5x = 2x$, and $2x(5x + 7) = 10x^2 + 14x$; subtracting leaves $-5x - 7$. Then $-5x \\div 5x = -1$, and $-1(5x + 7) = -5x - 7$, leaving remainder 0. The quotient is $2x - 1$.",
    "verify": {
-    "code": "x = symbols('x')\nresult = cancel((6*x**2 + 11*x - 35)/(2*x + 7))",
-    "expect": "3*x - 5",
+    "code": "x = symbols('x')\nresult = cancel((10*x**2 + 9*x - 7)/(5*x + 7))",
+    "expect": "2*x - 1",
     "choiceValues": [
-     "3*x - 5",
-     "3*x + 5",
-     "4*x - 5",
-     "6*x - 5"
+     "2*x - 1",
+     "2*x + 1",
+     "5*x - 1",
+     "10*x - 1"
     ]
    }
   },
@@ -698,29 +698,29 @@
    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "In the $xy$-plane, the graph of $y = x^2 + 6x + c$, where $c$ is a constant, intersects the line $y = 2x + 3$ at exactly one point. What is the value of $c$?",
+   "prompt": "The system of equations $y = x^2 - 4x$ and $y = x - 4$ has two solutions $(x, y)$. In the solution with the lesser value of $x$, what is the value of $y$?",
    "choices": [
-    "$3$",
-    "$4$",
-    "$7$",
-    "$12$"
+    "$-3$",
+    "$0$",
+    "$1$",
+    "$4$"
    ],
-   "answer": 2,
+   "answer": 0,
    "distractorNotes": [
-    "Comes from setting the constant term $c - 3$ equal to 0 instead of setting the discriminant equal to 0.",
-    "Comes from correctly reaching $c - 3 = 4$ and then reporting $c - 3$ rather than solving for $c$.",
-    "Correct. Substitution gives $x^2 + 4x + (c - 3) = 0$, and one intersection point requires discriminant $16 - 4(c - 3) = 0$, so $c = 7$.",
-    "Comes from forgetting to subtract $2x$ when setting the equations equal, which leaves a linear coefficient of 6 and gives $36 - 4(c - 3) = 0$, or $c = 12$."
+    "Correct. Substituting gives $x^2 - 4x = x - 4$, so $x^2 - 5x + 4 = 0$ and $(x - 1)(x - 4) = 0$. The lesser $x$-value is 1, and $y = 1 - 4 = -3$.",
+    "This is the $y$-value at the other solution, $(4, 0)$, rather than at the solution with the lesser $x$-value.",
+    "Reports the lesser $x$-value itself instead of the $y$-value that goes with it.",
+    "Reports the greater $x$-value; it is neither the requested coordinate nor the requested solution."
    ],
-   "explanation": "A point of intersection satisfies both equations, so set the right sides equal: $x^2 + 6x + c = 2x + 3$. Collect everything on one side: $x^2 + 4x + (c - 3) = 0$. The graphs meet at exactly one point exactly when this quadratic has exactly one real solution, which happens when the discriminant is 0. With $a = 1$, $b = 4$, and constant term $c - 3$, the discriminant is $b^2 - 4ac = 4^2 - 4(1)(c - 3) = 16 - 4(c - 3)$. Setting $16 - 4(c - 3) = 0$ gives $c - 3 = 4$, so $c = 7$. Checking: with $c = 7$ the equation becomes $x^2 + 4x + 4 = (x + 2)^2 = 0$, whose only solution is $x = -2$, so there is exactly one intersection point.",
+   "explanation": "Both equations give $y$ in terms of $x$, so a solution of the system must make the two right sides equal: $x^2 - 4x = x - 4$. Collect every term on one side: $x^2 - 5x + 4 = 0$. This factors as $(x - 1)(x - 4) = 0$, so $x = 1$ or $x = 4$. Those are the $x$-values of the two solutions, and the lesser one is $x = 1$. Substitute it into either equation to get $y$: the linear equation gives $y = 1 - 4 = -3$, and the quadratic gives $y = 1^2 - 4(1) = -3$, so the point $(1, -3)$ lies on both graphs and $y = -3$. (The other solution is $(4, 0)$.)",
    "verify": {
-    "code": "x, c = symbols('x c')\ndiffpoly = Poly(expand((x**2 + 6*x + c) - (2*x + 3)), x)\na, b, k = diffpoly.all_coeffs()\nresult = solve(Eq(b**2 - 4*a*k, 0), c)[0]",
-    "expect": "7",
+    "code": "x = symbols('x')\nxs = sorted(solve(Eq(x**2 - 4*x, x - 4), x))\nresult = (x - 4).subs(x, xs[0])",
+    "expect": "-3",
     "choiceValues": [
-     "3",
-     "4",
-     "7",
-     "12"
+     "-3",
+     "0",
+     "1",
+     "4"
     ]
    }
   },
@@ -760,7 +760,7 @@
    "distractorNotes": [
     "Comes from squaring $x - 4$ term by term as $x^2 + 16$, which drops the middle term $-8x$.",
     "Comes from subtracting 5 instead of adding it: $(x - 4)^2 - 3 - 5 = x^2 - 8x + 8$.",
-    "Comes from composing in the wrong direction and substituting $x + 4$, shifting the graph the opposite way.",
+    "Comes from expanding $(x - 4)^2$ as $x^2 + 8x + 16$, a sign error on the middle term: $x^2 + 8x + 16 - 3 + 5 = x^2 + 8x + 18$.",
     "Correct. $h(x) = (x - 4)^2 - 3 + 5 = x^2 - 8x + 16 + 2 = x^2 - 8x + 18$."
    ],
    "explanation": "To find $f(g(x))$, substitute the entire expression for $g(x)$ in place of $x$ in $f$: $f(g(x)) = (x - 4)^2 - 3$. Expand the square: $(x - 4)^2 = x^2 - 8x + 16$, so $f(g(x)) = x^2 - 8x + 16 - 3 = x^2 - 8x + 13$. Then add 5: $h(x) = x^2 - 8x + 13 + 5 = x^2 - 8x + 18$. A check at $x = 0$: $g(0) = -4$, $f(-4) = 16 - 3 = 13$, and $13 + 5 = 18$, which matches the constant term of $x^2 - 8x + 18$.",
@@ -782,7 +782,7 @@
    "skill": "Nonlinear functions",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "The total number of downloads of an independent video game is modeled by $D(t) = 90 \\cdot 2^{t/3}$, where $D(t)$ is the number of downloads, in thousands, and $t$ is the number of months since the game was released. According to this model, how many months after release will the total reach 1440 thousand downloads?",
+   "prompt": "The total number of downloads of an independent video game is modeled by $D(t) = 90 \\cdot 2^{t/3}$, where $D(t)$ is the number of downloads, in thousands, and $t$ is the number of months since the game was released. According to this model, how many months after release will the game reach a total of $1{,}440{,}000$ downloads?",
    "choices": [
     "$4$",
     "$12$",
@@ -796,7 +796,7 @@
     "Reports the ratio $1440 \\div 90 = 16$ itself instead of continuing on to solve for $t$.",
     "Comes from multiplying the ratio 16 by 3 instead of solving $t/3 = 4$ for $t$."
    ],
-   "explanation": "Set the model equal to the target value: $90 \\cdot 2^{t/3} = 1440$. Divide both sides by 90: $2^{t/3} = 16$. Since $16 = 2^4$, the exponents must be equal: $\\frac{t}{3} = 4$, so $t = 12$. The model predicts 1440 thousand downloads 12 months after release. Sanity check: the factor $2^{t/3}$ doubles every 3 months, so the totals go 90, 180, 360, 720, 1440 thousand at $t = 0, 3, 6, 9, 12$.",
+   "explanation": "The model reports downloads in thousands, so a total of $1{,}440{,}000$ downloads means $D(t) = 1440$. Set the model equal to that value: $90 \\cdot 2^{t/3} = 1440$. Divide both sides by 90: $2^{t/3} = 16$. Since $16 = 2^4$, the exponents must be equal: $\\frac{t}{3} = 4$, so $t = 12$. The model predicts $1{,}440{,}000$ downloads 12 months after release. Sanity check: the factor $2^{t/3}$ doubles every 3 months, so the totals in thousands go 90, 180, 360, 720, 1440 at $t = 0, 3, 6, 9, 12$.",
    "verify": {
     "code": "t = symbols('t', positive=True)\nresult = solve(Eq(90*2**(t/3), 1440), t)[0]",
     "expect": "12",
@@ -848,7 +848,7 @@
    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
    "difficulty": "medium",
    "format": "spr",
-   "prompt": "A rectangular mosaic tile is 5 inches longer than twice its height, and the area of the tile is 12 square inches. What is the height of the tile, in inches?",
+   "prompt": "The length of a rectangular mosaic tile is 5 inches more than twice its height, and the area of the tile is 12 square inches. What is the height of the tile, in inches?",
    "answerValue": 1.5,
    "acceptedAnswers": [
     "3/2",
@@ -867,29 +867,29 @@
    "skill": "Equivalent expressions",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "Which of the following is equivalent to $\\frac{1}{x - 3} - \\frac{6}{x^2 - 9}$, where $x > 3$?",
+   "prompt": "Which of the following is equivalent to $\\frac{1}{x - 4} - \\frac{8}{x^2 - 16}$, where $x > 4$?",
    "choices": [
-    "$\\frac{-5}{x - 3}$",
-    "$\\frac{-5}{x^2 - 9}$",
-    "$\\frac{1}{x + 3}$",
-    "$\\frac{x + 9}{x^2 - 9}$"
+    "$\\frac{-7}{x - 4}$",
+    "$\\frac{-7}{x^2 - 16}$",
+    "$\\frac{1}{x + 4}$",
+    "$\\frac{x + 12}{x^2 - 16}$"
    ],
    "answer": 2,
    "distractorNotes": [
-    "Comes from subtracting the numerators ($1 - 6 = -5$) and keeping the first denominator, even though the two fractions do not have the same denominator.",
-    "Comes from subtracting the numerators over the common denominator without first rewriting $\\frac{1}{x - 3}$ as $\\frac{x + 3}{x^2 - 9}$.",
-    "Correct. The numerator becomes $(x + 3) - 6 = x - 3$, which cancels with the factor $x - 3$ in the denominator, leaving $\\frac{1}{x + 3}$.",
-    "Comes from a sign slip in the numerator, adding 6 to $x + 3$ instead of subtracting it."
+    "Comes from subtracting the numerators ($1 - 8 = -7$) and keeping the first denominator, even though the two fractions do not have the same denominator.",
+    "Comes from subtracting the numerators over the common denominator without first rewriting $\\frac{1}{x - 4}$ as $\\frac{x + 4}{x^2 - 16}$.",
+    "Correct. The numerator becomes $(x + 4) - 8 = x - 4$, which cancels with the factor $x - 4$ in the denominator, leaving $\\frac{1}{x + 4}$.",
+    "Comes from a sign slip in the numerator, adding 8 to $x + 4$ instead of subtracting it."
    ],
-   "explanation": "Factor the second denominator as a difference of squares: $x^2 - 9 = (x - 3)(x + 3)$, so the common denominator is $(x - 3)(x + 3)$. Rewrite the first fraction with that denominator by multiplying numerator and denominator by $x + 3$: $\\frac{1}{x - 3} = \\frac{x + 3}{(x - 3)(x + 3)}$. Now subtract: $\\frac{x + 3}{(x - 3)(x + 3)} - \\frac{6}{(x - 3)(x + 3)} = \\frac{(x + 3) - 6}{(x - 3)(x + 3)} = \\frac{x - 3}{(x - 3)(x + 3)}$. Since $x > 3$, the factor $x - 3$ is not 0, so it cancels, leaving $\\frac{1}{x + 3}$. Check with $x = 4$: the original is $\\frac{1}{1} - \\frac{6}{7} = \\frac{1}{7}$, and $\\frac{1}{4 + 3} = \\frac{1}{7}$.",
+   "explanation": "Factor the second denominator as a difference of squares: $x^2 - 16 = (x - 4)(x + 4)$, so the common denominator is $(x - 4)(x + 4)$. Rewrite the first fraction with that denominator by multiplying numerator and denominator by $x + 4$: $\\frac{1}{x - 4} = \\frac{x + 4}{(x - 4)(x + 4)}$. Now subtract: $\\frac{x + 4}{(x - 4)(x + 4)} - \\frac{8}{(x - 4)(x + 4)} = \\frac{(x + 4) - 8}{(x - 4)(x + 4)} = \\frac{x - 4}{(x - 4)(x + 4)}$. Since $x > 4$, the factor $x - 4$ is not 0, so it cancels, leaving $\\frac{1}{x + 4}$. Check with $x = 5$: the original is $\\frac{1}{1} - \\frac{8}{9} = \\frac{1}{9}$, and $\\frac{1}{5 + 4} = \\frac{1}{9}$.",
    "verify": {
-    "code": "x = symbols('x')\nresult = simplify(1/(x - 3) - 6/(x**2 - 9))",
-    "expect": "1/(x + 3)",
+    "code": "x = symbols('x')\nresult = simplify(1/(x - 4) - 8/(x**2 - 16))",
+    "expect": "1/(x + 4)",
     "choiceValues": [
-     "-5/(x - 3)",
-     "-5/(x**2 - 9)",
-     "1/(x + 3)",
-     "(x + 9)/(x**2 - 9)"
+     "-7/(x - 4)",
+     "-7/(x**2 - 16)",
+     "1/(x + 4)",
+     "(x + 12)/(x**2 - 16)"
     ]
    }
   },
@@ -1306,29 +1306,29 @@
    "skill": "Systems of two linear equations in two variables",
    "difficulty": "hard",
    "format": "mc",
-   "prompt": "The system of equations $6x - 4y = 10$ and $-9x + cy = d$ has infinitely many solutions, where $c$ and $d$ are constants. What is the value of $c + d$?",
+   "prompt": "The system of equations $\\frac{2}{3}x + \\frac{1}{4}y = 5$ and $8x + cy = d$ has infinitely many solutions, where $c$ and $d$ are constants. What is the value of $\\frac{d}{c}$?",
    "choices": [
-    "$-21$",
-    "$-9$",
-    "$9$",
-    "$16$"
+    "$\\frac{1}{20}$",
+    "$\\frac{5}{3}$",
+    "$20$",
+    "$240$"
    ],
-   "answer": 1,
+   "answer": 2,
    "distractorNotes": [
-    "Incorrect. This scales the constant term correctly to $d = -15$ but flips the sign when scaling the $y$-coefficient, giving $c = -6$ and $c + d = -21$. Multiplying $-4$ by $-\\frac{3}{2}$ yields $+6$, since a negative times a negative is positive.",
-    "Correct. Multiplying the first equation by $-\\frac{3}{2}$ turns $6x$ into $-9x$, so $c = -4 \\left(-\\frac{3}{2}\\right) = 6$ and $d = 10 \\left(-\\frac{3}{2}\\right) = -15$, and $6 + (-15) = -9$.",
-    "Incorrect. This uses $\\frac{3}{2}$ instead of $-\\frac{3}{2}$ as the multiplier, giving $c = -6$ and $d = 15$. The multiplier must turn $6x$ into $-9x$, and $6 \\cdot \\frac{3}{2} = 9$, not $-9$, so the multiplier is negative.",
-    "Incorrect. This scales the $y$-coefficient to get $c = 6$ but leaves the constant term unchanged at $d = 10$. Every term of the equation, including the constant on the right side, must be multiplied by the same factor."
+    "Incorrect. This is $\\frac{c}{d}$, the reciprocal of what the question asks for. The scaling gives $c = 3$ and $d = 60$, so the requested ratio is $\\frac{60}{3} = 20$, not $\\frac{3}{60}$.",
+    "Incorrect. This scales the $y$-coefficient to $c = 3$ but leaves the constant term at $d = 5$, giving $\\frac{5}{3}$. Every term of the equation is multiplied by the same factor of 12, including the constant on the right side, so $d = 60$.",
+    "Correct. Multiplying $\\frac{2}{3}x + \\frac{1}{4}y = 5$ through by 12 gives $8x + 3y = 60$, so $c = 3$, $d = 60$, and $\\frac{d}{c} = 20$.",
+    "Incorrect. This scales the constant term to $d = 60$ but leaves $c$ at the unscaled $\\frac{1}{4}$, giving $60 \\div \\frac{1}{4} = 240$. The $y$-coefficient must be multiplied by 12 as well, making $c = 3$."
    ],
-   "explanation": "Two linear equations in two variables have infinitely many solutions exactly when one equation is a nonzero multiple of the other, so the two equations describe the same line.\n\nThe $x$-coefficients tell you the multiplier. To turn $6x$ into $-9x$, multiply by\n\n$\\frac{-9}{6} = -\\frac{3}{2}$.\n\nApply that same multiplier to every term of $6x - 4y = 10$:\n\n$-\\frac{3}{2}(6x) = -9x$, which matches.\n\n$-\\frac{3}{2}(-4y) = 6y$, so $c = 6$.\n\n$-\\frac{3}{2}(10) = -15$, so $d = -15$.\n\nTherefore $c + d = 6 + (-15) = -9$.\n\nCheck: the second equation becomes $-9x + 6y = -15$. Dividing it by $-\\frac{3}{2}$ returns $6x - 4y = 10$, the first equation, so every solution of one is a solution of the other.",
+   "explanation": "Two linear equations in two variables have infinitely many solutions exactly when one equation is a nonzero multiple of the other, so the two equations describe the same line.\n\nThe $x$-coefficients reveal the multiplier. To turn $\\frac{2}{3}x$ into $8x$, multiply by\n\n$8 \\div \\frac{2}{3} = 8 \\cdot \\frac{3}{2} = 12$.\n\nApply that same multiplier to every term of $\\frac{2}{3}x + \\frac{1}{4}y = 5$:\n\n$12 \\cdot \\frac{2}{3}x = 8x$, which matches.\n\n$12 \\cdot \\frac{1}{4}y = 3y$, so $c = 3$.\n\n$12 \\cdot 5 = 60$, so $d = 60$.\n\nTherefore $\\frac{d}{c} = \\frac{60}{3} = 20$.\n\nThere is a structural shortcut worth seeing. Whatever the multiplier $t$ turns out to be, $c = \\frac{1}{4}t$ and $d = 5t$, so\n\n$\\frac{d}{c} = \\frac{5t}{\\frac{1}{4}t} = \\frac{5}{\\frac{1}{4}} = 20$.\n\nThe $t$ cancels. The ratio $\\frac{d}{c}$ is therefore fixed by the first equation alone and does not depend on how the second equation happens to be scaled, which is why the $8x$ never really mattered.",
    "verify": {
-    "code": "t, c, d = symbols('t c d')\nsol = solve([Eq(t*6, -9), Eq(t*(-4), c), Eq(t*10, d)], [t, c, d], dict=True)[0]\nresult = sol[c] + sol[d]",
-    "expect": "-9",
+    "code": "t, c, d = symbols('t c d')\nsol = solve([Eq(t*Rational(2, 3), 8), Eq(t*Rational(1, 4), c), Eq(t*5, d)], [t, c, d], dict=True)[0]\nresult = simplify(sol[d] / sol[c])",
+    "expect": "20",
     "choiceValues": [
-     "-21",
-     "-9",
-     "9",
-     "16"
+     "1/20",
+     "5/3",
+     "20",
+     "240"
     ]
    }
   },
@@ -1339,16 +1339,16 @@
    "skill": "Systems of two linear equations in two variables",
    "difficulty": "hard",
    "format": "spr",
-   "prompt": "A community theater's fundraising drive sold two kinds of memberships: standard memberships at 45 dollars each and patron memberships at 120 dollars each. The number of standard memberships sold was 8 more than 4 times the number of patron memberships sold, and the drive collected a total of 4,560 dollars from memberships. How many memberships did the drive sell in all?",
-   "answerValue": 78,
+   "prompt": "A wholesaler sells crates of apples and crates of pears, each at a fixed price. An order of 7 crates of apples and 4 crates of pears costs 258 dollars. An order of 4 crates of apples and 7 crates of pears costs 237 dollars. What is the cost, in dollars, of an order of 1 crate of apples and 1 crate of pears?",
+   "answerValue": 45,
    "acceptedAnswers": [
-    "78",
-    "78.0"
+    "45",
+    "45.0"
    ],
-   "explanation": "Name the two unknowns and translate each sentence into an equation.\n\nLet $s$ be the number of standard memberships and $p$ the number of patron memberships.\n\n\"The number of standard memberships was 8 more than 4 times the number of patron memberships\" gives $s = 4p + 8$.\n\n\"The drive collected 4,560 dollars\" gives $45s + 120p = 4560$.\n\nSubstitute the first equation into the second:\n\n$45(4p + 8) + 120p = 4560$\n\n$180p + 360 + 120p = 4560$\n\n$300p + 360 = 4560$\n\n$300p = 4200$, so $p = 14$.\n\nThen $s = 4(14) + 8 = 64$.\n\nThe question asks for the total number of memberships, not for either variable alone:\n\n$s + p = 64 + 14 = 78$.\n\nCheck the revenue: $45(64) + 120(14) = 2880 + 1680 = 4560$, as required. So 78 memberships were sold.",
+   "explanation": "Let $a$ be the price of one crate of apples and $p$ the price of one crate of pears, both in dollars. The two orders give\n\n$7a + 4p = 258$\n\n$4a + 7p = 237$.\n\nThe question asks for $a + p$, not for $a$ and $p$ separately, and the system is symmetric: the second equation's coefficients are the first equation's coefficients swapped. Adding the two equations exploits that symmetry.\n\n$(7a + 4a) + (4p + 7p) = 258 + 237$\n\n$11a + 11p = 495$\n\n$11(a + p) = 495$\n\n$a + p = 45$.\n\nSo one crate of apples together with one crate of pears costs 45 dollars, and neither individual price ever had to be found.\n\nIf you do want them, subtracting the second equation from the first gives $3a - 3p = 21$, so $a - p = 7$. Combined with $a + p = 45$ that yields $a = 26$ and $p = 19$. Check both orders: $7(26) + 4(19) = 182 + 76 = 258$, and $4(26) + 7(19) = 104 + 133 = 237$. Both match, and $26 + 19 = 45$.",
    "verify": {
-    "code": "s, p = symbols('s p')\nsol = solve([Eq(s, 4*p + 8), Eq(45*s + 120*p, 4560)], [s, p], dict=True)[0]\nresult = sol[s] + sol[p]",
-    "expect": "78"
+    "code": "a, p = symbols('a p')\nsol = solve([Eq(7*a + 4*p, 258), Eq(4*a + 7*p, 237)], [a, p], dict=True)[0]\nresult = sol[a] + sol[p]",
+    "expect": "45"
    }
   },
   {
@@ -1358,29 +1358,29 @@
    "skill": "Linear inequalities in 1 or 2 variables",
    "difficulty": "hard",
    "format": "mc",
-   "prompt": "A courier is loading a bicycle trailer with exactly 24 parcels. Each parcel is either a hardcover book weighing 0.8 kilograms or a paperback weighing 0.5 kilograms. The combined weight of the 24 parcels must be at most 15.6 kilograms. What is the greatest possible number of hardcover books in the load?",
+   "prompt": "A courier is loading a bicycle trailer with parcels. Each parcel is either a hardcover book weighing 0.8 kilograms or a paperback weighing 0.5 kilograms. The trailer holds at most 24 parcels, the combined weight of the load must be at most 15.6 kilograms, and the load must include at least 6 paperbacks. What is the greatest possible number of hardcover books in the load?",
    "choices": [
     "$12$",
-    "$16$",
-    "$19$",
-    "$24$"
+    "$15$",
+    "$18$",
+    "$19$"
    ],
-   "answer": 0,
+   "answer": 1,
    "distractorNotes": [
-    "Correct. With $h$ hardcovers and $24 - h$ paperbacks, $0.8h + 0.5(24 - h) \\le 15.6$ gives $0.3h + 12 \\le 15.6$, so $h \\le 12$.",
-    "Incorrect. This starts from the all-hardcover weight of 19.2 kilograms and divides the 3.6-kilogram excess by 0.5, the paperback weight, getting 8 swaps and $24 - 8 = 16$. Replacing a hardcover with a paperback saves the difference, $0.8 - 0.5 = 0.3$ kilograms, not the full paperback weight.",
-    "Incorrect. This divides the 3.6-kilogram excess by 0.8, the hardcover weight, getting 4.5 and rounding to 5 swaps for $24 - 5 = 19$. Each swap removes a hardcover but adds a paperback, so the net saving is 0.3 kilograms per swap.",
-    "Incorrect. This swaps the two weights when setting up the inequality: $0.5h + 0.8(24 - h) \\le 15.6$ reverses the direction to $h \\ge 12$, and the largest number of parcels available is 24. The 0.8-kilogram weight belongs to the hardcovers being counted."
+    "Incorrect. This reads the trailer as holding exactly 24 parcels, so that $0.8h + 0.5(24 - h) \\le 15.6$ and $h \\le 12$. The trailer holds at most 24 parcels, so the load may be smaller; leaving space empty rather than filling it with paperbacks is what frees up weight for hardcovers.",
+    "Correct. Extra paperbacks only consume weight, so use the minimum of 6, which weigh 3 kilograms. Then $0.8h \\le 15.6 - 3 = 12.6$, so $h \\le 15.75$ and $h = 15$; the parcel count $15 + 6 = 21$ is within 24.",
+    "Incorrect. This uses only the parcel-count limit, loading 24 parcels of which 6 are the required paperbacks. That load weighs $18(0.8) + 6(0.5) = 14.4 + 3 = 17.4$ kilograms, well over the 15.6-kilogram limit.",
+    "Incorrect. This ignores the requirement of at least 6 paperbacks and spends the whole weight allowance on hardcovers: $\\frac{15.6}{0.8} = 19.5$, rounded down to 19. The 6 required paperbacks weigh 3 kilograms, leaving only 12.6 kilograms for hardcovers."
    ],
-   "explanation": "Let $h$ be the number of hardcover books. Since the trailer holds exactly 24 parcels, the number of paperbacks is $24 - h$.\n\nThe weight condition is\n\n$0.8h + 0.5(24 - h) \\le 15.6$.\n\nDistribute: $0.8h + 12 - 0.5h \\le 15.6$.\n\nCombine like terms: $0.3h + 12 \\le 15.6$.\n\nSubtract 12: $0.3h \\le 3.6$.\n\nDivide by 0.3 (a positive number, so the inequality direction is unchanged): $h \\le 12$.\n\nSince $h$ must be a whole number, the greatest possible value is $h = 12$.\n\nA faster route to the same place: 24 hardcovers would weigh $24(0.8) = 19.2$ kilograms, which is $3.6$ kilograms too heavy. Each hardcover replaced by a paperback saves $0.8 - 0.5 = 0.3$ kilograms, so $\\frac{3.6}{0.3} = 12$ replacements are needed, leaving $24 - 12 = 12$ hardcovers.\n\nCheck: 12 hardcovers and 12 paperbacks weigh $12(0.8) + 12(0.5) = 9.6 + 6 = 15.6$ kilograms, exactly at the limit; a 13th hardcover would push the load to 15.9 kilograms.",
+   "explanation": "Let $h$ be the number of hardcover books and $p$ the number of paperbacks. Three conditions constrain the load:\n\n$h + p \\le 24$ (the trailer's capacity)\n\n$0.8h + 0.5p \\le 15.6$ (the weight limit)\n\n$p \\ge 6$ (the required paperbacks)\n\nThe key decision is what to do with $p$. Every paperback beyond the sixth uses up weight and space without adding a hardcover, so to make $h$ as large as possible take $p$ as small as the constraints allow: $p = 6$.\n\nThose 6 paperbacks weigh $6(0.5) = 3$ kilograms, leaving $15.6 - 3 = 12.6$ kilograms for the hardcovers:\n\n$0.8h \\le 12.6$\n\n$h \\le 15.75$.\n\nSince $h$ is a whole number, $h \\le 15$.\n\nNow check the capacity condition, which has not been used yet: $15 + 6 = 21 \\le 24$, so the trailer has room to spare. That constraint is not the binding one here; the weight limit is.\n\nCheck the boundary. A load of 15 hardcovers and 6 paperbacks weighs $15(0.8) + 6(0.5) = 12 + 3 = 15$ kilograms, within the limit. Adding a 16th hardcover would bring the load to $15.8$ kilograms, over the limit, and no rearrangement helps because 6 paperbacks are already the fewest allowed. So the greatest possible number of hardcover books is 15.",
    "verify": {
-    "code": "h = symbols('h')\nboundary = solve(Eq(Rational(4, 5)*h + Rational(1, 2)*(24 - h), Rational(78, 5)), h)[0]\nresult = floor(boundary)",
-    "expect": "12",
+    "code": "w_hard, w_paper, cap = Rational(4, 5), Rational(1, 2), Rational(78, 5)\nfeasible = [h for h in range(25) for p in range(6, 25)\n            if h + p <= 24 and w_hard*h + w_paper*p <= cap]\nresult = max(feasible)",
+    "expect": "15",
     "choiceValues": [
      "12",
-     "16",
-     "19",
-     "24"
+     "15",
+     "18",
+     "19"
     ]
    }
   },
@@ -1424,16 +1424,16 @@
    "skill": "Linear functions",
    "difficulty": "hard",
    "format": "spr",
-   "prompt": "A freight elevator inside a grain silo descends at a constant speed. Its height above the ground floor is a linear function of the time elapsed since it began descending. After 12 seconds the elevator is 54 feet above the ground floor, and after 30 seconds it is 18 feet above the ground floor. How many seconds after it begins descending does the elevator reach the ground floor?",
-   "answerValue": 39,
+   "prompt": "In the xy-plane, the graph of the linear function $f$ has its $x$-intercept at $(p, 0)$ and its $y$-intercept at $(0, 5p)$, where $p$ is a positive constant. If $f(3) = -7$, what is the value of $p$?",
+   "answerValue": 1.6,
    "acceptedAnswers": [
-    "39",
-    "39.0"
+    "8/5",
+    "1.6"
    ],
-   "explanation": "Model the height as $H(t) = mt + k$, where $t$ is the number of seconds since the descent began and $H$ is the height in feet.\n\nFind the rate of change from the two given readings:\n\n$m = \\frac{18 - 54}{30 - 12} = \\frac{-36}{18} = -2$ feet per second.\n\nThe negative sign confirms the elevator is descending, at 2 feet per second.\n\nFind the starting height using $H(12) = 54$:\n\n$54 = -2(12) + k = -24 + k$, so $k = 78$ feet.\n\nThe model is $H(t) = -2t + 78$. The elevator reaches the ground floor when $H(t) = 0$:\n\n$-2t + 78 = 0$\n\n$2t = 78$\n\n$t = 39$ seconds.\n\nA quicker route: at $t = 30$ the elevator is 18 feet up, and at 2 feet per second it needs $\\frac{18}{2} = 9$ more seconds, so $30 + 9 = 39$ seconds. Either way, the answer is 39.",
+   "explanation": "The two intercepts are enough to find the slope, and the parameter $p$ cancels when you do.\n\nThe graph passes through $(p, 0)$ and $(0, 5p)$, so its slope is\n\n$m = \\frac{5p - 0}{0 - p} = \\frac{5p}{-p} = -5$.\n\nThe $p$ divides out. No matter what positive value $p$ takes, the line has slope $-5$; that observation is what collapses the rest of the work.\n\nSince the $y$-intercept is $(0, 5p)$, the function is\n\n$f(x) = -5x + 5p$.\n\nNow use the given value $f(3) = -7$:\n\n$-5(3) + 5p = -7$\n\n$-15 + 5p = -7$\n\n$5p = 8$\n\n$p = \\frac{8}{5} = 1.6$.\n\nThis is positive, as the problem requires.\n\nCheck: with $p = 1.6$ the intercepts are $(1.6, 0)$ and $(0, 8)$, so the line is $f(x) = -5x + 8$. Its $x$-intercept is $x = \\frac{8}{5} = 1.6 = p$, its $y$-intercept is $8 = 5(1.6)$, and $f(3) = -15 + 8 = -7$. Everything matches. Either $8/5$ or $1.6$ is credited.",
    "verify": {
-    "code": "m, k, t = symbols('m k t')\nsol = solve([Eq(12*m + k, 54), Eq(30*m + k, 18)], [m, k], dict=True)[0]\nheight = (m*t + k).subs(sol)\nresult = solve(Eq(height, 0), t)[0]",
-    "expect": "39"
+    "code": "x, p = symbols('x p')\nslope = (5*p - 0) / (0 - p)\nf = slope*(x - p)\nresult = solve(Eq(f.subs(x, 3), -7), p)[0]",
+    "expect": "8/5"
    }
   },
   {
@@ -1473,7 +1473,7 @@
    "id": "math-alg-medium-001",
    "section": "math",
    "domain": "Algebra",
-   "skill": "Linear equations in one variable",
+   "skill": "Linear equations in 1 variable",
    "difficulty": "medium",
    "format": "mc",
    "prompt": "If $\\frac{3(x + 4)}{5} - 2 = \\frac{x}{2}$, what is the value of $x$?",
@@ -1488,7 +1488,7 @@
    "distractorNotes": [
     "Multiplied every term by 10 except the $-2$, producing $6(x+4) - 2 = 5x$ and therefore $6x + 22 = 5x$, or $x = -22$.",
     "Correct. Multiplying through by the common denominator 10 gives $6(x+4) - 20 = 5x$, which simplifies to $6x + 4 = 5x$ and $x = -4$.",
-    "Correct work through $6x + 4 = 5x$, then a sign slip at the last step: $4 = -x$ was read as $x = 4$ instead of $x = -4$.",
+    "Carried the work correctly through $6x + 4 = 5x$, then slipped on the sign at the last step, reading $4 = -x$ as $x = 4$ instead of $x = -4$.",
     "Distributed incorrectly, treating $3(x + 4)$ as $3x + 4$. That gives $2(3x + 4) - 20 = 5x$, so $6x - 12 = 5x$ and $x = 12$."
    ],
    "verify": {
@@ -1506,10 +1506,10 @@
    "id": "math-alg-medium-002",
    "section": "math",
    "domain": "Algebra",
-   "skill": "Linear equations in one variable",
+   "skill": "Linear equations in 1 variable",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "At the start of a monitoring period, the Ridgeway bike-share dock holds 48 bicycles, and riders remove bicycles from it at a constant rate of 3 per hour. At that same moment, the Halsted dock holds 12 bicycles, and bicycles are returned to it at a constant rate of 6 per hour. At the moment the two docks hold the same number of bicycles, how many bicycles does each dock hold?",
+   "prompt": "At 9 a.m., the east garage of a transit center holds 48 cars, and cars leave it at a constant rate of 3 per hour. At that same moment, the west garage holds 12 cars, and cars arrive at it at a constant rate of 6 per hour. At the moment the two garages hold the same number of cars, how many cars does each garage hold?",
    "choices": [
     "$4$",
     "$30$",
@@ -1517,11 +1517,11 @@
     "$60$"
    ],
    "answer": 2,
-   "explanation": "Let $h$ be the number of hours after the start of the monitoring period. Ridgeway holds $48 - 3h$ bicycles and Halsted holds $12 + 6h$ bicycles. Setting these equal gives $48 - 3h = 12 + 6h$. Adding $3h$ to both sides gives $48 = 12 + 9h$, and subtracting 12 gives $36 = 9h$, so $h = 4$. The question asks for the number of bicycles, not the number of hours, so substitute $h = 4$ back in: Ridgeway holds $48 - 3(4) = 36$ and Halsted holds $12 + 6(4) = 36$. Each dock holds 36 bicycles.",
+   "explanation": "Let $h$ be the number of hours after 9 a.m. The east garage holds $48 - 3h$ cars and the west garage holds $12 + 6h$ cars. Setting these equal gives $48 - 3h = 12 + 6h$. Adding $3h$ to both sides gives $48 = 12 + 9h$, and subtracting 12 gives $36 = 9h$, so $h = 4$. The question asks for the number of cars, not the number of hours, so substitute $h = 4$ back in: the east garage holds $48 - 3(4) = 36$ and the west garage holds $12 + 6(4) = 36$. Each garage holds 36 cars.",
    "distractorNotes": [
-    "This is $h = 4$, the number of hours until the counts match, not the number of bicycles the question asks for.",
-    "Comes from finding when Halsted alone reaches 48 bicycles ($12 + 6h = 48$, so $h = 6$) and then evaluating Ridgeway at that time: $48 - 3(6) = 30$. But at $h = 6$ the two counts are not equal.",
-    "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 bicycles.",
+    "This is $h = 4$, the number of hours until the two counts match, not the number of cars the question asks for.",
+    "Comes from finding when the west garage alone reaches 48 cars ($12 + 6h = 48$, so $h = 6$) and then evaluating the east garage at that time: $48 - 3(6) = 30$. But at $h = 6$ the two counts are not equal.",
+    "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 cars.",
     "Adds the two starting counts, $48 + 12$, instead of setting the two expressions equal."
    ],
    "verify": {
@@ -1539,7 +1539,7 @@
    "id": "math-alg-medium-003",
    "section": "math",
    "domain": "Algebra",
-   "skill": "Linear equations in two variables",
+   "skill": "Linear equations in 2 variables",
    "difficulty": "medium",
    "format": "mc",
    "prompt": "A structural engineer relates the load $L$, in kilonewtons, that a footbridge beam carries to the number of vertical supports $s$ under it using the equation $4(L + 3s) = 7L - 9$. Which of the following expresses $L$ in terms of $s$?",
@@ -1575,29 +1575,29 @@
    "skill": "Linear functions",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "The Verdant Trail bike-repair co-op charges a flat intake fee plus an hourly labor rate, so the total charge $C$, in dollars, for a repair requiring $t$ hours of labor is given by $C = 9t + 14$. Next season the co-op will raise its hourly labor rate by 3 dollars and lower its flat intake fee by 5 dollars. Which equation gives the total charge $C$, in dollars, for a repair requiring $t$ hours of labor next season?",
+   "prompt": "A machine shop packs identical steel brackets into a carton for shipping. The total shipping weight $W$, in ounces, of a carton holding $n$ brackets is given by $W = 9n + 14$. The shop will switch to a bracket that weighs 3 ounces more each and to a carton that weighs 5 ounces less when empty. Which equation gives the total shipping weight $W$, in ounces, of a carton holding $n$ brackets after the switch?",
    "choices": [
-    "$C = 4t + 17$",
-    "$C = 6t + 9$",
-    "$C = 12t + 9$",
-    "$C = 12t + 19$"
+    "$W = 4n + 17$",
+    "$W = 6n + 9$",
+    "$W = 12n + 9$",
+    "$W = 12n + 19$"
    ],
    "answer": 2,
-   "explanation": "In $C = 9t + 14$, the coefficient of $t$ is the hourly labor rate, because it is the amount the charge increases for each additional hour, so the current rate is 9 dollars per hour. The constant term is the charge when $t = 0$, that is, the flat intake fee, so it is 14 dollars. Raising the hourly rate by 3 dollars changes the coefficient to $9 + 3 = 12$. Lowering the intake fee by 5 dollars changes the constant to $14 - 5 = 9$. The new model is therefore $C = 12t + 9$.",
+   "explanation": "In $W = 9n + 14$, the coefficient of $n$ is the weight of one bracket, because it is the amount the total weight increases for each additional bracket packed, so each bracket weighs 9 ounces. The constant term is the total weight when $n = 0$, that is, the weight of the empty carton, so the carton weighs 14 ounces. A bracket that weighs 3 ounces more changes the coefficient to $9 + 3 = 12$. A carton that weighs 5 ounces less changes the constant to $14 - 5 = 9$. The new model is therefore $W = 12n + 9$.",
    "distractorNotes": [
-    "Applied each change to the wrong parameter, subtracting 5 from the hourly rate ($9 - 5 = 4$) and adding 3 to the intake fee ($14 + 3 = 17$).",
-    "Subtracted 3 from the hourly rate instead of adding it, and separately handled the fee correctly.",
-    "Correct. The rate 9 is the coefficient of $t$ and becomes 12; the fee 14 is the constant and becomes 9.",
-    "Raised the hourly rate correctly but added 5 to the intake fee instead of subtracting it."
+    "Applied each change to the wrong parameter, subtracting 5 from the per-bracket weight ($9 - 5 = 4$) and adding 3 to the empty-carton weight ($14 + 3 = 17$).",
+    "Subtracted 3 from the per-bracket weight instead of adding it ($9 - 3 = 6$), while changing the carton weight correctly.",
+    "Correct. The 9 is the per-bracket weight and becomes 12; the 14 is the empty-carton weight and becomes 9.",
+    "Increased the per-bracket weight correctly but added 5 to the empty-carton weight instead of subtracting it ($14 + 5 = 19$)."
    ],
    "verify": {
-    "code": "t = symbols('t')\nold_rate = 9\nold_fee = 14\nnew_rate = old_rate + 3\nnew_fee = old_fee - 5\nresult = new_rate*t + new_fee",
-    "expect": "12*t + 9",
+    "code": "n = symbols('n')\nold_per_bracket = 9\nold_carton = 14\nnew_per_bracket = old_per_bracket + 3\nnew_carton = old_carton - 5\nresult = new_per_bracket*n + new_carton",
+    "expect": "12*n + 9",
     "choiceValues": [
-     "4*t + 17",
-     "6*t + 9",
-     "12*t + 9",
-     "12*t + 19"
+     "4*n + 17",
+     "6*n + 9",
+     "12*n + 9",
+     "12*n + 19"
     ]
    }
   },
@@ -1641,7 +1641,7 @@
    "skill": "Systems of two linear equations in two variables",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "At a weekend craft fair, Ines sells hand-printed tote bags for 14 dollars each and screen-printed posters for 6 dollars each. On Saturday she sold 45 items in all and collected 470 dollars from these sales. How many tote bags did she sell?",
+   "prompt": "At a farmers' market stand, Ines sells jars of wildflower honey for 14 dollars each and loaves of rye bread for 6 dollars each. On Saturday she sold 45 of these items in all and collected 470 dollars from these sales. How many jars of honey did she sell?",
    "choices": [
     "$10$",
     "$20$",
@@ -1649,15 +1649,15 @@
     "$35$"
    ],
    "answer": 2,
-   "explanation": "Let $b$ be the number of tote bags and $p$ the number of posters. The item count gives $b + p = 45$, and the money collected gives $14b + 6p = 470$. Solve the first equation for $p$: $p = 45 - b$. Substitute into the second: $14b + 6(45 - b) = 470$, so $14b + 270 - 6b = 470$, which simplifies to $8b + 270 = 470$. Subtracting 270 gives $8b = 200$, so $b = 25$, and then $p = 45 - 25 = 20$. Check both conditions: $25 + 20 = 45$ items, and $25(14) + 20(6) = 350 + 120 = 470$ dollars.",
+   "explanation": "Let $j$ be the number of jars of honey and $r$ the number of loaves of rye bread. The item count gives $j + r = 45$, and the money collected gives $14j + 6r = 470$. Solve the first equation for $r$: $r = 45 - j$. Substitute into the second: $14j + 6(45 - j) = 470$, so $14j + 270 - 6j = 470$, which simplifies to $8j + 270 = 470$. Subtracting 270 gives $8j = 200$, so $j = 25$, and then $r = 45 - 25 = 20$. Check both conditions: $25 + 20 = 45$ items, and $25(14) + 20(6) = 350 + 120 = 470$ dollars.",
    "distractorNotes": [
-    "Sign slip when distributing: wrote $14b + 6(45 - b)$ as $14b + 270 + 6b$, giving $20b = 200$ and $b = 10$.",
-    "This is $p$, the number of posters. The system was solved correctly but the wrong variable was reported. Swapping the two prices in the money equation also lands here.",
-    "Correct. Substitution gives $8b = 200$, so Ines sold 25 tote bags.",
-    "Made the distribution sign slip that yields $b = 10$, then reported $45 - 10 = 35$."
+    "Sign slip when distributing: wrote $14j + 6(45 - j)$ as $14j + 270 + 6j$, giving $20j + 270 = 470$ and $j = 10$.",
+    "This is $r$, the number of loaves. The system was solved correctly but the wrong variable was reported. Swapping the two prices in the money equation also lands here.",
+    "Correct. Substitution gives $8j = 200$, so Ines sold 25 jars of honey.",
+    "Made the distribution sign slip that yields $j = 10$, then reported $45 - 10 = 35$."
    ],
    "verify": {
-    "code": "b, p = symbols('b p')\nsol = solve([Eq(b + p, 45), Eq(14*b + 6*p, 470)], [b, p])\nresult = sol[b]",
+    "code": "j, r = symbols('j r')\nsol = solve([Eq(j + r, 45), Eq(14*j + 6*r, 470)], [j, r])\nresult = sol[j]",
     "expect": "25",
     "choiceValues": [
      "10",
@@ -1692,29 +1692,29 @@
    "skill": "Systems of two linear equations in two variables",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "In the system of equations $6x - 4y = 10$ and $kx + 6y = -3$, $k$ is a constant. If the system has no solution, what is the value of $k$?",
+   "prompt": "In the system of equations $10x - 4y = 7$ and $kx + 10y = 3$, $k$ is a constant. If the system has no solution, what is the value of $k$?",
    "choices": [
-    "$-9$",
+    "$-25$",
     "$-4$",
     "$4$",
-    "$9$"
+    "$25$"
    ],
    "answer": 0,
-   "explanation": "A system of two linear equations has no solution when the two lines are parallel and distinct, that is, when they have equal slopes but different $y$-intercepts. Rewrite each equation in slope-intercept form. From $6x - 4y = 10$: $-4y = -6x + 10$, so $y = \\frac{3}{2}x - \\frac{5}{2}$. From $kx + 6y = -3$: $6y = -kx - 3$, so $y = -\\frac{k}{6}x - \\frac{1}{2}$. Setting the slopes equal gives $\\frac{3}{2} = -\\frac{k}{6}$, so $3 \\cdot 6 = -2k$, giving $18 = -2k$ and $k = -9$. Confirm the lines are distinct: with $k = -9$ the second line is $y = \\frac{3}{2}x - \\frac{1}{2}$, whose $y$-intercept $-\\frac{1}{2}$ differs from $-\\frac{5}{2}$. The lines are parallel and never meet, so the system has no solution.",
+   "explanation": "A system of two linear equations has no solution when the two lines are parallel and distinct, that is, when they have equal slopes but different $y$-intercepts. Rewrite each equation in slope-intercept form. From $10x - 4y = 7$: $-4y = -10x + 7$, so $y = \\frac{5}{2}x - \\frac{7}{4}$. From $kx + 10y = 3$: $10y = -kx + 3$, so $y = -\\frac{k}{10}x + \\frac{3}{10}$. Setting the slopes equal gives $\\frac{5}{2} = -\\frac{k}{10}$, and multiplying both sides by 10 gives $25 = -k$, so $k = -25$. Confirm the lines are distinct: with $k = -25$ the second line is $y = \\frac{5}{2}x + \\frac{3}{10}$, whose $y$-intercept $\\frac{3}{10}$ differs from $-\\frac{7}{4}$. The lines are parallel and never meet, so the system has no solution.",
    "distractorNotes": [
-    "Correct. Equal slopes require $\\frac{3}{2} = -\\frac{k}{6}$, so $k = -9$, and the $y$-intercepts differ, so the lines are parallel and distinct.",
-    "Paired each equation's $x$-coefficient with the other equation's $y$-coefficient, solving $\\frac{6}{k} = \\frac{6}{-4}$ instead of $\\frac{6}{k} = \\frac{-4}{6}$.",
-    "Same mismatched pairing of coefficients as the previous choice, with the negative sign dropped along the way.",
-    "Forgot the negative when isolating $y$ in $kx + 6y = -3$, treating the slope as $\\frac{k}{6}$ and solving $\\frac{3}{2} = \\frac{k}{6}$."
+    "Correct. Equal slopes require $\\frac{5}{2} = -\\frac{k}{10}$, so $k = -25$, and the $y$-intercepts $-\\frac{7}{4}$ and $\\frac{3}{10}$ differ, so the lines are parallel and distinct.",
+    "Matched each equation's $x$-coefficient with the other equation's $y$-coefficient, solving $\\frac{10}{k} = \\frac{10}{-4}$ instead of $\\frac{10}{k} = \\frac{-4}{10}$.",
+    "The same mismatched pairing as in the previous choice, with the negative sign on $-4$ dropped: solving $\\frac{10}{k} = \\frac{10}{4}$ gives $k = 4$.",
+    "Dropped the negative when isolating $y$ in $kx + 10y = 3$, taking the slope to be $\\frac{k}{10}$ and solving $\\frac{5}{2} = \\frac{k}{10}$."
    ],
    "verify": {
-    "code": "k = symbols('k')\n# Parallel lines: the coefficient determinant of [[6, -4], [k, 6]] is zero.\nresult = solve(Eq(6*6 - (-4)*k, 0), k)[0]",
-    "expect": "-9",
+    "code": "k = symbols('k')\n# Parallel lines: the coefficient determinant of [[10, -4], [k, 10]] is zero.\nresult = solve(Eq(10*10 - (-4)*k, 0), k)[0]",
+    "expect": "-25",
     "choiceValues": [
-     "-9",
+     "-25",
      "-4",
      "4",
-     "9"
+     "25"
     ]
    }
   },
@@ -1722,10 +1722,10 @@
    "id": "math-alg-medium-009",
    "section": "math",
    "domain": "Algebra",
-   "skill": "Linear inequalities in one or two variables",
+   "skill": "Linear inequalities in 1 or 2 variables",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "A freight elevator in a bookbindery is rated to carry a total load of at most 1,500 pounds. An operator who weighs 165 pounds rides the elevator together with identical crates of paper weighing 62 pounds each. What is the greatest number of crates the operator can take up in a single trip?",
+   "prompt": "A rolling scaffold platform in a bookbindery is rated to support a total load of at most 1,500 pounds. A worker who weighs 165 pounds stands on the platform together with identical crates of paper weighing 62 pounds each. What is the greatest number of crates that can be on the platform with the worker?",
    "choices": [
     "$21$",
     "$22$",
@@ -1733,12 +1733,12 @@
     "$26$"
    ],
    "answer": 0,
-   "explanation": "Let $n$ be the number of crates. The total load is the operator's weight plus the weight of the crates, so the constraint is $165 + 62n \\le 1500$. Subtracting 165 from both sides gives $62n \\le 1335$, and dividing by 62 gives $n \\le \\frac{1335}{62} \\approx 21.5$. Because $n$ must be a whole number of crates, the greatest possible value is 21. Check: 21 crates give a total load of $165 + 21(62) = 165 + 1302 = 1467$ pounds, which is within the limit, while 22 crates give $165 + 22(62) = 1529$ pounds, which exceeds 1,500.",
+   "explanation": "Let $n$ be the number of crates. The total load is the worker's weight plus the weight of the crates, so the constraint is $165 + 62n \\le 1500$. Subtracting 165 from both sides gives $62n \\le 1335$, and dividing by 62 gives $n \\le \\frac{1335}{62} \\approx 21.5$. Because $n$ must be a whole number of crates, the greatest possible value is 21. Check: 21 crates give a total load of $165 + 21(62) = 165 + 1302 = 1467$ pounds, which is within the limit, while 22 crates give $165 + 22(62) = 1529$ pounds, which exceeds 1,500.",
    "distractorNotes": [
     "Correct. $165 + 62n \\le 1500$ gives $n \\le 21.5$, and the number of crates must be a whole number, so 21 is the greatest value.",
     "Reached $n \\le 21.5$ correctly but rounded up. Rounding up here puts the load at 1,529 pounds, over the limit.",
-    "Ignored the operator's weight, solving $62n \\le 1500$ to get $n \\le 24.19$.",
-    "Added the operator's weight to the rating instead of subtracting it, solving $62n \\le 1665$ to get $n \\le 26.8$."
+    "Ignored the worker's weight, solving $62n \\le 1500$ to get $n \\le 24.19$.",
+    "Added the worker's weight to the rating instead of subtracting it, solving $62n \\le 1665$ to get $n \\le 26.8$."
    ],
    "verify": {
     "code": "n = symbols('n')\nmax_crates = solve(Eq(165 + 62*n, 1500), n)[0]\nresult = floor(max_crates)",
@@ -1755,18 +1755,18 @@
    "id": "math-alg-medium-010",
    "section": "math",
    "domain": "Algebra",
-   "skill": "Linear inequalities in one or two variables",
+   "skill": "Linear inequalities in 1 or 2 variables",
    "difficulty": "medium",
    "format": "spr",
-   "prompt": "Selma buys two ingredients for her food truck: queso fresco, which costs 8 dollars per pound, and chorizo, which costs 12 dollars per pound. Her ingredient budget for the week is at most 300 dollars, and her recipes require at least 15 pounds of queso fresco. If she buys exactly 18 pounds of queso fresco this week, what is the greatest whole number of pounds of chorizo she can buy without exceeding her budget?",
-   "explanation": "Let $q$ be the pounds of queso fresco and $c$ the pounds of chorizo. The budget constraint is $8q + 12c \\le 300$, and the recipe constraint is $q \\ge 15$. Selma buys $q = 18$, which satisfies $18 \\ge 15$, so substitute it into the budget inequality: $8(18) + 12c \\le 300$, that is, $144 + 12c \\le 300$. Subtracting 144 from both sides gives $12c \\le 156$, and dividing by 12 gives $c \\le 13$. The greatest whole number of pounds of chorizo is therefore 13. Check: $144 + 12(13) = 144 + 156 = 300$, exactly the budget, while 14 pounds would cost $144 + 168 = 312$ dollars, over the budget.",
-   "answerValue": 13,
+   "prompt": "A climbing gym offers two ways to pay for time on the walls. With the punch-card plan, a climber pays a one-time 40 dollar card fee plus 22 dollars for each visit. With the drop-in plan, a climber pays 30 dollars for each visit and no card fee. What is the least number of visits for which the total cost of the punch-card plan is less than the total cost of the drop-in plan?",
+   "explanation": "Let $v$ be the number of visits. The punch-card plan costs $40 + 22v$ dollars in total, and the drop-in plan costs $30v$ dollars, so the condition is $40 + 22v < 30v$. Subtracting $22v$ from both sides gives $40 < 8v$, and dividing both sides by 8 gives $5 < v$, that is, $v > 5$. The number of visits must be a whole number, and $v = 5$ does not satisfy the strict inequality, so the least value is $v = 6$. Check: at 5 visits the plans cost $40 + 22(5) = 150$ dollars and $30(5) = 150$ dollars, which are equal rather than less; at 6 visits they cost $40 + 22(6) = 172$ dollars and $30(6) = 180$ dollars, so the punch-card plan is the cheaper one.",
+   "answerValue": 6,
    "acceptedAnswers": [
-    "13"
+    "6"
    ],
    "verify": {
-    "code": "c = symbols('c')\nmax_c = solve(Eq(8*18 + 12*c, 300), c)[0]\nresult = floor(max_c)",
-    "expect": "13"
+    "code": "v = symbols('v')\nbreak_even = solve(Eq(40 + 22*v, 30*v), v)[0]\nresult = floor(break_even) + 1",
+    "expect": "6"
    }
   },
   {
@@ -3455,51 +3455,55 @@
     "headers": [
      "Rider type",
      "Less than 30 minutes",
-     "30 minutes or more",
+     "30 to 59 minutes",
+     "60 minutes or more",
      "Total"
     ],
     "rows": [
      [
       "Members",
       "120",
-      "90",
+      "60",
+      "30",
       "210"
      ],
      [
       "Nonmembers",
       "180",
-      "60",
+      "45",
+      "15",
       "240"
      ],
      [
       "Total",
       "300",
-      "150",
+      "105",
+      "45",
       "450"
      ]
     ]
    },
    "choices": [
     "$\\frac{1}{5}$",
-    "$\\frac{3}{7}$",
     "$\\frac{2}{5}$",
+    "$\\frac{4}{7}$",
     "$\\frac{3}{5}$"
    ],
    "answer": 3,
-   "explanation": "The phrase 'one of the trips lasting 30 minutes or more' restricts the selection to a single column of the table. That column holds $150$ trips: $90$ taken by members and $60$ taken by nonmembers. The probability that such a trip was taken by a member is therefore $\\frac{90}{150} = \\frac{3}{5}$. Neither the grand total of $450$ nor the members' row total of $210$ belongs in the denominator, because the condition has already narrowed the pool to the $150$ longer trips.",
+   "explanation": "Lasting $30$ minutes or more covers two columns of the table: the trips of $30$ to $59$ minutes and the trips of $60$ minutes or more. Together those columns hold $105 + 45 = 150$ trips, and $60 + 30 = 90$ of them were taken by members. Because the trip is selected only from among those $150$ trips, the probability that it was taken by a member is $\\frac{90}{150} = \\frac{3}{5}$. The grand total of $450$ and the members' row total of $210$ play no part here: the stated condition has already narrowed the sample space to the $150$ longer trips.",
    "distractorNotes": [
-    "Incorrect. $\\frac{90}{450} = \\frac{1}{5}$ is the probability that a trip drawn from all $450$ trips is both a member trip and $30$ minutes or more. The stated condition already restricts the pool to $150$ trips.",
-    "Incorrect. $\\frac{90}{210} = \\frac{3}{7}$ conditions on the wrong category: it is the probability that a randomly selected member trip lasted $30$ minutes or more.",
-    "Incorrect. $\\frac{60}{150} = \\frac{2}{5}$ is the probability that the selected long trip was taken by a nonmember, the complement of what was asked.",
-    "Correct. Among the $150$ trips of $30$ minutes or more, $90$ were taken by members, and $\\frac{90}{150} = \\frac{3}{5}$."
+    "Incorrect. $\\frac{90}{450} = \\frac{1}{5}$ is the probability that a trip drawn from all $450$ trips both was taken by a member and lasted $30$ minutes or more. The condition in the question has already narrowed the pool to $150$ trips.",
+    "Incorrect. $\\frac{60}{150} = \\frac{2}{5}$ is the probability that one of the longer trips was taken by a nonmember, since $45 + 15 = 60$ of them were. That is the complement of what was asked.",
+    "Incorrect. $\\frac{60}{105} = \\frac{4}{7}$ uses only the $30$-to-$59$-minute column. Trips of $60$ minutes or more also last $30$ minutes or more, so those $45$ trips belong in the denominator and their $30$ member trips in the numerator.",
+    "Correct. There are $105 + 45 = 150$ trips of $30$ minutes or more, of which $60 + 30 = 90$ were taken by members, and $\\frac{90}{150} = \\frac{3}{5}$."
    ],
    "verify": {
-    "code": "counts = {('member', 'short'): 120, ('member', 'long'): 90,\n          ('nonmember', 'short'): 180, ('nonmember', 'long'): 60}\nlong_total = sum(v for k, v in counts.items() if k[1] == 'long')\nresult = Rational(counts[('member', 'long')], long_total)\n",
+    "code": "counts = {('member', 'under30'): 120, ('member', '30to59'): 60, ('member', '60plus'): 30,\n          ('nonmember', 'under30'): 180, ('nonmember', '30to59'): 45, ('nonmember', '60plus'): 15}\nlong_bands = ('30to59', '60plus')\nlong_total = sum(v for (rider, band), v in counts.items() if band in long_bands)\nmember_long = sum(v for (rider, band), v in counts.items() if band in long_bands and rider == 'member')\nresult = Rational(member_long, long_total)\n",
     "expect": "3/5",
     "choiceValues": [
      "1/5",
-     "3/7",
      "2/5",
+     "4/7",
      "3/5"
     ]
    }
@@ -3511,29 +3515,29 @@
    "skill": "Inference from sample statistics and margin of error",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "A waste-management agency selected a random sample of $900$ households in a city and recorded the mass of recyclable material each household set out in one week. The mean for the sample was $5.6$ kilograms, with an associated margin of error of $0.45$ kilogram at a $95\\%$ confidence level. Which of the following is the most plausible interval for the mean mass of recyclable material set out in one week by all households in the city?",
+   "prompt": "A waste-management agency selected a random sample of $900$ households in a city and recorded the mass of recyclable material each household set out in one week. The mean for the sample was $5.6$ kilograms, with an associated margin of error of $0.45$ kilogram at a $95\\%$ confidence level. Which of the following is the most appropriate conclusion from these results?",
    "choices": [
-    "$5.375$ kilograms to $5.825$ kilograms",
-    "$5.15$ kilograms to $6.05$ kilograms",
-    "$5.6$ kilograms to $6.05$ kilograms",
-    "$4.7$ kilograms to $6.5$ kilograms"
+    "It is plausible that the mean mass of recyclable material set out in one week by all households in the city is between $5.15$ kilograms and $6.05$ kilograms.",
+    "It is plausible that the mean mass of recyclable material set out in one week by all households in the city is between $5.375$ kilograms and $5.825$ kilograms.",
+    "Every household in the city set out between $5.15$ kilograms and $6.05$ kilograms of recyclable material in one week.",
+    "It is plausible that the mean mass of recyclable material set out in one week by all households in the state is between $5.15$ kilograms and $6.05$ kilograms."
    ],
-   "answer": 1,
-   "explanation": "A margin of error is the distance the interval extends on each side of the sample statistic, so the plausible interval runs from $5.6 - 0.45 = 5.15$ kilograms to $5.6 + 0.45 = 6.05$ kilograms. The margin of error is used once on each side: it is not halved, not doubled, and not applied on only one side. Note also what the interval describes: plausible values for the mean of all households in the city, not the range of masses for individual households.",
+   "answer": 0,
+   "explanation": "Two things have to be settled: the endpoints of the interval and what the interval is about. A margin of error reaches the same distance on each side of the sample statistic, so the plausible interval runs from $5.6 - 0.45 = 5.15$ kilograms to $5.6 + 0.45 = 6.05$ kilograms; the margin of error is used once on each side, neither halved nor doubled. That interval estimates the mean of the population that was actually sampled, namely all households in the city. It is not a range that every individual household falls inside, and it says nothing about households outside the city, since none were sampled.",
    "distractorNotes": [
+    "Correct. The interval is $5.6 \\pm 0.45$, that is, $5.15$ to $6.05$ kilograms, and it gives plausible values for the mean of the population sampled: all households in the city.",
     "Incorrect. This splits the margin of error, applying $0.225$ to each side. The reported margin of error is already the distance from the sample mean to each endpoint.",
-    "Correct. $5.6 - 0.45 = 5.15$ and $5.6 + 0.45 = 6.05$.",
-    "Incorrect. This adds the margin of error on the high side only, which would treat the sample mean as the smallest plausible value for the population mean.",
-    "Incorrect. This uses twice the margin of error, $0.9$, on each side."
+    "Incorrect. The endpoints are right, but the interval estimates the mean for all households, not the amount set out by each one. Individual households can easily fall outside $5.15$ to $6.05$ kilograms.",
+    "Incorrect. The endpoints are right, but the sample was drawn only from households in this one city, so the estimate cannot be extended to households elsewhere in the state."
    ],
    "verify": {
-    "code": "sample_mean = Rational(56, 10)\nmargin_of_error = Rational(45, 100)\nresult = (sample_mean - margin_of_error, sample_mean + margin_of_error)\n",
-    "expect": "(5.15, 6.05)",
+    "code": "sample_mean = Rational(56, 10)\nmargin_of_error = Rational(45, 100)\nlow = sample_mean - margin_of_error\nhigh = sample_mean + margin_of_error\n# Each choice as (low endpoint, high endpoint, group the interval is claimed to describe).\nchoices = [(low, high, 'mean for all city households'),\n           (sample_mean - margin_of_error / 2, sample_mean + margin_of_error / 2, 'mean for all city households'),\n           (low, high, 'every individual city household'),\n           (low, high, 'mean for all state households')]\nvalid = [i + 1 for i, (lo, hi, about) in enumerate(choices)\n         if lo == low and hi == high and about == 'mean for all city households']\nresult = Integer(valid[0])\n",
+    "expect": "1",
     "choiceValues": [
-     "(5.375, 5.825)",
-     "(5.15, 6.05)",
-     "(5.6, 6.05)",
-     "(4.7, 6.5)"
+     "1",
+     "2",
+     "3",
+     "4"
     ]
    }
   },
@@ -3544,23 +3548,23 @@
    "skill": "Evaluating statistical claims: observational studies and experiments",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "A kinesiology lab recruited $240$ volunteers who responded to an advertisement posted around a university campus. Each volunteer was randomly assigned to one of two groups: one group performed a $10$-minute stretching routine after every workout, and the other performed no stretching. Over the next six weeks, the stretching group reported significantly less muscle soreness than the no-stretching group. Which of the following is the most appropriate conclusion from this study?",
+   "prompt": "A city parks department selected a random sample of $350$ of the $4{,}200$ residents enrolled in its community garden program. Each resident in the sample was asked how many hours per week they spend gardening and how many servings of vegetables they eat per day. Residents who reported more hours of gardening also tended to report more servings of vegetables. Which of the following is the most appropriate conclusion from this study?",
    "choices": [
-    "The stretching routine caused a reduction in reported muscle soreness for the volunteers in the study.",
-    "The stretching routine causes a reduction in reported muscle soreness for all adults.",
-    "Volunteers who chose to stretch were already less prone to muscle soreness than those who chose not to stretch.",
-    "For the volunteers in the study, stretching and reported muscle soreness were not associated."
+    "There is an association between hours spent gardening and servings of vegetables eaten among the residents enrolled in the program, but the study does not establish that gardening more causes a resident to eat more vegetables.",
+    "Gardening more hours per week causes residents enrolled in the program to eat more servings of vegetables per day.",
+    "There is an association between hours spent gardening and servings of vegetables eaten among the $350$ residents surveyed, but the result should not be extended to the other residents enrolled in the program.",
+    "There is no association between hours spent gardening and servings of vegetables eaten among the residents enrolled in the program."
    ],
    "answer": 0,
-   "explanation": "Two features of the design decide what may be concluded. First, the volunteers were randomly assigned to the two groups. Random assignment makes the groups comparable at the start, so a significant difference in outcomes can reasonably be attributed to the treatment itself; a cause-and-effect conclusion is available. Second, the participants were volunteers who answered an advertisement on one campus, not a random sample of any larger population. Without random selection, the result cannot be extended beyond the people who actually took part. Putting the two together, the study supports a causal conclusion, but only about the volunteers in the study.",
+   "explanation": "Two features of the design decide what may be concluded. First, nothing was assigned to anyone: the department simply recorded how much each resident already gardened and how many vegetables that resident already ate. An observational study like this can show that two variables move together, but it cannot rule out some other explanation for the pattern, such as a general interest in fresh food that raises both numbers at once. So no cause-and-effect conclusion is available. Second, the $350$ residents were randomly selected from the $4{,}200$ residents enrolled in the program, and random selection is exactly what licenses extending a result from a sample to the population it was drawn from. The appropriate conclusion is therefore an association among the enrolled residents, with no claim of causation.",
    "distractorNotes": [
-    "Correct. Random assignment supports a cause-and-effect conclusion, and the absence of random selection from a larger population limits that conclusion to the study's own participants.",
-    "Incorrect. Generalizing to all adults would require that the participants be randomly selected from that population. These participants were self-selected volunteers from a single campus, so the causal claim cannot travel beyond the group studied.",
-    "Incorrect. The volunteers did not choose their groups; the lab assigned them at random. Random assignment is precisely the feature that rules out this sort of pre-existing difference between the groups as an explanation.",
-    "Incorrect. A significant difference between the two groups is evidence of an association, so this contradicts the reported result."
+    "Correct. Random selection from the enrolled residents supports generalizing the association to that group, while the absence of any randomly assigned treatment rules out a cause-and-effect conclusion.",
+    "Incorrect. Establishing causation requires an experiment in which the treatment is randomly assigned. Here the residents chose their own gardening hours, so a variable such as overall interest in fresh food could be producing both reported numbers.",
+    "Incorrect. This understates what the sample supports. The $350$ residents were randomly selected from the $4{,}200$ enrolled, which is precisely the condition that allows the finding to be extended to all of the enrolled residents.",
+    "Incorrect. Residents who reported more gardening hours also tended to report more servings of vegetables, and that pattern is an association. This choice contradicts the reported result."
    ],
    "verify": {
-    "code": "# Facts stated in the stem, encoded as the study's design features.\nrandom_selection_from_population = False   # volunteers answered a campus ad\nrandom_assignment_to_groups = True         # groups assigned at random\nsignificant_difference = True              # stretching group reported less soreness\n\ngroups_self_selected = not random_assignment_to_groups\nsupports_causal = random_assignment_to_groups and significant_difference\ngeneralizes_to_all_adults = supports_causal and random_selection_from_population\n\n# Choices, in the order presented:\n#   1 causal, limited to the study's volunteers\n#   2 causal, extended to all adults\n#   3 pre-existing difference between self-selected groups\n#   4 no association\nif not significant_difference:\n    choice = 4\nelif groups_self_selected:\n    choice = 3\nelif generalizes_to_all_adults:\n    choice = 2\nelse:\n    choice = 1\nresult = Integer(choice)\n",
+    "code": "# Design features, read off the stem.\nrandom_selection_from_program = True    # 350 of the 4,200 enrolled, selected at random\nrandom_assignment_of_treatment = False  # nothing was assigned; behavior was only recorded\nassociation_observed = True             # more gardening went with more vegetable servings\n\nsupports_causation = random_assignment_of_treatment and association_observed\ngeneralizes_to_program = random_selection_from_program\n\n# Choices, in the order presented:\n#   1 association among all enrolled residents, no causal claim\n#   2 causal claim about enrolled residents\n#   3 association limited to the 350 surveyed\n#   4 no association\nif not association_observed:\n    choice = 4\nelif supports_causation:\n    choice = 2\nelif generalizes_to_program:\n    choice = 1\nelse:\n    choice = 3\nresult = Integer(choice)\n",
     "expect": "1",
     "choiceValues": [
      "1",
@@ -3701,15 +3705,15 @@
    "skill": "Ratios, rates, proportional relationships, and units",
    "difficulty": "medium",
    "format": "spr",
-   "prompt": "A greenhouse pumps nutrient solution to its growing beds at a constant rate of $250$ milliliters per minute. Each liter of the solution contains $8$ grams of dissolved fertilizer. At this rate, how many grams of dissolved fertilizer are delivered to the growing beds in $1$ hour? (1 liter = 1,000 milliliters.)",
+   "prompt": "On a scale drawing of a community garden, a length of $2$ centimeters represents an actual length of $5$ meters. On the drawing, a rectangular flower bed measures $6$ centimeters by $3.2$ centimeters. What is the area, in square meters, of the actual flower bed?",
    "answerValue": 120,
    "acceptedAnswers": [
     "120",
     "120.0"
    ],
-   "explanation": "Work in stages so that the units line up. In one hour the pump delivers $250 \\times 60 = 15000$ milliliters of solution. Since 1,000 milliliters make a liter, that is $15000 \\div 1000 = 15$ liters. Each liter carries $8$ grams of dissolved fertilizer, so the hour delivers $15 \\times 8 = 120$ grams.",
+   "explanation": "The scale converts each length on the drawing to an actual length: $2$ centimeters stands for $5$ meters, so $1$ centimeter stands for $2.5$ meters. The $6$-centimeter side of the flower bed is therefore $6 \\times 2.5 = 15$ meters long, and the $3.2$-centimeter side is $3.2 \\times 2.5 = 8$ meters long. The area of the actual flower bed is $15 \\times 8 = 120$ square meters. Convert each dimension before multiplying; the drawing's area of $6 \\times 3.2 = 19.2$ square centimeters cannot be scaled up by $2.5$, because the scale factor applies to each of the two dimensions.",
    "verify": {
-    "code": "ml_per_minute = 250\nminutes = 60\ngrams_per_liter = 8\nliters = Rational(ml_per_minute * minutes, 1000)\nresult = liters * grams_per_liter\n",
+    "code": "meters_per_centimeter = Rational(5, 2)\ndrawing_length_cm = Rational(6)\ndrawing_width_cm = Rational(32, 10)\nactual_length_m = drawing_length_cm * meters_per_centimeter\nactual_width_m = drawing_width_cm * meters_per_centimeter\nresult = actual_length_m * actual_width_m\n",
     "expect": "120"
    }
   },
@@ -3720,18 +3724,19 @@
    "skill": "Probability and conditional probability",
    "difficulty": "medium",
    "format": "spr",
-   "prompt": "A film series at the Northfield Community Center was attended by $200$ people: $120$ students and $80$ people who were not students. A season pass was purchased by $90$ of the students and by $60$ of the attendees who were not students. If one of the season-pass purchasers is selected at random, what is the probability that the person selected was not a student?",
-   "answerValue": 0.4,
+   "prompt": "A greenhouse planted $500$ seeds: $300$ basil seeds and the rest cilantro seeds. Of the basil seeds, $12\\%$ did not sprout, and of the cilantro seeds, $6\\%$ did not sprout. If one of the seeds that did not sprout is selected at random, what is the probability that the seed selected is a cilantro seed?",
+   "answerValue": 0.25,
    "acceptedAnswers": [
-    "2/5",
-    "0.4",
-    ".4"
+    "1/4",
+    "0.25",
+    ".25",
+    "12/48"
    ],
-   "answerNote": "Either the fraction 2/5 or the decimal .4 (or 0.4) is credited.",
-   "explanation": "The person is chosen only from among the season-pass purchasers, so start by counting them: $90 + 60 = 150$ purchasers. Of those $150$, exactly $60$ were not students, so the probability is $\\frac{60}{150} = \\frac{2}{5} = 0.4$. The $200$ attendees and the $80$ nonstudent attendees are not the denominator here; conditioning on 'purchased a season pass' shrinks the sample space to $150$ people.",
+   "answerNote": "Any entry equal to 1/4 is credited, including .25 and 0.25.",
+   "explanation": "Count the seeds that did not sprout, one kind at a time. Of the $300$ basil seeds, $12\\%$ did not sprout: $0.12 \\times 300 = 36$ seeds. The rest of the seeds are cilantro, $500 - 300 = 200$ of them, and $6\\%$ of those did not sprout: $0.06 \\times 200 = 12$ seeds. So $36 + 12 = 48$ seeds did not sprout in all. The seed is drawn only from those $48$, so the probability that it is a cilantro seed is $\\frac{12}{48} = \\frac{1}{4} = 0.25$. The denominator is $48$, not $200$ and not $500$: conditioning on 'did not sprout' shrinks the sample space to the seeds that failed.",
    "verify": {
-    "code": "students_with_pass = 90\nnonstudents_with_pass = 60\npurchasers = students_with_pass + nonstudents_with_pass\nresult = Rational(nonstudents_with_pass, purchasers)\n",
-    "expect": "2/5"
+    "code": "total_seeds = 500\nbasil_seeds = 300\ncilantro_seeds = total_seeds - basil_seeds\nbasil_failed = Rational(12, 100) * basil_seeds\ncilantro_failed = Rational(6, 100) * cilantro_seeds\nresult = cilantro_failed / (basil_failed + cilantro_failed)\n",
+    "expect": "1/4"
    }
   },
   {
@@ -4516,7 +4521,7 @@
     "Incorrect. This is accurate, but it supplies only the researcher's name, her field, and where she worked. It mentions a single site and no measurement at all, so no difference in carbon storage is presented.",
     "Incorrect. This is accurate, but it is a definition of what seagrass meadows are. It never reaches the carbon figures and never mentions the bare sand, so there is nothing for the reader to compare.",
     "Incorrect. This is accurate and it does name both sites, but it reports what Okonjo measured rather than what the measurements showed. Describing the procedure without the two numbers leaves the difference invisible.",
-    "Correct. This choice gives both figures from the notes, attaches each to its site, and links them with 'while... only,' which points the reader directly at the six-to-one gap between the meadow's soil and the bare sand. That is exactly the difference in carbon storage the student wants to emphasize."
+    "Correct. This choice gives both figures from the notes, attaches each to its site, and links them with 'while... only,' which points the reader straight at the gap between the meadow's 12 tons per acre and the bare sand's 2. That is exactly the difference in carbon storage the student wants to emphasize."
    ],
    "explanation": "The goal is to emphasize the difference in carbon storage between the two sites, so the credited sentence has to do two things: report the carbon figure for each site, and put them side by side so the gap is visible. Only 'The soil beneath the Blackrock Bay meadow held 12 tons of carbon per acre, while the soil beneath a nearby stretch of bare sand held only 2 tons per acre' does both. The word 'while' sets the two numbers against each other, and 'only' marks the second figure as the smaller one. The other three choices are all consistent with the notes but pursue different jobs: one identifies the researcher, one defines seagrass meadows, and one describes what Okonjo measured without saying what she found. A sentence can be perfectly true and still fail a synthesis question when it does not accomplish the stated rhetorical goal."
   },
@@ -4557,17 +4562,17 @@
    "choices": [
     "Vance's best-known mural, \"Harvest Line,\" is a 90-foot painting of farmworkers picking peaches that she finished in 2019.",
     "Teodora Vance is a muralist based in Fresno, California, who paints on the outside walls of grocery stores, laundromats, and bus shelters.",
-    "Vance, a Fresno-based muralist, finished a mural in 2019.",
-    "Vance paints on the outside walls of grocery stores, laundromats, and bus shelters."
+    "Vance finished \"Harvest Line\" in 2019.",
+    "\"Harvest Line\" is Vance's best-known mural."
    ],
    "answer": 0,
    "distractorNotes": [
     "Correct. This choice names the mural, gives its size, says what it depicts, and dates it, so the reader learns what \"Harvest Line\" actually is. It also takes Vance's career as already known instead of re-introducing her, which is what an audience familiar with her work requires.",
-    "Incorrect. This is accurate, but it introduces Vance herself: her name, her medium, her city, and the surfaces she paints on. An audience already familiar with her career does not need that, and the sentence never describes \"Harvest Line\" at all.",
-    "Incorrect. This is accurate, but it is too vague to count as a description. It does not name the mural, give its size, or say what it depicts, and it spends its few words re-identifying Vance as a Fresno-based muralist for readers who already know that.",
-    "Incorrect. This is accurate, but it describes Vance's general practice, the kinds of walls she works on, rather than the specific mural the student is writing about. The subject is the wrong one for the stated goal."
+    "Incorrect. This is accurate, but it is an introduction to the artist: her name, her medium, her city, and the surfaces she works on. An audience already familiar with Vance's career has all of that, and the sentence never mentions \"Harvest Line\" at all.",
+    "Incorrect. This is accurate, but it supplies only a completion date. Knowing that the mural was finished in 2019 tells the reader when Vance did the work, not how large it is or what it shows.",
+    "Incorrect. This is accurate, but it reports the mural's standing among Vance's works rather than describing it. Readers who already know her career are the likeliest to know which mural is best known, and they still learn nothing here about its size or its subject."
    ],
-   "explanation": "Two conditions come out of the stated goal. First, the sentence must describe \"Harvest Line\" specifically, which means using the notes about its title, its 90-foot length, its subject of farmworkers picking peaches, and its 2019 completion. Second, because the audience already knows Vance's career, the sentence should not spend itself re-introducing her as a Fresno muralist who paints on storefronts. Only 'Vance's best-known mural, \"Harvest Line,\" is a 90-foot painting of farmworkers picking peaches that she finished in 2019' satisfies both. One rejected choice is a full introduction to Vance and never mentions the mural; another mentions a mural but gives no title, size, or subject, so it describes nothing; the last reports the kinds of walls she paints on, which is about her practice rather than about this work. All four choices are consistent with the notes, so the deciding factor is which one does the job the student set out to do."
+   "explanation": "Two conditions come out of the stated goal. First, the sentence must describe \"Harvest Line\" itself, which means drawing on the notes about its 90-foot length, its subject of farmworkers picking peaches, and its 2019 completion. Second, because the audience already knows Vance's career, the sentence should not spend itself re-introducing her as a Fresno muralist who paints on storefronts. Only 'Vance's best-known mural, \"Harvest Line,\" is a 90-foot painting of farmworkers picking peaches that she finished in 2019' meets both conditions. Of the rejected choices, one is a full introduction to Vance that never names the mural, one gives nothing but the year the mural was completed, and one reports that it is her best-known work without saying what the work is. All four choices are consistent with the notes, so the deciding factor is which one does the job the student set out to do."
   },
   {
    "id": "rw-eoi-easy-004",
@@ -4601,22 +4606,22 @@
    "skill": "Rhetorical Synthesis",
    "difficulty": "easy",
    "format": "mc",
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- In 1854, the cartographer Elias Whitcomb drew a map of the town of Marlow.\n- The map marked the location of every public water pump in Marlow.\n- Whitcomb produced the map by walking every street in the town over six weeks.\n- Before the map existed, the town kept no record of where its pumps stood.\n- Town officials later used the map to decide where to dig new wells.",
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- In 1968, the surveyor Elias Whitcomb drew a map of the town of Marlow.\n- The map marked the location and species of every street tree in Marlow.\n- Whitcomb produced the map by walking every street in the town over six weeks.\n- Before the map existed, the town kept no record of which trees it owned.\n- Town officials later used the map to plan Marlow's first pruning schedule.",
    "prompt": "The student wants to explain how Whitcomb produced the map. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
    "choices": [
-    "Whitcomb's map, drawn in 1854, marked the location of every public water pump in Marlow.",
+    "Whitcomb's map, drawn in 1968, marked the location and species of every street tree in Marlow.",
     "Whitcomb produced the map by walking every street in Marlow over the course of six weeks.",
-    "Town officials used Whitcomb's 1854 map to decide where to dig new wells.",
-    "Before Whitcomb drew his map, the town of Marlow kept no record of where its public water pumps stood."
+    "Town officials used Whitcomb's 1968 map to plan Marlow's first pruning schedule.",
+    "Before Whitcomb drew his map, the town of Marlow kept no record of which trees it owned."
    ],
    "answer": 1,
    "distractorNotes": [
-    "Incorrect. This is accurate, but it reports what the finished map showed, its contents, rather than how Whitcomb went about making it. The reader still does not know where the information on the map came from.",
+    "Incorrect. This is accurate, but it reports what the finished map showed, its contents, rather than how Whitcomb went about making it. The reader still does not learn where the information on the map came from.",
     "Correct. The goal asks for method, and this is the only choice that supplies one: Whitcomb gathered the information on foot, covering every street in Marlow across six weeks. That sentence answers the question 'how was the map made?' directly.",
     "Incorrect. This is accurate, but it describes what happened after the map was finished, how officials put it to use. A later use of a map is not an account of how the map was produced.",
     "Incorrect. This is accurate, but it explains why the map mattered, that it filled a gap where no record existed. Establishing the need for a map is a different rhetorical job from explaining the method behind it."
    ],
-   "explanation": "The stated goal is narrow: explain how Whitcomb produced the map. That points to the note describing his method, walking every street in Marlow over six weeks, and 'Whitcomb produced the map by walking every street in Marlow over the course of six weeks' is the only choice that uses it. The other three draw on notes that are equally true but answer different questions. One states what the map displayed, which is its content rather than its method. One states how town officials used the map afterward, which concerns its consequences. One states that no record of the pumps existed beforehand, which establishes why the map was needed. On Rhetorical Synthesis items every choice is factually consistent with the notes, so the test is always whether the sentence performs the specific job the prompt names."
+   "explanation": "The stated goal is narrow: explain how Whitcomb produced the map. That points to the note describing his method, walking every street in Marlow over six weeks, and 'Whitcomb produced the map by walking every street in Marlow over the course of six weeks' is the only choice that uses it. The other three draw on notes that are equally true but answer different questions. One states what the map displayed, which is its content rather than its method. One states how town officials used the map afterward, which concerns its consequences. One states that no record of the town's trees existed beforehand, which establishes why the map was needed. On Rhetorical Synthesis items every choice is factually consistent with the notes, so the test is always whether the sentence performs the specific job the prompt names."
   },
   {
    "id": "rw-eoi-easy-006",
@@ -4650,22 +4655,22 @@
    "skill": "Rhetorical Synthesis",
    "difficulty": "easy",
    "format": "mc",
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- The town of Cedar Hollow started a Saturday farmers' market in 2018.\n- The market is held in the parking lot of the town library.\n- In its first season, the market had 14 vendors.\n- In the 2023 season, the market had 41 vendors.\n- Shoppers at the market buy vegetables, bread, and honey.",
-   "prompt": "The student wants to emphasize how much the market has grown. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- The town of Cedar Hollow started a farmers' market in 2018.\n- The market is held on Saturday mornings in the parking lot of the town library.\n- In its first season, the market had 14 vendors.\n- In the 2023 season, the market had 41 vendors.\n- Shoppers at the market buy vegetables, bread, and honey.",
+   "prompt": "The student wants to tell readers where and when the market is held. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
    "choices": [
-    "Cedar Hollow's Saturday farmers' market, which started in 2018, is held in the parking lot of the town library.",
-    "Shoppers at Cedar Hollow's Saturday farmers' market buy vegetables, bread, and honey.",
-    "Cedar Hollow's farmers' market has grown from 14 vendors in its first season, in 2018, to 41 vendors in 2023.",
-    "In its first season, in 2018, Cedar Hollow's farmers' market had 14 vendors."
+    "Cedar Hollow's farmers' market is held on Saturday mornings in the parking lot of the town library.",
+    "The town of Cedar Hollow started its farmers' market in 2018.",
+    "Cedar Hollow's farmers' market has grown from 14 vendors in its first season to 41 vendors in 2023.",
+    "Shoppers at Cedar Hollow's farmers' market buy vegetables, bread, and honey."
    ],
-   "answer": 2,
+   "answer": 0,
    "distractorNotes": [
-    "Incorrect. This is accurate, but it supplies background, when the market began and where it meets. Nothing in it changes over time, so the reader has no sense of growth.",
-    "Incorrect. This is accurate, but it describes what is for sale. The goods on the tables have no bearing on how large the market has become.",
-    "Correct. This choice pairs the earliest vendor count with the most recent one and states the change as growth, taking the market from 14 vendors in 2018 to 41 in 2023. Giving both endpoints is what lets the reader see the scale of the increase.",
-    "Incorrect. This is accurate, but it gives only the starting figure. A single number with nothing to compare it to cannot show growth; the reader would need to know the later count as well."
+    "Correct. The goal asks for two things, a place and a time, and this choice supplies both: the market runs on Saturday mornings, and it occupies the parking lot of the Cedar Hollow town library. No other choice supplies either one.",
+    "Incorrect. This is accurate, but a founding year says when the market began, not when it meets. It also names no location, so a reader given this sentence alone would know neither what day to show up nor where to go.",
+    "Incorrect. This is accurate, but vendor counts measure how large the market has become. Size is a different matter from schedule and location, neither of which this sentence mentions.",
+    "Incorrect. This is accurate, but it reports what is for sale. The goods on the tables tell the reader what the market offers rather than where and when it can be found."
    ],
-   "explanation": "Growth is a change between two points, so a sentence that emphasizes it has to give the reader both a before and an after. 'Cedar Hollow's farmers' market has grown from 14 vendors in its first season, in 2018, to 41 vendors in 2023' does exactly that, and the phrase 'has grown from... to' names the change outright. The rejected choices each fail for a different reason. Naming the market's founding year and its location in the library parking lot is background information with no change in it. Listing the vegetables, bread, and honey on offer describes the goods rather than the size of the market. Giving only the 14 vendors of the first season supplies one endpoint and stops, leaving nothing to compare it against. Every choice is consistent with the notes, so the decision rests entirely on which one accomplishes the stated goal."
+   "explanation": "The goal names two pieces of information the sentence has to carry, where the market is held and when. One note supplies both, that the market runs on Saturday mornings in the parking lot of the town library, and 'Cedar Hollow's farmers' market is held on Saturday mornings in the parking lot of the town library' is the only choice that uses it. The rejected choices each reach for a different note and so answer a different question. The 2018 founding date says when the market started rather than when it meets, and it names no place at all. The move from 14 vendors to 41 reports how much the market has grown, which is a question of size. The list of vegetables, bread, and honey reports what is sold there. Every choice is consistent with the notes, so the decision rests entirely on which one accomplishes the stated goal."
   },
   {
    "id": "rw-eoi-easy-008",
@@ -4723,7 +4728,7 @@
    "skill": "Transitions",
    "difficulty": "easy",
    "format": "mc",
-   "stimulus": "Plants that live where rain is rare often store water in their own tissue, and two of the best-known storage systems work along much the same lines. The saguaro cactus of the Sonoran Desert holds water in a pleated stem that visibly swells after a downpour and contracts through the dry months. ______ the baobab of southern Africa holds water in a trunk so broad that a mature tree can widen measurably over a single wet season. Neither plant has to hunt for groundwater when the dry season is at its worst.",
+   "stimulus": "Plants that live where rain is rare often store water in their own tissue, and two of the best-known storage systems work along much the same lines. The saguaro cactus of the Sonoran Desert holds water in a pleated stem that visibly swells after a downpour and contracts through the dry months. ______ the baobab of southern Africa holds water in a trunk so broad that a mature tree can widen measurably over a single wet season. Both plants can draw on that stored water when the dry season is at its worst.",
    "blankToken": "______",
    "prompt": "Which choice completes the text with the most logical transition?",
    "choices": [
@@ -4740,6 +4745,251 @@
     "Incorrect. 'In other words' signals a restatement of the same point in clearer terms. The baobab sentence introduces a second plant on a different continent with a different structure, so it adds a new case rather than rephrasing the saguaro example."
    ],
    "explanation": "The opening sentence tells the reader what to expect: two water-storage systems that 'work along much the same lines.' The sentence before the blank describes the first, a saguaro whose pleated stem swells after rain and shrinks in the dry months. The sentence with the blank describes the second, a baobab whose broad trunk widens measurably in a wet season. Because the second case parallels the first, the blank calls for a transition of similarity, and 'Likewise' is the only such option. 'Nevertheless' would mark the baobab as an exception, which contradicts the announced parallel. 'Therefore' would make the baobab's biology a consequence of the saguaro's, which is impossible for unrelated plants on separate continents. 'In other words' would make the second sentence a restatement of the first, but it introduces a genuinely new example rather than rewording the old one."
+  },
+  {
+   "id": "rw-eoi-hard-001",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Rhetorical Synthesis",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Thousands of blue glass beads have been excavated at Kabwena, an Iron Age settlement, and were long assumed to have been made there.\n- Chemist Dara Rahimi measured lead isotope ratios in 60 of the beads.\n- The ratios match ore deposits roughly 4,000 kilometers from Kabwena and rule out every deposit near the site.\n- Excavators have also found furnaces and glassworking debris at Kabwena itself.\n- In this period, ingots of raw glass were traded over long distances and were routinely remelted and shaped far from where the glass had been produced.",
+   "prompt": "The student wants to explain why Rahimi's measurements do not by themselves show that the beads were made outside Kabwena. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "choices": [
+    "Rahimi measured lead isotope ratios in 60 blue glass beads from Kabwena and matched them to ore deposits roughly 4,000 kilometers away, ruling out every deposit near the site.",
+    "Thousands of blue glass beads from Kabwena were long assumed to be local products, but Rahimi's isotope ratios point instead to ore deposits some 4,000 kilometers from the settlement.",
+    "Excavators have found furnaces and glassworking debris at Kabwena, and in this period ingots of raw glass were traded over long distances and routinely remelted far from where the glass had been produced.",
+    "Because raw glass of this period traveled as ingots and was routinely remelted far from where it was produced, beads shaped in Kabwena's own furnaces could carry lead from the deposits 4,000 kilometers away that Rahimi's ratios identify."
+   ],
+   "answer": 3,
+   "distractorNotes": [
+    "Incorrect. The sentence reports Rahimi's result accurately and in full, but reporting a result is not the same as showing what it fails to establish. A reader given only this sentence would take the distant match as settling where the beads were made, which is the reverse of the impression the student wants to create.",
+    "Incorrect. Every detail is consistent with the notes, but the sentence is built as a refutation: 'long assumed' is set against 'point instead.' It casts the isotope ratios as the evidence that finally overturns local manufacture, whereas the student's goal is to explain why those ratios stop short of doing so.",
+    "Incorrect. These are precisely the two facts that keep local manufacture in play, yet the sentence never mentions Rahimi's measurements and so never indicates what the facts are supposed to bear on. Assembling the premises is not the same as drawing the inference; the reader is left to supply the connection the student was asked to make.",
+    "Correct. The goal requires showing that a distant lead source is compatible with beads made at Kabwena. This sentence names the fact that breaks the inference (glass traveled as ingots and was remelted elsewhere), applies it directly to Kabwena's own furnaces, and folds in Rahimi's ratios as the finding being reinterpreted. A reader sees both what was measured and why the measurement leaves the place of manufacture open."
+   ],
+   "explanation": "The goal is not to report Rahimi's finding and not to weigh in on where the beads were made; it is to explain why the finding leaves that question open. The chemistry establishes only where the lead came from. The notes supply the fact that separates the origin of the raw material from the place of manufacture: glass moved as ingots and was remelted far away, and Kabwena had furnaces of its own. Choice D puts those pieces together and states the consequence, so the reader can see that distant lead and local bead-making are compatible. The other three sentences all draw on the notes but do other jobs. One states the result without questioning it. One frames the result as the decisive refutation of local origin, arguing the opposite of the assigned point. One lists the reconciling facts but never ties them to the measurements, leaving the argument unmade. Only the choice that both invokes the measurements and supplies the reason they are inconclusive accomplishes the goal."
+  },
+  {
+   "id": "rw-eoi-hard-002",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Transitions",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "Historians long described the printing trade of eighteenth-century Lyon as a craft of small family workshops, each employing a master, a journeyman, and perhaps an apprentice. Ledgers recovered from the city's guild archive have unsettled that account. One shop on the rue Mercière paid wages to nineteen people in 1743, a figure already far beyond anything the traditional picture allows. ______ that shop was no anomaly: of the seventeen Lyon printing houses whose 1743 ledgers survive, eleven employed more than fifteen workers.",
+   "blankToken": "______",
+   "prompt": "Which choice completes the text with the most logical transition?",
+   "choices": [
+    "For example,",
+    "In fact,",
+    "By contrast,",
+    "Consequently,"
+   ],
+   "answer": 1,
+   "distractorNotes": [
+    "Incorrect. 'For example' moves from a general statement to a particular case that falls under it. Here the movement runs the other way: the sentence before the blank describes one shop, and the sentence after the blank reports a survey of seventeen shops that the rue Mercière shop is itself one instance of. A tally covering eleven of seventeen houses cannot be an example of a single house.",
+    "Correct. The sentence before the blank presents one payroll and leaves open the obvious objection that a single shop might be unusual. The sentence after the blank forecloses that objection and pushes the same point further: not one large shop but a majority of the documented ones. 'In fact' is the transition for a follow-up claim that runs in the same direction as what precedes and states it more strongly.",
+    "Incorrect. 'By contrast' requires the two sentences to pull apart, and these pull together. Both the rue Mercière payroll and the survey of seventeen houses cut against the picture of tiny family workshops. The only contrast in the passage is between the archive evidence as a whole and the historians' old account, and that contrast has already been drawn before the blank.",
+    "Incorrect. 'Consequently' would make the survey of seventeen ledgers an effect of the rue Mercière payroll, but one shop's wage records did not cause eleven other shops to employ more than fifteen workers, nor did they cause their ledgers to survive. The two sentences report parallel evidence; neither produces the other."
+   ],
+   "explanation": "The passage builds a case against a traditional view. The sentence before the blank offers the first piece of evidence, a single shop with nineteen employees, and that evidence has a visible weakness: one shop proves little. The sentence containing the blank removes the weakness by widening the sample, and its opening clause, 'that shop was no anomaly,' announces that it is reinforcing rather than illustrating, opposing, or following from what came before. 'In fact' marks exactly that escalation. 'For example' fails because the broader survey is not an instance of the single shop; if anything the relationship is the reverse. 'By contrast' fails because the two sentences agree. 'Consequently' fails because there is no causal chain running from one shop's wage bill to the staffing of eleven others."
+  },
+  {
+   "id": "rw-eoi-hard-003",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Rhetorical Synthesis",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Two teams measured how much carbon is stored in the soil of restored prairie plots in the same county.\n- The Halloran team reported an average of 42 tonnes of carbon per hectare.\n- The Tessaro team reported an average of 68 tonnes of carbon per hectare.\n- The Halloran team took soil cores to a depth of 30 centimeters; the Tessaro team took cores to a depth of 100 centimeters.\n- Both teams studied plots that had been restored between 1995 and 2000.\n- Both teams used the same laboratory procedure to measure the carbon in each core.",
+   "prompt": "The student wants to identify a difference in the teams' methods that could account for the difference in their results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "choices": [
+    "Working in the same county, the Halloran team reported an average of 42 tonnes of carbon per hectare in restored prairie soil, while the Tessaro team reported an average of 68 tonnes per hectare.",
+    "The Halloran team cored only to 30 centimeters while the Tessaro team cored to 100 centimeters, so Tessaro's higher figure of 68 tonnes per hectare may include carbon lying deeper than Halloran's cores ever reached.",
+    "The Halloran team took its soil cores to a depth of 30 centimeters, and the Tessaro team took its cores to a depth of 100 centimeters.",
+    "Because both teams studied plots restored between 1995 and 2000, the two decades the soil had to accumulate carbon may explain why the Tessaro team recorded as much as 68 tonnes per hectare."
+   ],
+   "answer": 1,
+   "distractorNotes": [
+    "Incorrect. This sentence states the discrepancy cleanly, and stating a discrepancy is a necessary first step, but the goal asks for something further: a methodological difference that could produce it. Nothing here distinguishes what the two teams did, so the numbers are left as an unexplained puzzle.",
+    "Correct. The goal has two parts, and this sentence satisfies both. It names the one procedural difference the notes record, coring depth, and then connects that difference to the specific results, explaining how a deeper core could capture carbon a shallower one misses. Because the notes also establish that the teams shared a county, a restoration window, and a laboratory procedure, depth is the variable actually available to do the explaining, and this sentence is the only one that uses it.",
+    "Incorrect. This does isolate the relevant difference, but it stops there. The reader is told the coring depths and never told what they might account for, since neither the 42-tonne figure nor the 68-tonne figure appears. A difference in method explains a difference in results only when the two are put side by side, and this sentence supplies just one of them.",
+    "Incorrect. Everything asserted is true of the notes, and the reasoning even sounds mechanistic. The flaw is that the restoration window is something the two teams had in common. A factor shared by both studies is present in both results and therefore cannot make one figure larger than the other. Attractive as it is, an explanation that applies equally to Halloran cannot explain why Tessaro differed from Halloran."
+   ],
+   "explanation": "To explain a difference between two results, a writer needs a variable on which the two studies differed. The notes are organized to make this a matter of elimination: the county is shared, the restoration years are shared, and the laboratory procedure is shared, which leaves coring depth as the only recorded difference. Choice B names that difference and links it to the reported figures, showing how 100-centimeter cores could pick up carbon that 30-centimeter cores never sampled. Choice A gives the two figures without a cause. Choice C gives the cause without the figures, so it never explains anything. Choice D reaches for the age of the plots, which is genuinely in the notes but is common to both teams; a constant cannot account for a difference. Recognizing that constraint, rather than simply finding a true statement about method, is what the item asks for."
+  },
+  {
+   "id": "rw-eoi-hard-004",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Transitions",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "To test whether medieval scribes in northern Iberia were trained in distinct local traditions, the paleographer Rosalia Benet compared the way scribes formed a single letter, the looped 'd', across 340 charters. Her measurements sort the charters into four clusters that align closely with four monasteries, which she takes as evidence that each house taught a hand of its own. ______ a single letterform is a slender basis for so large a claim, and Benet says so herself; she argues only that clustering this sharp is unlikely to have arisen by chance and that the pattern deserves a fuller test.",
+   "blankToken": "______",
+   "prompt": "Which choice completes the text with the most logical transition?",
+   "choices": [
+    "Admittedly,",
+    "Consequently,",
+    "Likewise,",
+    "In short,"
+   ],
+   "answer": 0,
+   "distractorNotes": [
+    "Correct. The sentence before the blank presents Benet's evidence and the conclusion she draws from it. The sentence containing the blank turns around and grants a weakness in that very case, noting that one letterform is thin support and that Benet acknowledges as much, before limiting the claim to something the evidence can carry. Conceding a point that cuts against the position you have just presented, and then narrowing the position accordingly, is the move 'Admittedly' announces.",
+    "Incorrect. 'Consequently' would make the concession a result of the evidence, but the clustering of 340 charters did not cause a single letterform to be a slender basis for a claim. That limitation follows from the design of the study, which was fixed before any measurement was taken. The sentence qualifies the conclusion rather than deriving anything from it.",
+    "Incorrect. 'Likewise' signals that a second item behaves as the first did, so it needs two parallel cases. Only one study is under discussion, and the sentence after the blank does not add a similar finding; it pushes back on the strength of the finding already reported. An addition that agrees is precisely what this sentence is not.",
+    "Incorrect. 'In short' promises a compressed restatement of what has already been said. The sentence instead introduces material that has not appeared: an evaluation of how much weight one letterform can bear, Benet's own acknowledgment of that limit, and a scaled-down version of her claim. A summary cannot contain what the passage has not yet asserted."
+   ],
+   "explanation": "The passage first builds Benet's case and then immediately qualifies it. That qualification is not an objection raised against her from outside; the sentence says that Benet says so herself and then restates what she actually claims, which is the weaker and more defensible proposition that the clustering is unlikely to be accidental. A writer who grants a limitation in order to keep an argument within bounds uses a concessive transition, and 'Admittedly' is the concessive option here. The other three name relations the passage does not contain. 'Consequently' asserts a causal link from the evidence to its own limitation, which is backwards, since the limitation comes from the study's narrow design. 'Likewise' needs a second parallel case and there is none. 'In short' needs the sentence to recap earlier material, but the concession, Benet's acknowledgment, and the narrowed claim are all new."
+  },
+  {
+   "id": "rw-eoi-hard-005",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Rhetorical Synthesis",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Radiocarbon dating estimates the age of an object from the amount of carbon-14 remaining in its organic material.\n- Conservator Piotr Anand wanted to date the wooden panel behind a painted altarpiece without cutting a sample large enough to leave a visible scar.\n- Standard radiocarbon dating of wood requires a sample of several hundred milligrams.\n- Anand adapted an accelerator method that returns a date from a sample of less than one milligram.\n- Using it, he dated one disputed altarpiece's panel to between 1410 and 1450, a range that excludes the workshop to which the piece had been attributed.",
+   "prompt": "The student wants to introduce Anand's work to an audience already familiar with radiocarbon dating. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "choices": [
+    "Radiocarbon dating estimates the age of an object from the amount of carbon-14 remaining in its organic material, and the conservator Piotr Anand has used it to date the wooden panel behind a painted altarpiece.",
+    "Piotr Anand wanted to date the wooden panel behind a painted altarpiece without cutting a sample large enough to leave a visible scar.",
+    "To date a panel without leaving a visible scar, the conservator Piotr Anand adapted an accelerator method that returns a date from less than a milligram of wood, rather than the several hundred milligrams standard radiocarbon dating requires.",
+    "Piotr Anand dated the wooden panel of a disputed altarpiece to between 1410 and 1450, a range that excludes the workshop to which the piece had been attributed."
+   ],
+   "answer": 2,
+   "distractorNotes": [
+    "Incorrect. The first half of this sentence defines radiocarbon dating, which is exactly the information the specified audience already has. Spending the introduction on shared background leaves room for only the vaguest statement of what Anand did, and readers who know the technique learn nothing they did not already know.",
+    "Incorrect. This states Anand's problem and stops. An introduction that names a goal without indicating how it was met tells the audience what Anand wanted, not what his work is. Readers familiar with radiocarbon dating would immediately recognize the constraint described here and would be waiting for the part this sentence omits.",
+    "Correct. For an audience that already knows how radiocarbon dating works, the news is what Anand changed. This sentence gives the problem (dating a panel without visible damage), the innovation (an accelerator method), and the figure that makes the innovation legible to an informed reader (under one milligram against several hundred). It uses the audience's existing knowledge as a baseline instead of restating it.",
+    "Incorrect. This reports the payoff of Anand's work rather than introducing the work itself. A finding about one altarpiece's attribution presupposes that the reader already knows what Anand did and why it was difficult; presented on its own, it is a conclusion in search of an introduction."
+   ],
+   "explanation": "The audience is stipulated, and the stipulation is what makes the item hard: readers already understand radiocarbon dating, so an effective introduction must skip the definition and lead with what is new. Choice C does this. It states the constraint Anand faced, names the method he adapted, and quantifies the difference in sample size, a contrast that means something only to someone who knows the standard technique. The other three choices each misjudge the situation in a different way. One opens with a definition the audience does not need. One names Anand's aim but never says what he did about it. One jumps to the result, a revised attribution, which cannot orient a reader who has not yet been told what the work consisted of. Matching the content to the audience, not simply reporting true information from the notes, is what accomplishes the goal."
+  },
+  {
+   "id": "rw-eoi-hard-006",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Transitions",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "The engineer Selam Wondimu argues that a city's water network survives a burst main not because its pipes are strong but because, at any given hour, most of them carry far less than their maximum flow. That unused capacity is what allows the system to route around a failure. During a heat wave, when demand rises everywhere at once, the unused capacity vanishes, and a single break can drain a reservoir before crews reach it. ______ what protects the network is not the pipes themselves but the slack in them, and slack is a condition that comes and goes.",
+   "blankToken": "______",
+   "prompt": "Which choice completes the text with the most logical transition?",
+   "choices": [
+    "For example,",
+    "Consequently,",
+    "Nevertheless,",
+    "In other words,"
+   ],
+   "answer": 3,
+   "distractorNotes": [
+    "Incorrect. 'For example' introduces a particular case that illustrates a general statement, but the sentence after the blank is the most general in the passage. The illustration has already been given, in the heat wave sentence; what follows the blank pulls back from that case rather than supplying another one.",
+    "Incorrect. 'Consequently' would present the closing sentence as a conclusion newly derived from the heat wave scenario. It is not new: the passage opened with the claim that the network survives 'not because its pipes are strong but because' capacity goes unused. A sentence cannot be the consequence of the evidence offered for it when the passage asserted it first.",
+    "Incorrect. 'Nevertheless' requires the closing sentence to hold in spite of what precedes, and nothing here is being resisted. The sentence agrees with every claim in the passage, restating Wondimu's position in the very terms the passage has been using.",
+    "Correct. The final sentence introduces no fact that the passage has not already supplied. It compresses Wondimu's argument, the point about unused capacity, and the heat wave case into a single formulation: protection lies in the slack, and slack is temporary. Recasting material already stated into clearer or more compact terms is the function of 'In other words.'"
+   ],
+   "explanation": "Test the closing sentence for new information and none appears. That the pipes themselves are not the source of protection is Wondimu's opening claim; that the protective margin is unused capacity is the second sentence; that the margin can disappear is the heat wave sentence. The closing sentence gathers all three into one statement, which is what a restatement transition is for, so 'In other words' is correct. The distractors each demand a relation the passage cannot supply. 'For example' would require a specific case, but the sentence is broader than what precedes it, not narrower. 'Consequently' would require the idea to be derived here for the first time, but it was asserted at the outset and the heat wave merely supports it. 'Nevertheless' would require friction between the sentences, and there is none. The insight the item rewards is noticing that the last sentence adds nothing but clarity."
+  },
+  {
+   "id": "rw-eoi-hard-007",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Rhetorical Synthesis",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Steel bridge supports standing in salt water corrode because the steel gives up electrons to the surrounding water.\n- Engineers bolt blocks of zinc to the submerged steel.\n- Zinc gives up electrons more readily than steel does.\n- As long as the blocks stay attached, the water draws electrons from the zinc rather than from the steel.\n- The zinc blocks are eaten away over several years and are replaced during scheduled inspections.\n- The steel they protect is not eaten away while the blocks are in place.",
+   "prompt": "The student wants to explain why the wearing away of the zinc blocks is a sign that they are working rather than a sign of failure. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "choices": [
+    "The zinc blocks bolted to a bridge's submerged steel are eaten away by the surrounding salt water over several years and so must be replaced during scheduled inspections.",
+    "Because zinc gives up electrons more readily than steel does, salt water draws electrons from the bolted-on blocks instead of from the bridge; the blocks are eaten away over several years precisely because they are absorbing the corrosion that would otherwise consume the steel.",
+    "Steel bridge supports standing in salt water corrode because the steel gives up electrons to the surrounding water, and the zinc blocks bolted to those supports are meant to prevent that corrosion.",
+    "Zinc gives up electrons more readily than steel does, so as long as the blocks remain attached, the salt water draws electrons from the zinc rather than from the steel."
+   ],
+   "answer": 1,
+   "distractorNotes": [
+    "Incorrect. Everything here matches the notes, but the sentence casts the wearing away as a maintenance burden: the blocks are eaten away, and therefore crews must keep replacing them. That framing pushes a reader toward exactly the conclusion the student is trying to head off, that the disappearing zinc is a problem.",
+    "Correct. The goal turns on a reinterpretation, and this sentence performs it. It supplies the mechanism (zinc surrenders electrons more readily, so the water attacks the blocks first), then applies that mechanism to the phenomenon in question, stating that the blocks vanish because they are taking on corrosion that would otherwise reach the steel. The loss of zinc is thereby recast as the protection in operation.",
+    "Incorrect. This sentence describes the problem and announces the blocks' purpose, but it never mentions that the blocks are consumed. Since the wearing away is the very fact the student needs to reinterpret, a sentence that leaves it out cannot make it look like anything, favorable or otherwise.",
+    "Incorrect. The mechanism is stated correctly and completely, yet the sentence stops one step short. It explains what happens while the blocks remain attached and says nothing about why they do not remain attached indefinitely. A reader could accept every word and still take the shrinking blocks as evidence that the system is breaking down, which is the misreading the student set out to correct."
+   ],
+   "explanation": "The student's goal is interpretive rather than descriptive: a fact that looks like decay has to be shown to be the design working as intended. That requires two things in one sentence, the electrochemical mechanism and an explicit link from that mechanism to the disappearance of the zinc. Choice B provides both, saying that the blocks are consumed because they are absorbing corrosion that would otherwise attack the steel. Each other choice is true to the notes but incomplete in a different way. Choice A mentions the consumption and frames it as an ongoing cost, the opposite emphasis. Choice C gives the purpose but omits the consumption entirely. Choice D gives the mechanism but never connects it to the consumption, so the appearance of failure is left standing. Only Choice B changes what the wearing away means."
+  },
+  {
+   "id": "rw-eoi-hard-008",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Transitions",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "Seeds bound for a long-term storage vault are dried to a moisture content of about five percent before they are frozen. The drying is not a convenience but a precondition. Water left inside a seed forms ice crystals as the temperature falls, and those crystals puncture the very cell membranes the seed will need if it is ever sown. ______ a vault could hold a collection safely for two centuries and return, at the end of them, nothing that would grow.",
+   "blankToken": "______",
+   "prompt": "Which choice completes the text with the most logical transition?",
+   "choices": [
+    "Otherwise,",
+    "Likewise,",
+    "In the meantime,",
+    "Even so,"
+   ],
+   "answer": 0,
+   "distractorNotes": [
+    "Correct. The passage establishes drying as a requirement and explains the damage that undried seeds suffer when frozen. The sentence after the blank states what would follow if that requirement were not met: a vault that preserves its seeds perfectly and still holds nothing viable. 'Otherwise' is the transition that means 'if that condition is not satisfied,' which is exactly the relation between the two sentences.",
+    "Incorrect. 'Likewise' introduces a second case that parallels the first, and the passage offers only one process. The final sentence does not add a comparable example; it traces the consequence of skipping a step the passage has just described.",
+    "Incorrect. 'In the meantime' marks an interval during which something else occurs while an expected event is pending. Nothing in the passage is pending. The final sentence describes a hypothetical failure, not an activity filling a stretch of time, and the two centuries it mentions are the duration of storage rather than a wait for some other outcome.",
+    "Incorrect. 'Even so' concedes what precedes and then asserts something that holds despite it. That would make the passage say that seeds could be dried and frozen properly and still be dead after two centuries, which contradicts the passage's premise that drying prevents the crystal damage. The final sentence describes what happens without the drying, not in spite of it."
+   ],
+   "explanation": "The passage sets up a conditional structure. Drying is called a precondition, and the mechanism explains why: unremoved water becomes ice, and ice ruptures the membranes on which germination depends. The last sentence supplies the outcome when the precondition fails, and its sting lies in the contrast between perfect storage and a worthless collection. 'Otherwise' is the word that carries 'if this is not done.' The distractors misidentify the link. 'Likewise' would need a second parallel process. 'In the meantime' would need something in progress or awaited. 'Even so' would make the ruin occur despite the drying, reversing the passage's logic, since the drying is what prevents the ruin. Only 'Otherwise' preserves the conditional relation the passage has built."
+  },
+  {
+   "id": "rw-eoi-hard-009",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Rhetorical Synthesis",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Historian Yusra Adeyemi studies the decline of Brackwell, a canal town in the English Midlands.\n- The standard account blames the railway that reached Brackwell in 1846 and drew freight away from the canal.\n- Adeyemi argues instead that the town's decline was already under way and was caused by the silting of the canal basin.\n- Dredging records show that the basin's usable depth fell by more than half between 1838 and 1845.\n- The canal company's toll receipts show freight tonnage through Brackwell falling steadily from 1839 onward.\n- Brackwell's recorded population dropped sharply during the 1850s.",
+   "prompt": "The student wants to present Adeyemi's argument and cite the evidence that traffic through Brackwell was already falling before the railway opened. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "choices": [
+    "Adeyemi argues that Brackwell's decline began before the railway arrived in 1846 and was caused by the silting of the canal basin, whose usable depth fell by more than half between 1838 and 1845.",
+    "The standard account blames the railway that reached Brackwell in 1846 for drawing freight off the canal, but Adeyemi traces the town's decline to the silting of the canal basin; Brackwell's recorded population dropped sharply during the 1850s.",
+    "Against the standard account, which blames the railway that opened in 1846, Adeyemi argues that Brackwell was already failing: the canal company's toll receipts record freight tonnage through the town falling steadily from 1839, seven years before the first train ran.",
+    "The standard account blames the railway that reached Brackwell in 1846 for drawing freight away from the canal, but Adeyemi points instead to the silting of the canal basin."
+   ],
+   "answer": 2,
+   "distractorNotes": [
+    "Incorrect. The claim is stated correctly and the evidence is real, but the dredging records document the depth of the basin, not the movement of goods through the town. They show that a possible cause was in place before 1846; they do not show that traffic was already falling, which is the specific point the student was asked to support.",
+    "Incorrect. Both halves of this sentence are accurate, yet the evidence offered is dated to the 1850s, after the railway opened. A decline recorded only after the supposed trigger is exactly what the standard account predicts, so this figure cannot distinguish Adeyemi's position from the one she is arguing against. The evidence sits on the wrong side of the year that matters.",
+    "Correct. The sentence names both positions, states Adeyemi's claim about timing, and then supplies the one piece of evidence in the notes that is a measure of traffic and predates the railway. Freight tonnage falling from 1839 is a decline in the very thing the railway is said to have taken away, and the phrase 'seven years before the first train ran' makes the chronological point explicit.",
+    "Incorrect. This is an accurate summary of the disagreement and nothing more. The student was asked for the argument together with its supporting evidence, and no dredging record, toll receipt, or population figure appears here. A contrast between two interpretations leaves a reader with no reason to prefer either."
+   ],
+   "explanation": "The goal names a precise evidentiary target: not any support for Adeyemi, but support for the claim that traffic was already falling before 1846. Three tests follow from that. The evidence must measure traffic, it must come from before 1846, and it must be attached to Adeyemi's argument. Only the toll receipts satisfy the first two, since they record freight tonnage and begin in 1839, and only Choice C uses them. Choice A cites the dredging records, which measure the basin's depth rather than the flow of goods and therefore establish an available cause rather than an early decline. Choice B cites the population drop of the 1850s, which comes after the railway and is equally consistent with the account Adeyemi rejects. Choice D states the disagreement but offers no evidence at all. Matching the evidence to the exact claim, rather than to the historian in general, is the work this item requires."
+  },
+  {
+   "id": "rw-eoi-hard-010",
+   "section": "rw",
+   "domain": "Expression of Ideas",
+   "skill": "Transitions",
+   "difficulty": "hard",
+   "format": "mc",
+   "stimulus": "When a wildfire swept the Kanuka ridge in 2016, botanists expected both of the ridge's dominant shrubs to regrow from surviving roots, as each had done after earlier fires. The silver kanuka did just that: within three years, resprouted stems again covered most of the burned slope. ______ the golden kanuka, whose root systems came through the fire in equally good condition, put up almost no new stems at all; seedlings germinating from its buried seed bank, not resprouts, account for nearly every golden kanuka now growing on the ridge.",
+   "blankToken": "______",
+   "prompt": "Which choice completes the text with the most logical transition?",
+   "choices": [
+    "Similarly,",
+    "Consequently,",
+    "By contrast,",
+    "In particular,"
+   ],
+   "answer": 2,
+   "distractorNotes": [
+    "Incorrect. This is the trap the passage sets. Both shrubs are again present on the ridge and both had roots that survived, so the two sentences look parallel. But the subject under discussion is the route each species took back, and on that point the species diverge: one returned from roots, the other almost entirely from seed. 'Similarly' would tell the reader the golden kanuka did what the silver kanuka did, which is what the sentence goes on to deny.",
+    "Incorrect. 'Consequently' would make the golden kanuka's failure to resprout an effect of the silver kanuka's success. The passage records no interaction between the two species, no competition for the slope, and no mechanism by which one shrub's stems would suppress the other's. The sentences report two independent observations.",
+    "Correct. The passage frames an expectation that both shrubs would regrow from roots, confirms it for the silver kanuka, and then reports the opposite outcome for the golden kanuka, which had equally healthy roots yet resprouted almost not at all and recovered from seed instead. Setting a second case against the first on the very point at issue is what 'By contrast' signals, and the clause about the intact roots underscores that the difference is not explained by fire damage.",
+    "Incorrect. 'In particular' narrows to a specific instance of a statement just made, so the golden kanuka would have to be an example of the silver kanuka's behavior. It is a separate species behaving in the opposite way. The sentence widens the picture and complicates it rather than zooming in on what preceded."
+   ],
+   "explanation": "The item rewards identifying what the two sentences are actually comparing. Read loosely, the passage seems to describe two shrubs that both came back after a fire, and 'Similarly' looks natural. Read closely, the passage is about the mechanism of recovery: the botanists' expectation was regrowth from surviving roots, the silver kanuka met it, and the golden kanuka did not, recovering from its seed bank instead even though its roots were undamaged. That is an opposition on the exact dimension under discussion, so 'By contrast' is correct. 'Similarly' asserts the agreement the sentence spends its length denying. 'Consequently' invents a causal link between two species that the passage never connects. 'In particular' would require the golden kanuka to be an instance of the silver kanuka's pattern rather than a departure from it."
   },
   {
    "id": "rw-eoi-medium-001",
@@ -5978,23 +6228,23 @@
    "skill": "Form, Structure, and Sense",
    "difficulty": "easy",
    "format": "mc",
-   "stimulus": "Two years ago the city replaced the dim amber lamps along the river path with bright white ones. Most residents welcomed the change. Ecologists were less certain: the bank beneath the path is lined with the mud nests of cliff swallows, and no one knew whether the birds would keep feeding at dusk under a brighter sky. The effect of the new lights on the swallows ______ still being measured.",
+   "stimulus": "Two years ago the city replaced the dim amber lamps along the river path with bright white ones. Most residents welcomed the change. Ecologists are less certain about it: the bank beneath the path is lined with the mud nests of cliff swallows, and no one yet knows whether the birds will keep feeding at dusk under a brighter sky. The effect of the new lights on the swallows ______ still being measured, and the ecologists do not expect results until next spring.",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
     "are",
     "is",
-    "were",
+    "was",
     "being"
    ],
    "answer": 1,
    "distractorNotes": [
-    "Incorrect. Subject-verb agreement error: 'are' is plural. It is attracted to the nearby plural nouns 'lights' and 'swallows,' but those nouns sit inside prepositional phrases and cannot be the subject. The subject is the singular 'effect.'",
-    "Correct. The subject of the sentence is the singular noun 'effect'; everything from 'of the new lights' through 'on the swallows' is a prepositional phrase modifying it. A singular subject takes the singular verb 'is,' and the present tense matches 'still being measured,' which describes work going on now.",
-    "Incorrect. Two problems, both disqualifying: 'were' is plural, so it disagrees with the singular subject 'effect,' and it is past tense, which contradicts 'still being measured' — the measuring is ongoing, not finished.",
+    "Incorrect. Subject-verb agreement error: 'are' is plural. It is attracted to the nearby plural nouns 'lights' and 'swallows,' but those nouns sit inside prepositional phrases and cannot be the subject. The subject is the singular noun 'effect.'",
+    "Correct. The subject of the sentence is the singular noun 'effect'; everything from 'of the new lights' through 'on the swallows' is a prepositional phrase modifying it. A singular subject takes the singular verb 'is,' and the present tense matches both 'still' and the present-tense clause the blank is joined to.",
+    "Incorrect. Tense error: 'was' is singular, so it agrees with 'effect,' but it puts the measuring in the past. The passage says the work is 'still' going on and pairs the blank with the present-tense clause 'the ecologists do not expect results until next spring,' so a past-tense verb contradicts its own sentence.",
     "Incorrect. 'Being' is a nonfinite form (a present participle) and cannot serve as a sentence's main verb on its own. With 'being' in the blank, the word group has no finite verb and is a fragment rather than a sentence."
    ],
-   "explanation": "To choose the verb, first strip away the modifiers and find the real subject. The sentence reads 'The effect of the new lights on the swallows ______ still being measured.' 'Of the new lights' and 'on the swallows' are prepositional phrases; a noun inside a prepositional phrase can never be the subject of the sentence. That leaves the singular noun 'effect' as the subject, so the verb must be singular. Tense matters too: the passage says the measuring is 'still' going on, so the verb must be present, not past. 'Is' satisfies both requirements. 'Are' and 'were' are plural forms pulled in by the nearby plural nouns 'lights' and 'swallows,' and 'were' adds a tense contradiction on top of the agreement error. 'Being' is a participle, not a finite verb, so it leaves the sentence without a main verb at all."
+   "explanation": "To choose the verb, first strip away the modifiers and find the real subject. The sentence reads 'The effect of the new lights on the swallows ______ still being measured.' 'Of the new lights' and 'on the swallows' are prepositional phrases, and a noun inside a prepositional phrase can never be the subject of a sentence. That leaves the singular noun 'effect' as the subject, so the verb must be singular — which eliminates the plural 'are,' pulled in by the nearby plural nouns 'lights' and 'swallows.' Tense matters too: the measuring is 'still' going on, and the clause joined to the blank, 'the ecologists do not expect results until next spring,' is in the present, so the past-tense 'was' clashes with its own sentence even though its number is right. 'Being' is a present participle, a nonfinite form that cannot work as a main verb, so it would leave the sentence with no finite verb at all. Only 'is' is both singular and present."
   },
   {
    "id": "rw-sec-easy-003",
@@ -6008,18 +6258,18 @@
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
     "clouds, which drift about fifty miles above the ground,",
-    "clouds which drift about fifty miles above the ground,",
+    "clouds—which drift about fifty miles above the ground,",
     "clouds, which drift about fifty miles above the ground",
     "clouds, which drift about fifty miles above the ground;"
    ],
    "answer": 0,
    "distractorNotes": [
     "Correct. 'Which drift about fifty miles above the ground' is a supplementary (nonessential) clause dropped into the middle of the sentence between the subject 'Noctilucent clouds' and the verb 'are.' A supplement in mid-sentence must be enclosed by a matching pair of punctuation marks, and here that pair is two commas.",
-    "Incorrect. Unpaired punctuation: the supplement is closed with a comma but never opened with one. The lone closing comma ends up sitting between the subject and the verb 'are,' a position where a single comma is not allowed.",
-    "Incorrect. Unpaired punctuation in the other direction: the supplement is opened with a comma but never closed, so the modifier runs straight into the main verb and the reader is given no signal that the interruption has ended.",
+    "Incorrect. Mismatched pair: the supplement opens with a dash but closes with a comma. A nonessential element set into the middle of a sentence must be enclosed by two marks of the same kind — two commas, two dashes, or two parentheses — never one of each.",
+    "Incorrect. Unpaired punctuation: the supplement is opened with a comma but never closed, so the modifier runs straight into the main verb 'are' and the reader is given no signal that the interruption has ended.",
     "Incorrect. Semicolon misuse: a semicolon must join two independent clauses, but 'are made of ice crystals that form in air far thinner than any at ground level' has no subject of its own and cannot stand alone. The semicolon also severs the subject from its verb."
    ],
-   "explanation": "The sentence's backbone is 'Noctilucent clouds are made of ice crystals that form in air far thinner than any at ground level.' The phrase 'which drift about fifty miles above the ground' adds extra information about the clouds and can be lifted out without damaging that backbone, which makes it a supplementary, or nonessential, element. Standard English requires a supplement in the middle of a sentence to be bracketed by a matching pair of marks — two commas, two dashes, or two parentheses. Only 'clouds, which drift about fifty miles above the ground,' supplies both commas. The versions with just one comma — closing but not opening, or opening but not closing — leave an unpaired mark stranded between the subject and the verb. Ending the supplement with a semicolon fails too, because a semicolon joins independent clauses, and what follows the blank is only the predicate 'are made of ice crystals...,' not a clause that could stand on its own."
+   "explanation": "The sentence's backbone is 'Noctilucent clouds are made of ice crystals that form in air far thinner than any at ground level.' The phrase 'which drift about fifty miles above the ground' adds extra information about the clouds and can be lifted out without damaging that backbone, which makes it a supplementary, or nonessential, element. Standard English requires a supplement in the middle of a sentence to be enclosed by a matching pair of marks — two commas, two dashes, or two parentheses. Only 'clouds, which drift about fifty miles above the ground,' supplies a matching pair. Opening with a dash and closing with a comma mixes two different marks, which is not permitted. Opening with a comma and never closing leaves the modifier colliding with the main verb, with nothing to mark the end of the interruption. Ending the supplement with a semicolon fails for a third reason: a semicolon joins independent clauses, and what follows the blank is only the predicate 'are made of ice crystals...,' not a clause that could stand on its own."
   },
   {
    "id": "rw-sec-easy-004",
@@ -6053,7 +6303,7 @@
    "skill": "Boundaries",
    "difficulty": "easy",
    "format": "mc",
-   "stimulus": "The Fennwick bakery has sold the same country loaf since it opened in 1948, and the recipe has never been written down. Bakers there learn it by working beside someone who already knows it. Every loaf begins from the same short list of ______ flour, water, salt, and a spoonful of the starter kept in the walk-in cooler.",
+   "stimulus": "The Fennwick bakery has sold the same country loaf since it opened in 1948, and the recipe has never been written down. Bakers there learn it by working beside someone who already knows it. Every loaf begins with the same short list of ______ flour, water, salt, and a spoonful of the starter kept in the walk-in cooler.",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
@@ -6065,11 +6315,11 @@
    "answer": 1,
    "distractorNotes": [
     "Incorrect. Sentence fragment: ending the sentence with a period leaves 'Flour, water, salt, and a spoonful of the starter kept in the walk-in cooler.' standing alone. That word group has no verb and is not a sentence.",
-    "Correct. 'Every loaf begins from the same short list of ingredients' is a complete sentence, and what follows is a list that specifies what those ingredients are. A colon after an independent clause is the standard mark for introducing a list or an explanation of what has just been said.",
+    "Correct. 'Every loaf begins with the same short list of ingredients' is a complete sentence, and what follows is a list that specifies what those ingredients are. A colon after an independent clause is the standard mark for introducing a list or an explanation of what has just been said.",
     "Incorrect. Missing punctuation: with no mark at all, the list collides with the clause it belongs to, producing 'the same short list of ingredients flour, water, salt.' Nothing signals to the reader that the naming of the items is beginning.",
     "Incorrect. Semicolon misuse: a semicolon joins two independent clauses, but 'flour, water, salt, and a spoonful of the starter kept in the walk-in cooler' is a string of noun phrases with no subject or verb and cannot stand as a sentence."
    ],
-   "explanation": "Look at what sits on each side of the blank. Before it is 'Every loaf begins from the same short list of ingredients,' which has a subject ('every loaf') and a verb ('begins') and could end there as a sentence. After it is 'flour, water, salt, and a spoonful of the starter kept in the walk-in cooler' — four noun phrases that name the ingredients just mentioned. That is a list, not a clause. A colon is the mark that follows a complete clause and introduces a list, example, or explanation, so 'ingredients:' is correct. A semicolon fails because it requires an independent clause on both sides, and the list is not one. A period fails because it strands the list as a fragment. Leaving out punctuation entirely fails because the list then runs into the clause with no boundary at all."
+   "explanation": "Look at what sits on each side of the blank. Before it is 'Every loaf begins with the same short list of ingredients,' which has a subject ('every loaf') and a verb ('begins') and could end there as a sentence. After it is 'flour, water, salt, and a spoonful of the starter kept in the walk-in cooler' — four noun phrases that name the ingredients just mentioned. That is a list, not a clause. A colon is the mark that follows a complete clause and introduces a list, example, or explanation, so 'ingredients:' is correct. A semicolon fails because it requires an independent clause on both sides, and the list is not one. A period fails because it strands the list as a fragment. Leaving out punctuation entirely fails because the list then runs into the clause with no boundary at all."
   },
   {
    "id": "rw-sec-easy-006",
@@ -6178,7 +6428,7 @@
    "skill": "Form, Structure, and Sense",
    "difficulty": "easy",
    "format": "mc",
-   "stimulus": "In the dye shed behind her studio, Marta Okonkwo makes every color she weaves with from plants she grows in the yard outside. Marigolds give her the deepest gold in her palette, and the process has not changed in fifteen years. To make it, she simmers the petals for an hour, strains the liquid through cheesecloth, and ______ the wet yarn in the pot overnight.",
+   "stimulus": "Marta Okonkwo grows the plants for her dyes in the yard behind her studio, and she brews every color she weaves with in a shed nearby. Marigolds give her the deepest gold in her palette, and her method for making it has not changed in fifteen years. To make that gold, she simmers the petals for an hour, strains the liquid through cheesecloth, and ______ the wet yarn in the pot overnight.",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
@@ -6463,8 +6713,8 @@
    "skill": "Boundaries",
    "difficulty": "medium",
    "format": "mc",
-   "stimulusNote": "The following text is adapted from a 2019 profile of a film composer.",
-   "stimulus": "When the Accra Film Archive reopened in 2016, its inaugural exhibition was devoted to Idris Amankwah, a composer who scored more than thirty silent features in the 1930s and whose reels were long presumed destroyed. They had in fact survived in a cousin's cellar, stacked beside jars of preserved fruit. Amankwah, whose name appears in no standard reference work on West African ______ sellout crowds to revival screenings on three continents.",
+   "stimulusNote": "The following text is adapted from a 2019 profile of a filmmaker.",
+   "stimulus": "When the Accra Film Archive reopened in 2016, its inaugural exhibition was devoted to Idris Amankwah, a director who made more than thirty features in the 1930s and whose reels were long presumed destroyed. They had in fact survived in a cousin's cellar, stacked beside jars of preserved fruit. Amankwah, whose name appears in no standard reference work on West African ______ sellout crowds to revival screenings on three continents.",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
@@ -6605,12 +6855,12 @@
    ],
    "answer": 1,
    "distractorNotes": [
-    "Incorrect. \"Depend\" is the plural form, and it agrees with nothing in the sentence. It is drawn to \"stores,\" the plural noun sitting closest to the blank, but that noun is the subject of the relative clause \"at which the estuary's buried carbon stores accumulate,\" not the subject of the main clause.",
+    "Incorrect. \"Depend\" is the plural form, but the subject of the main clause, \"rate,\" is singular. The choice is baited by \"stores,\" the plural noun sitting closest to the blank, but that noun is the subject of the relative clause \"at which the estuary's buried carbon stores accumulate,\" not the subject of the main clause.",
     "Correct. The subject of the main clause is the singular noun \"rate.\" Everything between it and the blank is a relative clause modifying \"rate,\" so it cannot change the verb's number. The singular subject takes the singular verb \"depends.\"",
     "Incorrect. \"Depending\" is a present participle, not a finite verb. Substituting it leaves the word group with no main verb at all, turning the first half of the sentence into a fragment that never asserts anything about the rate.",
     "Incorrect. \"Have depended\" is plural, so it disagrees with the singular subject \"rate,\" and its present perfect aspect also misreports the meaning: the sentence states a standing general relationship between storm frequency and burial rate, not something that accumulated over a past stretch of time."
    ],
-   "explanation": "The subject and verb are pulled apart by an intervening relative clause, which is what makes the agreement hard to hear. Strip the clause out: \"The rate ... depends heavily on how often winter storms churn the seabed.\" The subject is \"rate,\" singular, so the verb must be singular. The plural noun \"stores\" is the nearest noun to the blank and the loudest one, but it belongs to the relative clause \"at which the estuary's buried carbon stores accumulate,\" where it is already serving as that clause's own subject; a noun cannot be the subject of two verbs at once. That rules out both plural forms. \"Depending\" fails for a different reason entirely: it is a participle, and a sentence needs a finite verb."
+   "explanation": "The subject and verb are pulled apart by an intervening relative clause, which is what makes the agreement hard to hear. Strip the clause out: \"The rate ... depends heavily on how often winter storms churn the seabed.\" The subject is \"rate,\" singular, so the verb must be singular. The plural noun \"stores\" is the nearest noun to the blank and the loudest one, but it belongs to the relative clause \"at which the estuary's buried carbon stores accumulate,\" where it is already the subject of \"accumulate\"; a noun sealed inside a relative clause that way cannot also serve as the subject of the main clause. That rules out both plural forms. \"Depending\" fails for a different reason entirely: it is a participle, and a sentence needs a finite verb."
   },
   {
    "id": "rw-sec-medium-007",
@@ -6620,7 +6870,7 @@
    "difficulty": "medium",
    "format": "mc",
    "stimulusNote": "The following text is adapted from a 2022 article about mapmaking.",
-   "stimulus": "For eighty years the National Cartographic Institute has printed a paper index of every place-name entered by field surveyors, a set of volumes heavy enough to warp the shelves of the reading room that houses them. Last spring the Institute announced that ______ index would move online in 2027 and that the reading room, cleared of all but a few reference works, would be converted into a scanning lab.",
+   "stimulus": "For eighty years the National Cartographic Institute has printed a paper index of every place-name entered by field surveyors, a set of volumes heavy enough to warp the shelves of the reading room that houses them. Last spring, in a circular sent to the field surveyors and the county clerks who supply the entries, the Institute announced that ______ index would move online in 2027 and that the reading room, cleared of all but a few reference works, would be converted into a scanning lab.",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
@@ -6631,12 +6881,12 @@
    ],
    "answer": 2,
    "distractorNotes": [
-    "Incorrect. \"Their\" is plural, but the index belongs to the National Cartographic Institute, a single organization. The plural nouns nearby — \"volumes,\" \"surveyors,\" \"shelves\" — make the plural pronoun sound natural, but none of them is what the pronoun stands for.",
+    "Incorrect. \"Their\" is plural, but the index belongs to the National Cartographic Institute, a single organization. The plural nouns crowded in just before the blank — \"surveyors,\" \"clerks,\" \"volumes\" — make the plural pronoun sound natural, but none of them is what the pronoun stands for.",
     "Incorrect. \"It's\" is the contraction of \"it is,\" not a possessive. Expanding it produces \"the Institute announced that it is index would move online,\" which is not a sentence. The possessive form of \"it\" takes no apostrophe.",
     "Correct. The pronoun stands in for the singular antecedent \"the Institute\" and modifies the noun \"index,\" so it must be the singular possessive determiner \"its.\"",
     "Incorrect. \"Theirs\" is an independent possessive pronoun: it replaces a whole noun phrase, as in \"the index is theirs,\" and cannot be placed in front of a noun. It is also plural, so it would disagree with the singular antecedent even in a position where it could stand."
    ],
-   "explanation": "Ask two questions in order. What does the pronoun refer back to, and what job does it do in its own clause? The antecedent is \"the Institute,\" which announced the change — one organization, so the pronoun must be singular. That eliminates the two plural forms even though the surrounding sentence is crowded with plural nouns. The pronoun's job is to modify the noun \"index,\" which calls for a possessive determiner rather than a stand-alone possessive pronoun, so \"theirs\" would be wrong in this slot regardless of number. Between the two remaining singular forms, \"it's\" is a contraction of \"it is\" and expands into nonsense here. \"Its,\" the possessive of \"it,\" is what the sentence needs."
+   "explanation": "Ask two questions in order. What does the pronoun refer back to, and what job does it do in its own clause? Reading backward past the plural nouns stacked in front of it, the antecedent is \"the Institute,\" the thing that announced the change — one organization, so the pronoun must be singular. That eliminates the two plural forms even though the words nearest the blank are all plural. The pronoun's job is to modify the noun \"index,\" which calls for a possessive determiner rather than a stand-alone possessive pronoun, so \"theirs\" would be wrong in this slot regardless of number. Between the two remaining singular forms, \"it's\" is a contraction of \"it is\" and expands into nonsense here. \"Its,\" the possessive of \"it,\" is what the sentence needs."
   },
   {
    "id": "rw-sec-medium-008",
@@ -6672,7 +6922,7 @@
    "difficulty": "medium",
    "format": "mc",
    "stimulusNote": "The following text is adapted from a 2018 study of nineteenth-century horticulture.",
-   "stimulus": "Between 1851 and 1889, more than two hundred independent nurseries in the Hudson Valley issued seed catalogs, most of them printed on a single folded sheet. Historian Rosalind Yeo has traced a typographic convention running through nearly all of them: a variety bred on the premises is set in italic, while one bought from a wholesaler is set in roman. The ______ locally bred varieties can therefore be tallied without reading a single description.",
+   "stimulus": "Between 1851 and 1889, more than two hundred independent nurseries in the Hudson Valley issued seed catalogs, most of them printed on a single folded sheet. Historian Rosalind Yeo has traced a typographic convention running through nearly all of them: a variety bred on the premises is set in italic, while one bought from a wholesaler is set in roman. The ______ locally bred varieties can therefore be tallied across the whole surviving group of catalogs without reading a single description.",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
@@ -6684,11 +6934,11 @@
    "answer": 2,
    "distractorNotes": [
     "Incorrect. \"Nurseries\" is the plain plural, with no possessive marking at all, but the varieties belong to the nurseries. Without an apostrophe the phrase \"The nurseries locally bred varieties\" sets two nouns side by side with no grammatical link between them.",
-    "Incorrect. \"Nursery's\" is the singular possessive, which would point to one particular nursery. The passage has established more than two hundred of them and the sentence is summing up the whole group, so a singular possessive misstates the count and leaves \"The nursery's\" with no identifiable referent.",
+    "Incorrect. \"Nursery's\" is the singular possessive, which points to one particular nursery. The sentence tallies varieties \"across the whole surviving group of catalogs,\" so the possessor is every nursery in the study rather than any single one, and \"The nursery's\" is left with no identifiable referent.",
     "Correct. The varieties belong to the nurseries, so a possessive is required, and the possessor is plural. A plural noun that already ends in -s forms its possessive by adding an apostrophe after the s: \"nurseries'.\"",
     "Incorrect. \"Nurseries's\" adds both an apostrophe and a second s to a plural that already ends in -s. That doubled ending is not a standard form; regular plurals ending in -s take the apostrophe alone."
    ],
-   "explanation": "Two decisions are folded into this blank. First, does the word need to be possessive? The varieties are the ones the nurseries bred themselves, so yes — a plain plural leaves \"nurseries\" and \"varieties\" jammed together with nothing to relate them. Second, is the possessor singular or plural? The passage counts more than two hundred nurseries and the final sentence generalizes across all of them, so the possessor is plural. That combination — plural and possessive — has one standard spelling. Because the plural \"nurseries\" already ends in -s, the possessive is formed by adding an apostrophe after that s and nothing else, giving \"nurseries'.\""
+   "explanation": "Two decisions are folded into this blank. First, does the word need to be possessive? The varieties are the ones the nurseries bred themselves, so yes — a plain plural leaves \"nurseries\" and \"varieties\" jammed together with nothing to relate them. Second, is the possessor singular or plural? The sentence tallies varieties across the whole surviving group of catalogs, which the passage has already counted at more than two hundred, so the possessor is plural. That combination — plural and possessive — has one standard spelling. Because the plural \"nurseries\" already ends in -s, the possessive is formed by adding an apostrophe after that s and nothing else, giving \"nurseries'.\""
   },
   {
    "id": "rw-sec-medium-010",

@@ -32,9 +32,16 @@ await page.waitForTimeout(1200);
 await step('home renders', async () => {
   await page.waitForSelector('h1:has-text("Digital SAT practice")', { timeout: 8000 });
 });
-await step('bank stats show 70', async () => {
-  const t = await page.textContent('.stat__value');
-  if (t.trim() !== '70') throw new Error('total tile = ' + t);
+await step('bank stats match the shipped bank', async () => {
+  // Read the expected size from the bank itself; hardcoding it goes stale
+  // every time a question is added.
+  const expected = await page.evaluate(async () => {
+    const res = await fetch('data/questions.json');
+    const bank = await res.json();
+    return String(bank.questions.length);
+  });
+  const t = (await page.textContent('.stat__value')).trim();
+  if (t !== expected) throw new Error(`total tile = ${t}, bank has ${expected}`);
 });
 await step('mode cards present', async () => {
   const n = await page.locator('.mode').count();
@@ -53,13 +60,29 @@ await step('start practice', async () => {
   await page.click('button:has-text("Start practice")');
   await page.waitForSelector('.qhead', { timeout: 8000 });
 });
-await step('split pane with stimulus', async () => {
-  if (!await page.locator('.pane--left .stimulus, .pane--left .notes-list, .pane--left .dtable').count())
-    throw new Error('no stimulus rendered');
+await step('layout matches whether the question has a stimulus', async () => {
+  // R&W items carry a passage and use the split pane; most math items have no
+  // stimulus and correctly render single-pane. The invariant is that the two
+  // agree - a left pane exists exactly when there is something to put in it.
+  const single = (await page.locator('.test__body--single').count()) > 0;
+  const leftPane = (await page.locator('.pane--left').count()) > 0;
+  if (single && leftPane) throw new Error('single-pane layout still rendered a left pane');
+  if (!single && !leftPane) throw new Error('split layout with no left pane');
+  if (leftPane) {
+    const content = await page.locator(
+      '.pane--left .stimulus, .pane--left .notes-list, .pane--left .dtable, .pane--left .figure-wrap',
+    ).count();
+    if (!content) throw new Error('left pane rendered but empty');
+  }
 });
-await step('4 choices render', async () => {
-  const n = await page.locator('.choice').count();
-  if (n !== 4) throw new Error('got ' + n + ' choices');
+await step('answer control matches the question format', async () => {
+  const choices = await page.locator('.choice').count();
+  const spr = await page.locator('.spr__input').count();
+  if (spr) {
+    if (choices) throw new Error('grid-in item also rendered choices');
+  } else if (choices !== 4) {
+    throw new Error('multiple choice rendered ' + choices + ' choices');
+  }
 });
 await step('answer gives instant feedback + explanation', async () => {
   await page.click('.choice >> nth=0');

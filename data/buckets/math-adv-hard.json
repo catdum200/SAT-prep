@@ -72,29 +72,29 @@
     "skill": "Equivalent expressions",
     "difficulty": "hard",
     "format": "mc",
-    "prompt": "An appraiser models the value of a rare violin, in dollars, as $V(t) = 8000(1.25)^{t/2}$, where $t$ is the number of years after 1975. Which of the following expressions gives the modeled value of the violin, in dollars, as a function of $d$, the number of decades after 1975?",
+    "prompt": "A sample of a radioactive isotope decays so that its mass, in grams, is modeled by $m(t) = 640\\left(\\frac{1}{2}\\right)^{t/24}$, where $t$ is the number of hours since the sample was first measured. The same model can be written in the form $m(t) = 640(1 - r)^{t/12}$, where $r$ is a constant. What is the value of $r$?",
     "choices": [
-      "$8000(1.25)^{d/5}$",
-      "$8000(1.25)^{5d}$",
-      "$8000(1.25)^{10d}$",
-      "$8000(1.25)^{20d}$"
+      "$\\frac{\\sqrt{2}}{2}$",
+      "$1 - \\frac{\\sqrt{2}}{2}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{4}$"
     ],
     "answer": 1,
-    "explanation": "A decade is 10 years, so $d$ decades after 1975 corresponds to $t = 10d$ years after 1975. Substitute $t = 10d$ into the model: $V = 8000(1.25)^{(10d)/2} = 8000(1.25)^{5d}$. As a check on the meaning, the exponent $t/2$ increases by 1 every 2 years, so it increases by $10 \\div 2 = 5$ over one decade; the value is therefore multiplied by $(1.25)^5$ per decade, and $8000\\left((1.25)^5\\right)^d = 8000(1.25)^{5d}$.",
+    "explanation": "The two forms must agree for every value of $t$, so compare them over one 12-hour period by substituting $t = 12$. The second form gives $640(1 - r)^{12/12} = 640(1 - r)$. The first form gives $640\\left(\\frac{1}{2}\\right)^{12/24} = 640\\left(\\frac{1}{2}\\right)^{1/2}$. Setting these equal and dividing by 640 gives $1 - r = \\left(\\frac{1}{2}\\right)^{1/2} = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$. The structural point is that 12 hours is half of the 24-hour halving period, and decay is multiplicative, so the 12-hour factor is the square root of $\\frac{1}{2}$, not half of $\\frac{1}{2}$. Solving for $r$ gives $r = 1 - \\frac{\\sqrt{2}}{2} \\approx 0.293$. Check: applying the factor $\\frac{\\sqrt{2}}{2}$ twice gives $\\left(\\frac{\\sqrt{2}}{2}\\right)^2 = \\frac{2}{4} = \\frac{1}{2}$, the correct factor for 24 hours.",
     "distractorNotes": [
-      "Converts in the wrong direction, dividing by 10 instead of multiplying (and mishandling the $\\div 2$), as if a decade were a tenth of a year.",
-      "Correct: $t = 10d$, so $t/2 = 5d$ and $V = 8000(1.25)^{5d}$.",
-      "Substitutes $t = 10d$ but overlooks that the exponent is $t/2$, not $t$, so the exponent is twice as large as it should be.",
-      "Multiplies by 2 instead of dividing by 2 when handling the $t/2$ in the exponent, giving $20d$."
+      "Finds the 12-hour decay factor $\\frac{\\sqrt{2}}{2}$ correctly but reports the factor itself. In the form $(1 - r)^{t/12}$ the factor is $1 - r$, so $r$ is what is left after subtracting the factor from 1.",
+      "Correct: substituting $t = 12$ gives $1 - r = \\left(\\frac{1}{2}\\right)^{1/2} = \\frac{\\sqrt{2}}{2}$, so $r = 1 - \\frac{\\sqrt{2}}{2}$.",
+      "Reasons that because 12 hours is half of the 24-hour halving time, half the mass is lost in 12 hours. Halving the time period takes the square root of the decay factor, not half of the amount lost.",
+      "Inverts the ratio of the exponents, using $\\left(\\frac{1}{2}\\right)^{24/12} = \\frac{1}{4}$ as the 12-hour factor and reporting $r = 1 - \\frac{1}{4} = \\frac{3}{4}$. That factor describes 48 hours, not 12."
     ],
     "verify": {
-      "code": "t, d = symbols('t d')\nV = 8000*Rational(5, 4)**(t/2)\nresult = simplify(V.subs(t, 10*d))",
-      "expect": "8000*(5/4)**(5*d)",
+      "code": "r, t = symbols('r t')\nmodel = 640*Rational(1, 2)**(t/24)\nrewritten = 640*(1 - r)**(t/12)\nresult = solve(Eq(rewritten.subs(t, 12), model.subs(t, 12)), r)[0]",
+      "expect": "1 - sqrt(2)/2",
       "choiceValues": [
-        "8000*(5/4)**(d/5)",
-        "8000*(5/4)**(5*d)",
-        "8000*(5/4)**(10*d)",
-        "8000*(5/4)**(20*d)"
+        "sqrt(2)/2",
+        "1 - sqrt(2)/2",
+        "1/2",
+        "3/4"
       ]
     }
   },

@@ -296,7 +296,7 @@ function renderSpr(question, { response, readOnly, showFeedback, onAnswer }) {
     },
       el('strong', { text: `Correct answer: ${correctText}` }),
       alternates.length ? el('div', { text: `Also credited: ${alternates.join(', ')}` }) : null,
-      question.answerNote ? el('div', { text: question.answerNote }) : null));
+      question.answerNote ? setRich(el('div'), question.answerNote) : null));
   } else if (!readOnly) {
     wrap.appendChild(el('div', { class: 'spr__rules' },
       el('strong', { text: 'Entry rules' }),
