@@ -566,14 +566,20 @@ export class Calculator {
     const axisY = Math.min(Math.max(toPy(0), 0), cssHeight - 12);
     for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax; x += xStep) {
       if (Math.abs(x) < xStep / 1000) continue;
-      ctx.fillText(fmtTick(x), toPx(x), axisY + 3);
+      const px = toPx(x);
+      // A label centred on the edge renders half-cut ("10" reading as "1").
+      const halfWidth = ctx.measureText(fmtTick(x)).width / 2;
+      if (px - halfWidth < 1 || px + halfWidth > cssWidth - 1) continue;
+      ctx.fillText(fmtTick(x), px, axisY + 3);
     }
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     const axisX = Math.min(Math.max(toPx(0), 22), cssWidth - 2);
     for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax; y += yStep) {
       if (Math.abs(y) < yStep / 1000) continue;
-      ctx.fillText(fmtTick(y), axisX - 4, toPy(y));
+      const py = toPy(y);
+      if (py < 7 || py > cssHeight - 7) continue;
+      ctx.fillText(fmtTick(y), axisX - 4, py);
     }
 
     // Curves — sample once per pixel, breaking the path across poles and gaps.

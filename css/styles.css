@@ -942,7 +942,7 @@ body {
 .ref__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .ref__item { text-align: center; font-size: 13px; }
 .ref__item figure { margin: 0 0 5px; }
-.ref__item svg { max-width: 100%; height: 62px; }
+.ref__item svg { max-width: 100%; height: 74px; }
 .ref__facts { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
 .ref__facts li { margin-bottom: 5px; }
 

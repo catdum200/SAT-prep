@@ -59,24 +59,23 @@ function rightTriangleFig() {
 }
 
 function tri306090() {
-  return svg('svg', { viewBox: '0 0 100 70' },
-    svg('polygon', { points: '24,56 76,56 24,26', ...F }),
-    svg('polyline', { points: '24,47 33,47 33,56', ...S }),
-    svg('text', { x: 50, y: 65, ...L }, 'x√3'),
-    svg('text', { x: 15, y: 41, ...L }, 'x'),
-    svg('text', { x: 56, y: 34, ...L }, '2x'),
-    svg('text', { x: 66, y: 50, ...L, 'font-size': 9 }, '30°'),
-    svg('text', { x: 31, y: 32, ...L, 'font-size': 9 }, '60°'));
+  // Only the side ratios are labelled here; the caption underneath already
+  // names the angles, and five labels on a figure this small collide.
+  return svg('svg', { viewBox: '0 0 110 76' },
+    svg('polygon', { points: '26,58 86,58 26,22', ...F }),
+    svg('polyline', { points: '26,49 35,49 35,58', ...S }),
+    svg('text', { x: 56, y: 70, ...L }, 'x√3'),
+    svg('text', { x: 13, y: 40, ...L }, 'x'),
+    svg('text', { x: 64, y: 32, ...L }, '2x'));
 }
 
 function tri454590() {
-  return svg('svg', { viewBox: '0 0 100 70' },
-    svg('polygon', { points: '26,56 74,56 26,18', ...F }),
-    svg('polyline', { points: '26,47 35,47 35,56', ...S }),
-    svg('text', { x: 50, y: 65, ...L }, 's'),
-    svg('text', { x: 18, y: 37, ...L }, 's'),
-    svg('text', { x: 56, y: 32, ...L }, 's√2'),
-    svg('text', { x: 64, y: 50, ...L, 'font-size': 9 }, '45°'));
+  return svg('svg', { viewBox: '0 0 110 76' },
+    svg('polygon', { points: '30,58 78,58 30,20', ...F }),
+    svg('polyline', { points: '30,49 39,49 39,58', ...S }),
+    svg('text', { x: 54, y: 70, ...L }, 's'),
+    svg('text', { x: 17, y: 39, ...L }, 's'),
+    svg('text', { x: 64, y: 30, ...L }, 's√2'));
 }
 
 function boxFig() {
