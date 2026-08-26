@@ -1,0 +1,178 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+
+// Use the browser already on the machine rather than downloading one.
+const CANDIDATES = [
+  '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  '/opt/pw-browsers/chromium/chrome-linux/chrome',
+  process.env.CHROME_PATH,
+].filter(Boolean);
+const executablePath = CANDIDATES.find((p) => { try { return fs.existsSync(p); } catch { return false; } });
+
+const BASE = 'http://localhost:8123';
+const errors = [];
+const requests = [];
+
+const browser = await chromium.launch(executablePath ? { executablePath } : {});
+const page = await browser.newPage();
+
+page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+page.on('request', r => requests.push(r.url()));
+
+const step = async (name, fn) => {
+  try { await fn(); console.log('  ok   ' + name); }
+  catch (e) { console.log('  FAIL ' + name + ' :: ' + e.message); errors.push(name + ': ' + e.message); }
+};
+
+console.log('\n== boot ==');
+await page.goto(BASE, { waitUntil: 'networkidle' });
+await page.waitForTimeout(1200);
+
+await step('home renders', async () => {
+  await page.waitForSelector('h1:has-text("Digital SAT practice")', { timeout: 8000 });
+});
+await step('bank stats show 70', async () => {
+  const t = await page.textContent('.stat__value');
+  if (t.trim() !== '70') throw new Error('total tile = ' + t);
+});
+await step('mode cards present', async () => {
+  const n = await page.locator('.mode').count();
+  if (n < 4) throw new Error('only ' + n + ' mode cards');
+});
+
+console.log('\n== untimed topic practice ==');
+await step('open topic setup', async () => {
+  await page.click('button.mode:has-text("Untimed practice by topic")');
+  await page.waitForSelector('h1:has-text("Untimed practice by topic")');
+});
+await step('filter count shown', async () => {
+  await page.waitForSelector('.stat__sub:has-text("match these filters")', { timeout: 5000 });
+});
+await step('start practice', async () => {
+  await page.click('button:has-text("Start practice")');
+  await page.waitForSelector('.qhead', { timeout: 8000 });
+});
+await step('split pane with stimulus', async () => {
+  if (!await page.locator('.pane--left .stimulus, .pane--left .notes-list, .pane--left .dtable').count())
+    throw new Error('no stimulus rendered');
+});
+await step('4 choices render', async () => {
+  const n = await page.locator('.choice').count();
+  if (n !== 4) throw new Error('got ' + n + ' choices');
+});
+await step('answer gives instant feedback + explanation', async () => {
+  await page.click('.choice >> nth=0');
+  await page.waitForSelector('.feedback', { timeout: 5000 });
+  const exp = await page.textContent('.explanation');
+  if (!exp || exp.length < 40) throw new Error('explanation too short: ' + exp);
+  if (!await page.locator('.choice.is-correct').count()) throw new Error('no correct choice marked');
+});
+await step('choice-by-choice notes render', async () => {
+  const n = await page.locator('.dnotes li').count();
+  if (n !== 4) throw new Error('got ' + n + ' distractor notes');
+});
+await step('strikethrough tool works', async () => {
+  await page.click('.strikebtn >> nth=3');
+  await page.waitForTimeout(200);
+  if (!await page.locator('.choice.is-struck').count()) throw new Error('strike not applied');
+});
+await step('mark for review works', async () => {
+  await page.click('.flagbtn');
+  await page.waitForTimeout(200);
+  const pressed = await page.getAttribute('.flagbtn', 'aria-pressed');
+  if (pressed !== 'true') throw new Error('flag not set');
+});
+await step('navigator opens', async () => {
+  await page.click('#navPillBtn');
+  await page.waitForSelector('.navpop', { timeout: 3000 });
+  const cells = await page.locator('.navcell').count();
+  if (cells < 5) throw new Error('nav grid empty: ' + cells);
+  if (!await page.locator('.navcell.is-flagged').count()) throw new Error('flag not shown in navigator');
+  await page.keyboard.press('Escape');
+  await page.click('body', { position: { x: 5, y: 300 } });
+});
+await step('next advances', async () => {
+  await page.click('button:has-text("Next")');
+  await page.waitForTimeout(400);
+  const t = await page.textContent('#navPillBtn');
+  if (!/Question 2 of/.test(t)) throw new Error('did not advance: ' + t);
+});
+await step('keyboard answer (press B)', async () => {
+  await page.keyboard.press('b');
+  await page.waitForTimeout(400);
+  if (!await page.locator('.feedback').count()) throw new Error('keyboard answer did not register');
+});
+
+console.log('\n== persistence ==');
+await step('reload resumes session', async () => {
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForTimeout(1000);
+  await page.waitForSelector('.qhead', { timeout: 8000 });
+  const t = await page.textContent('#navPillBtn');
+  if (!/Question 2 of/.test(t)) throw new Error('lost position: ' + t);
+});
+
+console.log('\n== finish + results ==');
+await step('walk to end and submit', async () => {
+  for (let i = 0; i < 40; i++) {
+    const btn = page.locator('.bottombar__right button:last-child');
+    const label = (await btn.textContent()).trim();
+    if (label === 'Review') { await btn.click(); break; }
+    await page.keyboard.press('a').catch(()=>{});
+    await page.waitForTimeout(80);
+    await btn.click();
+    await page.waitForTimeout(120);
+  }
+  await page.waitForSelector('h1:has-text("Check your work")', { timeout: 8000 });
+});
+await step('submit to results', async () => {
+  await page.click('button:has-text("Finish and see results")');
+  const dlg = page.locator('.modal button:has-text("Submit anyway")');
+  if (await dlg.count()) await dlg.click();
+  await page.waitForSelector('.scorehero', { timeout: 10000 });
+});
+await step('results show accuracy + review', async () => {
+  if (!await page.locator('.bars .bar__track').count()) throw new Error('no domain bars');
+  if (!await page.locator('details.card').count()) throw new Error('no review cards');
+});
+await step('review card expands with explanation', async () => {
+  await page.click('details.card summary >> nth=0');
+  await page.waitForTimeout(400);
+  if (!await page.locator('details.card .explanation').count()) throw new Error('no explanation in review');
+});
+
+console.log('\n== progress ==');
+await step('progress dashboard renders', async () => {
+  await page.click('button:has-text("Progress dashboard")');
+  await page.waitForSelector('h1:has-text("Progress")', { timeout: 8000 });
+  if (!await page.locator('.stat__value').count()) throw new Error('no stats');
+  if (!await page.locator('.bars').count()) throw new Error('no domain bars');
+});
+
+console.log('\n== guide ==');
+await step('strategy guide renders', async () => {
+  await page.goto(BASE + '#/guide', { waitUntil: 'networkidle' });
+  await page.waitForSelector('h1:has-text("Strategy guide")', { timeout: 8000 });
+  const h2 = await page.locator('.prose h2').count();
+  if (h2 < 8) throw new Error('only ' + h2 + ' guide sections');
+  if (!await page.locator('.prose math, .prose .mathfallback').count()) throw new Error('no math rendered in guide');
+});
+
+console.log('\n== theme ==');
+await step('theme toggle', async () => {
+  await page.click('#themeBtn');
+  await page.waitForTimeout(200);
+  const t = await page.getAttribute('html', 'data-theme');
+  if (t !== 'dark') throw new Error('theme = ' + t);
+  await page.click('#themeBtn');
+});
+
+console.log('\n== network isolation ==');
+const external = requests.filter(u => !u.startsWith(BASE) && !u.startsWith('data:') && !u.startsWith('blob:'));
+if (external.length) { console.log('  FAIL external requests:', external); errors.push('external requests: ' + external.join(', ')); }
+else console.log('  ok   no external requests (' + requests.length + ' local)');
+
+await browser.close();
+console.log('\n' + (errors.length ? errors.length + ' FAILURES\n' + errors.join('\n') : 'ALL SMOKE TESTS PASSED'));
+process.exit(errors.length ? 1 : 0);

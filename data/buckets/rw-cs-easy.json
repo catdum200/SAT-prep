@@ -1,0 +1,256 @@
+[
+  {
+    "id": "rw-cs-easy-001",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 magazine profile of a marine biologist.",
+    "stimulus": "Marine biologist Neta Sorensen spent three years filming cuttlefish off the coast of Portugal. Her footage shows that a cuttlefish can change the color and the texture of its skin in less than a second. Divers who swam directly over the animals often failed to spot them at all: against a bed of speckled gravel, a cuttlefish becomes nearly ______.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "invisible",
+      "weightless",
+      "colorful",
+      "harmless"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The colon means the final clause explains why divers failed to spot the cuttlefish, and the passage has already said the animal matches the color and texture around it. Against speckled gravel it blends in so completely that it can barely be seen, which is what 'nearly invisible' describes.",
+      "Incorrect. 'Weightless' describes buoyancy or mass, a physical property the passage never raises. It offers no explanation for why divers swimming overhead could not see the animal.",
+      "Incorrect. This reverses the logic of the passage. The point is that the cuttlefish matches its dull, speckled background; being colorful against that background would make the animal easier to spot, not harder.",
+      "Incorrect. 'Harmless' concerns whether the animal poses a danger to divers, a subject the text never mentions. A diver can fail to notice a creature whether or not it is dangerous, so this does not complete the explanation the colon promises."
+    ],
+    "explanation": "The blank sits after a colon, so it must complete an explanation of the preceding statement: divers swimming right over the cuttlefish 'often failed to spot them at all.' The earlier sentence supplies the reason, saying the animal can change both the color and the texture of its skin in under a second. Put together, the passage describes an animal that matches its surroundings so precisely that it cannot be picked out from them. 'Invisible' is the word for that, and 'nearly invisible' keeps the claim measured, since the animal is of course still there. 'Weightless' and 'harmless' name properties the passage never discusses, and 'colorful' would make the cuttlefish stand out against the speckled gravel rather than disappear into it."
+  },
+  {
+    "id": "rw-cs-easy-002",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2018 essay about twentieth-century studio ceramics.",
+    "stimulus": "When the ceramicist Odalys Brenner began exhibiting in the 1970s, gallery owners told her that stoneware belonged in kitchens, not on pedestals. Brenner ignored them. Over the next two decades she built enormous glazed vessels, some taller than a person, and installed them in museum lobbies across the region. Critics who once dismissed her medium now describe her work as ______, and several art schools have since added ceramics to their fine-arts curricula.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "durable",
+      "inexpensive",
+      "influential",
+      "traditional"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Stoneware really is durable, which makes this choice tempting, but the sentence is about how critics now judge Brenner's work, not about how physically sturdy it is. Durability would also give no reason for art schools to change their curricula.",
+      "Incorrect. The passage never discusses what Brenner's vessels cost. Price is a different dimension from the critical standing the sentence is tracking, and calling the work inexpensive would not explain the shift in the field that the second half of the sentence reports.",
+      "Correct. The sentence contrasts critics who 'once dismissed' the medium with the view they hold now, and it pairs that reversal with art schools adding ceramics. Both halves point to work that changed what other people do, which is what 'influential' means.",
+      "Incorrect. This contradicts the passage. Brenner succeeded by defying what gallery owners expected of stoneware, and the result was a change in art-school curricula, so 'traditional' is the opposite of the recognition being described."
+    ],
+    "explanation": "The final sentence is built on a reversal: critics 'once dismissed' Brenner's medium, and the blank names what they say about her work now. The clause that follows gives the strongest clue, since art schools adding ceramics to their fine-arts curricula shows that Brenner's work changed the practice of an entire field. 'Influential' names exactly that effect. 'Durable' and 'inexpensive' describe physical or economic properties of pottery rather than its critical reputation, and neither would explain why schools revised their programs. 'Traditional' runs against the passage, which presents Brenner as someone who broke with what gallery owners assumed stoneware could be."
+  },
+  {
+    "id": "rw-cs-easy-003",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 report on rural food distribution.",
+    "stimulus": "The town of Marley Falls has one grocery store, and for years its produce arrived by truck from three hundred miles away. In 2019 a group of farmers just outside town began delivering to the store each morning instead. Shoppers noticed the difference at once: lettuce that used to wilt within two days now stayed crisp for a week. Thanks to the shorter trip from field to shelf, the store's vegetables are now noticeably ______.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "plentiful",
+      "fresh",
+      "exotic",
+      "expensive"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. 'Plentiful' is about quantity, but the passage measures condition. It reports how long lettuce lasts, never how much produce the store receives, so there is no evidence that the new arrangement increased the supply.",
+      "Correct. The evidence in the passage is that lettuce which once wilted in two days now stays crisp for a week. Produce that holds its condition longer after reaching the shelf is fresher, and a shorter trip from field to store is the stated cause.",
+      "Incorrect. This reverses the change described. The store's produce now comes from farms just outside town rather than from three hundred miles away, so the vegetables have become more local, not more unusual or foreign.",
+      "Incorrect. The passage says nothing about prices. Cost is a plausible thing to wonder about when a supply chain changes, but the only outcome the text actually reports is how long the vegetables last, which is not a claim about what they cost."
+    ],
+    "explanation": "The last sentence draws a conclusion from the evidence just given, so the blank must name the quality that the lettuce example demonstrates. That example is entirely about condition over time: lettuce that once wilted within two days now stays crisp for a week. Produce that holds up that much longer after arriving is fresher, and the passage supplies the mechanism, namely a much shorter trip from field to shelf. 'Plentiful' shifts to quantity, which the passage never measures, and 'expensive' shifts to price, which it never mentions. 'Exotic' contradicts the passage outright, since the vegetables now come from farms just outside town."
+  },
+  {
+    "id": "rw-cs-easy-004",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 article about desert geology.",
+    "stimulus": "For decades, geologists assumed that the sandstone arches of Kell Canyon had been shaped mainly by wind. In 2020 a survey team led by Priya Nandakumar attached motion sensors to twelve of the arches and recorded them for a full year. The sensors detected almost no movement on windy days. On days when the temperature swung sharply between morning and night, however, the rock flexed measurably. Nandakumar concluded that the long-standing wind explanation was ______.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "unpopular",
+      "recent",
+      "complicated",
+      "mistaken"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This reverses what the passage says about the idea's acceptance. Geologists had assumed the wind explanation for decades, which makes it the popular, standard view rather than an unpopular one.",
+      "Incorrect. This contradicts the timeline the passage establishes. The opening words, 'For decades,' and the phrase 'long-standing' both mark the wind explanation as old, and in any case the age of an idea is not what Nandakumar's sensors tested.",
+      "Incorrect. 'Complicated' judges how difficult an explanation is to follow, but the sensor data speak to whether the explanation is accurate. Nothing in the passage suggests the wind account was hard to understand; the problem is that it does not match what the instruments recorded.",
+      "Correct. The sensors found almost no movement on windy days and clear flexing on days of large temperature swings. That evidence undercuts the assumption that wind was the main force shaping the arches, so the long-standing explanation turns out to be wrong."
+    ],
+    "explanation": "The blank reports what Nandakumar concluded, so it must follow from the two sensor findings placed just before it. Those findings point in one direction: on windy days the arches barely moved, while on days with sharp temperature swings the rock flexed measurably. If wind were the main sculpting force, windy days should have produced the most movement, so the data undercut the old assumption and 'mistaken' is the accurate judgment. 'Unpopular' reverses the passage, which says geologists had assumed the wind explanation for decades. 'Recent' contradicts 'For decades' and 'long-standing.' 'Complicated' would evaluate how hard the explanation is to follow, whereas the sensors tested whether it is true."
+  },
+  {
+    "id": "rw-cs-easy-005",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2023 article about animal physiology.",
+    "stimulus": "The Arctic ground squirrel spends eight months of the year in hibernation, and during that time its body temperature can fall below freezing. Physiologist Ines Duarte wanted to know how the animal's brain survives the cold. Her team monitored twenty squirrels through a full winter and found that each animal briefly rewarmed itself every two or three weeks. Those short warm spells, Duarte suspects, let brain cells repair connections that the cold has damaged. Without them, she argues, the squirrel would never wake in spring.",
+    "prompt": "Which choice best describes the function of the sentence \"Physiologist Ines Duarte wanted to know how the animal's brain survives the cold\" in the text as a whole?",
+    "choices": [
+      "It states the question that motivates the research described in the rest of the text.",
+      "It challenges a widely held belief about hibernating animals.",
+      "It summarizes the conclusion that Duarte's team eventually reached.",
+      "It explains the method Duarte's team used to gather data."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The sentence poses a question, and everything after it works toward an answer: the team monitors squirrels, finds periodic rewarming, and proposes that the warm spells let brain cells repair themselves. The sentence is the hinge between the opening fact and the research it prompted.",
+      "Incorrect. Nothing is being challenged here. The passage never presents a belief about hibernation that Duarte disputes; it presents a fact about body temperature and then a researcher's curiosity about it.",
+      "Incorrect. This mistakes the setup for the payoff. Duarte's conclusion appears in the last two sentences, where she proposes that brief rewarming lets brain cells repair damaged connections. The quoted sentence asks a question rather than answering one.",
+      "Incorrect. This describes the next sentence, not the quoted one. The method, monitoring twenty squirrels through a full winter, is stated separately; the quoted sentence says only what Duarte wanted to find out."
+    ],
+    "explanation": "To find a sentence's function, look at what comes before it and what comes after. Before it, the text gives a striking fact: a hibernating Arctic ground squirrel can drop below freezing for eight months. After it, the text reports what a research team did, what it found, and what Duarte thinks the finding means. The quoted sentence sits between those two halves and converts the opening fact into a research question, telling readers what puzzle the rest of the passage is trying to solve. The other options attach the sentence to jobs the passage assigns elsewhere: the method belongs to the following sentence, and the conclusion belongs to the final two. No belief is contested anywhere in the text."
+  },
+  {
+    "id": "rw-cs-easy-006",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2017 history of nineteenth-century building codes.",
+    "stimulus": "In 1848, the city of Rowanport banned wooden buildings downtown after a fire destroyed four blocks. Builders complained that brick cost three times as much as timber, and they predicted that construction would stop altogether. It did slow, but only for two years. By 1855 the downtown held more buildings than it had before the fire, and the city's insurance rates had fallen by half. Rowanport's council pointed to those lower rates when it extended the ban to the surrounding wards in 1861.",
+    "prompt": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      "It compares two cities' responses to the same disaster and explains why one recovered more quickly.",
+      "It follows the career of a single builder and the obstacles he encountered.",
+      "It describes a policy, notes an objection raised against it, and then reports outcomes that led the policy to be expanded.",
+      "It presents a prediction and then argues that the prediction was impossible to test."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Only one city appears in the passage. Rowanport's downtown is compared with its own earlier condition, before and after the fire, but no second city is ever introduced, so there is no comparison of two responses.",
+      "Incorrect. Builders appear only as a group voicing a complaint, and no individual builder is named or followed. The passage tracks a city ordinance across thirteen years, not one person's career.",
+      "Correct. The passage moves through exactly these stages: the 1848 ban, the builders' cost objection and prediction, the results by 1855, and the council's decision in 1861 to extend the ban because insurance rates had fallen.",
+      "Incorrect. The prediction is there, but the passage treats it as tested and largely disproved. Construction slowed for only two years, and by 1855 the downtown was larger than before, which is evidence about the prediction rather than a claim that it could not be checked."
+    ],
+    "explanation": "Structure questions are answered by tracking what each part of the text does in order. Sentence one gives a policy and its cause: after a fire, Rowanport bans wooden downtown buildings. Sentence two raises an objection, since builders cite the cost of brick and predict that construction will stop. Sentences three and four report what actually happened, a two-year slowdown followed by a downtown larger than before and insurance rates cut in half. The final sentence shows the consequence, with the council citing those rates as it extends the ban to more wards. Policy, objection, outcomes, expansion is the sequence, and only one choice matches it. The other options require a second city, an individual builder, or an untestable prediction, none of which the passage contains."
+  },
+  {
+    "id": "rw-cs-easy-007",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 profile of a contemporary choreographer.",
+    "stimulus": "The choreographer Tomas Belfiore rarely uses music. In his 2018 piece Ledger, twelve dancers move to the sound of their own breathing and the creak of the floorboards under them. Belfiore says he removed the score not to make the work austere but to make the audience listen harder. Reviewers have called an evening in his theater unusually strenuous work for a spectator: with no music to follow, they must take their cues from the dancers' weight and timing.",
+    "prompt": "Which choice best states the main purpose of the text?",
+    "choices": [
+      "To argue that dance is more powerful when it is performed without any music.",
+      "To explain an unusual choice in a choreographer's work and describe its effect on audiences.",
+      "To describe the training that Belfiore's dancers complete before a performance.",
+      "To compare Ledger with other pieces first staged in 2018."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This overstates the passage into a general argument. The text reports Belfiore's reasoning for one body of work and how reviewers experience it; it never claims that silent dance is superior to dance set to music.",
+      "Correct. The passage identifies the unusual choice, namely working without a score, gives Belfiore's stated reason for it, and then reports what that choice demands of viewers, who must read weight and timing instead of following music.",
+      "Incorrect. Training is never mentioned. The passage describes what happens during a performance and what audiences experience, not what dancers do to prepare for it.",
+      "Incorrect. No other 2018 piece appears in the text. The year is a detail identifying Ledger, not the basis of any comparison the passage draws."
+    ],
+    "explanation": "Main purpose is the job the whole text performs, not the content of one sentence. This passage opens by naming an unusual practice, since Belfiore rarely uses music, illustrates it with Ledger, gives his stated reason for the choice, and closes with how reviewers experience it, listening for weight and timing rather than a score. Explaining the choice and its effect on audiences covers all four sentences. Arguing that music-free dance is more powerful goes further than the text does, which reports one artist's reasoning rather than defending a general claim. Training and comparisons with other 2018 pieces are subjects the passage never takes up."
+  },
+  {
+    "id": "rw-cs-easy-008",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent opinion pieces about cooling cities during heat waves.",
+    "stimulus": "Text 1\nCity planners in Halvern have proposed planting ten thousand street trees over the next decade. Trees shade pavement, release water vapor, and can lower the air temperature on a block by several degrees. Because they need no electricity and last for generations, the planners argue, tree planting is the most cost-effective way to cool a warming city.\n\nText 2\nThere is no doubt that a mature street tree cools the air around it. But a newly planted sapling casts almost no shade, and most species need twenty to thirty years to reach a full canopy. Residents suffering through this summer's heat cannot wait that long. Coating roofs with reflective paint costs less and lowers indoor temperatures in the same season it is applied.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the planners in Text 1?",
+    "choices": [
+      "By denying that trees have any measurable effect on the temperature of a city block.",
+      "By arguing that reflective roof coatings are too expensive for most cities to install.",
+      "By claiming that Halvern's planners have overestimated the number of trees the city can plant.",
+      "By agreeing that trees cool cities but pointing out that the benefit arrives too slowly to help residents now."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Text 2 opens by granting the cooling effect: 'There is no doubt that a mature street tree cools the air around it.' The author disputes the timing of the benefit, not its existence.",
+      "Incorrect. This reverses Text 2's position on cost. The author presents reflective coatings as the cheaper option, saying they cost less than the planting program, so expense is an argument the author makes for them rather than against them.",
+      "Incorrect. Text 2 never questions whether ten thousand trees can be planted. Its objection concerns how long saplings take to grow into a useful canopy, which is a point about time rather than about the feasibility of the number.",
+      "Correct. Text 2 concedes that mature trees cool the air, then makes the delay its central objection: saplings cast almost no shade, full canopy takes twenty to thirty years, and residents in this summer's heat cannot wait. That is a direct answer to the claim that planting is the most cost-effective way to cool the city."
+    ],
+    "explanation": "Start with the specific claim in Text 1: because trees cool blocks, need no electricity, and last for generations, planting them is the most cost-effective way to cool a warming city. Then find where Text 2 engages that claim. Its first sentence concedes the cooling effect outright, so any answer that denies cooling misreads the text. Its objection begins at 'But': saplings cast almost no shade, full canopy takes twenty to thirty years, and people in the current heat wave cannot wait, which is why the author prefers reflective roof coatings that work the same season. The response is therefore a partial agreement paired with an objection about timing. The remaining choices either flip Text 2's own cost argument or invent a dispute over how many trees can be planted, which Text 2 never raises."
+  },
+  {
+    "id": "rw-cs-easy-009",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent essays about elementary school curricula.",
+    "stimulus": "Text 1\nSeveral school districts have dropped cursive handwriting from the elementary curriculum. Students now type nearly every assignment, and the hours once spent on penmanship can go to reading instead. Since almost no adult job requires cursive, the districts argue, keeping it on the schedule is a poor use of limited classroom time.\n\nText 2\nThe case against cursive treats handwriting as a job skill, which it no longer is. But researchers who study memory report that students who take notes by hand recall more of a lecture than students who type, apparently because writing by hand is slower and forces the writer to condense. Whatever becomes of cursive, schools should be careful about how quickly they move children away from the pen.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the districts' argument in Text 1?",
+    "choices": [
+      "By accepting that cursive is not needed for work but cautioning that writing by hand may still support learning.",
+      "By insisting that most adult jobs still require employees to write in cursive.",
+      "By recommending that schools stop letting students type their assignments.",
+      "By questioning whether reading instruction deserves any classroom time at all."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Text 2 grants the districts' premise in its first sentence, agreeing that handwriting is no longer a job skill, and then raises a different consideration: note-taking research suggests writing by hand aids recall, so schools should be careful about abandoning the pen.",
+      "Incorrect. This contradicts Text 2's explicit concession that handwriting 'no longer is' a job skill. The author accepts the workplace point and objects on other grounds entirely.",
+      "Incorrect. This is more extreme than anything Text 2 says. The author counsels care about how quickly children are moved away from the pen, which is a call for caution, not a proposal to ban typing.",
+      "Incorrect. Text 2 never disputes the value of reading instruction. Reading appears only in Text 1, as the subject that would absorb the freed-up hours, and Text 2's concern is with what is lost when handwriting goes, not with what replaces it."
+    ],
+    "explanation": "Text 1's argument has one supporting reason: almost no adult job requires cursive, so class time spent on it is wasted. Text 2 responds by conceding that exact premise in its opening sentence, agreeing that handwriting is no longer a job skill. The word 'But' then introduces the author's real objection, which is that memory researchers find handwritten note-taking produces better recall than typing, because writing by hand is slower and forces the writer to condense. The closing sentence draws the practical lesson, urging schools to be careful about how fast they move children away from the pen. That combination of agreement on the premise and caution about the conclusion is the response. The other choices either deny the concession Text 2 actually makes, harden its caution into a ban on typing, or attack reading instruction, which Text 2 never mentions."
+  },
+  {
+    "id": "rw-cs-easy-010",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent articles about backyard bird feeding.",
+    "stimulus": "Text 1\nBackyard bird feeding is one of the most popular wildlife hobbies in North America. A survey of feeder owners in Vermont found that chickadees visiting stocked feeders survived the winter at higher rates than chickadees in nearby woods without feeders. Feeding birds, the survey's authors concluded, is a simple way for an ordinary household to help local wildlife.\n\nText 2\nWinter survival is only part of the picture. A feeder gathers dozens of birds onto a single perch, which is precisely the condition under which diseases such as avian conjunctivitis spread. In a three-year study of suburban yards, infection rates among finches rose as the number of feeders on a street increased. Helping birds through January may cost them something in March.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the conclusion drawn by the survey's authors in Text 1?",
+    "choices": [
+      "By disputing the finding that chickadees at feeders survived the winter at higher rates.",
+      "By recommending that households put out feeders only during the summer months.",
+      "By noting that feeders can also spread disease, so their overall effect on birds is not clearly beneficial.",
+      "By arguing that avian conjunctivitis is more common in wooded areas than in suburban ones."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Text 2 begins by accepting the survival result, calling it 'only part of the picture' rather than wrong. Its argument is that the survey leaves something out, not that the survey measured winter survival incorrectly.",
+      "Incorrect. Text 2 proposes no schedule for feeding. It identifies a cost, disease transmission at crowded feeders, without recommending a remedy, and its closing line about March suggests concern about the season after winter rather than a plan to feed in summer.",
+      "Correct. Text 2 accepts the winter survival benefit and then adds a harm the survey did not weigh: feeders concentrate birds, infection rates rise with feeder density, and help in January may cost birds something in March. That makes the simple conclusion 'feeding helps wildlife' incomplete.",
+      "Incorrect. This misstates Text 2's evidence. The three-year study looked at suburban yards and found infection rising with the density of feeders on a street; Text 2 makes no comparison between wooded and suburban areas at all."
+    ],
+    "explanation": "The conclusion at issue in Text 1 is that feeding birds is a simple way for a household to help local wildlife, supported by a survey showing better winter survival for chickadees at feeders. Text 2 does not contest that survival finding. Its first sentence accepts it as 'only part of the picture,' then supplies the missing part: a feeder concentrates dozens of birds on one perch, exactly the condition in which diseases like avian conjunctivitis spread, and a three-year study found finch infection rates rising with feeder density. The final line, that help in January may cost birds something in March, states the upshot, which is that the benefit and the harm have to be weighed together before anyone calls feeding simply helpful. The other choices deny a finding Text 2 accepts, invent a seasonal recommendation it never makes, or reverse what its suburban study actually showed."
+  }
+]

@@ -1,0 +1,256 @@
+[
+  {
+    "id": "rw-cs-medium-001",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 article about plant ecology.",
+    "stimulus": "Many woodland wildflowers produce seeds tipped with a fatty appendage called an elaiosome, which ants carry back to their nests before discarding the seed intact in nutrient-rich refuse piles. Textbooks long presented the arrangement as a model partnership. But ecologist Priya Raghunathan's colony-level measurements complicate that picture: colonies fed elaiosomes grew no faster than colonies denied them, while seedlings sprouting from ant-discarded seeds survived at nearly triple the usual rate. The benefits of the exchange, she concludes, are strikingly ______.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "reciprocal",
+      "provisional",
+      "asymmetrical",
+      "incidental"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. \"Reciprocal\" means given and received in equal measure, which is precisely the textbook view of the arrangement as a \"model partnership.\" The sentence beginning \"But\" signals that Raghunathan's data overturn that view, so the blank must break with reciprocity rather than restate it.",
+      "Incorrect. \"Provisional\" means temporary or subject to later revision. It describes how long something lasts or how settled it is, not how it is distributed between two parties. Nothing in the text suggests the ants' and plants' benefits are short-lived or tentative; the measurements concern who gains, not for how long.",
+      "Correct. The measurements set up an explicit contrast between the two partners: the ants gain nothing detectable (colonies fed elaiosomes \"grew no faster\"), while the plants gain a great deal (survival \"nearly triple the usual rate\"). \"Asymmetrical\" names exactly that unequal division of benefit between the two sides of an exchange.",
+      "Incorrect. \"Incidental\" means minor or arising only as a byproduct. It fits the ants' side of the ledger but flatly contradicts the plants' side: a tripling of seedling survival is a major benefit, not an incidental one. The choice generalizes one half of the finding to the whole exchange."
+    ],
+    "explanation": "The passage is built on a reversal. First it reports the traditional reading of the ant-seed relationship as \"a model partnership.\" Then \"But\" introduces evidence that complicates that reading, and the evidence is pointedly two-sided: the ant colonies show no measurable gain, while the plants show a large one (roughly triple seedling survival). The blank must capture the relationship between those two unequal outcomes. \"Asymmetrical\" means unbalanced between two sides, which is exactly what the data describe. \"Reciprocal\" restates the very view the evidence contradicts. \"Provisional\" is about duration or certainty, an axis the passage never raises. \"Incidental\" would be defensible only for the ants; applied to \"the benefits of the exchange\" as a whole, it ignores the plants' substantial payoff."
+  },
+  {
+    "id": "rw-cs-medium-002",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 profile of a composer.",
+    "stimulus": "Composer Teodora Vasilache is routinely filed under minimalism, a label she resists. Her scores do rely on short repeated cells. But where a minimalist work will typically hold one pattern steady for minutes at a time, inviting the ear to settle, Vasilache alters hers almost continuously—shifting an accent here, dropping a note there—so that scarcely a measure matches the one before it. Listeners who arrive expecting the style's characteristic stillness find her music instead relentlessly ______.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "ornate",
+      "repetitive",
+      "dissonant",
+      "mutable"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. \"Ornate\" means heavily decorated or embellished. The alterations the text describes are subtractions and small displacements—\"dropping a note,\" \"shifting an accent\"—not added ornament. The word is attractive because fussy small-scale detail sounds decorative, but the passage emphasizes change, not adornment.",
+      "Incorrect. \"Repetitive\" picks up on \"short repeated cells,\" but it names the quality Vasilache's music shares with minimalism, not the quality that surprises listeners. The word \"instead\" requires a contrast with the expected \"stillness,\" and repetition is compatible with stillness rather than opposed to it.",
+      "Incorrect. \"Dissonant\" concerns harmonic clash. The text never mentions harmony, consonance, or how the music sounds pitch-wise; every detail concerns whether patterns stay put. The choice supplies a plausible-sounding music term that the passage gives no evidence for.",
+      "Correct. The blank must contrast with the \"stillness\" listeners expect, and the contrast the passage supplies is constant change: patterns are \"altered almost continuously\" so that \"scarcely a measure matches the one before it.\" \"Mutable\" means constantly changing, and \"relentlessly mutable\" captures change that never lets up."
+    ],
+    "explanation": "The passage sets up an expectation and then defeats it. Minimalist works, it says, hold a pattern steady long enough for the ear to settle; Vasilache instead alters her patterns \"almost continuously,\" so that \"scarcely a measure matches the one before it.\" The final sentence names what listeners find \"instead\" of stillness, so the blank needs a word meaning ceaselessly changing. \"Mutable\" is that word. \"Repetitive\" describes the raw material she shares with minimalism, not the departure from it, and does not contrast with stillness. \"Ornate\" describes decoration, but her changes remove and displace material rather than embellish it. \"Dissonant\" introduces a harmonic claim the text never makes."
+  },
+  {
+    "id": "rw-cs-medium-003",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 article about North American archaeology.",
+    "stimulus": "Historians once explained the depopulation of Cahokia, the Mississippian city near present-day St. Louis, as a collapse: a single catastrophe—flood, drought, or warfare—that emptied the site at a stroke. Excavations of household refuse have complicated that account. Neighborhoods, it turns out, went quiet at different times across roughly a century and a half, and some districts were still being rebuilt while others already stood empty. The evidence points to a departure that was ______ rather than sudden.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "incremental",
+      "cyclical",
+      "irreversible",
+      "deliberate"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The phrase \"rather than sudden\" fixes the blank on the axis of pace, and the excavation evidence describes a departure spread across \"roughly a century and a half,\" with neighborhoods emptying one at a time. \"Incremental\" means proceeding by small successive stages, which is exactly the tempo the refuse data establish.",
+      "Incorrect. \"Cyclical\" means recurring in repeating rounds. It is tempting because rebuilding in some districts alongside emptiness in others suggests ebb and flow, but the text never reports that residents returned or that the pattern repeated; it reports a single long drawdown. \"Cyclical\" also fails to oppose \"sudden,\" since a cycle can be quick.",
+      "Incorrect. \"Irreversible\" concerns permanence, not speed. A departure can be both abrupt and irreversible, so the word cannot supply the contrast \"rather than sudden\" demands. The choice trades on the finality suggested by the word \"collapse\" in the first sentence.",
+      "Incorrect. \"Deliberate\" concerns intention. Whether residents chose to leave is a separate question from how quickly they left, and a deliberate departure could easily be sudden. The passage offers evidence about timing only, never about motive or planning."
+    ],
+    "explanation": "The last sentence supplies the logical frame: the blank must be the opposite of \"sudden.\" The preceding evidence describes departures staggered over about 150 years, with some districts still being rebuilt while others were already abandoned, so the opposite of sudden here is drawn-out and stage-by-stage. \"Incremental\" names precisely that. \"Cyclical\" would require evidence of repetition or return, which the passage does not provide, and in any case describes a shape rather than a pace. \"Irreversible\" and \"deliberate\" both change the subject: one speaks to permanence, the other to intent, and neither can stand as the counterpart to \"sudden.\""
+  },
+  {
+    "id": "rw-cs-medium-004",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2018 short story.",
+    "stimulus": "Whenever his years at sea came up, Uncle Bertrand would begin a story and then let it die somewhere in the middle, as though he had misplaced the end of it. My cousins took this for modesty. I was less certain. He never lost the thread of anything else—not a card game, not a grocery list, not a grudge—and the stories always faltered at the same place, just as the ship reached the harbor. His forgetfulness, I came to think, was carefully ______.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "involuntary",
+      "rehearsed",
+      "belated",
+      "concealed"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. \"Involuntary\" means not under conscious control, which directly contradicts the adverb \"carefully\" already in the sentence and undoes the narrator's whole line of reasoning. It matches the cousins' charitable reading, which the narrator explicitly declines to share (\"I was less certain\").",
+      "Correct. The narrator assembles two clues—Bertrand's flawless memory for everything else, and the fact that the stories break off \"at the same place\" every time—to conclude that the lapses are performed rather than real. \"Rehearsed\" means practiced in advance for effect, and \"carefully rehearsed\" captures a forgetfulness staged so consistently that it must be intentional.",
+      "Incorrect. \"Belated\" means occurring later than it should have. It misreads \"let it die somewhere in the middle\" as a problem of timing, when the passage is about where the stories stop, not when they are told. Nothing in the text concerns lateness.",
+      "Incorrect. \"Concealed\" means hidden from view, but the forgetfulness is the thing Bertrand puts on display; what he hides is the end of the story. The choice is attractive because Bertrand clearly is keeping something back, but it attaches the hiding to the wrong noun."
+    ],
+    "explanation": "The narrator builds a small case. Bertrand's memory is otherwise perfect—cards, lists, grudges—and the stories break down at exactly the same moment each time, \"just as the ship reached the harbor.\" Those facts point to a lapse that is staged rather than genuine, and the adverb \"carefully\" confirms that whatever fills the blank must be something a person does on purpose. \"Rehearsed\" fits: it means practiced beforehand, which is how a supposed memory failure could recur at the identical point. \"Involuntary\" contradicts \"carefully.\" \"Belated\" addresses timing, a dimension the text never raises. \"Concealed\" describes the story's ending, not the forgetfulness, which Bertrand performs openly."
+  },
+  {
+    "id": "rw-cs-medium-005",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 article about exoplanet research.",
+    "stimulus": "Astronomers cataloging the thousands of known exoplanets face a stubborn bias: the two most productive detection methods, transit photometry and radial velocity, both favor massive planets orbiting close to their stars. Such worlds tug hardest on their stars and block the most starlight, so they announce themselves first. A survey of the catalog therefore says less about which planets are common than about which planets are easy to notice. Only in the past decade have direct-imaging campaigns begun to fill in the catalog's far edges, where small, distant planets had been hiding all along.",
+    "prompt": "Which choice best states the function of the third sentence (\"A survey . . . to notice\") in the text as a whole?",
+    "choices": [
+      "It introduces a disagreement among astronomers about how the exoplanet catalog ought to be compiled.",
+      "It proposes a new detection method capable of finding planets that current techniques miss.",
+      "It states the conclusion about the catalog that follows from the properties of the detection methods just described.",
+      "It concedes a weakness in a claim that the remainder of the text goes on to refute."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The text describes a technical limitation shared by all users of these methods, not a dispute between rival camps of astronomers. No second position, no opposing researcher, and no debate about compilation practice appears anywhere in the passage.",
+      "Incorrect. Direct imaging is mentioned, but in the fourth sentence and as an existing program already underway (\"Only in the past decade have direct-imaging campaigns begun\"). The third sentence proposes nothing; this choice attributes the content of a neighboring sentence to the wrong one.",
+      "Correct. The first two sentences explain why transit photometry and radial velocity preferentially detect large, close-in planets. The signal word \"therefore\" marks the third sentence as the inference drawn from that explanation: because of what the methods can see, the catalog measures detectability rather than abundance. The sentence converts the mechanism into its consequence for the catalog.",
+      "Incorrect. Nothing in the text refutes the third sentence. The closing sentence reports that direct imaging is now finding the small, distant planets that had been \"hiding all along,\" which confirms the bias rather than overturning it. The choice mistakes evidence of progress against a problem for evidence that the problem was misdiagnosed."
+    ],
+    "explanation": "Track how the text moves. Sentence 1 names a bias in the two dominant detection methods. Sentence 2 explains the physical reason for that bias: big, close-in planets exert the strongest pull and block the most light, so they are found first. Sentence 3 opens with \"therefore,\" the clearest possible signal that it is drawing a conclusion from what precedes it—namely, that the catalog reflects what is easy to detect rather than what is actually common. Sentence 4 then notes recent work beginning to correct the imbalance. So the third sentence functions as the inference that links the description of the methods to their consequence for the catalog. The other options either invent a controversy, assign a later sentence's content to this one, or claim a refutation the text never delivers."
+  },
+  {
+    "id": "rw-cs-medium-006",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 book about industrial history.",
+    "stimulus": "When mechanical looms reached the mills of the Merrimack Valley in the 1820s, owners predicted that a weaver's workday would shorten. It did not. Because a single operator could now tend several looms, the cost of an hour of weaving fell, and cloth that had been something of a luxury found a mass market; demand grew faster than output per worker did. Mills answered by adding shifts rather than trimming them. The episode has become a standard illustration of what economists call the rebound effect: gains in efficiency are swallowed by increases in consumption.",
+    "prompt": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      "It describes a technological innovation, catalogs the objections workers raised against it, and assesses whether those objections proved warranted.",
+      "It presents a prediction, notes that events failed to bear it out, explains the mechanism responsible, and identifies the principle the case illustrates.",
+      "It defines an economic principle, applies it to a historical case, and then acknowledges a second case the principle cannot explain.",
+      "It traces a gradual reduction in working hours and attributes that reduction to shifts in consumer demand."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. No objections appear in the text. The only forecast quoted belongs to the mill owners, and it was optimistic rather than critical. Workers are mentioned solely as the operators tending the looms; their views are never reported, so there is nothing for the text to assess as warranted or unwarranted.",
+      "Correct. The text runs in exactly this order: owners predicted shorter days (sentence 1); \"It did not\" (sentence 2) reports the prediction's failure; sentences 3 and 4 supply the causal chain—lower hourly cost, a mass market, demand outrunning productivity, and mills adding shifts; and the final sentence names the general pattern, the rebound effect, that the episode exemplifies.",
+      "Incorrect. The order is reversed. The rebound effect is named in the last sentence as the lesson drawn from the case, not defined at the outset and then applied. The text also discusses a single case, the Merrimack Valley mills, and never presents an example the principle fails to cover.",
+      "Incorrect. This misstates the outcome. Hours did not fall gradually or otherwise—\"It did not\"—and the mills responded by adding shifts. Rising consumer demand is indeed part of the explanation, but it explains why hours failed to drop, not a reduction that never occurred."
+    ],
+    "explanation": "Read the passage one move at a time. It opens with a forecast: owners expected mechanical looms to shorten the workday. The two-word second sentence, \"It did not,\" reports that the forecast failed. The middle of the text then explains why: cheaper weaving created a mass market, demand rose faster than productivity, and mills added shifts instead of cutting them. The closing sentence generalizes, naming the rebound effect as the principle the episode illustrates. That is a four-part arc—prediction, failure, mechanism, principle—which one choice tracks exactly. The others fail on verifiable points: the text contains no objections to catalog, it names the principle last rather than first and covers only one case, and it reports that hours did not fall at all."
+  },
+  {
+    "id": "rw-cs-medium-007",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2016 novel. Ines has recently taken over her family's bakery in a coastal town.",
+    "stimulus": "Ines had inherited the ledgers along with the ovens, and she read them the way other people read letters. Her grandmother's columns were cramped and hopeful; her father's sprawled, then thinned, then stopped in March of a year Ines could remember only as rainy. The shop had never once turned the profit the family described at holidays. She closed the book and went on kneading. Tomorrow she would order the good butter anyway.",
+    "prompt": "Which choice best states the function of the third sentence (\"The shop . . . at holidays\") in the text as a whole?",
+    "choices": [
+      "It explains why Ines agreed to take over the bakery from her father.",
+      "It marks the moment at which Ines resolves to close the shop.",
+      "It suggests that Ines's grandmother hid the shop's losses from the rest of the family.",
+      "It registers the gap between the family's account of the business and what its own records show."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The text says only that Ines \"had inherited the ledgers along with the ovens\"; it never gives her reasons for taking on the bakery. The sentence describes what she learns from the books after inheriting them, which cannot explain a decision already made.",
+      "Incorrect. The passage points the other way. Immediately afterward Ines \"went on kneading\" and plans to \"order the good butter anyway,\" the word \"anyway\" signaling that she continues in spite of what the ledgers show rather than because of it. This choice reads a discouraging fact as a decisive one.",
+      "Incorrect. This overreads the description of the grandmother's columns as \"cramped and hopeful.\" Hopefulness is not deception, and the grandmother's and father's entries are presented alike, as records Ines is reading rather than as evidence of anyone misleading anyone. No concealment within the family is described.",
+      "Correct. The sentence sets the ledgers, which Ines has just been reading, against \"the profit the family described at holidays.\" Its work in the passage is to reveal that the family's spoken version of the business and its written record do not match—a discrepancy Ines discovers and then quietly absorbs."
+    ],
+    "explanation": "The sentence in question arrives right after two sentences of Ines reading the account books, and it explicitly measures what she finds there against something else: \"the profit the family described at holidays.\" That juxtaposition of the written record with the family's spoken story is the sentence's job—it names a discrepancy between the two. Everything after it shows Ines's response to that discovery: she closes the book, keeps kneading, and decides to buy good butter \"anyway.\" That response rules out the reading that she resolves to close the shop. The passage supplies no motive for her taking over the bakery, so it cannot be explaining one, and describing the grandmother's columns as \"hopeful\" is not the same as accusing her of hiding losses."
+  },
+  {
+    "id": "rw-cs-medium-008",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two 2021 discussions of prehistoric cave art.",
+    "stimulus": "Text 1\nHand stencils—outlines made by blowing pigment around a hand held to a cave wall—appear on four continents. Because many stencils in a given cave are small, with slender fingers, archaeologist Marcus Feld argues they were made largely by children, and that the caves served as sites of instruction.\n\nText 2\nStencil size is a shaky foundation for demographic claims. Comparing hand outlines from living populations, Ndidi Okoro found that adult female hands and adolescent male hands overlap so heavily in length and finger ratio that size alone cannot sort one group from the other. Okoro does not dispute that many stencils are small. She disputes that smallness reveals who made them.",
+    "prompt": "Based on the texts, how would Okoro (Text 2) most likely respond to Feld's argument in Text 1?",
+    "choices": [
+      "By contending that the hand measurements Feld relies on cannot reliably establish the age of the people who made the stencils.",
+      "By arguing that the stencils were in fact produced by adult women rather than by children.",
+      "By pointing out that hand stencils occur on too many continents for any single explanation to account for them.",
+      "By conceding that Feld's interpretation holds for some caves while denying that it holds for caves on other continents."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Feld's chain of reasoning runs from small, slender-fingered stencils to child makers to caves as teaching sites. Okoro attacks the first link: because adult female and adolescent male hands overlap heavily in length and finger ratio, size cannot identify the maker's age. Her closing sentences say this directly—she grants that many stencils are small and denies that smallness reveals who made them.",
+      "Incorrect. Okoro names adult female hands only as one of the overlapping groups that makes size-based sorting impossible; she is not nominating them as the true artists. Her point is that the measurements cannot settle the question at all, which is a refusal to identify the makers, not a rival identification.",
+      "Incorrect. The four continents are a detail from Text 1 that Text 2 never takes up. Okoro's objection is methodological—about what hand measurements can and cannot show—and it would apply just as forcefully to stencils from a single cave.",
+      "Incorrect. Okoro offers no geographic exception. Her evidence concerns the anatomy of human hands generally, so if it undermines Feld's inference anywhere it undermines it everywhere. This choice invents a partial concession the text does not make."
+    ],
+    "explanation": "Feld's argument in Text 1 depends on a single inference: small stencils with slender fingers mean child makers, and child makers mean the caves were used for teaching. Okoro's response in Text 2 targets that inference rather than the observation behind it. Her comparison of living populations shows that adult female hands and adolescent male hands overlap so much in length and finger proportion that size cannot distinguish one group from the other. Her final two sentences make the shape of the objection explicit: she accepts that many stencils are small but denies that smallness reveals who made them. The credited choice states that objection. The others have her naming a different group of makers, borrowing an unrelated detail about geographic spread, or granting Feld a regional exception—none of which her methodological argument supports."
+  },
+  {
+    "id": "rw-cs-medium-009",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two 2022 discussions of public transit policy.",
+    "stimulus": "Text 1\nWhen the city of Halden eliminated bus fares in 2019, ridership rose 38 percent within a year. Transit director Anneli Brekke points to that figure as evidence that price is the main barrier keeping people off buses. Fares, she argues, are a tax on exactly the trips a city most wants to encourage.\n\nText 2\nEconomist Rui Marchetti notes that Halden did not only drop its fares. In the same budget the city added twelve buses to its two busiest corridors, cutting average waits from eighteen minutes to seven. Cities that have zeroed fares without touching schedules report ridership gains in the single digits. Whatever fares are worth, Marchetti concludes, frequency of service appears to be worth considerably more.",
+    "prompt": "Based on the texts, how would Marchetti (Text 2) most likely respond to Brekke's claim in Text 1 that price is the main barrier to bus ridership?",
+    "choices": [
+      "By maintaining that eliminating fares has no measurable effect on ridership whatsoever.",
+      "By arguing that Halden's ridership increase is better explained by the simultaneous improvement in service frequency.",
+      "By predicting that Halden's ridership gains will fade once the newly added buses are running at capacity.",
+      "By suggesting that Brekke's 38 percent figure overstates the change because it counts trips rather than individual riders."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is stronger than Marchetti's position. He reports that fare-free cities which left schedules alone still saw \"gains in the single digits,\" and his phrase \"whatever fares are worth\" concedes that fares are worth something. He ranks frequency above price; he does not zero out price.",
+      "Correct. Marchetti's argument is about confounded causes. Halden changed two things at once, and the second change was substantial—twelve added buses cutting waits from eighteen minutes to seven. His comparison case, cities that dropped fares without touching schedules, isolates the fare effect and finds it small. The conclusion he draws is that frequency, not price, does most of the work behind Halden's 38 percent.",
+      "Incorrect. Marchetti makes no forecast about the future of Halden's ridership. His evidence is about what caused a change that has already happened. Capacity limits are never mentioned in either text.",
+      "Incorrect. Marchetti does not challenge the accuracy of the 38 percent figure; he accepts it and disputes its explanation. This choice attacks the measurement when the actual disagreement is about causation."
+    ],
+    "explanation": "Brekke reasons from a single correlation: Halden dropped fares, ridership rose 38 percent, therefore price is the main barrier. Marchetti's reply supplies the missing variable. Halden's budget also added twelve buses on its busiest corridors, cutting typical waits from eighteen minutes to seven, so two changes took effect together and the fare change cannot be credited with the whole result. He then offers a comparison that separates the two: cities that eliminated fares without improving schedules saw only single-digit gains. That leaves frequency as the more powerful factor, which is what the credited choice says. Note what Marchetti does not do—he does not deny that fares matter at all, does not question the 38 percent figure, and makes no prediction about future ridership."
+  },
+  {
+    "id": "rw-cs-medium-010",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two 2023 discussions of Renaissance painting attribution.",
+    "stimulus": "Text 1\nFor two centuries the small panel known as the Montarelli Annunciation was catalogued as a workshop production: a competent copy of a master's design, carried out by assistants. Conservator Halina Duszak disagrees. Infrared reflectography reveals an underdrawing full of revisions—a hand moved twice, a column erased entirely. Copyists have no need to revise. The panel, Duszak concludes, is the master's own invention.\n\nText 2\nDuszak's reflectography is meticulous, and her reading of the revisions is fair as far as it goes. But large workshops did not simply hand out finished designs. Surviving contracts show senior assistants routinely composing panels themselves for a master's approval, adjusting figures and architecture as they worked. An underdrawing full of second thoughts tells us that someone was designing rather than tracing. It does not yet tell us who.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to Duszak's conclusion in Text 1?",
+    "choices": [
+      "By questioning whether the infrared reflectography captured the panel's underdrawing accurately.",
+      "By maintaining that workshop contracts of the period forbade assistants to alter a master's design.",
+      "By granting that the underdrawing reflects original design work while denying that this fact identifies the designer.",
+      "By arguing that the revisions were most likely made by the master while correcting an assistant's work."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Text 2 opens by calling Duszak's reflectography \"meticulous\" and her reading of the revisions \"fair as far as it goes.\" The author accepts both the imaging and the interpretation of what it shows; the objection concerns what follows from the evidence, not its quality.",
+      "Incorrect. This reverses the contract evidence. Text 2 cites contracts showing that senior assistants \"routinely\" composed panels and adjusted figures and architecture as they worked—precisely the freedom this choice claims they were denied. That freedom is what makes revision an unreliable signature of the master.",
+      "Correct. Text 2 concedes Duszak's premise and blocks her conclusion. It agrees that \"someone was designing rather than tracing,\" which is what an underdrawing full of second thoughts demonstrates, but argues that senior assistants also designed, so revision cannot single out the master. The closing line states the split exactly: \"It does not yet tell us who.\"",
+      "Incorrect. This substitutes one confident attribution for another. The author's point is that the evidence currently supports no attribution—the panel could be the master's invention or a senior assistant's composition. Naming the master as reviser would commit the author to the sort of claim the final sentence declines to make."
+    ],
+    "explanation": "Duszak's argument in Text 1 has two steps: the underdrawing shows genuine revision, and revision is something only an original designer would do, so the panel must be the master's invention. Text 2 accepts the first step and rejects the second. Its opening sentence praises the reflectography as meticulous and the reading of the revisions as fair, and it repeats the substance of Duszak's finding in its own words—\"someone was designing rather than tracing.\" What it adds is contract evidence that senior assistants also composed panels and adjusted them as they worked, which means revision is compatible with an assistant's hand. Hence the last sentence: the evidence \"does not yet tell us who.\" That is a concession plus a limit, which is what the credited choice describes. The other options have the author impugning the imaging, reversing what the contracts show, or naming the master after all."
+  }
+]

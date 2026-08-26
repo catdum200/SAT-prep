@@ -1,0 +1,319 @@
+[
+  {
+    "id": "rw-ii-easy-001",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 magazine profile of a muralist.",
+    "stimulus": "Muralist Adaeze Okonkwo does not begin a project by sketching. Instead, she spends several weeks in the neighborhood where the wall stands, sitting in barbershops and bus shelters and asking residents what they wish visitors knew about the block. Only after those conversations does she draw. Her mural in the Fairview district, for example, features a row of hands holding sewing needles, an image suggested by three retired garment workers she met at a community center. Okonkwo says the finished paintings belong less to her than to the people who told her what to paint.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Okonkwo believes that muralists should be paid directly by the communities they serve.",
+      "Okonkwo learned the craft of painting by studying the work of retired garment workers.",
+      "Okonkwo's murals grow out of long conversations with residents of the neighborhoods where she paints.",
+      "Okonkwo prefers working in the Fairview district to working in any other neighborhood."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This misreads the last sentence. Okonkwo says the paintings 'belong' to the people who told her what to paint, but she is describing artistic credit, not money. Payment, commissions, and funding are never mentioned anywhere in the text.",
+      "Incorrect. This misreads a detail. The three retired garment workers suggested an image for one mural; they did not teach Okonkwo to paint. The text says nothing about how she acquired her skills.",
+      "Correct. Every sentence in the text describes the same process: Okonkwo talks with residents first, draws second, and credits the residents with the content of the finished work. The Fairview mural is offered as one illustration of that process. A statement that her murals come out of extended conversation with neighborhood residents covers the whole passage rather than one part of it.",
+      "Incorrect. This mistakes a single supporting example for the point of the text. Fairview is introduced with the phrase 'for example' to show how the process works; the passage never compares Fairview with other neighborhoods or says anything about where Okonkwo would rather work."
+    ],
+    "explanation": "A main-idea question asks what the whole text is about, not what one sentence says. Here the text lays out a method in order: Okonkwo does not start by sketching, she spends weeks talking with residents, and only afterward does she draw. The Fairview mural, marked off by 'for example,' shows the method producing a specific image, and the closing sentence gives Okonkwo's own summary of it, that the paintings belong more to the people who described the neighborhood than to her. Choice C states exactly that process and is the only choice that accounts for the entire passage. Choice D treats the illustrative example as a preference the text never expresses. Choice A converts a statement about artistic credit into a claim about payment, a subject the text never raises. Choice B turns the garment workers, who supplied an idea for one image, into Okonkwo's teachers, which the text does not say."
+  },
+  {
+    "id": "rw-ii-easy-002",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 article about forest ecology.",
+    "stimulus": "Beneath a pine forest, thin fungal threads called hyphae wrap around tree roots and spread for meters through the soil. The fungi cannot make their own sugar, so they draw some of it from the trees. In exchange, the hyphae pull phosphorus and nitrogen out of soil particles far too small for a root to reach and pass those nutrients to the tree. Ecologist Marek Sobol grew pine seedlings in identical soil, some with the fungi present and some without. After a single growing season, the seedlings with fungal partners were on average twice as tall as the seedlings without them.",
+    "prompt": "According to the text, what do pine trees receive from the fungi growing around their roots?",
+    "choices": [
+      "Nutrients that the trees' own roots are unable to reach",
+      "Sugar that the fungi manufacture and share",
+      "Protection from insects that feed on tree roots",
+      "New hyphae that grow into the trees and lengthen their roots"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The text states that the hyphae pull phosphorus and nitrogen out of soil particles 'far too small for a root to reach' and then pass those nutrients to the tree. That is precisely a description of nutrients the tree could not obtain on its own.",
+      "Incorrect. This reverses the direction of the exchange. The text says the fungi 'cannot make their own sugar, so they draw some of it from the trees.' Sugar travels from tree to fungus, not the other way around.",
+      "Incorrect. This imports a benefit the text never mentions. Insects, pests, and root damage appear nowhere in the passage; the only exchange described involves sugar going one way and mineral nutrients coming back.",
+      "Incorrect. This confuses the hyphae with the roots. The text says the hyphae 'wrap around' roots and spread through the soil, not that they become part of the root system. The seedlings grown with fungi were taller, but the text attributes that to the nutrient transfer, not to longer roots."
+    ],
+    "explanation": "This is a detail question, so the credited choice must restate something the text actually says. The middle of the passage describes a two-way trade. The fungi take sugar from the trees because they cannot produce it themselves, and in return their hyphae extract phosphorus and nitrogen from soil particles that are too small for a root to penetrate and deliver those nutrients to the tree. What the tree receives, then, is mineral nutrition it could not have gotten by itself, which is choice A. Choice B flips the trade, giving the tree the sugar that the text says the fungi take. Choice C adds pest protection, a benefit real enough in nature but absent from this passage. Choice D treats the hyphae as extensions of the root itself; the text says they wrap around roots and thread through soil, and it credits the seedlings' extra height to the nutrients, not to enlarged roots."
+  },
+  {
+    "id": "rw-ii-easy-003",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2018 book about nineteenth-century American transportation.",
+    "stimulus": "When the Wheelock Canal opened in 1836, the town of Lyle Junction had four general stores and one grain mill. Historian Ruth Amadi argues that the canal did not simply make Lyle Junction bigger; it changed what the town did. Within ten years the mill had been enlarged three times and eight warehouses lined the waterfront, while the number of general stores had fallen to two. Farmers who had once sold their grain to neighbors were now shipping it east. Lyle Junction, Amadi writes, stopped serving the countryside around it and began serving the cities beyond it.",
+    "prompt": "Which choice best describes the main idea of the text?",
+    "choices": [
+      "Amadi argues that the canal caused Lyle Junction's population to grow quickly after 1836.",
+      "Amadi argues that farmers near Lyle Junction earned considerably more money once the canal opened.",
+      "Amadi argues that the closing of general stores shows the canal ultimately damaged Lyle Junction.",
+      "Amadi argues that the canal changed the economic role Lyle Junction played rather than merely increasing the town's size."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Population is never mentioned. This choice also lands on exactly the reading Amadi rules out in the second sentence, since growing 'bigger' is what she says the canal did not simply do.",
+      "Incorrect. This adds a claim about profits that the text does not make. The passage says only that farmers shipped grain east instead of selling it to neighbors; whether that earned them more, less, or the same is never stated.",
+      "Incorrect. This treats one detail as a verdict. The drop from four general stores to two is presented as part of the town's reorientation toward long-distance shipping, and it appears alongside an enlarged mill and eight new warehouses. Amadi describes a transformation, not a decline, and never says the canal harmed the town.",
+      "Correct. Amadi's claim is stated directly and then illustrated: the canal 'did not simply make Lyle Junction bigger; it changed what the town did.' The details that follow, an expanding mill and new warehouses alongside fewer general stores, describe a shift from supplying local neighbors to shipping grain to distant cities, which is a change of role rather than a change of scale."
+    ],
+    "explanation": "The second sentence states Amadi's argument outright and even tells you what it is not: the canal 'did not simply make Lyle Junction bigger; it changed what the town did.' Everything after that supports the second half of that sentence. Facilities that serve outbound shipping, the mill and the warehouses, multiply, while facilities that serve local customers, the general stores, decline, and the farmers reroute their grain from neighbors to eastern cities. The closing line names the shift explicitly: the town stopped serving the countryside and began serving distant cities. Choice D restates that transformation-of-role argument. Choice A asserts population growth, which the text never measures and which corresponds to the 'bigger' reading Amadi explicitly sets aside. Choice B invents a claim about farm income. Choice C reads the loss of two general stores as evidence of harm, ignoring the mill and warehouses in the same sentence and the neutral, descriptive framing Amadi uses throughout."
+  },
+  {
+    "id": "rw-ii-easy-004",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Green herons sometimes drop small objects onto the surface of a pond, a feather or an insect or a crumb of bread, and then stand motionless beside the spreading ripples. Biologist Ines Marchetti hypothesizes that the birds do this in order to lure fish within striking range, rather than simply discarding items they have picked up and do not want. She plans to test the hypothesis by observing herons at several ponds over a full season.",
+    "prompt": "Which finding, if true, would most strongly support Marchetti's hypothesis?",
+    "choices": [
+      "Herons typically pick up the objects they drop while walking along the shoreline before they wade into the water.",
+      "Herons drop objects almost exclusively when fish are visible near the surface, and they strike at nearly every fish that swims up to a floating object.",
+      "Herons are observed dropping objects into ponds in every month of the year, including the coldest winter months.",
+      "Herons that drop objects into ponds are on average slightly larger than herons that have never been seen doing so."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This explains where the objects come from, not what the dropping accomplishes. A heron that collects things on the shoreline could be carrying bait to the water or carrying junk it will drop, so the finding fits both explanations equally well.",
+      "Correct. Marchetti's hypothesis is about purpose: the dropping is fishing behavior, not disposal. A bird that drops objects only when fish are present, and that strikes at nearly every fish drawn to the floating object, is behaving as though the object is bait. Both halves of the finding tie the dropping to catching fish, which is exactly what disposal would not predict.",
+      "Incorrect. This describes when the behavior occurs across the calendar, which does not distinguish the two explanations. Herons would presumably discard unwanted items year-round and would also presumably fish year-round, so a finding about seasonality leaves the hypothesis exactly where it started.",
+      "Incorrect. This reports a correlation with body size, which says nothing about why the birds drop objects. Larger birds might discard items more often for reasons unrelated to fishing, so the finding cannot separate luring from discarding."
+    ],
+    "explanation": "Marchetti is not asking whether herons drop objects; that is already established. She is asking why. Her hypothesis, that the objects are bait, competes with a plain alternative, that the birds are throwing away things they no longer want. Useful evidence has to favor one explanation over the other. Choice B does this on both counts: the birds drop objects only when there are fish to attract, and they attack the fish that approach the object. Discarding trash would not be timed to the presence of fish and would not be followed by a strike. Choice C fixes the behavior in time but not in purpose, since either explanation predicts year-round dropping. Choice D reports a size correlation that leaves the purpose untouched. Choice A describes the source of the objects, which is compatible with bait-carrying and with litter-carrying alike. Only choice B discriminates between the competing explanations, so only choice B supports the hypothesis."
+  },
+  {
+    "id": "rw-ii-easy-005",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "A cluster of clay bowls excavated at the Halvern site carries an unusual blue glaze. Archaeologist Tomas Berger hypothesizes that Halvern's own potters made these bowls and developed the glaze themselves. The competing explanation is that the bowls were imported from the coastal city of Serrin, more than two hundred kilometers away, where bowls with a very similar glaze have been recovered.",
+    "prompt": "Which finding, if true, would most strongly weaken Berger's hypothesis?",
+    "choices": [
+      "The clay used in the Halvern bowls matches clay deposits that occur only in the immediate vicinity of Serrin.",
+      "The glazed bowls found at Halvern are on average slightly smaller than the glazed bowls found at Serrin.",
+      "Several unglazed cooking pots at Halvern were formed from clay dug within walking distance of the site.",
+      "Bowls with a similar blue glaze have also turned up at two inland villages located near Halvern."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Berger claims the bowls were made at Halvern. A vessel has to be formed from clay available where it is made, so clay that occurs only near Serrin places the manufacture of these bowls at Serrin rather than at Halvern. That directly undercuts the hypothesis and supports the import explanation instead.",
+      "Incorrect. A difference in size between the two groups of bowls is more consistent with separate production than with import, so if anything it leans slightly toward Berger. Either way, size does not establish where a bowl was formed, since a single workshop can make vessels in several sizes.",
+      "Incorrect. This shows that some pottery at Halvern was made locally, which supports rather than weakens Berger's picture of a local pottery tradition. It concerns unglazed cooking pots, not the glazed bowls in question, so it does not settle the origin of the bowls, but it certainly does not argue against local manufacture.",
+      "Incorrect. This widens the area where similar bowls are found without saying where any of them were made. Bowls at nearby inland villages could have been produced at Halvern or shipped inland from Serrin, so the finding is neutral between the two explanations."
+    ],
+    "explanation": "To weaken a hypothesis, a finding has to make it less likely than it was before. Berger's hypothesis is about place of manufacture: these glazed bowls were made at Halvern. The strongest available test is the raw material, because a potter can only work with clay that is on hand. Choice A reports that the clay in these bowls comes from deposits found only around Serrin, two hundred kilometers away, which means the bowls were almost certainly formed there and carried to Halvern. That is the import explanation Berger rejects, so choice A weakens him directly. Choice B notes a size difference; two workshops making slightly different bowls would be evidence of separate production, which points the other way, and in any case size does not locate manufacture. Choice C shows local potters working local clay, which supports a Halvern pottery tradition rather than weakening it. Choice D shows the bowls were distributed more widely but says nothing about where they originated, leaving both explanations intact."
+  },
+  {
+    "id": "rw-ii-easy-006",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "In 2023 the city of Brannen tested whether mailed reminders would increase household recycling. Four neighborhoods received a postcard each week listing the materials the city accepts; four other neighborhoods received nothing. City analyst Dario Vetch recorded the average number of pounds of recycling each household set out in the month before the program began and in the month after it ended. Vetch claims that the postcards caused households to recycle more.",
+    "table": {
+      "caption": "Average Pounds of Recycling Set Out per Household, Brannen Reminder Study, 2023",
+      "headers": [
+        "Neighborhood",
+        "Received postcards",
+        "Month before (lb)",
+        "Month after (lb)"
+      ],
+      "rows": [
+        [
+          "Ashgrove",
+          "Yes",
+          "12",
+          "18"
+        ],
+        [
+          "Dunmore",
+          "Yes",
+          "14",
+          "21"
+        ],
+        [
+          "Kestrel Hill",
+          "No",
+          "13",
+          "14"
+        ],
+        [
+          "Pell Street",
+          "No",
+          "11",
+          "11"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Vetch's claim?",
+    "choices": [
+      "After the program, households in Dunmore set out more recycling on average than households in Kestrel Hill did.",
+      "Households in Pell Street set out 11 pounds both before and after the program, showing that the postcards made no difference.",
+      "Every neighborhood in the study set out more recycling after the program than it had before.",
+      "In each neighborhood that received postcards the average rose by at least 6 pounds, while neither neighborhood without postcards rose by more than 1 pound."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The statement is accurate, since Dunmore's 21 pounds exceeds Kestrel Hill's 14, but it does not support the claim. Dunmore already set out more than Kestrel Hill before the program began, 14 pounds against 13, so comparing the two after-values reflects a gap that existed beforehand rather than an effect of the postcards.",
+      "Incorrect. This misreads the table's second column. Pell Street is one of the neighborhoods that received no postcards, so its unchanged average is what the comparison group is supposed to show. Treating it as evidence that the postcards failed attributes the mailing to a neighborhood that never got it.",
+      "Incorrect. This misstates the numbers. Pell Street held steady at 11 pounds, so not every neighborhood increased. The claim also would not help Vetch even if it were accurate, since a rise everywhere, including in neighborhoods without postcards, would suggest some other cause.",
+      "Correct. This reads the table accurately and compares the right quantity. Ashgrove rose from 12 to 18 pounds and Dunmore from 14 to 21, gains of 6 and 7 pounds. Kestrel Hill rose only from 13 to 14, and Pell Street did not move at all. Because the comparison is between the changes in the two groups, it isolates what the postcards could have caused and so supports Vetch's claim."
+    ],
+    "explanation": "Vetch claims the postcards caused more recycling, so supporting data must show the mailed neighborhoods changing differently from the unmailed ones. Start with the changes. Ashgrove went from 12 to 18 pounds, a gain of 6, and Dunmore went from 14 to 21, a gain of 7; both received postcards. Kestrel Hill gained 1 pound, from 13 to 14, and Pell Street stayed at 11; neither received postcards. That contrast, large gains only where postcards arrived, is what choice D reports, and it is the only choice that both matches the table and bears on the claim. Choice A is arithmetically true but compares after-values across neighborhoods that already differed at the start, so it shows a preexisting gap, not an effect. Choice B misidentifies Pell Street as a postcard neighborhood; its flat total is in fact part of the evidence for Vetch, since it is a comparison neighborhood. Choice C contradicts the table outright, because Pell Street did not increase."
+  },
+  {
+    "id": "rw-ii-easy-007",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Linguist Hae-won Park wanted to know whether the length of the pause between review sessions affects how much vocabulary students retain. She taught 80 students the same list of 40 Finnish words and then assigned each student to one of four review schedules. Two weeks later every student took the same recall test. Park claims that leaving longer gaps between review sessions produced better retention.",
+    "table": {
+      "caption": "Average Number of Finnish Words Recalled (out of 40) Two Weeks After Study, by Review Schedule",
+      "headers": [
+        "Group",
+        "Gap between review sessions",
+        "Students",
+        "Average words recalled"
+      ],
+      "rows": [
+        [
+          "A",
+          "None (single session)",
+          "20",
+          "12"
+        ],
+        [
+          "B",
+          "1 day",
+          "20",
+          "19"
+        ],
+        [
+          "C",
+          "3 days",
+          "20",
+          "24"
+        ],
+        [
+          "D",
+          "7 days",
+          "20",
+          "29"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Park's claim?",
+    "choices": [
+      "Students who reviewed the list in a single session recalled 24 words on average.",
+      "As the gap between review sessions grew from 1 day to 3 days to 7 days, the average number of words recalled rose from 19 to 24 to 29.",
+      "No group in the study recalled as many as 30 of the 40 words.",
+      "Students who reviewed with a 1-day gap recalled more words on average than students who reviewed with a 7-day gap."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This attaches the wrong row's number to the single-session group. Group A, which reviewed only once, averaged 12 words; 24 is Group C's average, the group with a 3-day gap.",
+      "Correct. This tracks the exact variable in Park's claim, the length of the gap, across the three groups that actually had gaps, and reports their averages correctly: 19 words at 1 day, 24 at 3 days, and 29 at 7 days. Recall climbs every time the gap lengthens, which is what 'longer gaps produced better retention' predicts.",
+      "Incorrect. The statement is accurate, since the highest average was 29 and 29 is below 30, but it is beside the point. It describes how hard the test was overall and says nothing about whether longer gaps helped, so it cannot support a claim about the effect of gap length.",
+      "Incorrect. This reverses the table. The 1-day group averaged 19 words and the 7-day group averaged 29, so the 7-day students recalled more, not fewer. As written the statement would argue against Park rather than for her."
+    ],
+    "explanation": "Park's claim concerns one variable, the length of the gap between review sessions, so supporting data must show recall changing as that gap changes. The three groups that had gaps line up cleanly: 1 day produced an average of 19 words, 3 days produced 24, and 7 days produced 29. Recall rises at every step, and choice B reports that trend accurately, which is why it is the credited answer. Choice C is a true reading of the table but an irrelevant one; that every group scored under 30 out of 40 tells you the material was difficult, not that spacing mattered. Choice D states the comparison backward, since the table gives the 7-day group the higher average, so it misreads the data and would undercut Park if taken at face value. Choice A pulls a number from the wrong row, assigning Group C's 24 words to the single-session Group A, which actually averaged 12."
+  },
+  {
+    "id": "rw-ii-easy-008",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 essay about a poet's manuscripts.",
+    "stimulus": "Poet Silvano Reyes published only 34 poems in his lifetime, yet the archive at Bellamy College holds more than 900 drafts of them. One fourteen-line poem survives in 61 versions, and the differences between consecutive drafts are frequently minute: a comma deleted, one adjective traded for a near synonym, a line broken a word earlier. Reyes once told an interviewer that he never considered a poem finished, only abandoned. The archive suggests that for Reyes the writing of a poem was ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "an activity so unpleasant that he avoided sitting down to write whenever he could.",
+      "easier to finish when he worked on several different poems during the same week.",
+      "a long accumulation of very small adjustments rather than a single act of composition.",
+      "less important to him than the reactions of the readers who eventually saw the poem."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This misreads 'abandoned.' Reyes uses the word to say that a poem is never truly complete, not that he disliked writing or avoided it. In fact the evidence points the other way, since producing 900 drafts for 34 poems means he returned to the work constantly.",
+      "Incorrect. This invents a working habit the passage does not describe. The text counts drafts of individual poems; it says nothing about whether Reyes worked on one poem at a time or several at once, and nothing about what made finishing easier.",
+      "Correct. The archive's numbers force this reading. Thirty-four published poems left behind more than 900 drafts, one short poem alone went through 61 versions, and the changes between one version and the next are described as minute, a comma or a single word. A process that consists of many passes making tiny changes is exactly a long accumulation of small adjustments rather than one sitting.",
+      "Incorrect. Readers and their reactions never appear in the text. The passage describes what Reyes did at his desk, and nothing in it ranks the writing against the reception of the work."
+    ],
+    "explanation": "The blank follows the phrase 'The archive suggests,' so the completion has to be the conclusion the archival evidence actually compels. That evidence is quantitative and specific: 34 published poems generated more than 900 surviving drafts, a single fourteen-line poem exists in 61 versions, and the gap between one draft and the next is typically a comma, a synonym, or a shifted line break. Together those facts describe revision carried out in many passes, each of them tiny. Choice C names that process and is the only choice the numbers require. Choice D introduces readers, a subject the passage never touches. Choice A reads Reyes's remark about abandoning poems as distaste for writing, but the remark is about the impossibility of finishing, and the sheer volume of drafts shows he wrote constantly rather than avoiding it. Choice B describes a scheduling practice the passage neither mentions nor implies."
+  },
+  {
+    "id": "rw-ii-easy-009",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Emperor penguins survive the Antarctic winter by packing themselves into dense huddles. Researchers tracking one colony found that a bird standing on the outer edge of a huddle loses body heat several times faster than a bird near the center. The huddle is not still, however. Birds at the windward edge shuffle repeatedly along the outside and tuck themselves into the sheltered downwind side, a movement that slowly carries the whole group across the ice. Because every bird in the colony takes turns on the edge and turns in the middle, surviving the winter appears to depend on ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "the costly outer positions being shared across the colony instead of falling to the same few birds.",
+      "the huddle's staying in one fixed spot on the ice from the beginning of winter to the end.",
+      "each penguin's ability to raise its own body temperature whenever the wind picks up.",
+      "the colony's growing larger with each passing winter than it had been the winter before."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The text supplies both halves of the inference. The outer edge is expensive, because birds there lose heat several times faster, and the constant shuffling means every bird spends time there and time in the warm center. If the cost is real and it is distributed across all the birds, then survival rests on that sharing rather than on a few birds absorbing the whole burden.",
+      "Incorrect. This contradicts the passage. The text states that the shuffling 'slowly carries the whole group across the ice,' so the huddle demonstrably does not stay in one spot.",
+      "Incorrect. This invents a physiological mechanism the text never describes. The passage explains warmth through position within the huddle and through rotation, not through any internal capacity to generate extra heat on demand.",
+      "Incorrect. This introduces a claim about colony size from year to year, which the text never addresses. The passage tracks one colony through one winter and says nothing about how its numbers change over time."
+    ],
+    "explanation": "The sentence containing the blank begins with 'Because every bird in the colony takes turns on the edge and turns in the middle,' so the completion must follow from that rotation together with the facts established earlier. Those facts are that the outer edge is costly, since birds there lose heat several times faster than birds at the center, and that the shuffling from windward edge to downwind side keeps moving birds through both positions. Put together, the exposure is expensive but nobody bears it continuously; it is passed around. Choice A states exactly that and is forced by the passage. Choice B contradicts the text, which says the shuffling moves the whole group across the ice. Choice C supplies an internal heat-generating ability the passage never mentions, substituting physiology for the positional explanation the text actually gives. Choice D shifts to year-over-year colony growth, a topic outside the passage entirely."
+  },
+  {
+    "id": "rw-ii-easy-010",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The Riverton farmers market charges every vendor the same flat fee of 40 dollars for a Saturday stall. In April the organizers began posting, on a chalkboard at the entrance, a list of which vendors were present that day. Total sales at the market changed very little afterward, but vendors who set up only once or twice a month reported a sharp drop in customers, while vendors present every Saturday reported a modest gain. Shoppers told surveyors that they now used the board to plan a route through the stalls before walking in. For the occasional vendors, then, the chalkboard appears to have ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "raised the cost of renting a stall for a single Saturday.",
+      "caused a substantial decline in the market's overall sales.",
+      "convinced shoppers that unfamiliar vendors sell lower-quality goods.",
+      "reduced the number of shoppers who wander past their stalls by chance."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This contradicts a stated detail. The fee is described as a flat 40 dollars charged to every vendor, and the passage gives no indication that the chalkboard changed it.",
+      "Incorrect. This contradicts the passage as well, though on a different point. The text says total sales 'changed very little.' The chalkboard redistributed customers between two kinds of vendors rather than shrinking the market.",
+      "Incorrect. This goes well beyond the evidence. The shoppers explained only that they use the board to plan a route; nothing in the text reports any judgment about the quality of unfamiliar vendors' goods. Shoppers who simply never walk past a stall may think nothing at all about what it sells.",
+      "Correct. Shoppers now plan a route before entering, which means they walk toward stalls they have already decided to visit. A vendor who appears only once or twice a month is unlikely to be on a shopper's plan, so that vendor's customers had been coming largely from unplanned encounters. Losing those encounters explains the sharp drop these vendors reported, and it fits the modest gain for weekly vendors, who are the ones shoppers plan around."
+    ],
+    "explanation": "The blank must be completed by whatever the pattern in the passage actually explains. Three facts constrain it. Total sales barely moved, so the board did not shrink the market. Vendors who come every Saturday gained slightly while vendors who come once or twice a month lost sharply, so customers shifted between groups. And shoppers said they use the board to plan a route before entering. A shopper following a plan walks to particular stalls rather than drifting among all of them, and the stalls on a plan will be the familiar weekly ones. Occasional vendors therefore lose the chance encounters they had relied on, which is choice D. Choice A contradicts the flat 40-dollar fee stated in the first sentence. Choice B contradicts the statement that total sales changed very little. Choice C leaps from a routing habit to a belief about product quality, an inference the survey responses do not license."
+  }
+]

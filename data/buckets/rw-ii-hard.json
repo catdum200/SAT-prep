@@ -1,0 +1,323 @@
+[
+  {
+    "id": "rw-ii-hard-001",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 article about chemical ecology.",
+    "stimulus": "Plants attacked by leaf-eating insects often release volatile compounds that draw in the insects' predators, a response commonly described as plant signaling. Ecologist Halvard Bruun cautions that the word imports a purpose the evidence does not establish. In his greenhouse trials the same volatiles poured from leaves that had merely been punctured with a sterile pin, and their release scaled with the amount of tissue damaged rather than with the identity of the attacker. The predators, for their part, appear to have evolved to eavesdrop on a cue the plant would give off regardless. Bruun does not deny that the volatiles end up benefiting the plant; he denies that the benefit is why they are produced.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Damaged leaves release volatile compounds in proportion to how much tissue has been destroyed.",
+      "Bruun argues that the volatiles are better understood as a byproduct of injury that predators exploit than as a signal produced in order to summon help.",
+      "Bruun's trials indicate that plants adjust the volatiles they emit according to which insect species is feeding on them.",
+      "Bruun denies that the release of volatile compounds is of any benefit to an attacked plant."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is an accurate detail, which is what makes it tempting, but it is a piece of Bruun's evidence rather than his point. The dose-response pattern matters to him only because it argues against the volatiles' being tailored to a particular attacker; standing alone it does not say what the text is about.",
+      "Correct. The text is organized around a single objection. Bruun grants the observation everyone starts from, that the volatiles attract predators, and then attacks the interpretation packed into the word 'signaling.' His three pieces of evidence all point the same way: a sterile pin triggers the emission, the amount tracks damage rather than attacker, and the predators are described as eavesdropping on a cue given off 'regardless.' A byproduct that others exploit is exactly what those three findings add up to, and the final sentence states the distinction outright.",
+      "Incorrect. This reverses a specific finding. The text says release scaled with the amount of tissue damaged 'rather than with the identity of the attacker,' so the trials indicate the opposite of species-specific adjustment. The choice is attractive because tailoring emissions to an attacker is what the signaling account would predict, but it is the account Bruun is arguing against.",
+      "Incorrect. This pushes Bruun's position past the concession he explicitly makes. The last sentence says he does not deny that the volatiles benefit the plant. His objection is narrower and more interesting: benefit is not the same as reason, and a trait can help an organism without having been produced in order to help it."
+    ],
+    "explanation": "The text sets up a common description and then challenges it, so the main idea has to be the challenge, stated at the right strength. Bruun's target is named in the second sentence: 'signaling' imports a purpose. Everything after that is evidence against purpose rather than against the phenomenon. A sterile pin, which no predator would respond to, produces the same volatiles, so the emission is not keyed to insects. The quantity released tracks how much tissue was damaged, not which insect did the damage, so the emission is not tailored to an attacker. And the predators are said to have evolved to eavesdrop on a cue the plant gives off 'regardless,' which locates the adaptation in the predator rather than the plant. Choice B captures that: injury produces the volatiles, and predators take advantage of them. Choice A restates one of the three findings; true, but a supporting detail rather than the idea the passage is built to establish. Choice C contradicts that same finding, since the text explicitly denies that attacker identity governs release. Choice D overshoots the final sentence, in which Bruun concedes the benefit and disputes only that the benefit explains the trait."
+  },
+  {
+    "id": "rw-ii-hard-002",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2016 short story.",
+    "stimulus": "Ines had promised herself she would say nothing about the piano. It stood where it had always stood, in the alcove her mother chose for it forty years ago, and it was so plainly out of tune that the first three notes of her nephew's exercise made her wince. But she had come for the weekend, not for the instrument, and she had learned across a dozen visits that in this house a remark offered as help arrives as a verdict. So she praised the boy's posture, admired the new curtains, and when her sister asked whether anything seemed different, said the room had never looked better. Later, alone in the hall, she copied the tuner's number onto the back of a receipt and slipped it into the pocket of her sister's coat.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Ines resents her sister for having let a family instrument fall into disrepair.",
+      "Ines has concluded, after many visits, that offering help to her family is always a mistake.",
+      "Ines suppresses a criticism she expects would be badly received and then acts on it in a form her sister cannot take as a rebuke.",
+      "Ines decides that her nephew's progress at the piano matters more to her than the instrument's condition does."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This supplies an emotion the text withholds. Ines winces at the sound and keeps quiet, but nothing attributes blame to her sister, and the closing gesture, done quietly and at her own expense, reads as care rather than grievance. The choice imports a motive that would explain silence but not the receipt in the coat pocket.",
+      "Incorrect. This turns a situational judgment into an absolute one, and the last sentence contradicts it. Ines has learned how help is received in this particular house, which is why she changes the delivery. She does not stop helping; she stops announcing it. A reader who stops at the third sentence will find this choice plausible, but the story does not end there.",
+      "Correct. The text moves in two halves that this choice joins. First the restraint: the piano is audibly out of tune, but a remark offered as help 'arrives as a verdict' here, so Ines redirects every opening she is given, including her sister's direct question. Then the action: she writes down the tuner's number and leaves it where her sister will find it without being told. The point of the story is that she does not abandon the criticism, she only changes its form into one that carries no verdict.",
+      "Incorrect. This misreads a deflection as a genuine change of priorities. Ines praises the boy's posture because posture is safe to praise, not because she has decided his playing matters more than the instrument. The final sentence shows the instrument still matters to her enough to act on."
+    ],
+    "explanation": "The passage is built on a gap between what Ines says and what she does, and the main idea has to cover both. What she says is nothing: she praises posture, admires curtains, and answers a direct question about whether anything seems different by saying the room has never looked better. The reason is given in the middle of the paragraph, that in this house a remark offered as help arrives as a verdict. What she does is the last sentence, where she writes down a piano tuner's number and leaves it in her sister's coat, anonymously and without comment. Choice C names both halves and the relation between them. Choice A adds resentment, an emotion the text never gives her and one that fits poorly with a quiet favor. Choice B hardens 'in this house' into 'always' and is refuted by the ending, since she does help. Choice D takes her praise of the boy's posture at face value when the passage has already explained it as evasion."
+  },
+  {
+    "id": "rw-ii-hard-003",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 book on medieval economic history.",
+    "stimulus": "Historians long explained the rapid spread of the water-powered fulling mill across thirteenth-century England as a straightforward consequence of the machine's efficiency: a mill could finish woolen cloth far faster than a crew of workers treading it underfoot. Economic historian Teodora Vasilache finds the account incomplete. Fulling mills, she notes, had appeared on the Continent decades earlier without displacing foot-fulling there, and in England they clustered not where cloth output was heaviest but where landlords held the right to dam streams and to compel tenants to bring their cloth to the lord's mill. Efficiency, on her account, explains how a mill paid for itself once built. It does not explain where or when anyone chose to build one.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Vasilache argues that fulling mills were in fact less efficient than foot-fulling was in thirteenth-century England.",
+      "Vasilache shows that fulling mills spread more quickly on the Continent than they did in England.",
+      "Vasilache maintains that where and when English fulling mills were built is better explained by landlords' legal powers than by the efficiency earlier accounts emphasized.",
+      "Vasilache concludes that thirteenth-century English cloth production grew fastest in the regions that were already producing the most cloth."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This reverses Vasilache's position on efficiency. She never disputes that a mill finished cloth faster; the final two sentences grant efficiency a real explanatory job, namely accounting for how a mill repaid its cost. Her complaint is that this job is narrower than historians have assumed, not that the machines were slow.",
+      "Incorrect. This misreads the Continental detail. The text says mills appeared on the Continent 'decades earlier without displacing foot-fulling there,' which describes slow uptake despite an early start, the opposite of rapid spread. Vasilache cites the Continent precisely because efficiency alone did not carry the day there.",
+      "Correct. The passage states an accepted explanation, calls it incomplete, supplies two facts efficiency cannot account for, and then divides the explanatory labor explicitly. The English clustering is the decisive fact: mills went up where landlords could dam a stream and force tenants to use the mill, not where the most cloth was being made. Efficiency governs whether a mill pays; legal power over water and tenants governs where and when one appears.",
+      "Incorrect. This inverts an explicit statement. The text says mills clustered 'not where cloth output was heaviest,' which is the fact that embarrasses the efficiency account. The choice also swaps the subject, since the passage is about the siting of mills, not about the growth rate of cloth production."
+    ],
+    "explanation": "This is a revision passage: an established explanation, an objection, evidence, and a restatement of what the old explanation can and cannot do. The established explanation is efficiency. Vasilache's two pieces of evidence both target it. On the Continent, mills existed decades earlier and did not push out foot-fulling, so efficiency by itself does not guarantee adoption. In England, mills appear where landlords could dam streams and compel tenants to use the lord's mill, and pointedly not where cloth output was heaviest, so the pattern tracks legal power rather than industrial demand. The last two sentences then say exactly what she is claiming: efficiency explains how a mill paid for itself, not where or when it was built. Choice C states that. Choice A makes her deny efficiency, which she does not. Choice B turns 'appeared decades earlier without displacing foot-fulling' into faster spread, reading an earlier start as a quicker one. Choice D asserts the reverse of the clustering finding and shifts from where mills were built to how fast cloth output grew."
+  },
+  {
+    "id": "rw-ii-hard-004",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Fragments of thin, high-fired ceramic bowls turn up at three inland settlements in the Vahren valley, several hundred kilometers from the coastal workshops whose clay beds match the fabric. Archaeologist Meret Oyelaran proposes that the bowls arrived not as merchandise but as packaging: they came inland full of a coastal foodstuff and were kept afterward simply because a sound bowl is useful. The rival explanation, long the standard one, holds that the bowls were themselves the desirable object, acquired by valley households for their own sake.",
+    "prompt": "Which finding, if true, would most strongly support Oyelaran's proposal over the rival explanation?",
+    "choices": [
+      "The fabric of the inland fragments is chemically indistinguishable from that of bowls excavated at the coastal workshops.",
+      "At each inland settlement, bowl fragments come overwhelmingly from the largest and most elaborately built houses.",
+      "The three inland settlements lie along a single river route that also carried coastal timber into the valley.",
+      "Residues on the interior surfaces of the inland fragments come from salted marine fish, and no other trace of marine fish has been recovered at the three settlements."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This confirms a premise both explanations already share. The passage states that the coastal clay beds match the fabric, so neither side disputes that the bowls were made on the coast and moved inland. A finding that settles a point nobody contests cannot favor one explanation over the other; the question at issue is why the bowls moved, not where they came from.",
+      "Incorrect. This is evidence, but for the other side. Concentration in the largest and most elaborate houses is what one expects of a prized possession acquired for its own sake and distributed by wealth. Under Oyelaran's proposal the bowls are ordinary packaging retained for its usefulness, which should scatter them across households rather than pooling them in the grandest ones.",
+      "Incorrect. This establishes only that a plausible transport route existed, which both explanations require and neither one denies. Merchandise and packaging travel the same rivers. A finding that is equally consistent with two hypotheses does not discriminate between them.",
+      "Correct. Oyelaran's proposal makes a prediction the rival does not: if the bowls were containers, they should carry traces of what they contained when they traveled. Marine fish residue on the interiors supplies that trace, and the second clause closes the obvious loophole. Because no marine fish reaches these settlements by any other route, the fish must have come in the bowls, which is precisely the claim that the bowls arrived full. The rival explanation, on which the bowls were acquired for their own sake, predicts nothing about interior residues and cannot account for coastal fish appearing only inside them."
+    ],
+    "explanation": "Two explanations are on the table for the same fact, so the strongest support is whatever the two explanations disagree about. They agree that the bowls were made on the coast and carried inland; they disagree about whether the bowls were the cargo or the container. Choice D goes straight to that disagreement. Salted marine fish residue on the interiors is a direct trace of contents, and the added detail that no other marine fish has been found at these settlements rules out the alternative that valley households obtained fish separately and later stored it in bowls they had acquired for their beauty. If fish reaches these sites only inside these bowls, the bowls arrived full. Choice A verifies the coastal origin that the passage already grants both sides. Choice B describes a distribution characteristic of a status object, so it supports the rival explanation rather than Oyelaran's. Choice C shows that transport was feasible, which each explanation assumes equally. Only D is a finding that one hypothesis predicts and the other does not."
+  },
+  {
+    "id": "rw-ii-hard-005",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "In several songbird species, city birds sing at a higher pitch than their country relatives. Biologist Anselm Kirchner hypothesizes that the difference is an adjustment each bird makes within its own lifetime: a nestling raised amid the low rumble of traffic hears clearly, and therefore copies, only those songs that carry above the noise, and so grows up singing high. Kirchner sets this against a second possibility, that high-pitched birds are simply the ones able to hold a territory in a city at all, in which case the urban chorus would reflect who manages to settle there rather than anything a bird learns after hatching.",
+    "prompt": "Which finding, if true, would most directly undermine Kirchner's hypothesis?",
+    "choices": [
+      "Rural adults moved into a noisy city raise the pitch of their songs within a few weeks of arriving.",
+      "In several cities, traffic noise is loudest during the hours in which songbirds sing most.",
+      "Nestlings taken from a city population and hand-reared from hatching in a quiet rural aviary, where the only adult songs they heard were low-pitched rural recordings, grow up singing at the elevated city pitch.",
+      "One species of city songbird sings at a higher pitch than another species of city songbird does."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This looks like a contradiction because Kirchner talks about nestlings and this finding concerns adults, but the mismatch is superficial. A bird that changes its pitch after moving is changing it within its lifetime, which is the core of Kirchner's hypothesis and the thing the rival explanation denies. The finding therefore strengthens his side of the contrast, not weakens it.",
+      "Incorrect. This is consistent with the hypothesis rather than damaging to it. If traffic is loudest exactly when birds sing, low-frequency masking during the hours that matter is more plausible, which is the mechanism Kirchner proposes. A fact that makes the proposed mechanism easier to believe cannot be what undermines it.",
+      "Correct. Kirchner's hypothesis predicts that the acoustic environment of a bird's upbringing determines its adult pitch. This finding removes both parts of that environment, the traffic noise and the high-pitched models, and the birds still sing high. Under his account they should have converged on the low-pitched rural songs they actually heard. Because pitch persists in birds that never encountered the conditions supposed to produce it, the difference cannot be an adjustment made in response to city noise, and the second possibility he named, that pitch belongs to the birds who settle in cities, is left standing.",
+      "Incorrect. This compares two city species with each other and so bears on neither hypothesis. Both explanations concern why city birds of a given species differ from country birds of that same species. Variation between species has other, ordinary causes, such as body size, and says nothing about the origin of the urban-rural gap."
+    ],
+    "explanation": "Kirchner's hypothesis is developmental: the individual bird ends up high-pitched because of what it heard while growing up. Anything that shows the pitch appearing without that upbringing undermines it. Choice C is that finding, constructed to strip away every input his account depends on. The birds are reared in quiet, so there is no traffic to sing over, and the only models available are low-pitched, so copying should pull them down rather than up. They sing high anyway. That leaves the pitch attached to the birds themselves rather than to their acoustic environment, which is the rival possibility the passage names. Choice A is the most tempting wrong answer because it swaps nestlings for adults, but adults shifting pitch after moving is still change within a lifetime, and it works against the rival explanation, not against Kirchner. Choice B makes his proposed mechanism more plausible. Choice D compares species rather than habitats and is irrelevant to the question of what causes the urban-rural difference."
+  },
+  {
+    "id": "rw-ii-hard-006",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Ornithologist Petra Nwosu spent five seasons testing whether artificial nest boxes help a declining kestrel population. Her team installed boxes in four districts and, in those same districts, monitored kestrel nests in natural tree cavities, recording every nesting attempt and whether it produced at least one fledgling. Nwosu argues that boxes raise nesting success and that they do the most good in the districts where natural cavities are scarcest.",
+    "table": {
+      "caption": "Kestrel Nesting Attempts and Outcomes by District, Five-Season Study",
+      "headers": [
+        "District",
+        "Natural cavities per 100 ha",
+        "Box attempts",
+        "Box attempts producing a fledgling",
+        "Natural-cavity attempts",
+        "Natural-cavity attempts producing a fledgling"
+      ],
+      "rows": [
+        [
+          "Aldwyn",
+          "3",
+          "40",
+          "34",
+          "10",
+          "4"
+        ],
+        [
+          "Corvie Fen",
+          "7",
+          "50",
+          "40",
+          "20",
+          "9"
+        ],
+        [
+          "Marnhill",
+          "12",
+          "30",
+          "24",
+          "40",
+          "24"
+        ],
+        [
+          "Stroud Vale",
+          "20",
+          "25",
+          "19",
+          "60",
+          "42"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Nwosu's argument?",
+    "choices": [
+      "Box attempts in Aldwyn, the district with the fewest natural cavities, produced more fledged broods than box attempts in any other district.",
+      "In every district a greater share of box attempts than of natural-cavity attempts produced a fledgling, and that gap narrows as natural cavities grow more plentiful, from 45 percentage points in Aldwyn to 6 in Stroud Vale.",
+      "In Stroud Vale, natural-cavity attempts produced 42 fledged broods while box attempts produced only 19.",
+      "Box attempts outnumbered natural-cavity attempts in Aldwyn and Corvie Fen but not in Marnhill or Stroud Vale."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This misreads the table. Aldwyn's boxes produced 34 fledged broods, fewer than Corvie Fen's 40, so the statement is simply false. It is tempting because Aldwyn is in fact the district with the fewest cavities and the largest box advantage, but that advantage shows up in the success rate, not in the raw number of broods, which depends on how many boxes were tried.",
+      "Correct. This reads the table accurately and uses the comparison the argument requires. The box success rates are 34 of 40, or 85 percent, in Aldwyn; 40 of 50, or 80 percent, in Corvie Fen; 24 of 30, or 80 percent, in Marnhill; and 19 of 25, or 76 percent, in Stroud Vale. The natural-cavity rates are 4 of 10, or 40 percent; 9 of 20, or 45 percent; 24 of 40, or 60 percent; and 42 of 60, or 70 percent. Boxes beat cavities everywhere, which supports the first half of the argument, and the margin falls from 45 to 35 to 20 to 6 points as cavity density rises from 3 to 20 per 100 hectares, which supports the second half.",
+      "Incorrect. The two figures are read correctly off the table, but they do not support the argument, because the counts rest on very different numbers of attempts. Stroud Vale had 60 natural-cavity attempts and only 25 box attempts, so 42 successes out of 60 is a 70 percent rate while 19 out of 25 is 76 percent. Compared as rates, the boxes still did better; the raw counts create the opposite impression only because there were more than twice as many cavity nests to count.",
+      "Incorrect. These figures are accurate, since Aldwyn had 40 box attempts against 10 in cavities and Corvie Fen 50 against 20, while Marnhill and Stroud Vale ran the other way. But the statement tracks the wrong variable. How often boxes were used measures availability of nesting sites, not nesting success, and Nwosu's argument is about outcomes. The pattern here follows directly from cavity density, which is why boxes were needed, and says nothing about whether they worked."
+    ],
+    "explanation": "Nwosu makes a two-part argument, so the supporting data must speak to both parts: that boxes raise success, and that the benefit is largest where cavities are scarcest. Neither part can be settled by raw counts, because the number of attempts differs sharply between districts and between nest types. Converting to rates does the work. Box success is 34 of 40 in Aldwyn (85 percent), 40 of 50 in Corvie Fen (80 percent), 24 of 30 in Marnhill (80 percent), and 19 of 25 in Stroud Vale (76 percent). Natural cavities give 4 of 10 (40 percent), 9 of 20 (45 percent), 24 of 40 (60 percent), and 42 of 60 (70 percent). Boxes are ahead in all four districts, and the size of the lead falls steadily, 45, 35, 20, and 6 percentage points, as cavity density climbs from 3 to 7 to 12 to 20 per 100 hectares. That is choice B, and it is the only choice that both matches the table and bears on the argument. Choice A states something the table contradicts. Choice C reports two real numbers but compares counts drawn from unequal numbers of attempts, which reverses the true rate comparison. Choice D reports real numbers about how often each nest type was used, which is a question about supply rather than success."
+  },
+  {
+    "id": "rw-ii-hard-007",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "At a desert testbed, engineer Sunil Achterberg compared four antisoiling coatings for photovoltaic glass. For each coating he measured the percentage of light the panel transmitted when freshly cleaned, then left the panel untouched for thirty days of windblown dust and measured again. Achterberg contends that the coating Gamma's advantage is specifically an advantage in shedding dust, rather than a matter of Gamma's being more transparent to begin with.",
+    "table": {
+      "caption": "Light Transmittance of Coated Photovoltaic Glass, Desert Testbed",
+      "headers": [
+        "Coating",
+        "Transmittance when clean (%)",
+        "Transmittance after 30 days (%)"
+      ],
+      "rows": [
+        [
+          "Alpha",
+          "96.0",
+          "80.5"
+        ],
+        [
+          "Beta",
+          "93.5",
+          "85.0"
+        ],
+        [
+          "Gamma",
+          "94.0",
+          "90.2"
+        ],
+        [
+          "Delta",
+          "96.5",
+          "82.0"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Achterberg's contention?",
+    "choices": [
+      "Gamma transmitted more light when clean than any other coating did, at 94.0 percent.",
+      "All four coatings transmitted less light after thirty days than they had when clean.",
+      "Beta had the lowest clean transmittance of the four, 93.5 percent, and after thirty days it still transmitted less light than Gamma did.",
+      "Gamma ranked only third of the four in clean transmittance, at 94.0 percent, yet it lost just 3.8 percentage points over the thirty days and finished highest of the four, at 90.2 percent."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This misreads the table. Gamma's clean transmittance of 94.0 percent is third, behind Delta at 96.5 and Alpha at 96.0. The statement would also work against Achterberg even if it were true, since his whole point is that Gamma does not start out in front.",
+      "Incorrect. This is accurate but useless here. Every coating declined, so the observation describes the testbed rather than any coating, and a fact shared by all four cannot isolate what makes Gamma different. Achterberg's contention is comparative, so support for it has to be comparative too.",
+      "Incorrect. These numbers are read correctly, but they cut against the contention rather than for it. Beta starts lowest and stays below Gamma, a pattern in which the ranking after thirty days simply follows the ranking when clean. That is exactly the explanation Achterberg is trying to rule out, so citing a case that fits it does not support him.",
+      "Correct. The contention has two halves, and this choice supplies both. Gamma is not the most transparent coating to begin with, ranking third at 94.0 percent behind Delta's 96.5 and Alpha's 96.0, which disposes of the alternative explanation. And Gamma's decline of 3.8 points, from 94.0 to 90.2, is far smaller than Alpha's 15.5, Delta's 14.5, or Beta's 8.5, which is what shedding dust would look like. A coating that starts third and ends first has gained its lead over the thirty days of dust exposure, not before it."
+    ],
+    "explanation": "Achterberg is not merely claiming that Gamma performs best; he is claiming why. To support him, a choice has to show both that Gamma is not the most transparent coating when clean and that Gamma loses the least to dust. Compute the declines: Alpha falls from 96.0 to 80.5, a loss of 15.5 points; Beta from 93.5 to 85.0, a loss of 8.5; Gamma from 94.0 to 90.2, a loss of 3.8; Delta from 96.5 to 82.0, a loss of 14.5. Now compare the two rankings. When clean, the order is Delta, Alpha, Gamma, Beta, so Gamma sits third. After thirty days the order is Gamma, Beta, Delta, Alpha, so Gamma sits first. Rising from third to first while losing the least is precisely dust resistance and cannot be a head start. Choice D says this. Choice A asserts something the table contradicts, since Delta and Alpha both start above Gamma. Choice B is true of every row and therefore distinguishes nothing. Choice C is accurate but describes Beta, whose final position simply tracks its starting position, which illustrates the very explanation Achterberg is arguing against."
+  },
+  {
+    "id": "rw-ii-hard-008",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "A tree's growth rings record the rainfall of each year it lived, so a beam pulled from a ruined building can be dated by matching its ring pattern against a master sequence assembled from trees of the same species and region. The method carries a limit that is easy to forget: it dates the year in which the beam's outermost surviving ring formed, not the year the beam was put in place. Medieval builders sometimes stockpiled timber for a decade before using it, and carpenters routinely shaved off the soft outer rings while squaring a log. A beam whose outermost surviving ring formed in 1247 therefore establishes that ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "the building cannot have been standing before 1247, though it may well have gone up long after that year.",
+      "the tree from which the beam was cut was felled in 1247.",
+      "the building was put up in or close to 1247, since builders worked with freshly felled timber.",
+      "a carpenter shaved the outer rings from this particular beam before it was installed."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Both complications the passage names push in the same direction. Shaving the outer rings removes the last years of the tree's life, so felling happened in or after 1247. Stockpiling delays use, so installation happened in or after felling. Chain them together and 1247 becomes an earliest possible date for the beam's presence in the building, with no upper bound supplied. That is exactly what the choice asserts, and it is the only conclusion the two complications jointly force.",
+      "Incorrect. This ignores the shaving. The date belongs to the outermost ring that survives, and the passage says carpenters routinely removed outer rings while squaring a log, so an unknown number of the tree's final years may be missing. The felling year is therefore 1247 or later, and the ring date cannot pin it down.",
+      "Incorrect. This contradicts the passage outright. The text states that builders sometimes stockpiled timber for a decade before using it, which is offered precisely to block the assumption that timber was fresh when installed.",
+      "Incorrect. This converts a general practice into a certainty about one beam. The passage says shaving was routine, not universal, and it says nothing about this beam in particular. The inference the passage supports concerns what the 1247 date can and cannot establish, not what a particular carpenter did."
+    ],
+    "explanation": "The sentence with the blank asks what a ring date of 1247 establishes, and the two preceding sentences are there to constrain the answer. Take them in order. The dated ring is the outermost one that survives; because carpenters shaved off outer rings, the tree may have gone on living past 1247, so felling occurred in or after 1247. Because builders sometimes held timber for a decade, installation occurred in or after felling. Neither adjustment can move the date earlier, and together they leave the gap between 1247 and construction unbounded above. A one-directional constraint of this kind yields an earliest possible date, which is what choice A states. Choice B stops one step short by treating the outermost surviving ring as the last ring the tree grew, which the shaving sentence rules out. Choice C asserts fresh timber, contradicting the stockpiling sentence. Choice D takes 'routinely' to mean 'certainly in this case,' inferring a fact about one beam from a statement about general practice."
+  },
+  {
+    "id": "rw-ii-hard-009",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Museums increasingly print exhibition labels at a sixth-grade reading level. To find out whether the simpler labels help, curator Idris Falkenrath prepared two versions of one gallery: in the first, labels appeared in the museum's traditional style; in the second, the same information appeared in short, plain sentences. Visitors were assigned to one version or the other at random. Those in the plain-label gallery reported understanding more, and on a test afterward they recalled more of what the labels said. Eye-tracking, though, showed that they had also spent about forty percent longer on each label than visitors in the traditional gallery had. Falkenrath therefore warns that the recall advantage may owe less to the labels' wording than to ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "the additional time visitors gave to reading them.",
+      "visitors' reluctance to admit on a questionnaire that a label had confused them.",
+      "the traditional labels' having left out information that the plain labels included.",
+      "the plain labels' having been mounted closer to the objects they described."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Random assignment and identical content leave the two galleries differing in wording, which is what Falkenrath set out to test. The eye-tracking result introduces a second difference he did not intend: the plain-label group spent about forty percent longer on each label. Time on text is an ordinary cause of recall, so the study has two candidate explanations running together and cannot credit the wording alone. The word 'though' marks the eye-tracking finding as the complication, and this choice names it.",
+      "Incorrect. This addresses only half of what the passage reports. Reluctance to admit confusion could inflate the self-reported understanding, but the recall advantage came from a test administered afterward, not from visitors' own assessments. Because the blank must explain the recall advantage specifically, an account of questionnaire bias leaves the finding at issue untouched.",
+      "Incorrect. This contradicts a stated feature of the design. The passage says the same information appeared in both versions, so a difference in content is exactly what Falkenrath controlled for. The choice would supply a genuine alternative explanation if the text permitted it, which is what makes it tempting, but the text rules it out.",
+      "Incorrect. This invents a difference the passage never mentions. The two versions are described as differing in the style of their labels, and label placement is never raised. An inference has to be forced by what the text says, and nothing here points to where the labels hung."
+    ],
+    "explanation": "The blank completes a warning, so it must name something that could account for the recall advantage other than the wording. Work through what the study fixed and what it left loose. Assignment was random, so the two groups of visitors should be comparable. The content was identical, so information cannot differ. That leaves wording as the intended difference, and the study would be clean if wording were the only difference. The eye-tracking result, flagged by 'though,' shows it was not: plain-label visitors spent about forty percent longer on each label. Longer exposure is a well-known route to better recall, so the design confounds wording with reading time and cannot separate their contributions. Choice A names that confound and is forced by the sentence structure, which contrasts wording with some rival cause. Choice B explains only the self-reports and not the objective recall test. Choice C proposes a content difference the passage explicitly excludes. Choice D introduces label placement, a factor nowhere in the text."
+  },
+  {
+    "id": "rw-ii-hard-010",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Only two manuscripts of the chronicle survive, one in Ghent and one in Uppsala. The Ghent copy is the older by some forty years, and scholars long assumed that the Uppsala copy was made from it. Philologist Ravi Mendelsohn points out, however, that in four passages the Uppsala manuscript spells out in full a Latin formula that the Ghent scribe compressed into an abbreviation so severe that the wording behind it cannot be reconstructed from the page. Since no copyist can supply what his exemplar does not preserve, the Uppsala manuscript must ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "descend from some source other than the Ghent manuscript, late though it is.",
+      "be older than the Ghent manuscript, since it carries readings the Ghent copy lacks.",
+      "have been written by a scribe with a better command of Latin than the Ghent scribe had.",
+      "preserve the chronicle's original wording more faithfully than the Ghent manuscript does throughout."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The argument is a chain the passage lays out completely. Uppsala has the full wording of the formula in four places. The Ghent page does not preserve that wording, since the abbreviation is too severe to reconstruct from. The stated principle is that no copyist can supply what his exemplar does not preserve. Therefore Uppsala's scribe cannot have taken the formula from Ghent, and the assumption that Uppsala was copied from Ghent fails. The concessive clause matters because the age difference is what made the old assumption attractive and is not evidence against the new conclusion.",
+      "Incorrect. This confuses independence with priority and contradicts a stated fact. The passage says the Ghent copy is older by some forty years, and carrying readings another manuscript lacks shows only that a text did not come through that manuscript, not that it was written earlier. A late copy of an early exemplar can easily preserve what an earlier copy dropped.",
+      "Incorrect. This substitutes scribal skill for a source, which the passage's own principle rules out. Knowing Latin well does not let a copyist read a formula that the page in front of him does not preserve; at best it would license a guess, and a guess is not what 'spells out in full' describes. The passage explains the Ghent reading as a matter of abbreviation practice, not of the scribe's competence.",
+      "Incorrect. This generalizes far beyond the evidence. Mendelsohn cites four passages, and in a chronicle of any length four places establish that Uppsala preserves something Ghent does not there. Nothing about those four passages shows that Uppsala is the more faithful witness everywhere, and 'throughout' is the word that makes the claim unsupportable."
+    ],
+    "explanation": "The final sentence supplies both a premise and the principle needed to use it, so the completion is a deduction rather than a guess. Set out the pieces. Uppsala contains the full Latin formula in four passages. Ghent contains only an abbreviation from which that wording cannot be recovered. The principle is that a copyist cannot supply what his exemplar does not preserve. If Uppsala had been copied from Ghent, its scribe would have had nothing to expand, so the full formula could not appear there. It does appear, so Uppsala was not copied from Ghent, and its text must reach back to some other witness. That is choice A, and the concession 'late though it is' handles the one fact that made the old assumption look safe, namely that Ghent is forty years older. Choice B converts independence into an earlier date and collides with the stated forty-year gap. Choice C offers scribal skill in place of a source, but skill cannot recover unrecoverable wording, which is exactly what the principle denies. Choice D stretches four passages into a claim about the whole chronicle."
+  }
+]

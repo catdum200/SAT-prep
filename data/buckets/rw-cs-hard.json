@@ -1,0 +1,256 @@
+[
+  {
+    "id": "rw-cs-hard-001",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 article about vertebrate paleontology.",
+    "stimulus": "Trace fossils — burrows, footprints, feeding marks — record what an extinct animal did rather than what it was. Because soft tissue almost never survives alongside a track, assigning a trackway to a species requires a chain of inference: body fossils of the right size must be known from the right rock layers, and their limb proportions must be compatible with the spacing and depth of the prints. Paleontologist Rana Okwuosa has built such a chain for a set of Triassic trackways in the Bellhurst quarry, which she attributes to a small archosaur. She is careful, though, to call the attribution ______, noting that an animal of similar build, not yet found in the quarry's rock, could have left the same prints.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "provisional",
+      "arbitrary",
+      "unfalsifiable",
+      "idiosyncratic"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The sentence holds two things together: Okwuosa has assembled a full chain of inference, and she still flags that an as-yet-undiscovered animal of similar build could have made the same prints. A conclusion that is reasoned but held open to revision if new fossils turn up is precisely a provisional one.",
+      "Incorrect. This overshoots the concession. 'Arbitrary' means chosen without reason, but most of the passage is spent describing the reasoning the attribution rests on: matching body size, matching rock layer, and limb proportions compatible with the prints. Admitting that a conclusion could be overturned is not admitting it was made at random.",
+      "Incorrect. This mistakes an acknowledged alternative for an untestable claim. An unfalsifiable claim is one that no possible evidence could count against, and Okwuosa names the very evidence that would count against hers: the discovery, in the quarry's rock, of another animal of similar build. Her caution shows the claim is testable, not that it is immune to testing.",
+      "Incorrect. 'Idiosyncratic' would describe a judgment peculiar to Okwuosa herself. The passage presents her procedure as the standard chain of inference the field demands of anyone linking a trackway to a species, and the reservation she expresses concerns a gap in the fossil record rather than any personal quirk of interpretation."
+    ],
+    "explanation": "The blank has to be filled by whatever the final clause explains. That clause says Okwuosa notes 'an animal of similar build, not yet found in the quarry's rock, could have left the same prints' — so she is flagging that her attribution could be displaced by a future find. At the same time, the middle of the passage establishes that an attribution like hers is built from real constraints: body size, rock layer, and limb proportions matched to print spacing and depth. The word in the blank must therefore capture a claim that is well grounded yet openly subject to revision, which is what 'provisional' means. 'Arbitrary' and 'idiosyncratic' both deny the grounding the passage takes care to describe, one by making the attribution random and the other by making it personal to Okwuosa. 'Unfalsifiable' gets the logic backward: naming the discovery that would overturn a claim is what makes it falsifiable."
+  },
+  {
+    "id": "rw-cs-hard-002",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 review of research on labor markets.",
+    "stimulus": "When the state of Alvara raised its minimum wage in 2016, economists expected the effect on restaurant employment to be visible within a year, since labor is a restaurant's largest single cost. Sixteen counties on either side of the state line offered a natural comparison, and for three years employment in Alvara's restaurants tracked employment in its neighbor's almost exactly. The predicted effect did not fail to appear so much as it proved ______: it surfaced in the handful of counties where wages had previously been lowest and washed out as soon as those counties were averaged in with the rest.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "delayed",
+      "negligible",
+      "localized",
+      "illusory"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The passage does supply a timeline, which makes a word about timing tempting, but the timeline rules a lag out rather than supporting one: for three full years the two sides of the state line tracked 'almost exactly.' The clause after the colon explains where the effect turned up, not when.",
+      "Incorrect. This reads only the pooled comparison. The sentence states outright that the effect 'did not fail to appear,' and in the lowest-wage counties it was pronounced enough to detect. 'Negligible' would describe an effect too small to matter anywhere, which is the opposite of an effect large enough to be seen until it is averaged away.",
+      "Correct. The colon explains the blank, and what it describes is a matter of place: the effect showed up only in the handful of counties that had started with the lowest wages, and it disappeared once those counties were combined with the others. An effect confined to particular places within the sample is a localized one.",
+      "Incorrect. This treats disappearance under averaging as proof that the effect was never real. The passage does the opposite, taking the county-level result at face value and explaining its absence from the full sample as an artifact of pooling. Saying the effect vanished when counties were combined is a claim about aggregation, not about a mirage."
+    ],
+    "explanation": "The sentence with the blank is built as a correction: the effect 'did not fail to appear so much as it proved ______.' That construction rejects the reading that nothing happened and promises a more accurate description in its place, which the colon then supplies. The colon reports two facts, and both are about location within the sample: the effect surfaced in the handful of counties where wages had been lowest, and it washed out once those counties were averaged in with the rest. An effect that exists in a subset of places and disappears in the aggregate is localized. 'Negligible' and 'illusory' both revive the reading the sentence explicitly rejects, one by shrinking the effect to insignificance and the other by denying that it was ever real. 'Delayed' answers the wrong question, and the passage forecloses it anyway by reporting three years of near-identical employment across the state line."
+  },
+  {
+    "id": "rw-cs-hard-003",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 essay on contemporary poetry.",
+    "stimulus": "In the manuscripts of her first collection, the poet Ines Barrow wrote in long, hinged sentences, every clause fastened to the next by a 'because' or an 'although.' By the second collection those joints are gone. Lines sit beside one another with nothing between them, and the reader has to supply the logic the earlier poems spelled out. Critics who praise the later work for its compression sometimes forget that the compression is ______: Barrow did not write these poems without connectives so much as she wrote them and then took the connectives out.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "instinctive",
+      "ornamental",
+      "subtractive",
+      "incidental"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This reverses what the colon says. The final clause explicitly denies that Barrow simply composed in this manner — she wrote the poems with connectives first and removed them afterward — so the compression is the result of a decision made in revision rather than of instinct.",
+      "Incorrect. 'Ornamental' would make the compression a decorative surface effect. The passage treats it as structural: stripping the connectives shifts the job of establishing logical relations from the poet onto the reader, which changes how the poems mean rather than merely how they look.",
+      "Correct. The clause after the colon defines the term the blank needs. Barrow's compression is not a way of writing but a way of cutting: she produced the connectives and then deleted them, so the density of the later poems is what remains after material has been taken away.",
+      "Incorrect. 'Incidental' would make the compression an unplanned by-product of some other aim. The passage describes removing the connectives as a deliberate second stage of Barrow's process, and the error the critics make is not that they think the effect accidental but that they forget it was manufactured by deletion."
+    ],
+    "explanation": "Everything after the colon exists to define the word in the blank, so read that clause first: Barrow 'did not write these poems without connectives so much as she wrote them and then took the connectives out.' The compression readers admire is therefore the residue of a removal — it was made by taking material away from a fuller draft. 'Subtractive' names exactly that process. 'Instinctive' is the reading the clause is written to rule out, since the whole point is that the bare style was arrived at rather than native. 'Incidental' misses the deliberateness of the second stage, and it also misstates the critics' error, which concerns how the compression was produced, not whether Barrow meant it. 'Ornamental' misjudges what compression does here: the missing connectives force the reader to reconstruct the poem's logic, which is a structural consequence, not an embellishment."
+  },
+  {
+    "id": "rw-cs-hard-004",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2017 study of eighteenth-century diplomacy.",
+    "stimulus": "Historians long treated the vagueness of the 1748 Treaty of Wehlen as evidence of hasty drafting: the document leaves the borders of three provinces undefined and never says who is to garrison the fortress at Mel. Correspondence recovered from the Wehlen archive in 1994 suggests otherwise. Both delegations had concluded privately that no precise wording could survive review by their courts at home, and each preferred an ambiguous text it could read in its own favor to an exact one it would be forced to reject. The treaty's silences, in other words, were ______.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "irreconcilable",
+      "negotiated",
+      "inadvertent",
+      "unremarkable"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This attaches the adjective to the wrong thing. What could not be reconciled were the demands of the two courts at home; the treaty's silences were the delegates' route around that impasse. The gaps in the text are the solution to an irreconcilable conflict, not an example of one.",
+      "Correct. The archival letters show both delegations reaching the same private conclusion in advance and each preferring a text open to a favorable reading. On that account the omissions were bargained for — an outcome the two sides worked out together, which is what 'negotiated' captures, and which is the alternative the paragraph has been building toward.",
+      "Incorrect. This restates the very explanation the passage overturns. 'Suggests otherwise' announces that the 1994 correspondence contradicts the old account of hasty drafting, so the paragraph cannot conclude by endorsing the idea that the omissions were unintended.",
+      "Incorrect. 'Unremarkable' would dismiss the silences as ordinary and not worth explaining. The passage does the reverse: the gaps are the feature that the new evidence makes significant, and the entire paragraph exists to account for them."
+    ],
+    "explanation": "The last sentence begins 'in other words,' so it must restate the finding just described rather than introduce a new one. That finding is specific: both delegations knew beforehand that no exact wording would pass at home, and each preferred a text it could interpret to its own advantage. The vagueness was thus something the two sides arrived at deliberately and mutually — a term of the bargain, which is what 'negotiated' means. 'Inadvertent' names the older explanation that 'suggests otherwise' has just displaced, so it contradicts the paragraph's turn. 'Unremarkable' would deny the silences the significance the whole passage assigns them. 'Irreconcilable' borrows a word that fits the courts' positions and misapplies it to the silences, which were how that irreconcilability was managed."
+  },
+  {
+    "id": "rw-cs-hard-005",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 article about construction materials.",
+    "stimulus": "Concrete cracks. Engineers have long mixed in polymer fibers to slow the process, but a newer approach embeds dormant bacteria and a calcium compound in the wet concrete; when water reaches a crack, the bacteria revive and precipitate limestone, sealing it. In laboratory beams the method closes fissures up to 0.8 millimeters wide. That figure is not a measure of how much damage the bacteria can repair but of how far apart the crack walls can be before the deposited limestone fails to bridge them. Field trials on a highway overpass have therefore concentrated less on the volume of cracking a slab develops than on its geometry.",
+    "prompt": "Which choice best describes the function of the sentence \"That figure is not a measure of how much damage the bacteria can repair but of how far apart the crack walls can be before the deposited limestone fails to bridge them\" in the text as a whole?",
+    "choices": [
+      "It qualifies the mechanism described earlier by identifying the crack width at which the embedded bacteria become permanently inactive.",
+      "It acknowledges a limitation of laboratory testing that the field trials on the highway overpass were designed to overcome.",
+      "It contrasts the bacterial approach with the older practice of mixing polymer fibers into the concrete.",
+      "It redefines the figure just cited, and that redefinition accounts for the emphasis of the field trials."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The sentence does describe a limit, but the limit belongs to the deposited limestone, which cannot bridge walls that are too far apart. Nothing says the bacteria stop working at 0.8 millimeters. Substituting the organisms for the material they produce misidentifies what the figure constrains.",
+      "Incorrect. The sentence's position, between a laboratory result and a field trial, makes this tempting, but the sentence makes no claim about whether laboratory beams resemble a highway overpass. It explains what the measurement means, and that meaning would hold in either setting.",
+      "Incorrect. Polymer fibers are mentioned once, in the second sentence, and never again. The quoted sentence neither refers to them nor draws any comparison between the two approaches; the contrast it draws is between two readings of a single number.",
+      "Correct. The sentence opens with 'That figure,' pointing back to the 0.8-millimeter width just cited, and then replaces one understanding of the number with another: it records a width the limestone can span, not a quantity of damage the bacteria can undo. The final sentence begins 'therefore' and reports that field trials attend to the geometry of cracking rather than its volume, which is exactly the consequence of reading the number that way."
+    ],
+    "explanation": "A sentence's function is defined by what it does to the sentences around it. The one before the quoted sentence reports a number, 0.8 millimeters. The quoted sentence points at that number ('That figure') and denies one interpretation of it while asserting another: it is a limit on the distance between crack walls, not a limit on total damage repaired. The sentence after it begins with 'therefore' and states the payoff — field trials now track the geometry of cracking rather than how much cracking there is. So the quoted sentence is the hinge that converts a laboratory number into a research priority. The other options assign it work the passage does elsewhere or not at all: the sealing mechanism is explained in the second sentence, polymer fibers are dropped after their single mention, and no comparison of laboratory to field conditions is offered anywhere."
+  },
+  {
+    "id": "rw-cs-hard-006",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 short story.",
+    "stimulus": "Every Thursday for eleven years my grandmother walked the two miles to the co-op, bought the same four things, and was home before the bread cooled. She refused rides. She refused, too, the folding cart my mother left by the door each spring, and by then the argument about the cart had worn itself smooth into a kind of greeting. Then one Thursday she came back with the bread and without the flour, and said nothing about it, and my mother said nothing either. Neither of them mentioned the cart again. I have wondered since whether the quiet that afternoon was a truce or only the first of many things we agreed not to notice.",
+    "prompt": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      "It establishes a routine, explains why the routine was abandoned, and weighs the consequences of that abandonment for the family.",
+      "It compares the narrator's memory of one afternoon with the way other members of the family remember the same events.",
+      "It presents a habit and a recurring disagreement, reports a break in both, and ends in uncertainty about what the break meant.",
+      "It recounts a quarrel between two family members and shows how a third person eventually managed to settle it."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The opening is right, but the text never explains why the flour was left behind: the grandmother 'said nothing about it,' and the mother said nothing either. Nor are consequences weighed. The closing sentence poses a question about what the silence meant instead of assessing what followed from it.",
+      "Incorrect. Only one account of that afternoon is given. The grandmother and the mother appear in the scene, but the passage never reports a rival version of events, so there is nothing for the narrator's memory to be compared against.",
+      "Correct. The first three sentences establish a decade-long routine and the standing argument over the cart. The fourth reports a Thursday that breaks both at once: the flour is missing, and the cart is never raised again. The last sentence turns to the narrator, who cannot decide whether the silence was a peace or an early instance of avoidance — an ending that withholds a conclusion rather than supplying one.",
+      "Incorrect. The dispute over the cart is dropped, not settled, and no one settles it. The narrator is an observer who reports the silence and then wonders about it years later; a third party who intervenes and resolves the quarrel never appears in the text."
+    ],
+    "explanation": "Track what each part of the passage does. The first three sentences build a pattern: an eleven-year Thursday routine, a refusal of help, and a recurring argument about the folding cart that has become so familiar it functions as a greeting. The fourth sentence marks a rupture, and it ruptures both things at once — the routine (the flour is missing) and the argument (the cart is never mentioned again). Crucially, the text supplies no reason for either change; both women say nothing. The final sentence shifts to the narrator in the present, offering two incompatible readings of that silence and choosing neither. The structure is therefore pattern, break, and unresolved reflection. Options that have the text explain the change, weigh its consequences, resolve the quarrel, or set competing memories against each other all credit the passage with a closure it deliberately withholds."
+  },
+  {
+    "id": "rw-cs-hard-007",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a recent book about the nineteenth-century labor press.",
+    "stimulus": "Between 1878 and 1891 the Ladies' Typographical Union of Bellwood published a weekly paper, the Compositor, set in type entirely by women. Circulation never passed nine hundred. Historians of the labor press have often cited that number to explain why the Compositor left so faint a mark on the region's politics. But circulation counts subscribers, not readers, and in a town where one copy passed through a boarding house of thirty women before it was used to wrap fish, a subscription list is a poor census. The paper's reach has to be measured some other way: in the strike notices reprinted by the larger dailies, in the wage scales that appeared in its columns before they appeared anywhere else.",
+    "prompt": "Which choice best describes the function of the sentence \"Circulation never passed nine hundred\" in the text as a whole?",
+    "choices": [
+      "It concedes a weakness in the paper's operation that the union proved unable to overcome during its thirteen years.",
+      "It supplies background that explains why the union's members decided to set the paper's type themselves.",
+      "It offers support for the claim that the wage scales printed in the paper reached a wide audience.",
+      "It introduces a figure relied on by other historians that the rest of the text argues is the wrong measure."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This treats the number as an admission of failure. The passage's argument is that circulation is a poor gauge of the paper's reach, not that the Compositor was ineffective; a paper whose single copy passed through thirty readers is being defended, not conceded away.",
+      "Incorrect. The passage never takes up why the union set its own type. That detail appears in the opening sentence as a fact about how the paper was produced, and the circulation figure has no bearing on the decision.",
+      "Incorrect. This reverses the figure's direction. Nine hundred subscribers is offered as a small number, and the wage scales are raised at the end precisely as an alternative to circulation — a way of showing reach that the subscription total cannot show.",
+      "Correct. The sentence that follows reports that historians have cited this number to explain the paper's faint political mark; the sentence after that begins 'But' and attacks the number as a census of readers. The figure is introduced so the text can dispute what it has been taken to prove and then propose other measures in its place."
+    ],
+    "explanation": "Read the quoted sentence in sequence with what follows it. Immediately after the figure, the text reports how other historians have used it: as an explanation for the Compositor's slight political influence. The next sentence opens with 'But' and undercuts that use, distinguishing subscribers from readers and pointing out that a single copy might circulate through thirty women. The final sentence then proposes replacements — reprinted strike notices and wage scales that appeared there first. The bare statistic, then, is planted so that it can be challenged; it sets up the argument rather than supporting it. The other options misread its direction or its target: it is not a concession about the paper's quality, it has nothing to do with who set the type, and it cannot be evidence of wide reach when the whole passage treats it as evidence that reach is being measured wrongly."
+  },
+  {
+    "id": "rw-cs-hard-008",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent articles about reconstructing ancient diets.",
+    "stimulus": "Text 1\nTooth enamel locks in a chemical record of what a person ate, and the enamel of the ninety individuals buried at Kestrel Point, a Bronze Age site a short walk from the sea, carries almost no marine signature. Fish bones and net weights fill the settlement's rubbish heaps. Archaeologist Yuri Bantay concludes that the people of Kestrel Point caught fish and traded it away rather than eating it.\n\nText 2\nEnamel finishes forming in childhood and is never afterward remodeled; it records what a person ate before roughly age twelve, not what that person ate across the decades that followed. In many documented societies, children are kept from foods that adults consume freely. A cemetery's enamel can tell us how the children were fed. Whether the adults of Kestrel Point ate fish is not a question enamel can answer.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to Bantay's conclusion in Text 1?",
+    "choices": [
+      "By contending that the enamel measurements are unreliable and should be repeated on a considerably larger sample.",
+      "By arguing that the evidence records only childhood diet and so cannot establish what the settlement's adults ate.",
+      "By maintaining that the fish in the settlement's rubbish heaps was brought in from elsewhere rather than caught at Kestrel Point.",
+      "By suggesting that the practice of reserving certain foods for adults was unknown in Bronze Age coastal settlements."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Text 2 never questions the chemistry or the number of skeletons analyzed. Its objection is that enamel answers a narrower question than Bantay puts to it, so running the same analysis on more individuals would reproduce the same limitation rather than remove it.",
+      "Correct. Bantay infers from the absent marine signature that the community did not eat the fish it caught. Text 2 accepts the signature but narrows what it can show: enamel forms in childhood and is never remodeled, so it reports only a childhood diet, and adults in many societies eat foods children are kept from. If the adults' diet is unknown, the premise Bantay needs — that the fish went uneaten — is not established, and the trade conclusion loses its support.",
+      "Incorrect. Text 2 says nothing about the rubbish heaps, and nothing in either text points to imported fish; the net weights in Text 1 indicate fishing on the spot. This substitutes an invented dispute about where the fish came from for Text 2's actual objection about what enamel can record.",
+      "Incorrect. This inverts the way Text 2 uses the comparison. The author raises societies that withhold foods from children as a live possibility for Kestrel Point, since that is what would make a childhood record misleading. Denying such customs would dismantle the author's own argument."
+    ],
+    "explanation": "Identify the exact claim in Text 1 and then find where Text 2 engages it. Bantay's conclusion has two steps: the enamel shows little marine food, therefore the people did not eat the fish they demonstrably caught, therefore they traded it away. Text 2 leaves the measurement alone and attacks the middle step. Enamel forms in childhood and is never remodeled, so it is a record of one stage of life; and because many societies keep children from foods adults eat freely, a childhood record can differ systematically from an adult one. Text 2's closing sentence states the upshot: whether the adults ate fish 'is not a question enamel can answer.' Without that answer, the inference to trade is unsupported. The response is therefore a limitation on the scope of the evidence rather than a challenge to its accuracy, which rules out the sample-size objection; and Text 2 neither discusses the rubbish heaps nor denies the food customs it introduces on its own behalf."
+  },
+  {
+    "id": "rw-cs-hard-009",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent articles about animal behavior.",
+    "stimulus": "Text 1\nIn the Aral Valley, crows bend lengths of wire into hooks to pull grubs from tree cavities; crows one valley away, given identical wire, leave it alone. Behavioral ecologist Priya Mattison argues that the difference is cultural: young crows in Aral watch adults work the wire and copy what they see, so the technique is passed down a lineage rather than carried in it.\n\nText 2\nHand-raised crows that have never watched an adult bend anything will produce hooks at their first encounter with wire, sometimes on the first try. The behavior does not have to be shown to appear. What differs between the two valleys may be opportunity rather than knowledge: Aral's cavities are deeper, and only there does a hook repay the trouble of making one. A behavior can be absent in a population fully capable of it.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to Mattison's argument in Text 1?",
+    "choices": [
+      "By denying that the crows of the Aral Valley bend lengths of wire into hooks to reach grubs.",
+      "By claiming that young crows in the neighboring valley are prevented from watching adults use tools.",
+      "By concluding that hook-making must be learned earlier in a crow's life than Mattison supposes.",
+      "By granting the difference between the valleys but tracing it to habitat rather than to imitation."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Text 2 takes the Aral behavior as given; its entire argument concerns why the neighboring population does not do the same thing. Denying the observation would erase the difference the author sets out to explain.",
+      "Incorrect. This keeps Mattison's assumption that watching is how the skill is acquired and merely relocates the obstacle to the neighboring valley. Text 2's evidence cuts against that assumption itself: hand-raised birds that have watched no one at all still make hooks, so a shortage of models cannot be what separates the valleys.",
+      "Incorrect. The hand-raised crows are offered as evidence that observation is not required, not that it happens sooner. Text 2 states that the behavior 'does not have to be shown to appear,' which is a claim about whether social learning is necessary at all rather than about the age at which it occurs.",
+      "Correct. Text 2 concedes the difference Mattison reports and supplies a different cause for it. Because naive birds hook wire without ever seeing it done, the Aral crows' skill need not have been copied from adults; and because Aral's cavities are deeper, only there is a hook worth the effort of making. The closing line, that a behavior can be absent in a population fully capable of it, states the alternative to Mattison's cultural account directly."
+    ],
+    "explanation": "Mattison's argument in Text 1 has a specific shape: because one valley's crows make hooks and a neighboring valley's do not, the skill must be transmitted socially, learned by watching adults rather than inherited. Text 2 does not contest the observation; it attacks the inference. Its first piece of evidence is that hand-raised crows with no models at all produce hooks immediately, which shows that observing an adult is not necessary for the behavior to appear. Its second is an ecological explanation for the difference between valleys: Aral's tree cavities are deeper, so only there does a hook pay for the effort of making it. Put together, Text 2 grants the contrast and reassigns its cause from tradition to habitat, summarized in the final sentence about a capable population that simply does not perform the behavior. Choices that deny the Aral behavior, block observation in the second valley, or shift the timing of learning all keep some part of the framework Text 2 rejects."
+  },
+  {
+    "id": "rw-cs-hard-010",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent essays about statistical methods for identifying anonymous authors.",
+    "stimulus": "Text 1\nThe 1810 pamphlet Letters from the Weir appeared without a name. Counting function words — 'the,' 'of,' 'whilst' — across a hundred candidate authors, the scholar Devon Achebe found that the pamphlet's frequencies sit closer to the essayist Margaret Vane's than to any other writer's, and closer than two of Vane's own signed essays sit to each other. Achebe treats the result as settling the question: Vane wrote it.\n\nText 2\nFunction-word frequency is an unusually stable feature of a writer's prose, which is precisely why it can be absorbed by others. Vane's periodical had by 1810 some forty regular contributors, many of them trained and edited by her, whose signed work no measure yet devised can distinguish from hers. A test that cannot separate Vane from her own apprentices has not identified an author. It has identified a workshop.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to Achebe's conclusion in Text 1?",
+    "choices": [
+      "By arguing that the method cannot distinguish Vane from the writers she trained, so the match singles out no one.",
+      "By disputing Achebe's finding that the pamphlet's word frequencies resemble Vane's more closely than any other writer's.",
+      "By maintaining that an author's function-word frequencies vary too much from one work to the next to serve as evidence.",
+      "By concluding that the pamphlet's author could be identified if a larger sample of Vane's signed writing were analyzed."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Text 2 grants the resemblance and challenges what it can establish. Vane trained and edited some forty contributors whose signed prose no available measure can tell from hers, so a test that places the pamphlet nearest to Vane places it equally near everyone she taught. The closing lines make the point explicit: the method has identified a workshop, not an author.",
+      "Incorrect. Text 2 never contests the measurement. It calls function-word frequency 'an unusually stable feature' and builds its objection on the assumption that the resemblance is genuine; what it denies is that a resemblance shared by dozens of writers can pick out one of them.",
+      "Incorrect. This states the opposite of Text 2's premise. The author's first sentence insists that function-word frequency is unusually stable, and that stability is exactly what allows apprentices to absorb it. A student may be drawn here by Text 1's remark about two of Vane's signed essays, but Text 2 never uses that detail and its argument would collapse without stability.",
+      "Incorrect. This diagnoses the difficulty as a shortage of data. Text 2's complaint is not that Vane's sample is too small but that no quantity of it would help, since the signed work of her contributors cannot be distinguished from hers by any measure yet devised. More Vane essays would sharpen a profile that still fits forty people."
+    ],
+    "explanation": "Achebe's conclusion rests on an unstated assumption: that being closest to Vane in function-word frequency means being written by Vane. Text 2 accepts every number in Text 1 and attacks that assumption. Its argument runs in two steps. First, function-word frequency is stable, and that very stability is what lets other writers take it on, especially writers Vane trained and edited. Second, some forty contributors to her periodical produce signed work that no existing measure can separate from hers. A profile that fits forty people equally well cannot identify one of them, which is why Text 2 ends by saying the test has found a workshop rather than an author. The response is thus about what the evidence can distinguish, not about whether the evidence is accurate, which rules out both the denial of Achebe's finding and the call for a larger sample; and the claim that frequencies are unstable contradicts the sentence Text 2 opens with."
+  }
+]

@@ -1,0 +1,324 @@
+[
+  {
+    "id": "rw-ii-medium-001",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 review essay about literary translation.",
+    "stimulus": "Translator Mira Anselm's new edition of the fourteenth-century lyric poet Aleid van Duurne prints four English versions of each poem side by side, none of them marked as definitive. Reviewers have called the arrangement indecisive. Anselm replies that van Duurne's poems turn on a Middle Dutch verb that can mean both 'to long for' and 'to be satisfied by,' and that any single English rendering must choose one sense and silently discard the other. Four versions, Anselm argues, do not blur the poems; they hold open a range that one version would be forced to narrow.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Reviewers have objected to Anselm's edition because they believe medieval lyric poetry cannot be translated into English at all.",
+      "Anselm prints several translations of each poem because she believes that no single English version can carry an ambiguity central to the originals.",
+      "Anselm's four versions of each poem differ from one another chiefly in their rhythm and line length.",
+      "Anselm holds that no English word can be matched accurately to any Middle Dutch word."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This overstates the objection. The reviewers call the arrangement 'indecisive,' which is a complaint that Anselm refuses to commit to one version, not a claim that translation is impossible. A reviewer who thought the poems untranslatable would object to the edition existing, not to its having four versions instead of one.",
+      "Correct. The text is built as an objection and a reply, and the reply is the point. Anselm's reasoning is that the poems depend on a verb meaning both longing and satisfaction, that any one English rendering must pick a sense and drop the other, and that four versions therefore preserve a range a single version would narrow. That is precisely a claim that one translation cannot carry the originals' central ambiguity.",
+      "Incorrect. This invents a basis for the differences among the versions. Everything the text says about how the four versions differ concerns sense, the pull between longing and satisfaction. Rhythm and line length are never mentioned, so this choice describes a feature of the edition the passage does not report.",
+      "Incorrect. This turns one specific case into a sweeping rule about the two languages. Anselm's argument is about a particular verb whose two senses cannot both survive in English. She does not say, and the text gives no reason to think, that every Middle Dutch word resists accurate translation."
+    ],
+    "explanation": "The passage has three moves: it describes the edition, reports an objection to it, and then gives Anselm's answer. The main idea has to be that answer, because the rest of the text exists to set it up. Anselm's reasoning runs as follows. Van Duurne's poems depend on a Middle Dutch verb that means both 'to long for' and 'to be satisfied by.' English has no word doing both jobs, so a translator producing one version must choose a sense and quietly lose the other. Printing four versions keeps both senses in play. Choice B states exactly that: multiple translations exist because a single one cannot carry an ambiguity the originals depend on. Choice A inflates the reviewers' charge of indecisiveness into a claim that translation is impossible. Choice D generalizes a point about one verb into a claim about the whole language. Choice C attributes the differences among versions to rhythm and line length, features the text never raises."
+  },
+  {
+    "id": "rw-ii-medium-002",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "In the open ocean, dead plankton, shed shells, and waste particles drift downward in flakes known as marine snow. Most flakes sink slowly enough that bacteria consume them well before they reach the seafloor, so the carbon they carry is released back into surface waters within weeks. Salps, however, are gelatinous grazers whose waste pellets are unusually dense and fall as much as ten times faster than ordinary marine snow. Oceanographer Kwame Adjei notes that a pellet arriving on the deep seabed within a day gives bacteria little opportunity to break it down, and the carbon locked inside it may stay out of circulation for centuries.",
+    "prompt": "According to the text, why does the carbon in salp waste pellets tend to remain out of circulation far longer than the carbon in ordinary marine snow?",
+    "choices": [
+      "Salp pellets contain a form of carbon that deep-ocean bacteria are unable to digest.",
+      "Salps release many more waste pellets than other grazing plankton do.",
+      "Bacteria in deep water consume carbon much more slowly than bacteria near the surface do.",
+      "Salp pellets sink so rapidly that bacteria have little opportunity to consume them before the pellets reach the deep seafloor."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This replaces the physical explanation the text gives with a chemical one. Adjei's point is about time, not chemistry: bacteria have too little opportunity to work on a pellet that lands within a day. The text never says the carbon in salp pellets is indigestible, and if it were, the pellets' sinking speed would be beside the point.",
+      "Incorrect. This substitutes a claim about quantity for a claim about duration. The text says nothing about how many pellets salps produce, and even a very large number of slowly sinking pellets would still be intercepted by bacteria on the way down. Volume cannot explain why any individual pellet's carbon stays buried.",
+      "Incorrect. This is a plausible-sounding mechanism that the text does not offer. The passage attributes the difference to how fast a pellet falls and therefore how long bacteria have to reach it, not to any difference between deep-water and surface bacteria. Nothing in the text compares the two populations' feeding rates.",
+      "Correct. The text sets up a contrast built on sinking speed. Ordinary marine snow sinks slowly, so bacteria consume it before it lands and its carbon returns to surface waters within weeks. Salp pellets are dense and fall up to ten times faster, and Adjei notes that a pellet reaching the seabed within a day leaves bacteria little chance to break it down, which is why its carbon can stay out of circulation for centuries."
+    ],
+    "explanation": "The passage answers this question by contrasting two rates. Ordinary marine snow drifts down slowly, which gives bacteria a long window to intercept and consume it, so its carbon is recycled into surface waters within weeks. Salp waste pellets are dense and sink as much as ten times faster, and Adjei's observation supplies the link the question asks for: a pellet that reaches the deep seabed within a day gives bacteria little opportunity to break it down, so its carbon can remain sequestered for centuries. The cause is speed of descent, which determines exposure time. Choice D states that chain. Choice A swaps in a chemical explanation, that the carbon is indigestible, which the text never claims and which would make sinking speed irrelevant. Choice C offers a depth-based difference in bacterial activity that the passage does not mention. Choice B introduces the number of pellets produced, a quantity the text does not report and one that would not explain how long any pellet's carbon stays buried."
+  },
+  {
+    "id": "rw-ii-medium-003",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2018 book on nineteenth-century urban life.",
+    "stimulus": "Between 1868 and 1900, more than three hundred mutual aid societies were founded in the port city of Kalmar Bay, each collecting small monthly dues and paying benefits when a member fell ill. Historian Rosalind Achterberg cautions against reading these societies simply as early insurance companies. Their bylaws devote far more space to funeral processions, banquets, and rules requiring members to visit the sick at home than to schedules of payment. For most members, Achterberg argues, the dues purchased a claim on other people's attention as much as on a cash benefit, and the societies faded after 1900 not when cheaper commercial policies appeared but when the dense neighborhoods that sustained them broke up.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Achterberg faults the societies' bylaws for devoting too little attention to financial matters.",
+      "Achterberg argues that the societies functioned mainly as inexpensive insurance for workers who could not afford commercial policies.",
+      "Achterberg contends that the societies mattered to members chiefly as networks of company and mutual obligation rather than merely as financial arrangements.",
+      "Achterberg shows that the societies dissolved after 1900 because members became unwilling to keep paying monthly dues."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This converts a descriptive observation into a criticism. Achterberg notes the balance of the bylaws as evidence of what the societies were for; she does not judge the documents defective. Her point is that the emphasis on processions, banquets, and sick visits reveals the members' priorities, which is the opposite of treating that emphasis as a flaw.",
+      "Incorrect. This is the reading Achterberg explicitly warns against. The text says she 'cautions against reading these societies simply as early insurance companies,' so a choice describing them as essentially cheap insurance states the view she is arguing with rather than the view she holds.",
+      "Correct. Every element of the passage builds this claim. The bylaws' emphasis on processions, banquets, and home visits, the statement that dues bought a claim on other people's attention as much as on cash, and the timing of the collapse all point the same way: what held members was the social bond, not just the payout. The choice keeps Achterberg's qualification intact by saying the societies were not merely financial rather than not at all financial.",
+      "Incorrect. This misreports the cause of the decline that the text supplies. Achterberg says the societies faded when the dense neighborhoods sustaining them broke up, and she specifically rules out the arrival of cheaper commercial policies. Unwillingness to pay dues is never mentioned; the passage locates the cause in the dispersal of the members, not in a change of attitude toward the money."
+    ],
+    "explanation": "The passage opens with a factual sketch and then pivots on the word 'cautions,' which signals that Achterberg is correcting an expected interpretation. That interpretation is the societies as early insurance. Her correction rests on three pieces of evidence: the bylaws spend more space on funeral processions, banquets, and required visits to sick members than on payment schedules; the dues bought a claim on other people's attention as much as on money; and the societies collapsed when neighborhoods dispersed rather than when cheaper commercial policies became available. Each detail points toward social ties as the societies' central function, which is what choice C says, and its phrasing preserves Achterberg's hedge that the societies were not purely financial rather than not financial at all. Choice B restates the view she rejects. Choice D contradicts the stated cause of the decline, dispersal of the neighborhoods. Choice A turns her neutral description of the bylaws into a complaint about how they were drafted."
+  },
+  {
+    "id": "rw-ii-medium-004",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "The duck-billed dinosaur Nasutolophus carried a hollow bony crest more than a meter long whose internal passages connected to its nostrils. Two explanations have been proposed. On one, the crest was a resonating chamber that let the animal produce low-frequency calls; on the other, it was a visual signal by which members of the species recognized one another at a distance. Paleontologist Yusuf Demir favors the first explanation and is now comparing crests and skulls across dozens of specimens to test it.",
+    "prompt": "Which finding, if true, would most strongly support Demir's explanation?",
+    "choices": [
+      "Adult specimens have crests that are proportionally much larger than the crests of juvenile specimens.",
+      "The preserved inner ear of Nasutolophus was most sensitive to precisely the low frequencies that the crest's internal passages would have amplified.",
+      "Impressions preserved on the outer surface of the crest indicate that it was covered by boldly patterned skin.",
+      "The bone forming the crest is thin enough that it would have fractured under a heavy blow."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Growth with maturity fits both explanations equally well. A visual badge of adulthood would be expected to enlarge as an animal matures, and so would a sound-producing organ that develops with the rest of the skull. Because the finding is predicted by the hypothesis Demir favors and by its rival alike, it cannot tell them apart.",
+      "Correct. The two explanations differ in whether the crest was for making sound or for being seen. A match between the frequencies the crest would amplify and the frequencies the animal's ear was tuned to links production and reception in the same acoustic band, which is what a communication system built on sound requires. A purely visual signal predicts nothing at all about the animal's hearing, so this finding favors Demir's explanation and only his.",
+      "Incorrect. This points the other way. Bold patterning on the crest's exposed surface is evidence that the structure was meant to be looked at, which is the rival explanation Demir is arguing against. A student who notices only that the finding concerns the crest may credit it to Demir, but its content supports visual signaling.",
+      "Incorrect. This rules out a function no one in the passage has proposed. Fragility shows the crest was not used for butting or fighting, but combat is not one of the two competing explanations. Eliminating a third possibility leaves the choice between sound production and visual display exactly where it stood."
+    ],
+    "explanation": "Both explanations agree that the crest existed and was elaborate; they disagree about what it did. Useful evidence therefore has to be something one explanation predicts and the other does not. Sound production requires more than a chamber that can make a noise: for calls to function, the animals must be able to hear them. Choice B supplies exactly that missing half, reporting that the inner ear was most sensitive to the very low frequencies the crest's passages would have amplified. A visual signal makes no prediction whatsoever about auditory tuning, so the match is evidence for the acoustic explanation specifically. Choice C runs against Demir, since bold patterning on the crest's outer surface is what a visual recognition signal would look like. Choice A is neutral, because both a display structure and a vocal structure would be expected to enlarge with maturity. Choice D eliminates combat, a use neither side proposed, and so does nothing to decide between them."
+  },
+  {
+    "id": "rw-ii-medium-005",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "After the wildflower meadows surrounding the farming district of Torvik were replanted in 2016, the number of wild bumblebee colonies in the district tripled within four years. Ecologist Priya Raghunathan hypothesizes that the replanting caused the rebound by supplying nectar during the midsummer weeks when the district's crops are not in bloom. Complicating the picture, farmers around Torvik also began sharply reducing their use of a widely applied insecticide in 2015.",
+    "prompt": "Which finding, if true, would most strongly weaken Raghunathan's hypothesis?",
+    "choices": [
+      "In three neighboring districts where no meadows were replanted but insecticide use fell just as sharply, bumblebee colonies increased by roughly the same proportion over the same four years.",
+      "The replanted meadows have also drawn back several butterfly species that had become scarce in the district.",
+      "Bumblebee colonies around Torvik had been declining steadily for a decade before the replanting began.",
+      "Insecticide use around Torvik fell only slightly, and almost entirely on fields more than ten kilometers from the replanted meadows."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The passage names two changes that could explain the rebound, and this finding separates them. In districts that got the insecticide reduction but no new meadows, bumblebee colonies rose by about the same proportion anyway. The rebound therefore occurs with the insecticide change alone, which means the meadows are not needed to account for it and Raghunathan's proposed cause loses its support.",
+      "Incorrect. This reports a benefit to a different group of insects. Butterflies returning says nothing about whether the meadows or the insecticide reduction drove the bumblebee increase, and if anything it suggests the meadows had real ecological effects. A finding about the wrong species cannot weaken a claim about the cause of the bumblebee rebound.",
+      "Incorrect. This describes the situation before the intervention and is consistent with the hypothesis rather than damaging to it. A decade of decline followed by a tripling right after the replanting is the pattern one would expect if something that changed in 2016 reversed the trend. Prior decline establishes the baseline; it does not identify a rival cause.",
+      "Incorrect. This points in the opposite direction. If the insecticide reduction was small and happened far from the meadows, then the main competing explanation for the rebound becomes much less credible, which leaves the replanting as the likelier cause. Students may select it because it mentions the insecticide, but its effect is to strengthen Raghunathan, not to weaken her."
+    ],
+    "explanation": "The passage deliberately supplies two candidate causes that changed at nearly the same time: the meadow replanting in 2016 and the reduction in insecticide use beginning in 2015. Raghunathan credits the meadows. To weaken her, a finding must show that the rebound can be accounted for without them. Choice A does this directly by supplying a natural comparison: districts that had the insecticide reduction but no replanting saw about the same proportional increase in colonies. If the increase happens where there are no new meadows, the meadows are not doing the explanatory work Raghunathan assigns them. Choice D moves the other way, shrinking the rival cause and thereby making the meadow explanation more attractive. Choice C reports a prior decline, which is background consistent with an intervention that reversed a trend, not evidence against it. Choice B concerns butterflies, a species group whose fortunes have no bearing on why bumblebee colonies tripled."
+  },
+  {
+    "id": "rw-ii-medium-006",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "The Ardley Museum of Art tested whether longer wall labels change how visitors behave. For eight weeks two galleries displayed standard labels of about 25 words; for the next eight weeks the same galleries displayed extended labels of about 120 words describing how each work was made. Floor sensors and eye-tracking equipment recorded, separately, the average seconds each visitor spent looking at the artwork and the average seconds spent reading the label. Curator Nils Bergstrom claims that the extended labels held visitors' attention on the artworks themselves for longer.",
+    "table": {
+      "caption": "Average Seconds per Visitor at Each Work, Ardley Museum Label Study",
+      "headers": [
+        "Gallery",
+        "Label type",
+        "Seconds viewing the artwork",
+        "Seconds reading the label"
+      ],
+      "rows": [
+        [
+          "Gallery 1 (portraits)",
+          "Standard",
+          "38",
+          "10"
+        ],
+        [
+          "Gallery 1 (portraits)",
+          "Extended",
+          "57",
+          "34"
+        ],
+        [
+          "Gallery 2 (landscapes)",
+          "Standard",
+          "45",
+          "9"
+        ],
+        [
+          "Gallery 2 (landscapes)",
+          "Extended",
+          "61",
+          "33"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Bergstrom's claim?",
+    "choices": [
+      "In Gallery 1, visitors given extended labels spent 34 seconds viewing the artwork, fewer than the 38 seconds spent by visitors given standard labels.",
+      "Average time spent viewing the artwork rose in both galleries when the labels were extended, from 38 seconds to 57 in Gallery 1 and from 45 seconds to 61 in Gallery 2.",
+      "With extended labels, visitors in Gallery 2 spent 33 seconds reading the label, nearly four times the 9 seconds they spent reading the standard label.",
+      "Extending the labels raised viewing time in Gallery 1 but lowered it in Gallery 2."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This takes a number from the wrong column. In the extended-label row for Gallery 1, 34 seconds is the time spent reading the label; the time spent viewing the artwork is 57 seconds. Read correctly, the row shows viewing time rising from 38 to 57 seconds, so the comparison in this choice is not merely unsupportive but backward.",
+      "Correct. Bergstrom's claim is specifically about attention to the artworks, so the relevant column is the one recording seconds spent viewing the artwork. That column rises in both galleries when the labels are extended, 38 to 57 seconds in Gallery 1 and 45 to 61 in Gallery 2. Because the table separates viewing from reading, this increase cannot be an artifact of time spent on the text, which is exactly what the claim requires.",
+      "Incorrect. The numbers are read accurately, since 33 seconds is roughly four times 9 seconds, but they describe the wrong behavior. Longer labels naturally take longer to read, and time spent on text is not attention to the artwork. If anything, a student might worry that the extra time went into reading rather than looking, which is the possibility Bergstrom's claim needs the viewing column to rule out.",
+      "Incorrect. This contradicts the table. Viewing time rose in both galleries, from 38 to 57 seconds in Gallery 1 and from 45 to 61 seconds in Gallery 2; nothing declined anywhere in the study. A statement that one gallery's viewing time fell misdescribes the data and would also argue against Bergstrom rather than for him."
+    ],
+    "explanation": "Bergstrom's claim has a precise target: attention on the artworks themselves, not total time in front of them. The study is designed for exactly that distinction, since it records viewing seconds and reading seconds in separate columns, so the evidence must come from the viewing column. That column shows 38 seconds under standard labels and 57 under extended labels in Gallery 1, and 45 seconds under standard labels and 61 under extended labels in Gallery 2. Viewing rose in both galleries, which is what choice B reports and the only reading that both matches the table and bears on the claim. Choice C reports the reading column accurately, 33 seconds against 9, but longer text taking longer to read is not attention to the artwork and does not test the claim. Choice A pulls 34 seconds, a label-reading figure, into the viewing comparison. Choice D asserts a decline in Gallery 2 that the table does not contain."
+  },
+  {
+    "id": "rw-ii-medium-007",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Patterned films applied to glass are widely sold as a way to keep birds from striking windows. Because the reflections that fool birds form on the outer glass surface, ornithologist Camille Duflot argued that such films reduce collisions only when they are applied to the outside of the window. She fitted 40 identical windows of a research building with films of two patterns, half mounted on the interior surface and half on the exterior, left a group untreated, and counted collisions over one migration season.",
+    "table": {
+      "caption": "Bird Collisions per Window over One Migration Season, Duflot Study",
+      "headers": [
+        "Window group",
+        "Film pattern",
+        "Film surface",
+        "Collisions per window"
+      ],
+      "rows": [
+        [
+          "A",
+          "None",
+          "None",
+          "9.4"
+        ],
+        [
+          "B",
+          "Dots",
+          "Interior",
+          "8.7"
+        ],
+        [
+          "C",
+          "Dots",
+          "Exterior",
+          "2.1"
+        ],
+        [
+          "D",
+          "Stripes",
+          "Interior",
+          "9.1"
+        ],
+        [
+          "E",
+          "Stripes",
+          "Exterior",
+          "2.6"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Duflot's argument?",
+    "choices": [
+      "Windows with the dot film on the interior surface had the fewest collisions of any group, 2.1 per window.",
+      "Among windows with film on the exterior, those with the stripe pattern had more collisions than those with the dot pattern, 2.6 compared with 2.1.",
+      "Untreated windows had 9.4 collisions per window, more than any group of windows with film applied.",
+      "Windows with film on the exterior averaged 2.1 and 2.6 collisions, far below the 9.4 on untreated windows, while windows with film on the interior averaged 8.7 and 9.1, close to the untreated figure."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This attaches the wrong row's number to the wrong group. The 2.1 collisions belong to group C, which carried dot film on the exterior surface; the interior dot group, B, recorded 8.7. Misassigned this way, the statement would suggest interior mounting works, which is the reverse of what the table shows.",
+      "Incorrect. The figures are accurate, but the comparison is about pattern rather than mounting surface. Duflot's argument concerns which side of the glass the film goes on, and both groups in this comparison are on the exterior, so the choice cannot speak to the interior-versus-exterior question at all. A small difference between dots and stripes leaves her argument untested.",
+      "Incorrect. This reads the table correctly, since 9.4 does exceed 8.7, 9.1, 2.6, and 2.1, but it supports a different conclusion than the one at issue. By lumping all treated windows together it implies that film of any kind helps, which works against Duflot's specific claim that only exterior mounting reduces collisions. The interior groups' 8.7 and 9.1 are barely distinguishable from the untreated 9.4.",
+      "Correct. Duflot's argument is that mounting surface, not the presence of film, is what matters. Sorting the groups by surface shows exactly that split: both exterior groups fell to about a quarter of the untreated rate, 2.1 and 2.6 against 9.4, while both interior groups, 8.7 and 9.1, stayed near the untreated level. Because the pattern holds for dots and stripes alike, the difference tracks the surface rather than the design."
+    ],
+    "explanation": "Duflot's claim is conditional: film reduces collisions only when it is on the outside of the glass. Supporting data must therefore group the windows by mounting surface and show the two groups behaving differently. Sorted that way, the table splits cleanly. Exterior film, whether dots or stripes, brought collisions down to 2.1 and 2.6 per window against 9.4 on untreated windows, a reduction of roughly three quarters. Interior film left collisions at 8.7 and 9.1, within a fraction of the untreated rate. Because both patterns behave the same way on a given surface and differently across surfaces, surface is the variable doing the work, which is what choice D reports. Choice B compares the two patterns within the exterior group and so never touches the surface question. Choice C is accurate but treats all film alike, implying that any film helps, which softens the very distinction Duflot is drawing. Choice A assigns group C's 2.1 collisions to the interior dot group, which actually recorded 8.7."
+  },
+  {
+    "id": "rw-ii-medium-008",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Concrete cracks as it cures, and water seeping into those cracks corrodes the steel reinforcement inside. One repair strategy mixes dormant limestone-producing bacteria and a calcium compound into the concrete before it is poured. Sealed in dry concrete the bacteria stay inactive, but water entering a crack revives them, and within weeks they deposit limestone that fills the gap. Engineers testing beams of the material report that specimens kept continuously dry showed no limestone deposits whatsoever after two years, even in places where hairline cracks had opened. The results indicate that in this material the repair process is ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "triggered by the entry of water rather than by the appearance of a crack.",
+      "able to seal cracks of any width, however large.",
+      "faster in beams kept dry than in beams that are repeatedly wetted.",
+      "effective only during the first two years after a beam is poured."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The test isolates the two candidate triggers. Cracks were present in the dry beams, yet no limestone formed in two years, so cracking alone does not start the process. Water is what the passage says revives the dormant bacteria, and it is the one condition the dry beams lacked. Cracking without water produced nothing, which forces the conclusion that moisture, not the crack, sets the repair in motion.",
+      "Incorrect. This stretches the evidence past what was tested. The passage mentions only hairline cracks and says the bacteria fill the gap within weeks; nothing in it addresses how wide a crack the deposits could bridge. Concluding that any width can be sealed goes well beyond a result about fine cracks in dry and wet beams.",
+      "Incorrect. This reverses the finding. The dry beams produced no limestone at all after two years, so the process was not faster in them; it never began. Water is described as what revives the bacteria, so wetting is the condition that makes deposition possible rather than the condition that slows it.",
+      "Incorrect. This mistakes the length of the study for a property of the material. Two years is simply how long the engineers observed the beams. The dry specimens produced no limestone during that window because they were dry, not because the capacity expires, and the passage offers nothing about what happens to the bacteria over longer spans."
+    ],
+    "explanation": "The blank follows 'The results indicate,' so the completion must be what this particular test establishes. The passage describes a mechanism with two elements, a crack that opens a path and water that flows through it and wakes the dormant bacteria. On its own the description does not tell you which element sets the process going. The experiment does. Beams kept continuously dry developed hairline cracks yet showed no limestone deposits at all after two years. That result holds cracking constant and removes water, and the repair does not happen, which pins the trigger on moisture rather than on cracking. Choice A states that conclusion. Choice C contradicts the result, since the dry beams produced no deposits rather than faster ones. Choice D reads the two-year observation period as a deadline built into the material, though the study's duration is only how long the engineers watched. Choice B extrapolates to cracks of any width, a question the reported test never addressed."
+  },
+  {
+    "id": "rw-ii-medium-009",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 article on dating historical documents.",
+    "stimulus": "A hand-drawn map of the Verrell estuary carries no date. Its paper bears a watermark used by a single mill between 1704 and 1719, and for many years that watermark was taken to fix the map's date within those fifteen years. The map, however, shows the stone breakwater at Coldhaven, and municipal accounts record that construction of the breakwater did not begin until 1738. Since mills sold paper in bulk and buyers routinely drew on a single stock for decades, the two pieces of evidence together suggest that the watermark establishes ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "only when the sheet of paper was made, not when the map was drawn on it.",
+      "that the municipal accounts place the breakwater's construction at least two decades too late.",
+      "that the surviving map is a later copy of an original drawn between 1704 and 1719.",
+      "that the map must have been drawn at some point before 1719."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. A watermark is created when the paper is manufactured, so it dates the sheet. The map shows a breakwater not begun until 1738, which means the drawing cannot predate 1738, yet the sheet was made no later than 1719. The passage resolves the gap by noting that buyers kept a stock of paper for decades, so the sheet simply sat unused. What survives is a date for the paper and no date at all for the drawing.",
+      "Incorrect. This discards the evidence the passage relies on. The municipal accounts are introduced as a fixed point, and the final sentence supplies an explanation, long-stored paper, that reconciles the watermark with them. Rewriting the construction date to save the old dating discards reliable records in favor of an assumption the passage is in the middle of correcting.",
+      "Incorrect. This invents a document the passage never mentions. Nothing indicates an earlier version of the map, and a copy made after 1738 would have to be drawn on paper made before 1719 anyway, so the scenario does not remove the difficulty. More basically, a watermark can testify only to the manufacture of a sheet; it cannot establish whether a drawing is an original or a copy.",
+      "Incorrect. This restates the conclusion the passage overturns. The 1704 to 1719 window is presented as what the watermark 'was taken to' show, and the breakwater then makes that window impossible, since the map depicts a structure begun in 1738. Choosing this option keeps the superseded inference and ignores the evidence introduced to defeat it."
+    ],
+    "explanation": "The passage sets up a conflict and then hands you the tool for resolving it. The watermark belongs to a mill that used it between 1704 and 1719, so the sheet was manufactured in that window. The map depicts the Coldhaven breakwater, and municipal accounts put the start of its construction in 1738, so the drawing cannot be earlier than 1738. Both facts stand, which means the sheet and the drawing were made at different times. The last clause explains how that happens routinely: mills sold paper in bulk and buyers worked through a single stock over decades, so a sheet made in 1710 could easily be drawn on twenty-eight years later. The lesson is about the limits of the evidence, which choice A states: the watermark dates the paper, not the drawing. Choice D repeats the inference the breakwater defeats. Choice B rejects reliable records that the passage treats as sound. Choice C posits a lost original, a scenario neither mentioned nor something a watermark could establish."
+  },
+  {
+    "id": "rw-ii-medium-010",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "When the Fentress Public Library stopped charging overdue fines in 2021, the staff braced for borrowers to keep books far longer. In fact the average number of days an item was kept past its due date barely moved. What did change was how many people could borrow at all. Before the policy, about 6,000 cardholders were blocked from checking out anything because of unpaid balances; within a year of the change, more than half of them had borrowed at least one item. Total circulation rose 12 percent, and nearly all of that increase came from accounts that had previously been blocked. The library's experience suggests that its fines had been operating mainly as ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "a significant source of revenue that the library will now have to replace.",
+      "a policy that most cardholders were unaware of until their own accounts were blocked.",
+      "a barrier that kept some residents from borrowing at all rather than a spur to returning books on time.",
+      "an effective means of keeping popular titles moving quickly among borrowers."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Money collected by the library is never discussed. The passage reports lateness, blocked accounts, and circulation, none of which indicates how much revenue the fines produced or whether the library needs to make it up. This completion introduces a financial question the evidence cannot speak to.",
+      "Incorrect. This invents a claim about what borrowers knew. The passage describes what people did, not what they understood about the rules, and awareness is never measured or mentioned. Nothing in the data distinguishes cardholders who knew about the fines from those who did not.",
+      "Correct. The passage measures the fines' two possible effects and finds only one. Lateness barely changed when the fines disappeared, so the fines were not what brought books back on time. Meanwhile roughly 3,000 previously blocked cardholders resumed borrowing, and nearly all of a 12 percent rise in circulation came from those accounts, so the fines had been shutting people out of the library. The completion names the effect that the data show and denies the one they rule out.",
+      "Incorrect. This is contradicted by the passage. If the fines had been keeping items in fast circulation, removing them would have lengthened the time books were kept out, and the text reports that the average days overdue barely moved. The one thing the fines demonstrably did not do is speed returns."
+    ],
+    "explanation": "The completion has to be the conclusion the library's numbers force, and the passage supplies a clean natural experiment by removing the fines and watching two outcomes. The first is timeliness. If fines had been pushing people to return items promptly, dropping them should have made borrowers slower, and the average days past due barely moved. So the fines were not functioning as an incentive to return books. The second is access. Roughly 6,000 cardholders had been blocked over unpaid balances; more than half started borrowing again within a year, and nearly all of the 12 percent rise in circulation came from those accounts. So the fines had been keeping thousands of residents from using the library at all. Choice C captures both halves. Choice D asserts the effect the unchanged overdue figure rules out. Choice A raises revenue, which the passage never quantifies or mentions. Choice B makes a claim about borrowers' awareness that no reported data touch."
+  }
+]

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital SAT Prep</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128218;</text></svg>">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="topbar" id="topbar">
+    <div class="topbar__left">
+      <button class="brand" id="brandBtn" type="button">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">Digital SAT Prep</span>
+      </button>
+      <span class="topbar__ctx" id="topbarCtx"></span>
+    </div>
+    <div class="topbar__center" id="topbarCenter"></div>
+    <div class="topbar__right" id="topbarRight">
+      <button class="iconbtn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="bottombar" id="bottombar" hidden></footer>
+</div>
+
+<div id="calcHost" class="calc-host" hidden></div>
+<div id="refHost" class="ref-host" hidden></div>
+<div id="modalHost" class="modal-host" hidden></div>
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+<noscript>
+  <p style="padding:2rem;font:16px system-ui">This app needs JavaScript enabled. It runs entirely in your browser — nothing is sent anywhere.</p>
+</noscript>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

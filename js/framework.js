@@ -1,0 +1,128 @@
+/**
+ * Official digital SAT blueprint constants.
+ *
+ * Every number here is transcribed from College Board's "Digital SAT Suite of
+ * Assessments Specifications Overview" and the "Assessment Framework for the
+ * Digital SAT Suite". See docs/FRAMEWORK.md for the source tables.
+ */
+
+export const SECTIONS = {
+  rw: {
+    id: 'rw',
+    name: 'Reading and Writing',
+    short: 'R&W',
+    questionsPerModule: 27,
+    minutesPerModule: 32,
+    totalQuestions: 54,
+  },
+  math: {
+    id: 'math',
+    name: 'Math',
+    short: 'Math',
+    questionsPerModule: 22,
+    minutesPerModule: 35,
+    totalQuestions: 44,
+  },
+};
+
+export const SECTION_ORDER = ['rw', 'math'];
+
+/** Minutes of break between the R&W and Math sections on the real test. */
+export const BREAK_MINUTES = 10;
+
+/**
+ * Operational question distribution per section.
+ *
+ * `count` is College Board's published operational range for a full section
+ * (both modules). `weight` is that range's midpoint as a share of the section,
+ * and is what drives question selection when we build a module.
+ */
+export const DOMAINS = {
+  rw: [
+    { id: 'craft-and-structure',          name: 'Craft and Structure',                 short: 'Craft & Structure', count: [13, 15], weight: 0.28,
+      skills: ['Words in Context', 'Text Structure and Purpose', 'Cross-Text Connections'] },
+    { id: 'information-and-ideas',        name: 'Information and Ideas',               short: 'Info & Ideas',      count: [12, 14], weight: 0.26,
+      skills: ['Central Ideas and Details', 'Command of Evidence (Textual)', 'Command of Evidence (Quantitative)', 'Inferences'] },
+    { id: 'standard-english-conventions', name: 'Standard English Conventions',        short: 'Conventions',       count: [11, 15], weight: 0.26,
+      skills: ['Boundaries', 'Form, Structure, and Sense'] },
+    { id: 'expression-of-ideas',          name: 'Expression of Ideas',                 short: 'Expression',        count: [8, 12],  weight: 0.20,
+      skills: ['Rhetorical Synthesis', 'Transitions'] },
+  ],
+  math: [
+    { id: 'algebra',                            name: 'Algebra',                            short: 'Algebra',    count: [13, 15], weight: 0.35,
+      skills: ['Linear equations in one variable', 'Linear equations in two variables', 'Linear functions', 'Systems of two linear equations in two variables', 'Linear inequalities in one or two variables'] },
+    { id: 'advanced-math',                      name: 'Advanced Math',                      short: 'Advanced',   count: [13, 15], weight: 0.35,
+      skills: ['Equivalent expressions', 'Nonlinear equations in one variable and systems of equations in two variables', 'Nonlinear functions'] },
+    { id: 'problem-solving-and-data-analysis',  name: 'Problem-Solving and Data Analysis',  short: 'Data',       count: [5, 7],   weight: 0.15,
+      skills: ['Ratios, rates, proportional relationships, and units', 'Percentages', 'One-variable data: distributions and measures of center and spread', 'Two-variable data: models and scatterplots', 'Probability and conditional probability', 'Inference from sample statistics and margin of error', 'Evaluating statistical claims: observational studies and experiments'] },
+    { id: 'geometry-and-trigonometry',          name: 'Geometry and Trigonometry',          short: 'Geometry',   count: [5, 7],   weight: 0.15,
+      skills: ['Area and volume', 'Lines, angles, and triangles', 'Right triangles and trigonometry', 'Circles'] },
+  ],
+};
+
+/** Flat list of every domain across both sections. */
+export const ALL_DOMAINS = [...DOMAINS.rw, ...DOMAINS.math];
+
+const DOMAIN_BY_NAME = new Map(ALL_DOMAINS.map((d) => [d.name, d]));
+const DOMAIN_BY_ID = new Map(ALL_DOMAINS.map((d) => [d.id, d]));
+
+export function domainByName(name) {
+  return DOMAIN_BY_NAME.get(name) || null;
+}
+
+export function domainById(id) {
+  return DOMAIN_BY_ID.get(id) || null;
+}
+
+/** Domain display order within a module, matching the real test's ordering. */
+export function domainOrderIndex(section, domainName) {
+  const list = DOMAINS[section] || [];
+  const i = list.findIndex((d) => d.name === domainName);
+  return i === -1 ? list.length : i;
+}
+
+export const DIFFICULTIES = [
+  { id: 'easy',   name: 'Easy',   rank: 1 },
+  { id: 'medium', name: 'Medium', rank: 2 },
+  { id: 'hard',   name: 'Hard',   rank: 3 },
+];
+
+export const DIFFICULTY_RANK = { easy: 1, medium: 2, hard: 3 };
+
+/**
+ * Module 1 difficulty mix. Module 1 is the same mixed-difficulty form for every
+ * test taker — it is the routing instrument, so it deliberately spans the range.
+ */
+export const MODULE1_MIX = { easy: 0.35, medium: 0.45, hard: 0.20 };
+
+/**
+ * Module 2 difficulty mixes for the two routes.
+ *
+ * College Board does not publish the composition of its two second-stage
+ * modules. These mixes are a reasonable approximation: the upper module skews
+ * hard, the lower module skews easy, and both retain some spread.
+ */
+export const MODULE2_MIX = {
+  upper: { easy: 0.05, medium: 0.35, hard: 0.60 },
+  lower: { easy: 0.60, medium: 0.33, hard: 0.07 },
+};
+
+/**
+ * Routing threshold: share of Module 1 answered correctly that sends a test
+ * taker to the harder second module.
+ *
+ * College Board has never published its actual routing rule. 0.65 sits in the
+ * middle of the commonly cited 60–70% range and is labelled throughout the UI
+ * as an approximation.
+ */
+export const ROUTING_THRESHOLD = 0.65;
+
+/** Target share of Math items that are student-produced response (grid-in). */
+export const SPR_TARGET_SHARE = 0.25;
+
+export const PRACTICE_MODES = {
+  topic:    { id: 'topic',    name: 'Untimed practice',   timed: false },
+  module:   { id: 'module',   name: 'Timed module',       timed: true },
+  full:     { id: 'full',     name: 'Full practice test', timed: true },
+  adaptive: { id: 'adaptive', name: 'Adaptive test',      timed: true },
+};

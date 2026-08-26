@@ -1,0 +1,252 @@
+[
+  {
+    "id": "rw-sec-easy-001",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The ceramicist Ines Barral fires each of her serving bowls twice, with several days in between. The two firings do completely different jobs. The first firing hardens the ______ the glaze into a skin of glass that will not chip in a dishwasher.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "clay, the second firing sets",
+      "clay the second firing sets",
+      "clay; the second firing sets",
+      "clay; the second firing, sets"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Comma splice: this joins two independent clauses with only a comma. A comma alone cannot connect 'The first firing hardens the clay' to 'the second firing sets the glaze,' which is itself a complete sentence.",
+      "Incorrect. Run-on (fused) sentence: two independent clauses are pushed together with no punctuation and no conjunction at all, so the reader gets no signal that one sentence has ended and another has begun.",
+      "Correct. 'The first firing hardens the clay' and 'the second firing sets the glaze into a skin of glass that will not chip in a dishwasher' are both complete sentences. A semicolon is the standard mark for joining two closely related independent clauses without a coordinating conjunction, and no other punctuation is added inside either clause.",
+      "Incorrect. Unnecessary comma between a subject and its verb: the semicolon correctly divides the two clauses, but the added comma separates the subject 'the second firing' from its verb 'sets.' Standard English does not allow a single comma in that position."
+    ],
+    "explanation": "The blank falls between two word groups that are each a complete sentence: 'The first firing hardens the clay' has the subject 'the first firing' and the verb 'hardens,' and 'the second firing sets the glaze into a skin of glass that will not chip in a dishwasher' has the subject 'the second firing' and the verb 'sets.' Two independent clauses may not be joined by a comma alone (that is a comma splice) or by nothing at all (a run-on). A semicolon is exactly the mark for linking two independent clauses that are closely related in meaning, which these are, since the sentence contrasts what each firing accomplishes. The option that keeps the semicolon but adds a comma after 'the second firing' fails for a different reason: that stray comma stands between the subject 'the second firing' and its verb 'sets,' a position where Standard English allows no comma. Only 'clay; the second firing sets' punctuates the sentence correctly throughout."
+  },
+  {
+    "id": "rw-sec-easy-002",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Two years ago the city replaced the dim amber lamps along the river path with bright white ones. Most residents welcomed the change. Ecologists were less certain: the bank beneath the path is lined with the mud nests of cliff swallows, and no one knew whether the birds would keep feeding at dusk under a brighter sky. The effect of the new lights on the swallows ______ still being measured.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "are",
+      "is",
+      "were",
+      "being"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Subject-verb agreement error: 'are' is plural. It is attracted to the nearby plural nouns 'lights' and 'swallows,' but those nouns sit inside prepositional phrases and cannot be the subject. The subject is the singular 'effect.'",
+      "Correct. The subject of the sentence is the singular noun 'effect'; everything from 'of the new lights' through 'on the swallows' is a prepositional phrase modifying it. A singular subject takes the singular verb 'is,' and the present tense matches 'still being measured,' which describes work going on now.",
+      "Incorrect. Two problems, both disqualifying: 'were' is plural, so it disagrees with the singular subject 'effect,' and it is past tense, which contradicts 'still being measured' — the measuring is ongoing, not finished.",
+      "Incorrect. 'Being' is a nonfinite form (a present participle) and cannot serve as a sentence's main verb on its own. With 'being' in the blank, the word group has no finite verb and is a fragment rather than a sentence."
+    ],
+    "explanation": "To choose the verb, first strip away the modifiers and find the real subject. The sentence reads 'The effect of the new lights on the swallows ______ still being measured.' 'Of the new lights' and 'on the swallows' are prepositional phrases; a noun inside a prepositional phrase can never be the subject of the sentence. That leaves the singular noun 'effect' as the subject, so the verb must be singular. Tense matters too: the passage says the measuring is 'still' going on, so the verb must be present, not past. 'Is' satisfies both requirements. 'Are' and 'were' are plural forms pulled in by the nearby plural nouns 'lights' and 'swallows,' and 'were' adds a tense contradiction on top of the agreement error. 'Being' is a participle, not a finite verb, so it leaves the sentence without a main verb at all."
+  },
+  {
+    "id": "rw-sec-easy-003",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "In the summer of 1885, observers across northern Europe began sending letters to newspapers describing thin, glowing ribbons that hung in the sky long after sunset. Astronomers eventually gave the ribbons a name. Noctilucent ______ are made of ice crystals that form in air far thinner than any at ground level.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "clouds, which drift about fifty miles above the ground,",
+      "clouds which drift about fifty miles above the ground,",
+      "clouds, which drift about fifty miles above the ground",
+      "clouds, which drift about fifty miles above the ground;"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. 'Which drift about fifty miles above the ground' is a supplementary (nonessential) clause dropped into the middle of the sentence between the subject 'Noctilucent clouds' and the verb 'are.' A supplement in mid-sentence must be enclosed by a matching pair of punctuation marks, and here that pair is two commas.",
+      "Incorrect. Unpaired punctuation: the supplement is closed with a comma but never opened with one. The lone closing comma ends up sitting between the subject and the verb 'are,' a position where a single comma is not allowed.",
+      "Incorrect. Unpaired punctuation in the other direction: the supplement is opened with a comma but never closed, so the modifier runs straight into the main verb and the reader is given no signal that the interruption has ended.",
+      "Incorrect. Semicolon misuse: a semicolon must join two independent clauses, but 'are made of ice crystals that form in air far thinner than any at ground level' has no subject of its own and cannot stand alone. The semicolon also severs the subject from its verb."
+    ],
+    "explanation": "The sentence's backbone is 'Noctilucent clouds are made of ice crystals that form in air far thinner than any at ground level.' The phrase 'which drift about fifty miles above the ground' adds extra information about the clouds and can be lifted out without damaging that backbone, which makes it a supplementary, or nonessential, element. Standard English requires a supplement in the middle of a sentence to be bracketed by a matching pair of marks — two commas, two dashes, or two parentheses. Only 'clouds, which drift about fifty miles above the ground,' supplies both commas. The versions with just one comma — closing but not opening, or opening but not closing — leave an unpaired mark stranded between the subject and the verb. Ending the supplement with a semicolon fails too, because a semicolon joins independent clauses, and what follows the blank is only the predicate 'are made of ice crystals...,' not a clause that could stand on its own."
+  },
+  {
+    "id": "rw-sec-easy-004",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The Kelmar Bridge, a steel truss span finished in 1961, still carries the only road across the estuary. Salt air corrodes steel far faster than dry inland air does, and the bridge has already lost part of ______ original coat of paint. A state crew now repaints one section every summer, working outward from the center span.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "their",
+      "it's",
+      "there",
+      "its"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Pronoun-antecedent agreement error: 'their' is plural, but the antecedent is the singular 'the bridge.' A single bridge cannot be referred to by a plural pronoun.",
+      "Incorrect. Contraction mistaken for a possessive: 'it's' means 'it is' or 'it has.' Substituting the full form yields 'the bridge has already lost part of it is original coat of paint,' which is not a sentence.",
+      "Incorrect. Homophone error: 'there' is an adverb of place (or an expletive, as in 'there are'). It sounds like 'their' but has no possessive meaning at all and cannot show that the paint belongs to the bridge.",
+      "Correct. The pronoun stands in for the singular noun 'the bridge' and shows ownership of the 'original coat of paint.' 'Its' is the singular possessive form of 'it,' and possessive pronouns never take an apostrophe."
+    ],
+    "explanation": "The blank needs a word that shows the 'original coat of paint' belongs to something, so a possessive form is required. The thing that owns the paint is named earlier in the same sentence: 'the bridge,' a singular noun. The singular possessive pronoun for a thing is 'its,' spelled without an apostrophe. 'Their' is possessive but plural, so it disagrees in number with the singular antecedent 'the bridge.' 'It's' is not a possessive at all; it is the contraction of 'it is' or 'it has,' and expanding it produces the nonsense string 'part of it is original coat of paint.' 'There' is a homophone of 'their' but functions as an adverb or expletive and shows no ownership. The reliable test is substitution: if 'it is' cannot replace the word, the correct spelling is 'its.'"
+  },
+  {
+    "id": "rw-sec-easy-005",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The Fennwick bakery has sold the same country loaf since it opened in 1948, and the recipe has never been written down. Bakers there learn it by working beside someone who already knows it. Every loaf begins from the same short list of ______ flour, water, salt, and a spoonful of the starter kept in the walk-in cooler.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "ingredients.",
+      "ingredients:",
+      "ingredients",
+      "ingredients;"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Sentence fragment: ending the sentence with a period leaves 'Flour, water, salt, and a spoonful of the starter kept in the walk-in cooler.' standing alone. That word group has no verb and is not a sentence.",
+      "Correct. 'Every loaf begins from the same short list of ingredients' is a complete sentence, and what follows is a list that specifies what those ingredients are. A colon after an independent clause is the standard mark for introducing a list or an explanation of what has just been said.",
+      "Incorrect. Missing punctuation: with no mark at all, the list collides with the clause it belongs to, producing 'the same short list of ingredients flour, water, salt.' Nothing signals to the reader that the naming of the items is beginning.",
+      "Incorrect. Semicolon misuse: a semicolon joins two independent clauses, but 'flour, water, salt, and a spoonful of the starter kept in the walk-in cooler' is a string of noun phrases with no subject or verb and cannot stand as a sentence."
+    ],
+    "explanation": "Look at what sits on each side of the blank. Before it is 'Every loaf begins from the same short list of ingredients,' which has a subject ('every loaf') and a verb ('begins') and could end there as a sentence. After it is 'flour, water, salt, and a spoonful of the starter kept in the walk-in cooler' — four noun phrases that name the ingredients just mentioned. That is a list, not a clause. A colon is the mark that follows a complete clause and introduces a list, example, or explanation, so 'ingredients:' is correct. A semicolon fails because it requires an independent clause on both sides, and the list is not one. A period fails because it strands the list as a fragment. Leaving out punctuation entirely fails because the list then runs into the clause with no boundary at all."
+  },
+  {
+    "id": "rw-sec-easy-006",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The first accurate map of the Thallon Glacier was drawn in 1851 by a surveying party that measured the ice front from a ridge two miles away. When a second party climbed the same ridge in 1893, they set their instruments on the very rocks the earlier crew had used. The view startled them. Compared with the position recorded on the old map, the glacier ______ nearly a mile up the valley.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "retreats",
+      "will retreat",
+      "had retreated",
+      "has retreated"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Tense error: 'retreats' is simple present and describes something happening now or habitually. The entire passage is set in 1851 and 1893, so a present-tense verb clashes with the past-tense narration around it.",
+      "Incorrect. Tense error: 'will retreat' points to future time, describing something that has not yet occurred. But the surveyors in 1893 were looking at a retreat that had already taken place, which is why the ice was not where the old map put it.",
+      "Correct. The retreat happened before the 1893 measurement, which is itself in the past. The past perfect ('had retreated') is the form English uses for an action completed prior to another past event, so it correctly places the retreat between 1851 and 1893.",
+      "Incorrect. Aspect error: the present perfect 'has retreated' links a completed action to the present moment. Here the reference point is 1893, a past moment, not today, so the past perfect is required to show that the retreat preceded that earlier date."
+    ],
+    "explanation": "This item tests which tense fits the sequence of events the passage lays out. Two past moments are given: the mapping in 1851 and the second survey in 1893. The retreat of the ice occurred between them — it had already happened by the time the 1893 party looked out from the ridge, which is exactly why the glacier was not where the old map showed it. English marks an action completed before another past action with the past perfect, formed with 'had' plus the past participle, giving 'had retreated.' 'Retreats' is simple present and conflicts with a narrative set entirely in the nineteenth century. 'Will retreat' places the event in the future, reversing the order the passage establishes. 'Has retreated' is present perfect, which anchors a completed action to the present; the anchor here is 1893, so the past perfect, not the present perfect, is the form the sentence needs."
+  },
+  {
+    "id": "rw-sec-easy-007",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Printing reached Venice in 1469, and within a decade the city's presses were producing more books than those of any other city in Europe. Historians long assumed that the scribes who copied books by hand were put out of work almost at once. Guild records suggest otherwise. ______ scribes in Venice went on taking commissions for handwritten books for another thirty years.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "Although the presses could turn out a page far faster,",
+      "Although the presses could turn out a page far faster;",
+      "Although the presses could turn out a page far faster.",
+      "Although the presses could turn out a page far faster"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. 'Although the presses could turn out a page far faster' is a subordinate clause opening the sentence, and 'scribes in Venice went on taking commissions for handwritten books for another thirty years' is the main clause. Standard English sets off an introductory subordinate clause from the main clause with a comma.",
+      "Incorrect. Semicolon misuse: a semicolon must have an independent clause on both sides. The word 'Although' makes the first clause subordinate, so it cannot stand alone, and the semicolon leaves a fragment on its left.",
+      "Incorrect. Sentence fragment: the period turns 'Although the presses could turn out a page far faster.' into its own sentence, but a clause beginning with 'although' is incomplete on its own and needs a main clause to attach to.",
+      "Incorrect. Missing required comma: an introductory subordinate clause of this length must be followed by a comma. Without one, the clause runs directly into 'scribes in Venice,' and the reader has no signal that the main clause has started."
+    ],
+    "explanation": "The word 'although' is a subordinating conjunction, and it makes whatever clause it introduces dependent — 'Although the presses could turn out a page far faster' cannot stand alone as a sentence no matter how it is punctuated. That single fact eliminates three of the four options. A semicolon requires a complete sentence on each side, so it cannot follow a dependent clause. A period would leave the dependent clause stranded as a fragment. Omitting punctuation altogether fails as well, because an introductory subordinate clause of this length must be separated from the main clause that follows it. The correct mark is a comma, which attaches the concession about the speed of the presses to the main statement that Venetian scribes kept working for another thirty years."
+  },
+  {
+    "id": "rw-sec-easy-008",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "In 2016 a family clearing out a farmhouse attic in eastern Ontario found a wooden crate of notebooks. Four sisters, the youngest eleven and the oldest twenty-three, had each kept a diary through the winter of 1888. Read side by side, the four ______ accounts of the same three days of blizzard differ in nearly every detail except the weather itself.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "sister's",
+      "sisters",
+      "sisters's",
+      "sisters'"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Singular possessive with a plural referent: 'sister's' means the accounts belong to one sister, which contradicts 'the four' in the same phrase and the four separate diaries described in the previous sentence.",
+      "Incorrect. Plural with no possessive marker: 'sisters' is simply the plural noun. The sentence needs to show that the accounts belong to the sisters, and without an apostrophe the phrase supplies no ownership at all.",
+      "Incorrect. Nonstandard possessive formation: English does not add apostrophe-s to a regular plural that already ends in -s. 'Sisters's' is not a form Standard English uses.",
+      "Correct. The accounts belong to more than one person — the passage says four sisters each kept a diary — so a plural possessive is needed. A plural noun that already ends in -s takes the possessive by adding an apostrophe after the s: 'sisters'.'"
+    ],
+    "explanation": "The phrase in question is 'the four ______ accounts,' and two decisions have to be made. First, singular or plural: the passage states that four sisters each kept a diary, and the phrase itself begins with 'the four,' so the noun must be plural. Second, possessive or not: the accounts belong to the sisters, so a possessive form is required. Combining the two gives a plural possessive. The rule for forming it is that a regular plural already ending in -s takes only an apostrophe, added after the s, which produces 'sisters'.' 'Sister's' is the singular possessive and would mean the accounts came from one sister. 'Sisters' is plural but not possessive, so it fails to show ownership. 'Sisters's' doubles the s in a way Standard English does not permit for regular plurals."
+  },
+  {
+    "id": "rw-sec-easy-009",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "For nearly a century the mural above the ticket windows at Bellwater Station was buried under coal soot, and passengers hurrying past assumed the wall was simply dark brown. A restoration team spent the winter of 2018 cleaning it, working panel by panel with cotton swabs and a mild solvent. The conservator who cleaned the mural's lower ______ a signature that no catalog of the artist's work had ever recorded.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "panels, uncovered",
+      "panels uncovered",
+      "panels; uncovered",
+      "panels: uncovered"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Unnecessary comma between a subject and its verb: a single comma may not stand between the complete subject 'The conservator who cleaned the mural's lower panels' and the verb 'uncovered' that goes with it.",
+      "Correct. The subject of the sentence is the whole phrase 'The conservator who cleaned the mural's lower panels,' and its verb is 'uncovered.' Standard English puts no punctuation between a subject and its verb, so the two words run together unpunctuated.",
+      "Incorrect. Semicolon misuse: a semicolon joins two independent clauses, but neither side qualifies here. 'The conservator who cleaned the mural's lower panels' has no main verb, and 'uncovered a signature...' has no subject.",
+      "Incorrect. Colon misuse: a colon must follow a complete clause and introduce a list, example, or explanation. Here it follows a subject that has not yet reached its verb, and what comes after it is the predicate rather than an explanation."
+    ],
+    "explanation": "The key is to identify how much of the sentence is the subject. 'The conservator' is modified by the relative clause 'who cleaned the mural's lower panels,' which is essential — it identifies which conservator is meant — and so takes no commas around it. That whole phrase is the subject, and 'uncovered a signature that no catalog of the artist's work had ever recorded' is the predicate. Because the blank sits exactly at the seam between a subject and its verb, the correct choice is the one with no punctuation at all. A comma there wrongly divides a subject from its verb. A semicolon fails because it requires a complete sentence on both sides, and neither side is one. A colon fails because it must follow a complete clause, and the clause is not complete until the verb 'uncovered' arrives."
+  },
+  {
+    "id": "rw-sec-easy-010",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "In the dye shed behind her studio, Marta Okonkwo makes every color she weaves with from plants she grows in the yard outside. Marigolds give her the deepest gold in her palette, and the process has not changed in fifteen years. To make it, she simmers the petals for an hour, strains the liquid through cheesecloth, and ______ the wet yarn in the pot overnight.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "soaking",
+      "to soak",
+      "soaks",
+      "has soaked"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Faulty parallelism with a nonfinite form: 'soaking' is a present participle, not a present-tense verb like 'simmers' and 'strains,' so the third item in the series no longer matches the first two and has no finite verb of its own.",
+      "Incorrect. Faulty parallelism with an infinitive: 'to soak' shifts the third item into infinitive form, producing 'she simmers..., strains..., and to soak...,' which does not match the pattern the first two items establish.",
+      "Correct. The sentence lists three steps in a series, and the first two are the simple present verbs 'simmers' and 'strains.' Parallel structure requires the third item to take the same form, so 'soaks' is the only choice that matches.",
+      "Incorrect. Faulty parallelism through a tense shift: 'has soaked' is present perfect, so it both breaks the series of simple present verbs and wrongly presents the step as already completed rather than as part of a routine she repeats."
+    ],
+    "explanation": "This sentence is built as a series of three actions joined by 'and,' and a series in Standard English must be parallel — every item takes the same grammatical form. The first two items are 'simmers the petals for an hour' and 'strains the liquid through cheesecloth,' both simple present verbs agreeing with the singular subject 'she.' The third item must therefore also be a simple present verb, which makes 'soaks' correct. 'Soaking' is a participle rather than a finite verb, so it does not match and leaves the third item without a working verb. 'To soak' is an infinitive, a different form again, and produces the mismatched string 'she simmers, strains, and to soak.' 'Has soaked' is a finite verb but in the present perfect, which both breaks the pattern and changes the meaning, describing a finished action instead of a recurring step in a process the passage says has stayed the same for fifteen years."
+  }
+]
