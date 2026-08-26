@@ -8,27 +8,27 @@
     "format": "mc",
     "prompt": "A pump discharges water at a constant rate of $r$ liters per second into a pipeline that carries the water to an empty reservoir. Because of leaks in the pipeline, only $80\\%$ of the water the pump discharges reaches the reservoir. The reservoir has a capacity of $k$ kiloliters, where $1$ kiloliter equals $1{,}000$ liters. Which of the following expressions gives the number of hours the pump must run in order to fill the reservoir?",
     "choices": [
+      "$\\frac{5k}{144r}$",
       "$\\frac{2k}{9r}$",
       "$\\frac{5k}{18r}$",
-      "$\\frac{25k}{72r}$",
-      "$\\frac{72k}{25r}$"
+      "$\\frac{25k}{72r}$"
     ],
-    "answer": 2,
+    "answer": 3,
     "distractorNotes": [
+      "Incorrect. This converts kiloliters to liters with a factor of $100$ instead of $1{,}000$, so it fills only $100k$ liters: $\\frac{100k}{(0.8r)(3{,}600)}=\\frac{5k}{144r}$. A reservoir of $k$ kiloliters holds $1{,}000k$ liters, ten times as much, so the pump must run ten times as long.",
       "Incorrect. This multiplies the leak-free time by $0.8$ instead of dividing by it. Losing water to leaks must make the job take longer, so the factor $0.8$ belongs in the denominator, not the numerator.",
       "Incorrect. This is the time required if no water were lost: $\\frac{1{,}000k}{3{,}600r}=\\frac{5k}{18r}$. It ignores the statement that only $80\\%$ of the discharged water arrives.",
-      "Correct. The reservoir needs $1{,}000k$ liters, water arrives at $0.8r$ liters per second, and $1$ hour is $3{,}600$ seconds, so the time is $\\frac{1{,}000k}{(0.8r)(3{,}600)}=\\frac{25k}{72r}$ hours.",
-      "Incorrect. This is the reciprocal of the correct expression, which comes from dividing the rate by the volume instead of the volume by the rate. A check of units settles it: liters divided by liters per second gives seconds, not the other way around."
+      "Correct. The reservoir needs $1{,}000k$ liters, water arrives at $0.8r$ liters per second, and $1$ hour is $3{,}600$ seconds, so the time is $\\frac{1{,}000k}{(0.8r)(3{,}600)}=\\frac{25k}{72r}$ hours."
     ],
     "explanation": "Work in liters and seconds first, then convert to hours. The reservoir holds $k$ kiloliters, which is $1{,}000k$ liters. The pump discharges $r$ liters each second, but only $80\\%$ of that reaches the reservoir, so water accumulates at $0.8r$ liters per second. Time in seconds is volume divided by rate: $\\frac{1{,}000k}{0.8r}=\\frac{1{,}250k}{r}$ seconds. Since $1$ hour is $3{,}600$ seconds, divide by $3{,}600$: $\\frac{1{,}250k}{3{,}600r}=\\frac{25k}{72r}$ hours. Two structural checks confirm the form: doubling the capacity $k$ should double the time, and doubling the rate $r$ should halve it, which is exactly how $\\frac{25k}{72r}$ behaves.",
     "verify": {
       "code": "r, k = symbols('r k')  # plain symbols so the expression matches the choice values\nliters_needed = 1000*k\neffective_rate_per_second = Rational(80, 100)*r\nseconds = liters_needed/effective_rate_per_second\nresult = simplify(seconds/3600)",
       "expect": "25*k/(72*r)",
       "choiceValues": [
+        "5*k/(144*r)",
         "2*k/(9*r)",
         "5*k/(18*r)",
-        "25*k/(72*r)",
-        "72*k/(25*r)"
+        "25*k/(72*r)"
       ]
     }
   },
@@ -173,9 +173,9 @@
     "skill": "Two-variable data: models and scatterplots",
     "difficulty": "hard",
     "format": "mc",
-    "prompt": "For each of $5$ exhibits at a science museum, the table gives the number of interactive stations at the exhibit, $x$, and the mean time visitors spent at the exhibit, $y$, in minutes. A line of best fit for these data has slope $2.5$. Such a line always passes through the point whose $x$-coordinate is the mean of the $x$-values and whose $y$-coordinate is the mean of the $y$-values. What is the $y$-coordinate of the point where this line of best fit crosses the $y$-axis?",
+    "prompt": "For each of $5$ exhibits at a science museum, the table gives the number of interactive stations at the exhibit, $x$, and the mean time visitors spent at the exhibit, $y$, in minutes. The mean time for the exhibit with $12$ interactive stations is not shown. A line of best fit for these $5$ data points is $y=2.5x+17.5$. Such a line always passes through the point whose $x$-coordinate is the mean of the $x$-values and whose $y$-coordinate is the mean of the $y$-values. What is the mean time, in minutes, for the exhibit with $12$ interactive stations?",
     "table": {
-      "caption": "Interactive Stations and Mean Visit Time for 5 Exhibits",
+      "caption": "Interactive Stations and Mean Visit Time for 5 Exhibits (one entry marked ? is not shown)",
       "headers": [
         "Interactive stations ($x$)",
         "Mean time in minutes ($y$)"
@@ -183,48 +183,48 @@
       "rows": [
         [
           "2",
-          "23"
+          "22"
         ],
         [
-          "5",
-          "28"
+          "4",
+          "27"
         ],
         [
-          "6",
-          "34"
+          "7",
+          "37"
         ],
         [
-          "9",
-          "40"
+          "10",
+          "42"
         ],
         [
-          "13",
-          "50"
+          "12",
+          "?"
         ]
       ]
     },
     "choices": [
-      "$7$",
-      "$17.5$",
+      "$32$",
       "$35$",
-      "$52.5$"
+      "$47$",
+      "$47.5$"
     ],
-    "answer": 1,
+    "answer": 2,
     "distractorNotes": [
-      "Incorrect. This is the mean of the $x$-values. It locates the point the line passes through horizontally, but it is not where the line meets the $y$-axis.",
-      "Correct. The line passes through $(7, 35)$, so $35=2.5(7)+b$, giving $b=35-17.5=17.5$.",
-      "Incorrect. This is the mean of the $y$-values. It is the height of the line at $x=7$, not at $x=0$; the line still has to be traced back $7$ units to the $y$-axis.",
-      "Incorrect. This adds $2.5(7)$ to the mean of the $y$-values instead of subtracting it, which moves in the wrong direction along a line with positive slope."
+      "Incorrect. This is the mean of only the four times that are shown, $\\frac{22+27+37+42}{4}=32$. The point the line is guaranteed to pass through uses the mean of all five $y$-values, the missing one included.",
+      "Incorrect. This is the mean of all five $y$-values, $2.5(7)+17.5=35$. That mean is an intermediate result, not the answer; the missing single value still has to be recovered from it.",
+      "Correct. The mean of the $x$-values is $7$, so the line gives the mean of the $y$-values as $2.5(7)+17.5=35$. The five $y$-values therefore sum to $5(35)=175$, and $175-(22+27+37+42)=175-128=47$.",
+      "Incorrect. This substitutes $x=12$ into the line: $2.5(12)+17.5=47.5$. A data point need not lie on the line of best fit; only the point of means is guaranteed to."
     ],
-    "explanation": "The line of best fit has the form $y=2.5x+b$, and the stated property gives one point on it. The mean of the $x$-values is $\\frac{2+5+6+9+13}{5}=\\frac{35}{5}=7$. The mean of the $y$-values is $\\frac{23+28+34+40+50}{5}=\\frac{175}{5}=35$. So the line passes through $(7, 35)$. Substituting gives $35=2.5(7)+b$, so $35=17.5+b$ and $b=17.5$. The $y$-intercept is the point $(0, 17.5)$, so the $y$-coordinate asked for is $17.5$. Sanity check: at $x=13$ the model predicts $2.5(13)+17.5=50$, matching the last observation closely, as a good fit should.",
+    "explanation": "The missing value cannot be read off the line directly, because a data point need not lie on the line of best fit. What the stated property does give is one exact point on the line, and that point is built from the mean of the $y$-values, so work backward from it. The mean of the $x$-values is $\\frac{2+4+7+10+12}{5}=\\frac{35}{5}=7$, and this is a value the missing entry does not affect. Substituting $x=7$ into $y=2.5x+17.5$ gives $y=2.5(7)+17.5=35$, so the mean of all five $y$-values must be $35$. A mean of $35$ over $5$ values means the five times sum to $5(35)=175$. The four shown times sum to $22+27+37+42=128$, so the missing time is $175-128=47$ minutes. Check: the point $(12, 47)$ sits $0.5$ minute below the line's height of $47.5$ at $x=12$, which is exactly the kind of small residual a good fit leaves.",
     "verify": {
-      "code": "xs = [2, 5, 6, 9, 13]\nys = [23, 28, 34, 40, 50]\nx_mean = Rational(sum(xs), len(xs))\ny_mean = Rational(sum(ys), len(ys))\nslope = Rational(5, 2)\nb = symbols('b')\nresult = solve(Eq(y_mean, slope*x_mean + b), b)[0]",
-      "expect": "17.5",
+      "code": "xs = [2, 4, 7, 10, 12]\nknown_ys = [22, 27, 37, 42]        # the mean time at x = 12 is not shown\nslope = Rational(5, 2)\nintercept = Rational(35, 2)\nk = symbols('k')\nx_mean = Rational(sum(xs), len(xs))\ny_mean = slope*x_mean + intercept  # the line passes through the point of means\nmissing = solve(Eq((sum(known_ys) + k)/len(xs), y_mean), k)[0]\nys = known_ys + [missing]\n# cross-check: the stated line really is the least-squares line for the completed data\nym = Rational(sum(ys), len(ys))\nsxy = sum((x - x_mean)*(y - ym) for x, y in zip(xs, ys))\nsxx = sum((x - x_mean)**2 for x in xs)\nfit_slope = simplify(sxy/sxx)\nfit_intercept = simplify(ym - fit_slope*x_mean)\nresult = missing if (fit_slope == slope and fit_intercept == intercept) else None",
+      "expect": "47",
       "choiceValues": [
-        "7",
-        "17.5",
+        "32",
         "35",
-        "52.5"
+        "47",
+        "47.5"
       ]
     }
   },

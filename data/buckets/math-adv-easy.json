@@ -107,27 +107,27 @@
     "format": "mc",
     "prompt": "What is the solution to the equation $\\sqrt{2x - 1} = 5$?",
     "choices": [
-      "$3$",
-      "$12.5$",
       "$13$",
-      "$26$"
+      "$18$",
+      "$26$",
+      "$52$"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Square both sides to undo the radical: $(\\sqrt{2x - 1})^2 = 5^2$, so $2x - 1 = 25$. Adding $1$ to both sides gives $2x = 26$, and dividing by $2$ gives $x = 13$. Squaring can introduce extraneous solutions, so check: $\\sqrt{2(13) - 1} = \\sqrt{25} = 5$, which matches the original equation, so $x = 13$ is a genuine solution.",
     "distractorNotes": [
-      "Sets $2x - 1 = 5$ without squaring, solving the radicand equal to the right side instead of its square.",
-      "Squares correctly but ignores the $-1$, solving $2x = 25$.",
       "Correct: $2x - 1 = 25$ gives $2x = 26$, so $x = 13$, and the check confirms it.",
-      "Stops at $2x = 26$ and reports $26$ without dividing by the coefficient $2$."
+      "Distributes the square root over the subtraction, reading $\\sqrt{2x - 1}$ as $\\sqrt{2x} - 1$ and solving $\\sqrt{2x} = 6$, so $2x = 36$ and $x = 18$.",
+      "Stops at $2x = 26$ and reports $26$ without dividing by the coefficient $2$.",
+      "Reaches $2x = 26$ but multiplies both sides by $2$ instead of dividing, giving $x = 52$."
     ],
     "verify": {
       "code": "x = symbols('x')\nsols = solve(Eq(sqrt(2*x - 1), 5), x)\nresult = sols[0]",
       "expect": "13",
       "choiceValues": [
-        "3",
-        "12.5",
         "13",
-        "26"
+        "18",
+        "26",
+        "52"
       ]
     }
   },

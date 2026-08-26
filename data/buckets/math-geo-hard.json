@@ -41,16 +41,16 @@
     "format": "mc",
     "prompt": "A laboratory funnel is held with its vertex pointing straight down. The interior of the funnel is a right circular cone whose depth from the vertex up to the circular rim is $12$ centimeters and whose rim has a radius of $6$ centimeters. A technician pours in a solvent until it stands $8$ centimeters deep, measured from the vertex. What fraction of the funnel's interior volume is NOT occupied by the solvent?",
     "choices": [
+      "$\\frac{8}{27}$",
       "$\\frac{1}{3}$",
       "$\\frac{5}{9}$",
-      "$\\frac{8}{27}$",
       "$\\frac{19}{27}$"
     ],
     "answer": 3,
     "distractorNotes": [
+      "Incorrect. This is the fraction that IS filled, $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$. The question asks for the empty fraction, so subtract from $1$.",
       "Incorrect. This scales volume by the linear ratio: $1 - \\frac{8}{12} = \\frac{1}{3}$. Volume scales as the cube of the linear ratio, not the first power.",
       "Incorrect. This squares the linear ratio: $1 - \\left(\\frac{2}{3}\\right)^2 = \\frac{5}{9}$. Squaring is the right move for surface area, but a volume needs the cube.",
-      "Incorrect. This is the fraction that IS filled, $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$. The question asks for the empty fraction, so subtract from $1$.",
       "Correct. The solvent forms a cone similar to the whole funnel with linear ratio $\\frac{8}{12} = \\frac{2}{3}$, so it holds $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$ of the volume, leaving $1 - \\frac{8}{27} = \\frac{19}{27}$ empty."
     ],
     "explanation": "Because the funnel is a cone with its vertex down, the solvent itself forms a smaller cone that is similar to the whole funnel: every horizontal cross-section is a circle, and the radius grows in direct proportion to the height above the vertex. The linear scale factor is the ratio of depths, $\\frac{8}{12} = \\frac{2}{3}$. For similar solids, volumes scale as the cube of the linear ratio, so the solvent occupies $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$ of the funnel's interior volume. The empty fraction is therefore $1 - \\frac{8}{27} = \\frac{19}{27}$. If you prefer to compute the volumes directly: the rim radius is $6$ at depth $12$, so at depth $8$ the surface radius is $6 \\cdot \\frac{8}{12} = 4$. The full cone has volume $\\frac{1}{3}\\pi(6)^2(12) = 144\\pi$ and the solvent cone has volume $\\frac{1}{3}\\pi(4)^2(8) = \\frac{128\\pi}{3}$. The empty fraction is $\\frac{144\\pi - \\frac{128\\pi}{3}}{144\\pi} = \\frac{\\frac{304}{3}}{144} = \\frac{19}{27}$. Notice that the funnel is more than two-thirds empty even though it is filled to two-thirds of its depth, because the wide part of the cone is at the top.",
@@ -58,9 +58,9 @@
       "code": "rim_r, depth, fill = 6, 12, 8\nV_full = Rational(1,3)*pi*rim_r**2*depth\n# the liquid is a similar cone: radius scales with depth\nr_liq = Rational(fill, depth)*rim_r\nV_liq = Rational(1,3)*pi*r_liq**2*fill\nresult = simplify((V_full - V_liq)/V_full)",
       "expect": "19/27",
       "choiceValues": [
+        "8/27",
         "1/3",
         "5/9",
-        "8/27",
         "19/27"
       ]
     }
@@ -210,16 +210,16 @@
     "prompt": "A circular koi pond with center $O$ has a radius of $9$ meters. From a gate at point $P$ outside the pond, two straight stone paths run to the water's edge and are tangent to it, one touching at point $A$ and the other touching at point $B$. The two paths meet at $P$ at an angle of $50^\\circ$. What is the length, in meters, of the minor arc $AB$?",
     "choices": [
       "$\\frac{5\\pi}{2}$",
+      "$\\frac{13\\pi}{4}$",
       "$\\frac{13\\pi}{2}$",
-      "$\\frac{23\\pi}{2}$",
-      "$13\\pi$"
+      "$\\frac{23\\pi}{2}$"
     ],
-    "answer": 1,
+    "answer": 2,
     "distractorNotes": [
       "Incorrect. This treats $50^\\circ$ as the central angle: $\\frac{50}{360}(18\\pi) = \\frac{5\\pi}{2}$. The $50^\\circ$ angle has its vertex at $P$, outside the circle, so it is not the angle $AOB$ that cuts off the arc.",
+      "Incorrect. This treats the given $9$ meters as the diameter, so the circumference is taken to be $\\pi(9) = 9\\pi$ instead of $2\\pi(9) = 18\\pi$: $\\frac{130}{360}(9\\pi) = \\frac{13\\pi}{4}$. The problem states that $9$ meters is the radius.",
       "Correct. A tangent is perpendicular to the radius at its point of contact, so quadrilateral $PAOB$ has angles $90^\\circ$, $90^\\circ$, $50^\\circ$, and $m\\angle AOB$; those sum to $360^\\circ$, giving $m\\angle AOB = 130^\\circ$ and arc length $\\frac{130}{360}(2\\pi \\cdot 9) = \\frac{13\\pi}{2}$.",
-      "Incorrect. This is the major arc, using the reflex angle $360 - 130 = 230$: $\\frac{230}{360}(18\\pi) = \\frac{23\\pi}{2}$. The minor arc is the shorter one, the piece of the edge between $A$ and $B$ on the side nearer the gate, and it corresponds to $130^\\circ$.",
-      "Incorrect. This uses $9$ as the diameter instead of the radius, so the circumference is taken to be $36\\pi$ rather than $18\\pi$: $\\frac{130}{360}(36\\pi) = 13\\pi$."
+      "Incorrect. This is the major arc, using the reflex angle $360 - 130 = 230$: $\\frac{230}{360}(18\\pi) = \\frac{23\\pi}{2}$. The minor arc is the shorter one, the piece of the edge between $A$ and $B$ on the side nearer the gate, and it corresponds to $130^\\circ$."
     ],
     "explanation": "The key fact is that a tangent line is perpendicular to the radius drawn to its point of contact, so $m\\angle OAP = m\\angle OBP = 90^\\circ$. Now look at quadrilateral $PAOB$, whose four angles are the one at $P$, the two right angles at $A$ and $B$, and the central angle $AOB$. The angles of any quadrilateral sum to $360^\\circ$, so $50 + 90 + 90 + m\\angle AOB = 360$, giving $m\\angle AOB = 130^\\circ$. (Equivalently, the two right angles use up $180^\\circ$, so the angle at the external point and the central angle are always supplementary: $180 - 50 = 130$.) The minor arc $AB$ is the arc cut off by this $130^\\circ$ central angle, so it is $\\frac{130}{360}$ of the circumference. The circumference is $2\\pi(9) = 18\\pi$ meters, so the minor arc measures $\\frac{130}{360}(18\\pi) = \\frac{13}{36}(18\\pi) = \\frac{13\\pi}{2}$ meters, about $20.4$ meters. A quick sanity check: $130^\\circ$ is a bit more than a third of the circle, and $\\frac{13\\pi}{2} \\approx 20.4$ is a bit more than a third of $18\\pi \\approx 56.5$.",
     "verify": {
@@ -227,9 +227,9 @@
       "expect": "13*pi/2",
       "choiceValues": [
         "5*pi/2",
+        "13*pi/4",
         "13*pi/2",
-        "23*pi/2",
-        "13*pi"
+        "23*pi/2"
       ]
     }
   },

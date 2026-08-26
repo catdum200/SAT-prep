@@ -33,23 +33,23 @@
     "difficulty": "medium",
     "format": "mc",
     "stimulusNote": "The following text is adapted from a 2022 essay on early sound recording.",
-    "stimulus": "Between 1908 and 1912, the folklorist Zsófia Márton hauled a portable phonograph through villages in the Hungarian countryside, capturing more than four thousand harvest songs, laments, and children's rhymes on wax cylinders. The cylinders spent the following decades in an unheated church loft, and most are now too cracked and warped to ______ field notebooks preserve hundreds of the melodies in a careful hand-drawn notation that present-day performers have learned to read.",
+    "stimulus": "Between 1908 and 1912, the folklorist Zsófia Márton hauled a portable phonograph through villages in the Hungarian countryside, capturing more than four thousand harvest songs, laments, and children's rhymes on wax cylinders. The cylinders spent the following decades in an unheated church loft, and most are now too cracked and warped to ______ hundreds of the melodies in a careful hand-drawn notation that present-day performers have learned to read.",
     "blankToken": "______",
     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
     "choices": [
-      "play, however, Márton's",
-      "play however Márton's",
-      "play; however Márton's",
-      "play; however, Márton's"
+      "play, however, Márton's field notebooks preserve",
+      "play; however, Márton's field notebooks preserve",
+      "play; however, Márton's field notebooks preserving",
+      "play however Márton's field notebooks preserve"
     ],
-    "answer": 3,
+    "answer": 1,
     "distractorNotes": [
-      "Incorrect. This is a comma splice. \"However\" is a conjunctive adverb, not a coordinating conjunction, so it has no power to knit two independent clauses together; a comma on either side of it leaves two complete sentences joined by commas alone.",
-      "Incorrect. With no punctuation anywhere in the blank, the two independent clauses run together into a fused sentence. The reader briefly takes \"however Márton's field notebooks preserve\" as a continuation of the first clause before the sentence collapses.",
-      "Incorrect. The semicolon correctly joins the two independent clauses, but the comma after the introductory conjunctive adverb is missing. When \"however\" opens a clause, convention requires a comma after it to mark it off from the clause it modifies.",
-      "Correct. Two independent clauses meet at the blank: \"The cylinders spent the following decades ... too cracked and warped to play\" and \"Márton's field notebooks preserve hundreds of the melodies.\" A semicolon is the mark that joins two such clauses without a coordinating conjunction, and the conjunctive adverb \"however,\" standing at the head of the second clause, takes a comma after it."
+      "Incorrect. This is a comma splice. \"However\" is a conjunctive adverb, not a coordinating conjunction, so it has no power to knit two independent clauses together. Commas alone cannot join \"most are now too cracked and warped to play\" to \"Márton's field notebooks preserve hundreds of the melodies.\"",
+      "Correct. Two independent clauses meet at the blank: \"The cylinders spent the following decades ... too cracked and warped to play\" and \"Márton's field notebooks preserve hundreds of the melodies.\" A semicolon is the mark that joins two such clauses without a coordinating conjunction, and the conjunctive adverb \"however,\" standing at the head of the second clause, is set off by the comma that follows it.",
+      "Incorrect. The semicolon itself is placed correctly, but \"preserving\" is a participle rather than a finite verb, so the word group to its right has no predicate: \"Márton's field notebooks preserving hundreds of the melodies\" names something without asserting anything about it. A semicolon requires material that could stand alone as a sentence on both sides of it, and this side cannot.",
+      "Incorrect. With no punctuation anywhere in the blank, the two independent clauses run together into a fused sentence. The reader briefly takes \"however Márton's field notebooks preserve\" as a continuation of \"too cracked and warped to play\" before the sentence collapses."
     ],
-    "explanation": "Test the material on each side of the blank. Before it: \"The cylinders spent the following decades in an unheated church loft, and most are now too cracked and warped to play\" — a complete sentence. After it: \"Márton's field notebooks preserve hundreds of the melodies\" — also a complete sentence. Two complete sentences cannot be linked by a comma, and they cannot simply be shoved together. The word \"however\" is a trap here: it signals contrast, but it is an adverb, not a conjunction, so it cannot do the joining work that \"but\" would do. That leaves the semicolon to join the clauses. One further convention decides between the two semicolon options: an introductory conjunctive adverb at the start of a clause is followed by a comma, so \"; however,\" is correct and \"; however\" is not."
+    "explanation": "Test the material on each side of the blank. Before it: \"The cylinders spent the following decades in an unheated church loft, and most are now too cracked and warped to play\" — a complete sentence. After it, in the choices themselves: \"Márton's field notebooks preserve hundreds of the melodies\" — also a complete sentence. Two complete sentences cannot be linked by a comma, and they cannot simply be shoved together with nothing between them. The word \"however\" is a trap here: it signals contrast, but it is an adverb, not a conjunction, so it cannot do the joining work that \"but\" would do. That leaves the semicolon. One more check decides between the two semicolon choices: whatever follows a semicolon has to be an independent clause, and \"Márton's field notebooks preserving hundreds of the melodies\" has a participle where its verb should be. Only \"play; however, Márton's field notebooks preserve\" puts a legal mark between two genuine clauses."
   },
   {
     "id": "rw-sec-medium-003",
@@ -117,17 +117,17 @@
     "choices": [
       "science: a translucent",
       "science; a translucent",
-      "science. A translucent",
+      "science, a translucent",
       "science a translucent"
     ],
     "answer": 0,
     "distractorNotes": [
       "Correct. The words before the blank form a complete statement, and the words after it name the three animals that statement has just promised. A colon is the mark that follows an independent clause to introduce the list or specification it has led up to.",
       "Incorrect. A semicolon joins independent clauses, or separates items in a series when those items already contain commas. Neither applies: what follows is a string of noun phrases with no verb among them, so the semicolon leaves a fragment hanging off the end of the sentence.",
-      "Incorrect. A period ends the sentence at \"science,\" which leaves \"A translucent snailfish with no scales, a stalked barnacle cemented to a lava cobble, and an amphipod barely two millimeters long\" standing alone as a sentence fragment — three noun phrases with no verb and nothing asserted about them.",
+      "Incorrect. A comma is not strong enough to mark the break between a complete statement and the list that specifies it, and here it is indistinguishable from the commas already separating the animals from one another. The sentence then reads as a single four-item series — \"three animals unknown to science, a translucent snailfish ..., a stalked barnacle ..., and an amphipod ...\" — which makes the haul appear to hold the three unknown animals plus three named creatures, contradicting the count the clause has just given.",
       "Incorrect. With no punctuation, the list runs directly into the clause that introduces it and the reader gets no signal that a specification is beginning. \"Three animals unknown to science a translucent snailfish\" cannot be parsed as a single noun phrase."
     ],
-    "explanation": "Two things have to be checked. First, is the material before the blank a complete statement? \"Marine biologist Théo Bassong, who supervised the analysis, reports that the haul contained three animals unknown to science\" is complete — subject, verb, and a full that-clause object. Second, is the material after the blank a complete statement? It is not: three noun phrases in a series, with no verb. That combination — a full statement, then a list that specifies something the statement mentioned — is exactly what a colon is for. A semicolon and a period both require what follows them to stand on its own, which this list cannot do, and running the list into the clause with no mark at all gives the reader nothing to work with."
+    "explanation": "Two things have to be checked. First, is the material before the blank a complete statement? \"Marine biologist Théo Bassong, who supervised the analysis, reports that the haul contained three animals unknown to science\" is complete — subject, verb, and a full that-clause object. Second, is the material after the blank a complete statement? It is not: three noun phrases in a series, with no verb among them. That combination — a full statement, then a list that specifies something the statement mentioned — is exactly what a colon is for. Each wrong choice fails differently. The semicolon is a joining mark that demands a clause able to stand alone on its right, and a string of noun phrases cannot. The comma is too weak to mark the boundary at all and blends into the commas dividing the animals, so the list appears to have four members rather than three. And running the list straight into the clause with no mark gives the reader no signal that a specification has begun."
   },
   {
     "id": "rw-sec-medium-006",
@@ -144,16 +144,16 @@
       "depend",
       "depends",
       "depending",
-      "have depended"
+      "had depended"
     ],
     "answer": 1,
     "distractorNotes": [
       "Incorrect. \"Depend\" is the plural form, but the subject of the main clause, \"rate,\" is singular. The choice is baited by \"stores,\" the plural noun sitting closest to the blank, but that noun is the subject of the relative clause \"at which the estuary's buried carbon stores accumulate,\" not the subject of the main clause.",
       "Correct. The subject of the main clause is the singular noun \"rate.\" Everything between it and the blank is a relative clause modifying \"rate,\" so it cannot change the verb's number. The singular subject takes the singular verb \"depends.\"",
       "Incorrect. \"Depending\" is a present participle, not a finite verb. Substituting it leaves the word group with no main verb at all, turning the first half of the sentence into a fragment that never asserts anything about the rate.",
-      "Incorrect. \"Have depended\" is plural, so it disagrees with the singular subject \"rate,\" and its present perfect aspect also misreports the meaning: the sentence states a standing general relationship between storm frequency and burial rate, not something that accumulated over a past stretch of time."
+      "Incorrect. \"Had depended\" is the past perfect, which places a situation before some other past moment. The passage supplies no such earlier-than-past reference point: the surrounding verbs are present tense — seagrass meadows \"lock\" carbon, the beds \"are\" no exception, storms \"churn\" the seabed, a severe season \"can release\" what was stored — and the sentence states a standing relationship rather than something finished before a past event."
     ],
-    "explanation": "The subject and verb are pulled apart by an intervening relative clause, which is what makes the agreement hard to hear. Strip the clause out: \"The rate ... depends heavily on how often winter storms churn the seabed.\" The subject is \"rate,\" singular, so the verb must be singular. The plural noun \"stores\" is the nearest noun to the blank and the loudest one, but it belongs to the relative clause \"at which the estuary's buried carbon stores accumulate,\" where it is already the subject of \"accumulate\"; a noun sealed inside a relative clause that way cannot also serve as the subject of the main clause. That rules out both plural forms. \"Depending\" fails for a different reason entirely: it is a participle, and a sentence needs a finite verb."
+    "explanation": "The subject and verb are pulled apart by an intervening relative clause, which is what makes the agreement hard to hear. Strip the clause out: \"The rate ... depends heavily on how often winter storms churn the seabed.\" The subject is \"rate,\" singular, so the verb must be singular. The plural noun \"stores\" is the nearest noun to the blank and the loudest one, but it belongs to the relative clause \"at which the estuary's buried carbon stores accumulate,\" where it is already the subject of \"accumulate\"; a noun sealed inside a relative clause that way cannot also serve as the subject of the main clause. That rules out \"depend.\" The other two choices fail for reasons that have nothing to do with number: \"depending\" is a participle rather than a finite verb, so it leaves the clause with nothing to assert, and \"had depended\" is a past perfect stranded in a paragraph that is written in the present tense and never establishes a past event for it to precede."
   },
   {
     "id": "rw-sec-medium-007",

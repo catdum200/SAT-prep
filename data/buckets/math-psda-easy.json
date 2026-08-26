@@ -81,22 +81,22 @@
     "prompt": "At a student sculpture show, five judges gave one entry the scores $8$, $10$, $12$, $14$, and $16$ points. The mean of these five scores is $12$. A sixth judge then gave the same entry a score of $24$ points. What is the mean of all six scores?",
     "choices": [
       "$12$",
-      "$13$",
       "$14$",
+      "$16.8$",
       "$18$"
     ],
-    "answer": 2,
+    "answer": 1,
     "distractorNotes": [
       "Incorrect. This assumes the mean is unchanged, but the new score of $24$ is above the old mean, so the mean must rise.",
-      "Incorrect. This is the MEDIAN of the six scores, $\\frac{12 + 14}{2} = 13$, not the mean.",
       "Correct. The six scores total $84$, and $\\frac{84}{6} = 14$.",
+      "Incorrect. This adds the sixth score into the total but leaves the count at five judges, computing $\\frac{84}{5} = 16.8$. Taking on another score raises the denominator to $6$ as well.",
       "Incorrect. This averages the old mean and the new score, $\\frac{12 + 24}{2} = 18$, which wrongly gives the single new score the same weight as all five earlier scores combined."
     ],
     "explanation": "The mean is the sum of the values divided by how many values there are. The five original scores sum to $8 + 10 + 12 + 14 + 16 = 60$ (consistent with a mean of $12$, since $5 \\times 12 = 60$). Adding the sixth score gives a new sum of $60 + 24 = 84$ over $6$ values, so the new mean is $\\frac{84}{6} = 14$. The mean increased because the added value, $24$, is greater than the original mean of $12$.",
     "verify": {
       "code": "scores = [8, 10, 12, 14, 16]\nscores.append(24)\nresult = Rational(sum(scores), len(scores))",
       "expect": "14",
-      "choiceValues": ["12", "13", "14", "18"]
+      "choiceValues": ["12", "14", "16.8", "18"]
     }
   },
   {
@@ -125,22 +125,22 @@
     "prompt": "A chemist plotted the mass $y$, in grams, of a growing crystal against the number of days $x$ the crystal had been in solution. The line of best fit for the scatterplot is given by the equation $y = 6.5x + 4$. According to this line of best fit, what is the predicted mass, in grams, of the crystal after $8$ days?",
     "choices": [
       "$10.5$",
+      "$38.5$",
       "$52$",
-      "$56$",
-      "$84$"
+      "$56$"
     ],
-    "answer": 2,
+    "answer": 3,
     "distractorNotes": [
       "Incorrect. This adds the slope and the intercept, $6.5 + 4$, instead of substituting $x = 8$ into the equation.",
+      "Incorrect. This swaps the slope and the intercept, evaluating $y = 4x + 6.5$ at $x = 8$ to get $38.5$. In $y = 6.5x + 4$ the number multiplying $x$ is $6.5$ and the constant is $4$.",
       "Incorrect. This computes $6.5 \\times 8$ but drops the constant term $4$, the predicted mass at day $0$.",
-      "Correct. Substituting $x = 8$ gives $y = 6.5(8) + 4 = 52 + 4 = 56$ grams.",
-      "Incorrect. This adds before multiplying, $(6.5 + 4) \\times 8 = 84$, violating the order of operations."
+      "Correct. Substituting $x = 8$ gives $y = 6.5(8) + 4 = 52 + 4 = 56$ grams."
     ],
     "explanation": "The line of best fit lets you predict $y$ from $x$ by substitution. Here $x$ is the number of days, so substitute $x = 8$ into $y = 6.5x + 4$: $y = 6.5(8) + 4$. First multiply: $6.5 \\times 8 = 52$. Then add the constant: $52 + 4 = 56$. The predicted mass after $8$ days is $56$ grams.",
     "verify": {
       "code": "x = symbols('x')\nline_of_best_fit = Rational(65, 10) * x + 4\nresult = line_of_best_fit.subs(x, 8)",
       "expect": "56",
-      "choiceValues": ["10.5", "52", "56", "84"]
+      "choiceValues": ["10.5", "38.5", "52", "56"]
     }
   },
   {

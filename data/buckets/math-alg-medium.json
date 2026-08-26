@@ -42,26 +42,26 @@
     "prompt": "At 9 a.m., the east garage of a transit center holds 48 cars, and cars leave it at a constant rate of 3 per hour. At that same moment, the west garage holds 12 cars, and cars arrive at it at a constant rate of 6 per hour. At the moment the two garages hold the same number of cars, how many cars does each garage hold?",
     "choices": [
       "$4$",
+      "$24$",
       "$30$",
-      "$36$",
-      "$60$"
+      "$36$"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Let $h$ be the number of hours after 9 a.m. The east garage holds $48 - 3h$ cars and the west garage holds $12 + 6h$ cars. Setting these equal gives $48 - 3h = 12 + 6h$. Adding $3h$ to both sides gives $48 = 12 + 9h$, and subtracting 12 gives $36 = 9h$, so $h = 4$. The question asks for the number of cars, not the number of hours, so substitute $h = 4$ back in: the east garage holds $48 - 3(4) = 36$ and the west garage holds $12 + 6(4) = 36$. Each garage holds 36 cars.",
     "distractorNotes": [
       "This is $h = 4$, the number of hours until the two counts match, not the number of cars the question asks for.",
+      "Uses the west garage's rate when substituting back, computing $48 - 6(4) = 24$. The 6 cars per hour is the rate at which the west garage fills; the east garage empties at 3 per hour, so its count at $h = 4$ is $48 - 3(4)$.",
       "Comes from finding when the west garage alone reaches 48 cars ($12 + 6h = 48$, so $h = 6$) and then evaluating the east garage at that time: $48 - 3(6) = 30$. But at $h = 6$ the two counts are not equal.",
-      "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 cars.",
-      "Adds the two starting counts, $48 + 12$, instead of setting the two expressions equal."
+      "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 cars."
     ],
     "verify": {
       "code": "h = symbols('h')\nhours = solve(Eq(48 - 3*h, 12 + 6*h), h)[0]\nresult = 48 - 3*hours",
       "expect": "36",
       "choiceValues": [
         "4",
+        "24",
         "30",
-        "36",
-        "60"
+        "36"
       ]
     }
   },
@@ -109,16 +109,16 @@
     "choices": [
       "$W = 4n + 17$",
       "$W = 6n + 9$",
-      "$W = 12n + 9$",
-      "$W = 12n + 19$"
+      "$W = 6n + 19$",
+      "$W = 12n + 9$"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "In $W = 9n + 14$, the coefficient of $n$ is the weight of one bracket, because it is the amount the total weight increases for each additional bracket packed, so each bracket weighs 9 ounces. The constant term is the total weight when $n = 0$, that is, the weight of the empty carton, so the carton weighs 14 ounces. A bracket that weighs 3 ounces more changes the coefficient to $9 + 3 = 12$. A carton that weighs 5 ounces less changes the constant to $14 - 5 = 9$. The new model is therefore $W = 12n + 9$.",
     "distractorNotes": [
       "Applied each change to the wrong parameter, subtracting 5 from the per-bracket weight ($9 - 5 = 4$) and adding 3 to the empty-carton weight ($14 + 3 = 17$).",
       "Subtracted 3 from the per-bracket weight instead of adding it ($9 - 3 = 6$), while changing the carton weight correctly.",
-      "Correct. The 9 is the per-bracket weight and becomes 12; the 14 is the empty-carton weight and becomes 9.",
-      "Increased the per-bracket weight correctly but added 5 to the empty-carton weight instead of subtracting it ($14 + 5 = 19$)."
+      "Reversed the direction of both changes, subtracting 3 from the per-bracket weight ($9 - 3 = 6$) and adding 5 to the empty-carton weight ($14 + 5 = 19$). The new bracket is 3 ounces heavier and the new carton is 5 ounces lighter, so both signs go the other way.",
+      "Correct. The 9 is the per-bracket weight and becomes 12; the 14 is the empty-carton weight and becomes 9."
     ],
     "verify": {
       "code": "n = symbols('n')\nold_per_bracket = 9\nold_carton = 14\nnew_per_bracket = old_per_bracket + 3\nnew_carton = old_carton - 5\nresult = new_per_bracket*n + new_carton",
@@ -126,8 +126,8 @@
       "choiceValues": [
         "4*n + 17",
         "6*n + 9",
-        "12*n + 9",
-        "12*n + 19"
+        "6*n + 19",
+        "12*n + 9"
       ]
     }
   },

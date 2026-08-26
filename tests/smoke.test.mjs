@@ -9,7 +9,7 @@ const CANDIDATES = [
 ].filter(Boolean);
 const executablePath = CANDIDATES.find((p) => { try { return fs.existsSync(p); } catch { return false; } });
 
-const BASE = 'http://localhost:8123';
+const BASE = process.env.SAT_BASE || 'http://localhost:8123';
 const errors = [];
 const requests = [];
 

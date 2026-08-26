@@ -39,29 +39,29 @@
     "skill": "Percentages",
     "difficulty": "medium",
     "format": "mc",
-    "prompt": "At the start of 2022, the Halvorsen Regional Theater raised the price of a standard admission ticket by $25\\%$. At the start of 2023, the theater lowered the price of a standard admission ticket by $12\\%$ of its 2022 price. The 2023 price is what percent greater than the price before the 2022 increase?",
+    "prompt": "A regional science fair received $240$ entries in the junior division and $160$ entries in the senior division. In the junior division, $35\\%$ of the entries were team entries, and in the senior division, $55\\%$ of the entries were team entries. What percent of all the entries the fair received were team entries?",
     "choices": [
-      "$10\\%$",
-      "$13\\%$",
-      "$22\\%$",
-      "$37\\%$"
+      "$43\\%$",
+      "$45\\%$",
+      "$47\\%$",
+      "$57\\%$"
     ],
     "answer": 0,
-    "explanation": "Let $p$ be the price before the 2022 increase. Raising a price by $25\\%$ multiplies it by $1.25$, so the 2022 price is $1.25p$. Lowering that by $12\\%$ multiplies it by $0.88$, so the 2023 price is $0.88 \\times 1.25p = 1.1p$. Since $1.1p = p + 0.1p$, the 2023 price is $0.1$, or $10\\%$, greater than the original price. The key point is that successive percent changes multiply rather than add, because the second change is computed on the already-changed price.",
+    "explanation": "The two divisions are not the same size, so the two percents cannot simply be averaged. Count the team entries in each division first. In the junior division, $35\\%$ of $240$ entries is $0.35 \\times 240 = 84$ team entries; in the senior division, $55\\%$ of $160$ entries is $0.55 \\times 160 = 88$ team entries. The fair received $240 + 160 = 400$ entries in all, of which $84 + 88 = 172$ were team entries. As a percent of every entry received, that is $\\frac{172}{400} = 0.43$, or $43\\%$. The result lands below the midpoint of $35\\%$ and $55\\%$ because the division with the lower percent is the one that contributed more entries.",
     "distractorNotes": [
-      "Correct. The two changes compose as $1.25 \\times 0.88 = 1.1$, a net increase of $10\\%$.",
-      "Incorrect. $25 - 12 = 13$ treats both percents as applying to the same base. The $12\\%$ decrease is taken from the larger 2022 price, so it removes $0.12 \\times 1.25p = 0.15p$, not $0.12p$.",
-      "Incorrect. This applies the $12\\%$ decrease only to the amount of the increase: $0.25p$ reduced by $12\\%$ leaves $0.22p$. The decrease applies to the entire 2022 price, not just to the raise.",
-      "Incorrect. This adds the two percents, treating the 2023 decrease as though it were another increase."
+      "Correct. The junior division contributed $0.35 \\times 240 = 84$ team entries and the senior division $0.55 \\times 160 = 88$, so $172$ of the $400$ entries were team entries, and $\\frac{172}{400} = 43\\%$.",
+      "Incorrect. $45\\%$ is the average of $35\\%$ and $55\\%$. Averaging the two percents treats the divisions as equally large, but the junior division had $240$ entries and the senior division only $160$, so the two percents carry different weight.",
+      "Incorrect. This attaches each percent to the wrong division: $0.35 \\times 160 + 0.55 \\times 240 = 188$ entries, and $\\frac{188}{400} = 47\\%$.",
+      "Incorrect. $57\\%$ is the percent of the entries that were not team entries, since $400 - 172 = 228$ and $\\frac{228}{400} = 57\\%$. The question asks for the percent that were team entries."
     ],
     "verify": {
-      "code": "p = symbols('p', positive=True)\nprice_2022 = p * Rational(125, 100)\nprice_2023 = price_2022 * (1 - Rational(12, 100))\nresult = simplify((price_2023 - p) / p * 100)\n",
-      "expect": "10",
+      "code": "junior_entries = 240\nsenior_entries = 160\njunior_team = Rational(35, 100) * junior_entries\nsenior_team = Rational(55, 100) * senior_entries\ntotal_entries = junior_entries + senior_entries\nresult = (junior_team + senior_team) / total_entries * 100\n",
+      "expect": "43",
       "choiceValues": [
-        "10",
-        "13",
-        "22",
-        "37"
+        "43",
+        "45",
+        "47",
+        "57"
       ]
     }
   },
@@ -80,7 +80,7 @@
       "$4$"
     ],
     "answer": 1,
-    "explanation": "The seven original values sum to $84$, so the eight values sum to $84 + 36 = 120$ and the new mean is $120 \\div 8 = 15$ hours. The eight values in order are $6$, $8$, $8$, $11$, $14$, $15$, $22$, $36$; with an even number of values the median is the average of the fourth and fifth, $(11 + 14) \\div 2 = 12.5$ hours. The mean minus the median is therefore $15 - 12.5 = 2.5$. The single large value pulls the mean up sharply while moving the median only from $11$ to $12.5$, which is why the mean now sits above the median.",
+    "explanation": "The seven original values sum to $84$, so the eight values sum to $84 + 36 = 120$ and the new mean is $120 \\div 8 = 15$ hours. The eight values in order are $6$, $8$, $8$, $11$, $14$, $15$, $22$, $36$; with an even number of values the median is the average of the fourth and fifth, $(11 + 14) \\div 2 = 12.5$ hours. The mean minus the median is therefore $15 - 12.5 = 2.5$. The single large value pulls the mean up sharply, from $12$ to $15$, while moving the median only from $11$ to $12.5$, so the gap between the two measures widens: the mean is the more sensitive of the two to an extreme value.",
     "distractorNotes": [
       "Incorrect. $1$ is the mean minus the median of the original seven values ($12 - 11$). The question asks about the new eight-value list.",
       "Correct. The new mean is $15$, the new median is $12.5$, and $15 - 12.5 = 2.5$.",
@@ -272,26 +272,26 @@
       ]
     },
     "choices": [
-      "$10$",
       "$15$",
       "$24$",
+      "$28$",
       "$34$"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Substitute $x = 4$ into the model: $y = 34(4) + 210 = 136 + 210 = 346$, so the line of best fit predicts $346$ trees. The row of the table for $x = 4$ records $322$ trees actually planted. The predicted number exceeds the actual number by $346 - 322 = 24$ trees, which is the vertical distance from that data point up to the line of best fit.",
     "distractorNotes": [
-      "Incorrect. This pairs the model's value at $x = 3$, which is $34(3) + 210 = 312$, with the $322$ trees planted at $x = 4$ - an off-by-one slip in reading the table.",
-      "Incorrect. $15$ is the gap at $x = 5$, where the model predicts $34(5) + 210 = 380$ and $395$ trees were planted. The question asks about $x = 4$.",
-      "Correct. The model predicts $346$ trees at $x = 4$ and $322$ were planted, so the prediction is $24$ trees greater.",
+      "Incorrect. $15$ is the size of the gap at $x = 5$, where the model predicts $34(5) + 210 = 380$ and $395$ trees were planted. The question asks about $x = 4$, and at $x = 5$ the actual value sits above the prediction rather than below it.",
+      "Correct. The model predicts $34(4) + 210 = 346$ trees at $x = 4$ and $322$ were planted, so the prediction is $24$ trees greater.",
+      "Incorrect. $28$ is $346 - 318$, an off-by-one slip in the table: it subtracts the trees planted at $x = 3$ from the value the model predicts at $x = 4$. The row for $x = 4$ records $322$ trees.",
       "Incorrect. $34$ is the slope of the line of best fit, the modeled increase in trees planted per year, not the distance between the prediction and the data at $x = 4$."
     ],
     "verify": {
       "code": "x = symbols('x')\nmodel = 34 * x + 210\nplanted = {0: 205, 1: 248, 2: 282, 3: 318, 4: 322, 5: 395}\npredicted = model.subs(x, 4)\nresult = predicted - planted[4]\n",
       "expect": "24",
       "choiceValues": [
-        "10",
         "15",
         "24",
+        "28",
         "34"
       ]
     }
@@ -330,27 +330,27 @@
       ]
     },
     "choices": [
+      "$10\\%$",
       "$12\\%$",
       "$13\\%$",
-      "$15\\%$",
-      "$115\\%$"
+      "$15\\%$"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Total each column before taking any percent. For 2018, $480 + 1250 + 2270 = 4000$ items; for 2023, $528 + 1400 + 2672 = 4600$ items. The increase is $4600 - 4000 = 600$ items. A percent increase compares that increase to the original amount, so it is $600 \\div 4000 = 0.15$, which is $15\\%$.",
     "distractorNotes": [
+      "Incorrect. $10\\%$ is the increase for the Maps category alone ($48 \\div 480 = 0.10$). Maps is the smallest of the three categories, so reading a single row understates the change in the collection as a whole.",
       "Incorrect. $12\\%$ is the increase for the Letters category alone ($150 \\div 1250 = 0.12$). The question asks about all three categories combined, and the categories cannot be averaged or read one at a time.",
       "Incorrect. This divides the increase by the 2023 total ($600 \\div 4600 \\approx 0.13$). Percent increase uses the earlier amount as the base.",
-      "Correct. The totals are $4000$ and $4600$, and $600 \\div 4000 = 15\\%$.",
-      "Incorrect. $4600$ is $115\\%$ of $4000$, but that is the new total as a percent of the old one. The percent by which it is greater is that value minus $100\\%$."
+      "Correct. The totals are $4000$ and $4600$, and $600 \\div 4000 = 15\\%$."
     ],
     "verify": {
       "code": "total_2018 = 480 + 1250 + 2270\ntotal_2023 = 528 + 1400 + 2672\nresult = Rational(total_2023 - total_2018, total_2018) * 100\n",
       "expect": "15",
       "choiceValues": [
+        "10",
         "12",
         "13",
-        "15",
-        "115"
+        "15"
       ]
     }
   },

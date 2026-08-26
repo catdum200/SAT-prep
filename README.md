@@ -37,7 +37,14 @@ out by section → domain → difficulty. Real questions are copyrighted and non
 are reproduced here.
 
 240 original questions — 10 per domain per difficulty tier, evenly across all
-eight domains and all three tiers, with Math at exactly 25% grid-in.
+eight domains and all three tiers, with Math at exactly 25% grid-in. Every
+bucket was written by one author and then independently re-solved and repaired
+by a second pass that answered each item cold before looking at the key.
+
+Answer-key positions are near-uniform in both sections (R&W 24/27/28/22, Math
+23/27/23/27), so guessing a fixed letter gains nothing. `build_bank.py` reports
+this on every build and `bank.test.mjs` fails if either section skews past 10
+points.
 
 | | Domains | Format |
 |---|---|---|
@@ -165,7 +172,8 @@ js/
   expr.js             expression parser/evaluator (no eval)
   calculator.js       scientific + graphing calculator
   mathtext.js         LaTeX subset → MathML, with an HTML fallback
-  figure.js           declarative figures → inline SVG
+  figure.js           declarative figures → inline SVG (unused by the current
+                      bank, which states every geometry configuration in words)
   reference.js        Math reference sheet
   timer.js            countdown that survives tab throttling
   views/              home · practice · question · results · progress · guide
@@ -177,12 +185,14 @@ tools/
   verify_math.py      programmatic answer-key verification
   build_bank.py       validate + assemble the bank
 tests/
+  run-all.sh          runs every suite
   syntax.test.mjs     every module parses as ESM
   grading.test.mjs    grading, scaling, routing
   expr.test.mjs       expression evaluator
+  bank.test.mjs       bank structure, format mix, answer-key balance
   smoke.test.mjs      full browser walkthrough + offline assertion
   math.test.mjs       math rendering, calculator, grid-in, timing
-  adaptive.test.mjs   routing, stage order, score bounding
+  adaptive.test.mjs   routing, stage order, module composition
 docs/
   FRAMEWORK.md        transcribed College Board blueprint tables
   QUESTION_SCHEMA.md  question format contract
@@ -191,23 +201,31 @@ docs/
 ## Tests
 
 ```
+./tests/run-all.sh
+```
+
+That runs everything and starts a server for the browser suites (reusing one
+already on the port). Individually:
+
+```
 node tests/syntax.test.mjs      # every module parses as an ES module
 node tests/expr.test.mjs        # expression evaluator
 node tests/grading.test.mjs     # grading, scaling, adaptive routing
+node tests/bank.test.mjs        # bank structure, format mix, key balance
 python3 tools/verify_math.py    # every Math answer key
-python3 tools/build_bank.py --report --strict   # bank validation, writes nothing
+python3 tools/build_bank.py --report --strict   # full validation, writes nothing
 
 python3 serve.py 8123 &         # the browser suites need a server
 node tests/smoke.test.mjs       # full walkthrough + offline assertion
 node tests/math.test.mjs        # math rendering, calculator, grid-in, timing
-node tests/adaptive.test.mjs    # routing, stage order, score bounding
+node tests/adaptive.test.mjs    # routing, stage order, module composition
 ```
 
 The browser suites need Playwright (`npm install playwright`); they use
 whatever Chromium is already installed rather than downloading one.
 
-Current state: 240 questions, 0 rejected, 120/120 Math answer keys verified,
-and 185 assertions passing across the six suites.
+**Current state: 240 questions, 0 rejected, 120/120 Math answer keys verified
+programmatically, 362 assertions passing across nine suites.**
 
 ## Adding questions
 

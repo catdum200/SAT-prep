@@ -147,15 +147,15 @@
     "choices": [
       "$6$",
       "$12$",
-      "$18$",
-      "$24$"
+      "$15$",
+      "$18$"
     ],
-    "answer": 2,
+    "answer": 3,
     "distractorNotes": [
       "Incorrect. This is the difference $m - b$ read straight off the second equation. The difference alone is not the number of mugs; it still has to be combined with the total of 30.",
       "Incorrect. This is $b$, the number of bowls, from subtracting the second equation from the first: $2b = 24$, so $b = 12$. The system was solved correctly but the wrong variable was reported.",
-      "Correct. Adding the two equations eliminates $b$ and gives $2m = 36$, so $m = 18$.",
-      "Incorrect. This is $30 - 6$, from subtracting the whole difference from the total. Adding the equations shows that it is $30 + 6$ that must be halved: $m = \\frac{36}{2} = 18$."
+      "Incorrect. This is $\\frac{30}{2}$, from splitting the 30 items evenly between mugs and bowls. An even split would mean $m - b = 0$, but the second equation says the two counts differ by 6, so the halves are not equal.",
+      "Correct. Adding the two equations eliminates $b$ and gives $2m = 36$, so $m = 18$."
     ],
     "explanation": "The two equations share the same variables, so adding them eliminates $b$.\n\n$(m + b) + (m - b) = 30 + 6$\n\n$2m = 36$\n\n$m = 18$.\n\nSubstituting back into $m + b = 30$ gives $18 + b = 30$, so $b = 12$.\n\nCheck both equations: $18 + 12 = 30$ and $18 - 12 = 6$. The studio sold 18 mugs.",
     "verify": {
@@ -164,8 +164,8 @@
       "choiceValues": [
         "6",
         "12",
-        "18",
-        "24"
+        "15",
+        "18"
       ]
     }
   },
@@ -230,27 +230,27 @@
     "format": "mc",
     "prompt": "What is the greatest value of $x$ that satisfies the inequality $4x + 9 \\le 41$?",
     "choices": [
+      "$1.25$",
       "$8$",
       "$12.5$",
-      "$32$",
-      "$50$"
+      "$32$"
     ],
-    "answer": 0,
+    "answer": 1,
     "distractorNotes": [
+      "Incorrect. This divides before subtracting, and divides only the term containing $x$: reading $4x + 9 \\le 41$ as $x + 9 \\le \\frac{41}{4} = 10.25$ gives $x \\le 1.25$. Dividing both sides by 4 divides the 9 as well, so the 9 has to be cleared first.",
       "Correct. Subtracting 9 gives $4x \\le 32$, and dividing by 4 gives $x \\le 8$, so the greatest allowed value is 8.",
       "Incorrect. This is $\\frac{41 + 9}{4} = \\frac{50}{4}$, from adding 9 to both sides instead of subtracting it.",
-      "Incorrect. This is the value of $4x$, not of $x$. The final division by 4 was skipped.",
-      "Incorrect. This combines both errors: 9 was added to 41 instead of subtracted, and the result was never divided by 4."
+      "Incorrect. This is the value of $4x$, not of $x$. The final division by 4 was skipped."
     ],
     "explanation": "Solve the inequality the same way as the corresponding equation, keeping the direction of the inequality sign because every step multiplies or divides by a positive number.\n\n$4x + 9 \\le 41$\n\nSubtract 9 from both sides: $4x \\le 32$.\n\nDivide both sides by 4: $x \\le 8$.\n\nThe solutions are all numbers less than or equal to 8, so the greatest value of $x$ is 8. Because the sign is $\\le$ rather than $<$, the endpoint 8 is itself a solution: $4(8) + 9 = 41$, which satisfies $41 \\le 41$.",
     "verify": {
       "code": "x = symbols('x', real=True)\nsolution = solveset(4*x + 9 <= 41, x, S.Reals)\nresult = solution.sup",
       "expect": "8",
       "choiceValues": [
+        "1.25",
         "8",
         "12.5",
-        "32",
-        "50"
+        "32"
       ]
     }
   },

@@ -58,7 +58,7 @@
     "skill": "Linear equations in 2 variables",
     "difficulty": "hard",
     "format": "mc",
-    "prompt": "In the xy-plane, line $\\ell$ is defined by $ax + by = c$, where $a$, $b$, and $c$ are constants and $b \\neq 0$. Line $\\ell$ passes through the point $(2, -3)$ and is parallel to the line defined by $5x - 2y = 8$. What is the value of $\\frac{a}{b}$?",
+    "prompt": "In the $xy$-plane, line $\\ell$ is defined by $ax + by = c$, where $a$, $b$, and $c$ are constants and $b \\neq 0$. Line $\\ell$ passes through the point $(2, -3)$ and is parallel to the line defined by $5x - 2y = 8$. What is the value of $\\frac{a}{b}$?",
     "choices": [
       "$-\\frac{5}{2}$",
       "$-\\frac{2}{5}$",
@@ -209,29 +209,29 @@
     "skill": "Linear inequalities in 1 or 2 variables",
     "difficulty": "hard",
     "format": "mc",
-    "prompt": "In the xy-plane, the point $(a, b)$ is a solution to the system of inequalities $y \\le 3x + 6$ and $y \\le -x + 14$. What is the greatest possible value of $b$?",
+    "prompt": "In the $xy$-plane, the point $(a, b)$ is a solution to the system of inequalities $y \\le \\frac{1}{2}x + 9$ and $y \\le -3x + k$, where $k$ is a constant. The greatest possible value of $b$ is 12. What is the value of $k$?",
     "choices": [
-      "$2$",
-      "$6$",
+      "$-6$",
       "$12$",
-      "$14$"
+      "$21$",
+      "$30$"
     ],
-    "answer": 2,
+    "answer": 3,
     "distractorNotes": [
-      "Incorrect. This is the $x$-coordinate of the point where the two boundary lines cross. The question asks for the greatest value of $b$, which is the $y$-coordinate of that point.",
-      "Incorrect. This is the $y$-intercept of $y = 3x + 6$, found by setting $x = 0$ in the first inequality only. Nothing forces $a = 0$, and moving right from $x = 0$ raises the first ceiling while it is still below the second.",
-      "Correct. Both inequalities must hold, so $b \\le \\min(3a + 6, -a + 14)$; the two ceilings are equal when $3a + 6 = -a + 14$, at $a = 2$, where $b$ reaches its maximum of 12.",
-      "Incorrect. This is the $y$-intercept of $y = -x + 14$, obtained by using the second inequality alone at $x = 0$. At $x = 0$ the first inequality caps $y$ at 6, so the point $(0, 14)$ is not in the solution set."
+      "Incorrect. This is a sign slip in the final substitution. Using the crossing point $(6, 12)$ but writing $12 = 3(6) + k$ gives $k = -6$. The second boundary is $y = -3x + k$, so the substitution is $12 = -3(6) + k$.",
+      "Incorrect. This assumes the greatest value of $b$ occurs at $x = 0$, where $-3x + k$ equals $k$, and so sets $k = 12$. But at $x = 0$ the first inequality caps $y$ at $\\frac{1}{2}(0) + 9 = 9$, so $b$ cannot reach 12 there. The maximum occurs farther right, where the two ceilings meet.",
+      "Incorrect. This drops the coefficient $\\frac{1}{2}$ when locating the crossing, solving $12 = x + 9$ to get $x = 3$ and then $12 = -3(3) + k$ to get $k = 21$. The first boundary is $y = \\frac{1}{2}x + 9$, so $12 = \\frac{1}{2}x + 9$ gives $\\frac{1}{2}x = 3$ and $x = 6$, not 3.",
+      "Correct. The greatest $b$ occurs where the boundary lines cross. That crossing has $b = 12$ and lies on $y = \\frac{1}{2}x + 9$, so $12 = \\frac{1}{2}x + 9$ gives $x = 6$; it also lies on $y = -3x + k$, so $12 = -3(6) + k$ and $k = 30$."
     ],
-    "explanation": "A point in the solution set must satisfy both inequalities, so $b$ is capped by whichever right-hand side is smaller at $x = a$:\n\n$b \\le 3a + 6$ and $b \\le -a + 14$, so $b \\le \\min(3a + 6,\\ -a + 14)$.\n\nThe first ceiling, $3a + 6$, increases as $a$ increases; the second, $-a + 14$, decreases as $a$ increases. So the smaller of the two is as large as possible exactly where the two are equal:\n\n$3a + 6 = -a + 14$\n\n$4a = 8$\n\n$a = 2$.\n\nAt $a = 2$ both ceilings equal $3(2) + 6 = 12$ and $-(2) + 14 = 12$, so $b$ can be as large as 12.\n\nWhy nothing larger works: if $a < 2$, then $b \\le 3a + 6 < 12$; if $a > 2$, then $b \\le -a + 14 < 12$. Either way $b$ falls short of 12. The point $(2, 12)$ satisfies both inequalities with equality, so the greatest possible value of $b$ is 12.",
+    "explanation": "Both inequalities must hold at $(a, b)$, so $b$ is capped by whichever right-hand side is smaller:\n\n$b \\le \\min\\left(\\frac{1}{2}a + 9,\\ -3a + k\\right)$.\n\nHere is the structural observation that collapses the work. The first ceiling, $\\frac{1}{2}a + 9$, increases as $a$ increases, while the second, $-3a + k$, decreases as $a$ increases. The smaller of an increasing and a decreasing quantity is largest exactly where the two are equal. So the greatest possible $b$ is the $y$-coordinate of the point where the two boundary lines cross — and that point lies on both lines, so it can be pinned down using whichever line is already fully known.\n\nThe line $y = \\frac{1}{2}x + 9$ is fully known, and the crossing has $y = 12$:\n\n$12 = \\frac{1}{2}x + 9$\n\n$3 = \\frac{1}{2}x$\n\n$x = 6$.\n\nThe crossing is $(6, 12)$. It also lies on $y = -3x + k$:\n\n$12 = -3(6) + k$\n\n$12 = -18 + k$\n\n$k = 30$.\n\nCheck that 12 really is the maximum when $k = 30$. The second boundary is then $y = -3x + 30$, which passes through $(6, 12)$, matching the first boundary there. If $a < 6$, the first inequality forces $b \\le \\frac{1}{2}a + 9 < 12$; if $a > 6$, the second forces $b \\le -3a + 30 < 12$. Only $a = 6$ allows $b = 12$, so the greatest possible value of $b$ is 12 exactly when $k = 30$.",
     "verify": {
-      "code": "x = symbols('x')\nx_cross = solve(Eq(3*x + 6, -x + 14), x)[0]\nresult = (3*x + 6).subs(x, x_cross)",
-      "expect": "12",
+      "code": "x, k = symbols('x k')\nline1 = Rational(1, 2)*x + 9\nline2 = -3*x + k\nx_cross = solve(Eq(line1, line2), x)[0]\nb_max = simplify(line1.subs(x, x_cross))\nresult = solve(Eq(b_max, 12), k)[0]",
+      "expect": "30",
       "choiceValues": [
-        "2",
-        "6",
+        "-6",
         "12",
-        "14"
+        "21",
+        "30"
       ]
     }
   },
@@ -242,7 +242,7 @@
     "skill": "Linear functions",
     "difficulty": "hard",
     "format": "spr",
-    "prompt": "In the xy-plane, the graph of the linear function $f$ has its $x$-intercept at $(p, 0)$ and its $y$-intercept at $(0, 5p)$, where $p$ is a positive constant. If $f(3) = -7$, what is the value of $p$?",
+    "prompt": "In the $xy$-plane, the graph of the linear function $f$ has its $x$-intercept at $(p, 0)$ and its $y$-intercept at $(0, 5p)$, where $p$ is a positive constant. If $f(3) = -7$, what is the value of $p$?",
     "answerValue": 1.6,
     "acceptedAnswers": [
       "8/5",
@@ -261,29 +261,29 @@
     "skill": "Linear equations in 2 variables",
     "difficulty": "hard",
     "format": "mc",
-    "prompt": "A school district plans to spend its entire technology budget on laptops and tablets. The relationship is modeled by $420L + 280T = 25200$, where $L$ is the number of laptops purchased and $T$ is the number of tablets purchased. If the district revises its plan to buy 12 more tablets while still spending the entire budget, how many fewer laptops can it buy?",
+    "prompt": "A florist stocks only two sizes of vase. Small vases cost 18 dollars each and large vases cost 30 dollars each. The florist spends exactly 900 dollars on vases and buys at least one vase of each size. If $s$ is the number of small vases purchased and $L$ is the number of large vases purchased, how many different pairs $(s, L)$ are possible?",
     "choices": [
-      "$8$",
-      "$12$",
-      "$18$",
-      "$60$"
+      "$9$",
+      "$10$",
+      "$11$",
+      "$30$"
     ],
     "answer": 0,
     "distractorNotes": [
-      "Correct. Solving for $L$ gives $L = 60 - \\frac{2}{3}T$, so each additional tablet costs $\\frac{2}{3}$ of a laptop and 12 more tablets cost $\\frac{2}{3}(12) = 8$ laptops.",
-      "Incorrect. This assumes each extra tablet displaces exactly one laptop. The two items have different prices, so the trade-off rate is $\\frac{280}{420} = \\frac{2}{3}$ laptop per tablet, not 1.",
-      "Incorrect. This inverts the price ratio, computing $\\frac{420}{280}(12) = 18$. Buying 12 tablets frees up $280(12) = 3360$ dollars of spending, and that amount must be divided by the laptop price of 420, not multiplied by the ratio of laptop price to tablet price.",
-      "Incorrect. This is $\\frac{25200}{420} = 60$, the number of laptops the entire budget would buy if no tablets were purchased. It answers a different question than the change in the number of laptops."
+      "Correct. Dividing $18s + 30L = 900$ by 6 gives $3s + 5L = 150$, which forces $s$ to be a multiple of 5. Writing $s = 5j$ gives $L = 30 - 3j$, and $s \\ge 1$ with $L \\ge 1$ restricts $j$ to $1$ through $9$, so there are 9 pairs.",
+      "Incorrect. This also counts $j = 10$, which gives $s = 50$ and $L = 0$. That purchase does spend exactly 900 dollars, but the florist must buy at least one large vase, so $L = 0$ is excluded.",
+      "Incorrect. This counts both excluded endpoints: $j = 0$, giving $s = 0$ and $L = 30$, and $j = 10$, giving $s = 50$ and $L = 0$. Each of those buys only one size, and the problem requires at least one vase of each size.",
+      "Incorrect. This is $\\frac{900}{30} = 30$, the number of large vases the florist could buy by spending the whole 900 dollars on large vases. That is one particular purchase, not a count of how many pairs are possible."
     ],
-    "explanation": "The equation is linear, so the trade-off between laptops and tablets is a constant rate that you can read from the slope.\n\nSolve $420L + 280T = 25200$ for $L$:\n\n$420L = 25200 - 280T$\n\n$L = 60 - \\frac{280}{420}T = 60 - \\frac{2}{3}T$.\n\nThe coefficient $-\\frac{2}{3}$ says that each additional tablet forces the district to give up $\\frac{2}{3}$ of a laptop. For 12 additional tablets:\n\n$\\frac{2}{3}(12) = 8$ fewer laptops.\n\nThe same result by tracking dollars: 12 more tablets cost $280(12) = 3360$ dollars, and since a laptop costs 420 dollars, $\\frac{3360}{420} = 8$ laptops must be given up to free that money.\n\nCheck with actual numbers. One plan that spends the budget is $T = 15$, $L = 60 - 10 = 50$: $420(50) + 280(15) = 21000 + 4200 = 25200$. Raising the tablets to 27 gives $L = 60 - 18 = 42$: $420(42) + 280(27) = 17640 + 7560 = 25200$. The laptop count fell from 50 to 42, a drop of 8.",
+    "explanation": "Spending exactly 900 dollars means\n\n$18s + 30L = 900$,\n\nwhere $s$ and $L$ are positive integers. Simplify first: every term is divisible by 6, so\n\n$3s + 5L = 150$.\n\nNow the observation that does the real work. Both $5L$ and 150 are multiples of 5, so $3s = 150 - 5L$ must be a multiple of 5. Since 3 contributes no factor of 5, $s$ itself must be a multiple of 5.\n\nWrite $s = 5j$, where $j$ is a positive integer:\n\n$3(5j) + 5L = 150$\n\n$15j + 5L = 150$\n\n$3j + L = 30$\n\n$L = 30 - 3j$.\n\nEvery positive integer $j$ produces a solution of the equation, so the two \"at least one of each\" conditions are what decide the count.\n\n$s = 5j \\ge 1$ requires $j \\ge 1$.\n\n$L = 30 - 3j \\ge 1$ requires $3j \\le 29$, and since $j$ is an integer, $j \\le 9$.\n\nSo $j$ runs over $1, 2, 3, \\dots, 9$ — exactly 9 values, each giving a different pair.\n\nCheck the ends. With $j = 1$: $s = 5$, $L = 27$, and $18(5) + 30(27) = 90 + 810 = 900$. With $j = 9$: $s = 45$, $L = 3$, and $18(45) + 30(3) = 810 + 90 = 900$. One step further, $j = 10$ would give $s = 50$ and $L = 0$: still 900 dollars, but no large vase, so it does not count. There are 9 possible pairs.",
     "verify": {
-      "code": "L, T = symbols('L T')\nL_expr = solve(Eq(420*L + 280*T, 25200), L)[0]\nresult = simplify(L_expr - L_expr.subs(T, T + 12))",
-      "expect": "8",
+      "code": "price_small, price_large, budget = 18, 30, 900\npairs = [(s, n) for s in range(1, budget // price_small + 1)\n         for n in range(1, budget // price_large + 1)\n         if price_small*s + price_large*n == budget]\nresult = len(pairs)",
+      "expect": "9",
       "choiceValues": [
-        "8",
-        "12",
-        "18",
-        "60"
+        "9",
+        "10",
+        "11",
+        "30"
       ]
     }
   }

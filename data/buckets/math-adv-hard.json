@@ -8,27 +8,27 @@
     "format": "mc",
     "prompt": "The expression $\\frac{6x^2 - 5x - 12}{2x + 3}$ can be written in the form $3x + a + \\frac{b}{2x + 3}$, where $a$ and $b$ are constants and $x \\neq -\\frac{3}{2}$. What is the value of $a + b$?",
     "choices": [
-      "$-16$",
-      "$-4$",
       "$2$",
-      "$16$"
+      "$9$",
+      "$16$",
+      "$26$"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Multiply both sides of the identity by $2x + 3$ to clear the fraction: $6x^2 - 5x - 12 = (3x + a)(2x + 3) + b$. Expand the right side: $(3x + a)(2x + 3) = 6x^2 + 9x + 2ax + 3a$, so the right side is $6x^2 + (9 + 2a)x + (3a + b)$. Two polynomials are equal for all $x$ only if matching coefficients are equal. Matching the $x$-terms gives $9 + 2a = -5$, so $2a = -14$ and $a = -7$. Matching the constant terms gives $3a + b = -12$, and with $a = -7$ that is $-21 + b = -12$, so $b = 9$. Therefore $a + b = -7 + 9 = 2$. (Equivalently, long division of $6x^2 - 5x - 12$ by $2x + 3$ gives quotient $3x - 7$ with remainder $9$.)",
     "distractorNotes": [
-      "Gets $a = -7$ but subtracts in the wrong order at the last step of the long division, computing $(-14x - 21) - (-14x - 12) = -9$ instead of $(-14x - 12) - (-14x - 21) = 9$. That gives $b = -9$, so $a + b = -7 + (-9) = -16$.",
-      "Substitutes $x = 0$ into the identity to get $\\frac{-12}{3} = -4$ and reports that as $a + b$. At $x = 0$ the identity actually gives $a + \\frac{b}{3} = -4$, not $a + b$.",
       "Correct: matching coefficients gives $a = -7$ and $b = 9$, so $a + b = 2$.",
-      "Uses $a = +7$ (a sign error when solving $9 + 2a = -5$) with the correct $b = 9$, giving $16$."
+      "Divides correctly to get quotient $3x - 7$ and remainder $9$, then reports the remainder $b$ by itself, forgetting to add $a$.",
+      "Uses $a = +7$ (a sign error when solving $9 + 2a = -5$) with the correct $b = 9$, giving $16$.",
+      "Drops the negative sign on the constant term of the numerator, matching $3a + b = 12$ instead of $3a + b = -12$. With $a = -7$ that gives $b = 33$ and $a + b = 26$."
     ],
     "verify": {
       "code": "x = symbols('x')\nquot, rem = div(6*x**2 - 5*x - 12, 2*x + 3, x)\na = quot.coeff(x, 0)\nb = rem\nresult = a + b",
       "expect": "2",
       "choiceValues": [
-        "-16",
-        "-4",
         "2",
-        "16"
+        "9",
+        "16",
+        "26"
       ]
     }
   },
@@ -225,27 +225,27 @@
     "format": "mc",
     "prompt": "The function $f$ is defined by $f(x) = (x - 3)(x + 7)$, and the function $g$ is defined by $g(x) = f(x - 2) + 5$. What is the minimum value of $g(x)$?",
     "choices": [
+      "$-31$",
       "$-30$",
       "$-25$",
-      "$-20$",
-      "$-16$"
+      "$-20$"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The zeros of $f$ are $x = 3$ and $x = -7$, and a parabola is symmetric about its vertex, so the vertex of $f$ is at $x = \\frac{3 + (-7)}{2} = -2$, where $f(-2) = (-2 - 3)(-2 + 7) = (-5)(5) = -25$. That is the minimum value of $f$. The rule $g(x) = f(x - 2) + 5$ shifts the graph of $f$ right 2 units and up 5 units. A horizontal shift slides the vertex sideways but does not change its height, while the vertical shift raises every output by 5. So the minimum value of $g$ is $-25 + 5 = -20$. Direct expansion confirms it: $g(x) = ((x - 2) - 3)((x - 2) + 7) + 5 = (x - 5)(x + 5) + 5 = x^2 - 25 + 5 = x^2 - 20$, whose minimum is $-20$ at $x = 0$.",
     "distractorNotes": [
+      "Substitutes $x - 2$ into only the first factor, using $g(x) = (x - 5)(x + 7) + 5$. That parabola has its vertex at $x = -1$, where $(-6)(6) + 5 = -31$.",
       "Applies the vertical shift in the wrong direction, computing $-25 - 5$ instead of $-25 + 5$.",
       "Finds the minimum of $f$ correctly but ignores the $+5$, treating the two graphs as having the same minimum value.",
-      "Correct: the horizontal shift leaves the minimum height unchanged, and the $+5$ raises it from $-25$ to $-20$.",
-      "Evaluates $g$ at the vertex of $f$ rather than at the shifted vertex: $g(-2) = f(-4) + 5 = (-7)(3) + 5 = -16$. That is a value of $g$, but not its minimum."
+      "Correct: the horizontal shift leaves the minimum height unchanged, and the $+5$ raises it from $-25$ to $-20$."
     ],
     "verify": {
       "code": "x = symbols('x')\nf = (x - 3)*(x + 7)\ng = expand(f.subs(x, x - 2) + 5)\nxv = solve(Eq(diff(g, x), 0), x)[0]\nresult = g.subs(x, xv)",
       "expect": "-20",
       "choiceValues": [
+        "-31",
         "-30",
         "-25",
-        "-20",
-        "-16"
+        "-20"
       ]
     }
   },

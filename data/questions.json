@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 8,
  "generated": true,
  "count": 240,
  "questions": [
@@ -111,27 +111,27 @@
    "format": "mc",
    "prompt": "What is the solution to the equation $\\sqrt{2x - 1} = 5$?",
    "choices": [
-    "$3$",
-    "$12.5$",
     "$13$",
-    "$26$"
+    "$18$",
+    "$26$",
+    "$52$"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Square both sides to undo the radical: $(\\sqrt{2x - 1})^2 = 5^2$, so $2x - 1 = 25$. Adding $1$ to both sides gives $2x = 26$, and dividing by $2$ gives $x = 13$. Squaring can introduce extraneous solutions, so check: $\\sqrt{2(13) - 1} = \\sqrt{25} = 5$, which matches the original equation, so $x = 13$ is a genuine solution.",
    "distractorNotes": [
-    "Sets $2x - 1 = 5$ without squaring, solving the radicand equal to the right side instead of its square.",
-    "Squares correctly but ignores the $-1$, solving $2x = 25$.",
     "Correct: $2x - 1 = 25$ gives $2x = 26$, so $x = 13$, and the check confirms it.",
-    "Stops at $2x = 26$ and reports $26$ without dividing by the coefficient $2$."
+    "Distributes the square root over the subtraction, reading $\\sqrt{2x - 1}$ as $\\sqrt{2x} - 1$ and solving $\\sqrt{2x} = 6$, so $2x = 36$ and $x = 18$.",
+    "Stops at $2x = 26$ and reports $26$ without dividing by the coefficient $2$.",
+    "Reaches $2x = 26$ but multiplies both sides by $2$ instead of dividing, giving $x = 52$."
    ],
    "verify": {
     "code": "x = symbols('x')\nsols = solve(Eq(sqrt(2*x - 1), 5), x)\nresult = sols[0]",
     "expect": "13",
     "choiceValues": [
-     "3",
-     "12.5",
      "13",
-     "26"
+     "18",
+     "26",
+     "52"
     ]
    }
   },
@@ -313,27 +313,27 @@
    "format": "mc",
    "prompt": "The expression $\\frac{6x^2 - 5x - 12}{2x + 3}$ can be written in the form $3x + a + \\frac{b}{2x + 3}$, where $a$ and $b$ are constants and $x \\neq -\\frac{3}{2}$. What is the value of $a + b$?",
    "choices": [
-    "$-16$",
-    "$-4$",
     "$2$",
-    "$16$"
+    "$9$",
+    "$16$",
+    "$26$"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Multiply both sides of the identity by $2x + 3$ to clear the fraction: $6x^2 - 5x - 12 = (3x + a)(2x + 3) + b$. Expand the right side: $(3x + a)(2x + 3) = 6x^2 + 9x + 2ax + 3a$, so the right side is $6x^2 + (9 + 2a)x + (3a + b)$. Two polynomials are equal for all $x$ only if matching coefficients are equal. Matching the $x$-terms gives $9 + 2a = -5$, so $2a = -14$ and $a = -7$. Matching the constant terms gives $3a + b = -12$, and with $a = -7$ that is $-21 + b = -12$, so $b = 9$. Therefore $a + b = -7 + 9 = 2$. (Equivalently, long division of $6x^2 - 5x - 12$ by $2x + 3$ gives quotient $3x - 7$ with remainder $9$.)",
    "distractorNotes": [
-    "Gets $a = -7$ but subtracts in the wrong order at the last step of the long division, computing $(-14x - 21) - (-14x - 12) = -9$ instead of $(-14x - 12) - (-14x - 21) = 9$. That gives $b = -9$, so $a + b = -7 + (-9) = -16$.",
-    "Substitutes $x = 0$ into the identity to get $\\frac{-12}{3} = -4$ and reports that as $a + b$. At $x = 0$ the identity actually gives $a + \\frac{b}{3} = -4$, not $a + b$.",
     "Correct: matching coefficients gives $a = -7$ and $b = 9$, so $a + b = 2$.",
-    "Uses $a = +7$ (a sign error when solving $9 + 2a = -5$) with the correct $b = 9$, giving $16$."
+    "Divides correctly to get quotient $3x - 7$ and remainder $9$, then reports the remainder $b$ by itself, forgetting to add $a$.",
+    "Uses $a = +7$ (a sign error when solving $9 + 2a = -5$) with the correct $b = 9$, giving $16$.",
+    "Drops the negative sign on the constant term of the numerator, matching $3a + b = 12$ instead of $3a + b = -12$. With $a = -7$ that gives $b = 33$ and $a + b = 26$."
    ],
    "verify": {
     "code": "x = symbols('x')\nquot, rem = div(6*x**2 - 5*x - 12, 2*x + 3, x)\na = quot.coeff(x, 0)\nb = rem\nresult = a + b",
     "expect": "2",
     "choiceValues": [
-     "-16",
-     "-4",
      "2",
-     "16"
+     "9",
+     "16",
+     "26"
     ]
    }
   },
@@ -410,16 +410,16 @@
    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
    "difficulty": "hard",
    "format": "spr",
-   "prompt": "What is the solution to the equation $\\sqrt{x + 20} - \\sqrt{x} = 2$?",
-   "answerValue": 16,
+   "prompt": "What is the solution to the equation $\\sqrt{x + 7} + \\sqrt{x - 5} = 6$?",
+   "answerValue": 9,
    "acceptedAnswers": [
-    "16"
+    "9"
    ],
-   "explanation": "Squaring immediately is messy because of the cross term, so isolate one radical first: $\\sqrt{x + 20} = 2 + \\sqrt{x}$. Now square both sides. The left side becomes $x + 20$. The right side is $(2 + \\sqrt{x})^2 = 4 + 4\\sqrt{x} + x$. So $x + 20 = 4 + 4\\sqrt{x} + x$. The $x$ terms cancel, leaving $20 = 4 + 4\\sqrt{x}$, so $4\\sqrt{x} = 16$ and $\\sqrt{x} = 4$. Squaring once more gives $x = 16$. Because squaring can introduce extraneous solutions, check it in the original equation: $\\sqrt{16 + 20} - \\sqrt{16} = \\sqrt{36} - 4 = 6 - 4 = 2$. The check works, so $x = 16$ is the solution, and it is the only one.",
-   "answerNote": "Only $16$ is credited; the check in the original equation confirms it is not extraneous.",
+   "explanation": "Squaring the equation as it stands leaves a cross term that still contains a radical, so isolate one radical first: $\\sqrt{x + 7} = 6 - \\sqrt{x - 5}$. Squaring both sides gives $x + 7 = 36 - 12\\sqrt{x - 5} + (x - 5)$, that is, $x + 7 = x + 31 - 12\\sqrt{x - 5}$. The $x$ terms cancel, leaving $12\\sqrt{x - 5} = 24$, so $\\sqrt{x - 5} = 2$, $x - 5 = 4$, and $x = 9$. Squaring can introduce extraneous solutions, so check in the original equation: $\\sqrt{9 + 7} + \\sqrt{9 - 5} = \\sqrt{16} + \\sqrt{4} = 4 + 2 = 6$. It works. A shortcut collapses the work: multiplying by the conjugate gives $\\left(\\sqrt{x + 7} - \\sqrt{x - 5}\\right)\\left(\\sqrt{x + 7} + \\sqrt{x - 5}\\right) = (x + 7) - (x - 5) = 12$. The second factor is the given left side, $6$, so the first factor must be $12 \\div 6 = 2$. Adding $\\sqrt{x + 7} - \\sqrt{x - 5} = 2$ to the original equation gives $2\\sqrt{x + 7} = 8$, so $\\sqrt{x + 7} = 4$ and $x = 9$ again. The solution is unique: on the domain $x \\geq 5$ both radicals grow as $x$ grows, so the left side equals $6$ for exactly one value of $x$.",
+   "answerNote": "Only $9$ is credited. The left side increases throughout the domain $x \\geq 5$, so there is no second value to enter.",
    "verify": {
-    "code": "x = symbols('x', real=True)\ncandidates = solve(Eq(sqrt(x + 20) - sqrt(x), 2), x)\nvalid = [s for s in candidates if simplify(sqrt(s + 20) - sqrt(s) - 2) == 0]\nresult = valid[0]",
-    "expect": "16"
+    "code": "x = symbols('x', real=True)\ncandidates = solve(Eq(sqrt(x + 7) + sqrt(x - 5), 6), x)\nvalid = [s for s in candidates if simplify(sqrt(s + 7) + sqrt(s - 5) - 6) == 0]\nresult = valid[0]",
+    "expect": "9"
    }
   },
   {
@@ -530,27 +530,27 @@
    "format": "mc",
    "prompt": "The function $f$ is defined by $f(x) = (x - 3)(x + 7)$, and the function $g$ is defined by $g(x) = f(x - 2) + 5$. What is the minimum value of $g(x)$?",
    "choices": [
+    "$-31$",
     "$-30$",
     "$-25$",
-    "$-20$",
-    "$-16$"
+    "$-20$"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "The zeros of $f$ are $x = 3$ and $x = -7$, and a parabola is symmetric about its vertex, so the vertex of $f$ is at $x = \\frac{3 + (-7)}{2} = -2$, where $f(-2) = (-2 - 3)(-2 + 7) = (-5)(5) = -25$. That is the minimum value of $f$. The rule $g(x) = f(x - 2) + 5$ shifts the graph of $f$ right 2 units and up 5 units. A horizontal shift slides the vertex sideways but does not change its height, while the vertical shift raises every output by 5. So the minimum value of $g$ is $-25 + 5 = -20$. Direct expansion confirms it: $g(x) = ((x - 2) - 3)((x - 2) + 7) + 5 = (x - 5)(x + 5) + 5 = x^2 - 25 + 5 = x^2 - 20$, whose minimum is $-20$ at $x = 0$.",
    "distractorNotes": [
+    "Substitutes $x - 2$ into only the first factor, using $g(x) = (x - 5)(x + 7) + 5$. That parabola has its vertex at $x = -1$, where $(-6)(6) + 5 = -31$.",
     "Applies the vertical shift in the wrong direction, computing $-25 - 5$ instead of $-25 + 5$.",
     "Finds the minimum of $f$ correctly but ignores the $+5$, treating the two graphs as having the same minimum value.",
-    "Correct: the horizontal shift leaves the minimum height unchanged, and the $+5$ raises it from $-25$ to $-20$.",
-    "Evaluates $g$ at the vertex of $f$ rather than at the shifted vertex: $g(-2) = f(-4) + 5 = (-7)(3) + 5 = -16$. That is a value of $g$, but not its minimum."
+    "Correct: the horizontal shift leaves the minimum height unchanged, and the $+5$ raises it from $-25$ to $-20$."
    ],
    "verify": {
     "code": "x = symbols('x')\nf = (x - 3)*(x + 7)\ng = expand(f.subs(x, x - 2) + 5)\nxv = solve(Eq(diff(g, x), 0), x)[0]\nresult = g.subs(x, xv)",
     "expect": "-20",
     "choiceValues": [
+     "-31",
      "-30",
      "-25",
-     "-20",
-     "-16"
+     "-20"
     ]
    }
   },
@@ -594,7 +594,7 @@
    "skill": "Nonlinear functions",
    "difficulty": "hard",
    "format": "spr",
-   "prompt": "A pottery studio's daily profit, in hundreds of dollars, is modeled by the quadratic function $P$, where $x$ is the number of kiln firings scheduled that day. The studio's modeled profit is the same when $x = 2$ as when $x = 10$, namely $P(2) = P(10) = 14$, and the maximum value of $P$ is $30$. What is the value of $P(4)$?",
+   "prompt": "A pottery studio's weekly profit, in hundreds of dollars, is modeled by the quadratic function $P$, where $x$ is the number of kiln firings scheduled that week. The studio's modeled profit is the same when $x = 2$ as when $x = 10$, namely $P(2) = P(10) = 14$, and the maximum value of $P$ is $30$. What is the value of $P(4)$?",
    "answerValue": 26,
    "acceptedAnswers": [
     "26"
@@ -1041,15 +1041,15 @@
    "choices": [
     "$6$",
     "$12$",
-    "$18$",
-    "$24$"
+    "$15$",
+    "$18$"
    ],
-   "answer": 2,
+   "answer": 3,
    "distractorNotes": [
     "Incorrect. This is the difference $m - b$ read straight off the second equation. The difference alone is not the number of mugs; it still has to be combined with the total of 30.",
     "Incorrect. This is $b$, the number of bowls, from subtracting the second equation from the first: $2b = 24$, so $b = 12$. The system was solved correctly but the wrong variable was reported.",
-    "Correct. Adding the two equations eliminates $b$ and gives $2m = 36$, so $m = 18$.",
-    "Incorrect. This is $30 - 6$, from subtracting the whole difference from the total. Adding the equations shows that it is $30 + 6$ that must be halved: $m = \\frac{36}{2} = 18$."
+    "Incorrect. This is $\\frac{30}{2}$, from splitting the 30 items evenly between mugs and bowls. An even split would mean $m - b = 0$, but the second equation says the two counts differ by 6, so the halves are not equal.",
+    "Correct. Adding the two equations eliminates $b$ and gives $2m = 36$, so $m = 18$."
    ],
    "explanation": "The two equations share the same variables, so adding them eliminates $b$.\n\n$(m + b) + (m - b) = 30 + 6$\n\n$2m = 36$\n\n$m = 18$.\n\nSubstituting back into $m + b = 30$ gives $18 + b = 30$, so $b = 12$.\n\nCheck both equations: $18 + 12 = 30$ and $18 - 12 = 6$. The studio sold 18 mugs.",
    "verify": {
@@ -1058,8 +1058,8 @@
     "choiceValues": [
      "6",
      "12",
-     "18",
-     "24"
+     "15",
+     "18"
     ]
    }
   },
@@ -1124,27 +1124,27 @@
    "format": "mc",
    "prompt": "What is the greatest value of $x$ that satisfies the inequality $4x + 9 \\le 41$?",
    "choices": [
+    "$1.25$",
     "$8$",
     "$12.5$",
-    "$32$",
-    "$50$"
+    "$32$"
    ],
-   "answer": 0,
+   "answer": 1,
    "distractorNotes": [
+    "Incorrect. This divides before subtracting, and divides only the term containing $x$: reading $4x + 9 \\le 41$ as $x + 9 \\le \\frac{41}{4} = 10.25$ gives $x \\le 1.25$. Dividing both sides by 4 divides the 9 as well, so the 9 has to be cleared first.",
     "Correct. Subtracting 9 gives $4x \\le 32$, and dividing by 4 gives $x \\le 8$, so the greatest allowed value is 8.",
     "Incorrect. This is $\\frac{41 + 9}{4} = \\frac{50}{4}$, from adding 9 to both sides instead of subtracting it.",
-    "Incorrect. This is the value of $4x$, not of $x$. The final division by 4 was skipped.",
-    "Incorrect. This combines both errors: 9 was added to 41 instead of subtracted, and the result was never divided by 4."
+    "Incorrect. This is the value of $4x$, not of $x$. The final division by 4 was skipped."
    ],
    "explanation": "Solve the inequality the same way as the corresponding equation, keeping the direction of the inequality sign because every step multiplies or divides by a positive number.\n\n$4x + 9 \\le 41$\n\nSubtract 9 from both sides: $4x \\le 32$.\n\nDivide both sides by 4: $x \\le 8$.\n\nThe solutions are all numbers less than or equal to 8, so the greatest value of $x$ is 8. Because the sign is $\\le$ rather than $<$, the endpoint 8 is itself a solution: $4(8) + 9 = 41$, which satisfies $41 \\le 41$.",
    "verify": {
     "code": "x = symbols('x', real=True)\nsolution = solveset(4*x + 9 <= 41, x, S.Reals)\nresult = solution.sup",
     "expect": "8",
     "choiceValues": [
+     "1.25",
      "8",
      "12.5",
-     "32",
-     "50"
+     "32"
     ]
    }
   },
@@ -1240,7 +1240,7 @@
    "skill": "Linear equations in 2 variables",
    "difficulty": "hard",
    "format": "mc",
-   "prompt": "In the xy-plane, line $\\ell$ is defined by $ax + by = c$, where $a$, $b$, and $c$ are constants and $b \\neq 0$. Line $\\ell$ passes through the point $(2, -3)$ and is parallel to the line defined by $5x - 2y = 8$. What is the value of $\\frac{a}{b}$?",
+   "prompt": "In the $xy$-plane, line $\\ell$ is defined by $ax + by = c$, where $a$, $b$, and $c$ are constants and $b \\neq 0$. Line $\\ell$ passes through the point $(2, -3)$ and is parallel to the line defined by $5x - 2y = 8$. What is the value of $\\frac{a}{b}$?",
    "choices": [
     "$-\\frac{5}{2}$",
     "$-\\frac{2}{5}$",
@@ -1391,29 +1391,29 @@
    "skill": "Linear inequalities in 1 or 2 variables",
    "difficulty": "hard",
    "format": "mc",
-   "prompt": "In the xy-plane, the point $(a, b)$ is a solution to the system of inequalities $y \\le 3x + 6$ and $y \\le -x + 14$. What is the greatest possible value of $b$?",
+   "prompt": "In the $xy$-plane, the point $(a, b)$ is a solution to the system of inequalities $y \\le \\frac{1}{2}x + 9$ and $y \\le -3x + k$, where $k$ is a constant. The greatest possible value of $b$ is 12. What is the value of $k$?",
    "choices": [
-    "$2$",
-    "$6$",
+    "$-6$",
     "$12$",
-    "$14$"
+    "$21$",
+    "$30$"
    ],
-   "answer": 2,
+   "answer": 3,
    "distractorNotes": [
-    "Incorrect. This is the $x$-coordinate of the point where the two boundary lines cross. The question asks for the greatest value of $b$, which is the $y$-coordinate of that point.",
-    "Incorrect. This is the $y$-intercept of $y = 3x + 6$, found by setting $x = 0$ in the first inequality only. Nothing forces $a = 0$, and moving right from $x = 0$ raises the first ceiling while it is still below the second.",
-    "Correct. Both inequalities must hold, so $b \\le \\min(3a + 6, -a + 14)$; the two ceilings are equal when $3a + 6 = -a + 14$, at $a = 2$, where $b$ reaches its maximum of 12.",
-    "Incorrect. This is the $y$-intercept of $y = -x + 14$, obtained by using the second inequality alone at $x = 0$. At $x = 0$ the first inequality caps $y$ at 6, so the point $(0, 14)$ is not in the solution set."
+    "Incorrect. This is a sign slip in the final substitution. Using the crossing point $(6, 12)$ but writing $12 = 3(6) + k$ gives $k = -6$. The second boundary is $y = -3x + k$, so the substitution is $12 = -3(6) + k$.",
+    "Incorrect. This assumes the greatest value of $b$ occurs at $x = 0$, where $-3x + k$ equals $k$, and so sets $k = 12$. But at $x = 0$ the first inequality caps $y$ at $\\frac{1}{2}(0) + 9 = 9$, so $b$ cannot reach 12 there. The maximum occurs farther right, where the two ceilings meet.",
+    "Incorrect. This drops the coefficient $\\frac{1}{2}$ when locating the crossing, solving $12 = x + 9$ to get $x = 3$ and then $12 = -3(3) + k$ to get $k = 21$. The first boundary is $y = \\frac{1}{2}x + 9$, so $12 = \\frac{1}{2}x + 9$ gives $\\frac{1}{2}x = 3$ and $x = 6$, not 3.",
+    "Correct. The greatest $b$ occurs where the boundary lines cross. That crossing has $b = 12$ and lies on $y = \\frac{1}{2}x + 9$, so $12 = \\frac{1}{2}x + 9$ gives $x = 6$; it also lies on $y = -3x + k$, so $12 = -3(6) + k$ and $k = 30$."
    ],
-   "explanation": "A point in the solution set must satisfy both inequalities, so $b$ is capped by whichever right-hand side is smaller at $x = a$:\n\n$b \\le 3a + 6$ and $b \\le -a + 14$, so $b \\le \\min(3a + 6,\\ -a + 14)$.\n\nThe first ceiling, $3a + 6$, increases as $a$ increases; the second, $-a + 14$, decreases as $a$ increases. So the smaller of the two is as large as possible exactly where the two are equal:\n\n$3a + 6 = -a + 14$\n\n$4a = 8$\n\n$a = 2$.\n\nAt $a = 2$ both ceilings equal $3(2) + 6 = 12$ and $-(2) + 14 = 12$, so $b$ can be as large as 12.\n\nWhy nothing larger works: if $a < 2$, then $b \\le 3a + 6 < 12$; if $a > 2$, then $b \\le -a + 14 < 12$. Either way $b$ falls short of 12. The point $(2, 12)$ satisfies both inequalities with equality, so the greatest possible value of $b$ is 12.",
+   "explanation": "Both inequalities must hold at $(a, b)$, so $b$ is capped by whichever right-hand side is smaller:\n\n$b \\le \\min\\left(\\frac{1}{2}a + 9,\\ -3a + k\\right)$.\n\nHere is the structural observation that collapses the work. The first ceiling, $\\frac{1}{2}a + 9$, increases as $a$ increases, while the second, $-3a + k$, decreases as $a$ increases. The smaller of an increasing and a decreasing quantity is largest exactly where the two are equal. So the greatest possible $b$ is the $y$-coordinate of the point where the two boundary lines cross — and that point lies on both lines, so it can be pinned down using whichever line is already fully known.\n\nThe line $y = \\frac{1}{2}x + 9$ is fully known, and the crossing has $y = 12$:\n\n$12 = \\frac{1}{2}x + 9$\n\n$3 = \\frac{1}{2}x$\n\n$x = 6$.\n\nThe crossing is $(6, 12)$. It also lies on $y = -3x + k$:\n\n$12 = -3(6) + k$\n\n$12 = -18 + k$\n\n$k = 30$.\n\nCheck that 12 really is the maximum when $k = 30$. The second boundary is then $y = -3x + 30$, which passes through $(6, 12)$, matching the first boundary there. If $a < 6$, the first inequality forces $b \\le \\frac{1}{2}a + 9 < 12$; if $a > 6$, the second forces $b \\le -3a + 30 < 12$. Only $a = 6$ allows $b = 12$, so the greatest possible value of $b$ is 12 exactly when $k = 30$.",
    "verify": {
-    "code": "x = symbols('x')\nx_cross = solve(Eq(3*x + 6, -x + 14), x)[0]\nresult = (3*x + 6).subs(x, x_cross)",
-    "expect": "12",
+    "code": "x, k = symbols('x k')\nline1 = Rational(1, 2)*x + 9\nline2 = -3*x + k\nx_cross = solve(Eq(line1, line2), x)[0]\nb_max = simplify(line1.subs(x, x_cross))\nresult = solve(Eq(b_max, 12), k)[0]",
+    "expect": "30",
     "choiceValues": [
-     "2",
-     "6",
+     "-6",
      "12",
-     "14"
+     "21",
+     "30"
     ]
    }
   },
@@ -1424,7 +1424,7 @@
    "skill": "Linear functions",
    "difficulty": "hard",
    "format": "spr",
-   "prompt": "In the xy-plane, the graph of the linear function $f$ has its $x$-intercept at $(p, 0)$ and its $y$-intercept at $(0, 5p)$, where $p$ is a positive constant. If $f(3) = -7$, what is the value of $p$?",
+   "prompt": "In the $xy$-plane, the graph of the linear function $f$ has its $x$-intercept at $(p, 0)$ and its $y$-intercept at $(0, 5p)$, where $p$ is a positive constant. If $f(3) = -7$, what is the value of $p$?",
    "answerValue": 1.6,
    "acceptedAnswers": [
     "8/5",
@@ -1443,29 +1443,29 @@
    "skill": "Linear equations in 2 variables",
    "difficulty": "hard",
    "format": "mc",
-   "prompt": "A school district plans to spend its entire technology budget on laptops and tablets. The relationship is modeled by $420L + 280T = 25200$, where $L$ is the number of laptops purchased and $T$ is the number of tablets purchased. If the district revises its plan to buy 12 more tablets while still spending the entire budget, how many fewer laptops can it buy?",
+   "prompt": "A florist stocks only two sizes of vase. Small vases cost 18 dollars each and large vases cost 30 dollars each. The florist spends exactly 900 dollars on vases and buys at least one vase of each size. If $s$ is the number of small vases purchased and $L$ is the number of large vases purchased, how many different pairs $(s, L)$ are possible?",
    "choices": [
-    "$8$",
-    "$12$",
-    "$18$",
-    "$60$"
+    "$9$",
+    "$10$",
+    "$11$",
+    "$30$"
    ],
    "answer": 0,
    "distractorNotes": [
-    "Correct. Solving for $L$ gives $L = 60 - \\frac{2}{3}T$, so each additional tablet costs $\\frac{2}{3}$ of a laptop and 12 more tablets cost $\\frac{2}{3}(12) = 8$ laptops.",
-    "Incorrect. This assumes each extra tablet displaces exactly one laptop. The two items have different prices, so the trade-off rate is $\\frac{280}{420} = \\frac{2}{3}$ laptop per tablet, not 1.",
-    "Incorrect. This inverts the price ratio, computing $\\frac{420}{280}(12) = 18$. Buying 12 tablets frees up $280(12) = 3360$ dollars of spending, and that amount must be divided by the laptop price of 420, not multiplied by the ratio of laptop price to tablet price.",
-    "Incorrect. This is $\\frac{25200}{420} = 60$, the number of laptops the entire budget would buy if no tablets were purchased. It answers a different question than the change in the number of laptops."
+    "Correct. Dividing $18s + 30L = 900$ by 6 gives $3s + 5L = 150$, which forces $s$ to be a multiple of 5. Writing $s = 5j$ gives $L = 30 - 3j$, and $s \\ge 1$ with $L \\ge 1$ restricts $j$ to $1$ through $9$, so there are 9 pairs.",
+    "Incorrect. This also counts $j = 10$, which gives $s = 50$ and $L = 0$. That purchase does spend exactly 900 dollars, but the florist must buy at least one large vase, so $L = 0$ is excluded.",
+    "Incorrect. This counts both excluded endpoints: $j = 0$, giving $s = 0$ and $L = 30$, and $j = 10$, giving $s = 50$ and $L = 0$. Each of those buys only one size, and the problem requires at least one vase of each size.",
+    "Incorrect. This is $\\frac{900}{30} = 30$, the number of large vases the florist could buy by spending the whole 900 dollars on large vases. That is one particular purchase, not a count of how many pairs are possible."
    ],
-   "explanation": "The equation is linear, so the trade-off between laptops and tablets is a constant rate that you can read from the slope.\n\nSolve $420L + 280T = 25200$ for $L$:\n\n$420L = 25200 - 280T$\n\n$L = 60 - \\frac{280}{420}T = 60 - \\frac{2}{3}T$.\n\nThe coefficient $-\\frac{2}{3}$ says that each additional tablet forces the district to give up $\\frac{2}{3}$ of a laptop. For 12 additional tablets:\n\n$\\frac{2}{3}(12) = 8$ fewer laptops.\n\nThe same result by tracking dollars: 12 more tablets cost $280(12) = 3360$ dollars, and since a laptop costs 420 dollars, $\\frac{3360}{420} = 8$ laptops must be given up to free that money.\n\nCheck with actual numbers. One plan that spends the budget is $T = 15$, $L = 60 - 10 = 50$: $420(50) + 280(15) = 21000 + 4200 = 25200$. Raising the tablets to 27 gives $L = 60 - 18 = 42$: $420(42) + 280(27) = 17640 + 7560 = 25200$. The laptop count fell from 50 to 42, a drop of 8.",
+   "explanation": "Spending exactly 900 dollars means\n\n$18s + 30L = 900$,\n\nwhere $s$ and $L$ are positive integers. Simplify first: every term is divisible by 6, so\n\n$3s + 5L = 150$.\n\nNow the observation that does the real work. Both $5L$ and 150 are multiples of 5, so $3s = 150 - 5L$ must be a multiple of 5. Since 3 contributes no factor of 5, $s$ itself must be a multiple of 5.\n\nWrite $s = 5j$, where $j$ is a positive integer:\n\n$3(5j) + 5L = 150$\n\n$15j + 5L = 150$\n\n$3j + L = 30$\n\n$L = 30 - 3j$.\n\nEvery positive integer $j$ produces a solution of the equation, so the two \"at least one of each\" conditions are what decide the count.\n\n$s = 5j \\ge 1$ requires $j \\ge 1$.\n\n$L = 30 - 3j \\ge 1$ requires $3j \\le 29$, and since $j$ is an integer, $j \\le 9$.\n\nSo $j$ runs over $1, 2, 3, \\dots, 9$ — exactly 9 values, each giving a different pair.\n\nCheck the ends. With $j = 1$: $s = 5$, $L = 27$, and $18(5) + 30(27) = 90 + 810 = 900$. With $j = 9$: $s = 45$, $L = 3$, and $18(45) + 30(3) = 810 + 90 = 900$. One step further, $j = 10$ would give $s = 50$ and $L = 0$: still 900 dollars, but no large vase, so it does not count. There are 9 possible pairs.",
    "verify": {
-    "code": "L, T = symbols('L T')\nL_expr = solve(Eq(420*L + 280*T, 25200), L)[0]\nresult = simplify(L_expr - L_expr.subs(T, T + 12))",
-    "expect": "8",
+    "code": "price_small, price_large, budget = 18, 30, 900\npairs = [(s, n) for s in range(1, budget // price_small + 1)\n         for n in range(1, budget // price_large + 1)\n         if price_small*s + price_large*n == budget]\nresult = len(pairs)",
+    "expect": "9",
     "choiceValues": [
-     "8",
-     "12",
-     "18",
-     "60"
+     "9",
+     "10",
+     "11",
+     "30"
     ]
    }
   },
@@ -1512,26 +1512,26 @@
    "prompt": "At 9 a.m., the east garage of a transit center holds 48 cars, and cars leave it at a constant rate of 3 per hour. At that same moment, the west garage holds 12 cars, and cars arrive at it at a constant rate of 6 per hour. At the moment the two garages hold the same number of cars, how many cars does each garage hold?",
    "choices": [
     "$4$",
+    "$24$",
     "$30$",
-    "$36$",
-    "$60$"
+    "$36$"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Let $h$ be the number of hours after 9 a.m. The east garage holds $48 - 3h$ cars and the west garage holds $12 + 6h$ cars. Setting these equal gives $48 - 3h = 12 + 6h$. Adding $3h$ to both sides gives $48 = 12 + 9h$, and subtracting 12 gives $36 = 9h$, so $h = 4$. The question asks for the number of cars, not the number of hours, so substitute $h = 4$ back in: the east garage holds $48 - 3(4) = 36$ and the west garage holds $12 + 6(4) = 36$. Each garage holds 36 cars.",
    "distractorNotes": [
     "This is $h = 4$, the number of hours until the two counts match, not the number of cars the question asks for.",
+    "Uses the west garage's rate when substituting back, computing $48 - 6(4) = 24$. The 6 cars per hour is the rate at which the west garage fills; the east garage empties at 3 per hour, so its count at $h = 4$ is $48 - 3(4)$.",
     "Comes from finding when the west garage alone reaches 48 cars ($12 + 6h = 48$, so $h = 6$) and then evaluating the east garage at that time: $48 - 3(6) = 30$. But at $h = 6$ the two counts are not equal.",
-    "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 cars.",
-    "Adds the two starting counts, $48 + 12$, instead of setting the two expressions equal."
+    "Correct. Solving $48 - 3h = 12 + 6h$ gives $h = 4$, and both expressions evaluate to 36 cars."
    ],
    "verify": {
     "code": "h = symbols('h')\nhours = solve(Eq(48 - 3*h, 12 + 6*h), h)[0]\nresult = 48 - 3*hours",
     "expect": "36",
     "choiceValues": [
      "4",
+     "24",
      "30",
-     "36",
-     "60"
+     "36"
     ]
    }
   },
@@ -1579,16 +1579,16 @@
    "choices": [
     "$W = 4n + 17$",
     "$W = 6n + 9$",
-    "$W = 12n + 9$",
-    "$W = 12n + 19$"
+    "$W = 6n + 19$",
+    "$W = 12n + 9$"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "In $W = 9n + 14$, the coefficient of $n$ is the weight of one bracket, because it is the amount the total weight increases for each additional bracket packed, so each bracket weighs 9 ounces. The constant term is the total weight when $n = 0$, that is, the weight of the empty carton, so the carton weighs 14 ounces. A bracket that weighs 3 ounces more changes the coefficient to $9 + 3 = 12$. A carton that weighs 5 ounces less changes the constant to $14 - 5 = 9$. The new model is therefore $W = 12n + 9$.",
    "distractorNotes": [
     "Applied each change to the wrong parameter, subtracting 5 from the per-bracket weight ($9 - 5 = 4$) and adding 3 to the empty-carton weight ($14 + 3 = 17$).",
     "Subtracted 3 from the per-bracket weight instead of adding it ($9 - 3 = 6$), while changing the carton weight correctly.",
-    "Correct. The 9 is the per-bracket weight and becomes 12; the 14 is the empty-carton weight and becomes 9.",
-    "Increased the per-bracket weight correctly but added 5 to the empty-carton weight instead of subtracting it ($14 + 5 = 19$)."
+    "Reversed the direction of both changes, subtracting 3 from the per-bracket weight ($9 - 3 = 6$) and adding 5 to the empty-carton weight ($14 + 5 = 19$). The new bracket is 3 ounces heavier and the new carton is 5 ounces lighter, so both signs go the other way.",
+    "Correct. The 9 is the per-bracket weight and becomes 12; the 14 is the empty-carton weight and becomes 9."
    ],
    "verify": {
     "code": "n = symbols('n')\nold_per_bracket = 9\nold_carton = 14\nnew_per_bracket = old_per_bracket + 3\nnew_carton = old_carton - 5\nresult = new_per_bracket*n + new_carton",
@@ -1596,8 +1596,8 @@
     "choiceValues": [
      "4*n + 17",
      "6*n + 9",
-     "12*n + 9",
-     "12*n + 19"
+     "6*n + 19",
+     "12*n + 9"
     ]
    }
   },
@@ -1674,15 +1674,16 @@
    "skill": "Systems of two linear equations in two variables",
    "difficulty": "medium",
    "format": "spr",
-   "prompt": "In the system of equations $\\frac{1}{2}x + \\frac{3}{4}y = 5$ and $ax + by = 40$, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $a + b$?",
-   "explanation": "A system of two linear equations has infinitely many solutions exactly when the two equations describe the same line, which means one equation is a nonzero multiple of the other. Compare the constant terms to find the multiplier: $40 \\div 5 = 8$, so the second equation must be the first equation multiplied by 8. Multiplying the first equation by 8 term by term gives $8 \\cdot \\frac{1}{2}x = 4x$, $8 \\cdot \\frac{3}{4}y = 6y$, and $8 \\cdot 5 = 40$, so $4x + 6y = 40$. Matching coefficients, $a = 4$ and $b = 6$, and $a + b = 4 + 6 = 10$.",
-   "answerValue": 10,
+   "prompt": "In the $xy$-plane, the graph of the line $y = 3x - 4$ intersects the graph of the line $5x + 2y = 47$ at the point $(a, b)$. What is the value of $b$?",
+   "explanation": "The point of intersection is the ordered pair that satisfies both equations at once, so solve the system. The first equation is already solved for $y$, so substitute $3x - 4$ for $y$ in the second equation: $5x + 2(3x - 4) = 47$. Distributing the 2 gives $5x + 6x - 8 = 47$, and combining like terms gives $11x - 8 = 47$. Adding 8 to both sides gives $11x = 55$, so $x = 5$, which is the value of $a$. The question asks for $b$, the $y$-coordinate of the intersection point, so substitute $x = 5$ into the first equation: $y = 3(5) - 4 = 11$. Check the pair $(5, 11)$ in the second equation: $5(5) + 2(11) = 25 + 22 = 47$. Both equations are satisfied, so $b = 11$.",
+   "answerValue": 11,
    "acceptedAnswers": [
-    "10"
+    "11"
    ],
+   "answerNote": "The intersection point is $(5, 11)$. The question asks for the $y$-coordinate, so only 11 is credited; 5 is the $x$-coordinate $a$.",
    "verify": {
-    "code": "k = Rational(40, 5)\na = Rational(1, 2)*k\nb = Rational(3, 4)*k\nresult = a + b",
-    "expect": "10"
+    "code": "x, y = symbols('x y')\nsol = solve([Eq(y, 3*x - 4), Eq(5*x + 2*y, 47)], [x, y])\nresult = sol[y]",
+    "expect": "11"
    }
   },
   {
@@ -1811,27 +1812,27 @@
    "format": "mc",
    "prompt": "A cylindrical water tank has a radius of $5$ feet and a height of $8$ feet. A second cylindrical water tank has the same height as the first but twice the radius. What is the volume, in cubic feet, of the second tank?",
    "choices": [
+    "$80\\pi$",
     "$200\\pi$",
     "$400\\pi$",
-    "$800\\pi$",
-    "$1{,}600\\pi$"
+    "$800\\pi$"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "The volume of a cylinder is $V = \\pi r^2 h$. The second tank has radius $2 \\times 5 = 10$ feet and height $8$ feet, so its volume is $\\pi (10)^2 (8) = \\pi (100)(8) = 800\\pi$ cubic feet. Notice that doubling only the radius multiplies the volume by $2^2 = 4$: the first tank holds $\\pi (5)^2 (8) = 200\\pi$ cubic feet, and $4 \\times 200\\pi = 800\\pi$.",
    "distractorNotes": [
+    "Forgets to square the radius, computing $\\pi r h = \\pi(10)(8) = 80\\pi$. In the volume formula the radius is squared: $V = \\pi r^2 h$.",
     "The volume of the first tank, $\\pi(5)^2(8) = 200\\pi$, rather than the second.",
     "Doubles the volume of the first tank instead of doubling the radius; because the radius is squared, doubling the radius multiplies the volume by $4$, not $2$.",
-    "Correct. With $r = 10$ and $h = 8$, $V = \\pi(10)^2(8) = 800\\pi$ cubic feet.",
-    "Doubles the height as well as the radius, giving $\\pi(10)^2(16) = 1{,}600\\pi$; the problem states the heights are the same."
+    "Correct. With $r = 10$ and $h = 8$, $V = \\pi(10)^2(8) = 800\\pi$ cubic feet."
    ],
    "verify": {
     "code": "r1 = 5\nh = 8\nr2 = 2*r1\nresult = simplify(pi*r2**2*h)",
     "expect": "800*pi",
     "choiceValues": [
+     "80*pi",
      "200*pi",
      "400*pi",
-     "800*pi",
-     "1600*pi"
+     "800*pi"
     ]
    }
   },
@@ -2012,26 +2013,26 @@
    "format": "mc",
    "prompt": "A circular community garden has a radius of $12$ meters. One wedge-shaped plot in the garden is a sector with a central angle of $30^\\circ$. What is the area, in square meters, of that plot?",
    "choices": [
+    "$\\pi$",
     "$2\\pi$",
     "$12\\pi$",
-    "$48\\pi$",
     "$144\\pi$"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "A sector's area is the same fraction of the circle's area as its central angle is of $360^\\circ$. Here that fraction is $\\frac{30}{360} = \\frac{1}{12}$. The whole circle has area $\\pi r^2 = \\pi (12)^2 = 144\\pi$ square meters, so the sector has area $\\frac{1}{12} \\cdot 144\\pi = 12\\pi$ square meters.",
    "distractorNotes": [
+    "Forgets to square the radius in $A = \\pi r^2$, computing $\\frac{1}{12} \\cdot \\pi(12) = \\pi$ instead of $\\frac{1}{12} \\cdot \\pi(12)^2$.",
     "Computes the arc length of the sector, $\\frac{1}{12} \\cdot 2\\pi(12) = 2\\pi$ meters, instead of its area.",
     "Correct. $\\frac{30}{360} \\cdot \\pi(12)^2 = \\frac{1}{12} \\cdot 144\\pi = 12\\pi$ square meters.",
-    "Uses the fraction $\\frac{1}{3}$ instead of $\\frac{30}{360} = \\frac{1}{12}$, as if the central angle were $120^\\circ$.",
     "The area of the entire circular garden, without taking the sector's fraction of it."
    ],
    "verify": {
     "code": "r = 12\nangle = 30\nresult = simplify(Rational(angle, 360)*pi*r**2)",
     "expect": "12*pi",
     "choiceValues": [
+     "pi",
      "2*pi",
      "12*pi",
-     "48*pi",
      "144*pi"
     ]
    }
@@ -2111,16 +2112,16 @@
    "format": "mc",
    "prompt": "A laboratory funnel is held with its vertex pointing straight down. The interior of the funnel is a right circular cone whose depth from the vertex up to the circular rim is $12$ centimeters and whose rim has a radius of $6$ centimeters. A technician pours in a solvent until it stands $8$ centimeters deep, measured from the vertex. What fraction of the funnel's interior volume is NOT occupied by the solvent?",
    "choices": [
+    "$\\frac{8}{27}$",
     "$\\frac{1}{3}$",
     "$\\frac{5}{9}$",
-    "$\\frac{8}{27}$",
     "$\\frac{19}{27}$"
    ],
    "answer": 3,
    "distractorNotes": [
+    "Incorrect. This is the fraction that IS filled, $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$. The question asks for the empty fraction, so subtract from $1$.",
     "Incorrect. This scales volume by the linear ratio: $1 - \\frac{8}{12} = \\frac{1}{3}$. Volume scales as the cube of the linear ratio, not the first power.",
     "Incorrect. This squares the linear ratio: $1 - \\left(\\frac{2}{3}\\right)^2 = \\frac{5}{9}$. Squaring is the right move for surface area, but a volume needs the cube.",
-    "Incorrect. This is the fraction that IS filled, $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$. The question asks for the empty fraction, so subtract from $1$.",
     "Correct. The solvent forms a cone similar to the whole funnel with linear ratio $\\frac{8}{12} = \\frac{2}{3}$, so it holds $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$ of the volume, leaving $1 - \\frac{8}{27} = \\frac{19}{27}$ empty."
    ],
    "explanation": "Because the funnel is a cone with its vertex down, the solvent itself forms a smaller cone that is similar to the whole funnel: every horizontal cross-section is a circle, and the radius grows in direct proportion to the height above the vertex. The linear scale factor is the ratio of depths, $\\frac{8}{12} = \\frac{2}{3}$. For similar solids, volumes scale as the cube of the linear ratio, so the solvent occupies $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$ of the funnel's interior volume. The empty fraction is therefore $1 - \\frac{8}{27} = \\frac{19}{27}$. If you prefer to compute the volumes directly: the rim radius is $6$ at depth $12$, so at depth $8$ the surface radius is $6 \\cdot \\frac{8}{12} = 4$. The full cone has volume $\\frac{1}{3}\\pi(6)^2(12) = 144\\pi$ and the solvent cone has volume $\\frac{1}{3}\\pi(4)^2(8) = \\frac{128\\pi}{3}$. The empty fraction is $\\frac{144\\pi - \\frac{128\\pi}{3}}{144\\pi} = \\frac{\\frac{304}{3}}{144} = \\frac{19}{27}$. Notice that the funnel is more than two-thirds empty even though it is filled to two-thirds of its depth, because the wide part of the cone is at the top.",
@@ -2128,9 +2129,9 @@
     "code": "rim_r, depth, fill = 6, 12, 8\nV_full = Rational(1,3)*pi*rim_r**2*depth\n# the liquid is a similar cone: radius scales with depth\nr_liq = Rational(fill, depth)*rim_r\nV_liq = Rational(1,3)*pi*r_liq**2*fill\nresult = simplify((V_full - V_liq)/V_full)",
     "expect": "19/27",
     "choiceValues": [
+     "8/27",
      "1/3",
      "5/9",
-     "8/27",
      "19/27"
     ]
    }
@@ -2280,16 +2281,16 @@
    "prompt": "A circular koi pond with center $O$ has a radius of $9$ meters. From a gate at point $P$ outside the pond, two straight stone paths run to the water's edge and are tangent to it, one touching at point $A$ and the other touching at point $B$. The two paths meet at $P$ at an angle of $50^\\circ$. What is the length, in meters, of the minor arc $AB$?",
    "choices": [
     "$\\frac{5\\pi}{2}$",
+    "$\\frac{13\\pi}{4}$",
     "$\\frac{13\\pi}{2}$",
-    "$\\frac{23\\pi}{2}$",
-    "$13\\pi$"
+    "$\\frac{23\\pi}{2}$"
    ],
-   "answer": 1,
+   "answer": 2,
    "distractorNotes": [
     "Incorrect. This treats $50^\\circ$ as the central angle: $\\frac{50}{360}(18\\pi) = \\frac{5\\pi}{2}$. The $50^\\circ$ angle has its vertex at $P$, outside the circle, so it is not the angle $AOB$ that cuts off the arc.",
+    "Incorrect. This treats the given $9$ meters as the diameter, so the circumference is taken to be $\\pi(9) = 9\\pi$ instead of $2\\pi(9) = 18\\pi$: $\\frac{130}{360}(9\\pi) = \\frac{13\\pi}{4}$. The problem states that $9$ meters is the radius.",
     "Correct. A tangent is perpendicular to the radius at its point of contact, so quadrilateral $PAOB$ has angles $90^\\circ$, $90^\\circ$, $50^\\circ$, and $m\\angle AOB$; those sum to $360^\\circ$, giving $m\\angle AOB = 130^\\circ$ and arc length $\\frac{130}{360}(2\\pi \\cdot 9) = \\frac{13\\pi}{2}$.",
-    "Incorrect. This is the major arc, using the reflex angle $360 - 130 = 230$: $\\frac{230}{360}(18\\pi) = \\frac{23\\pi}{2}$. The minor arc is the shorter one, the piece of the edge between $A$ and $B$ on the side nearer the gate, and it corresponds to $130^\\circ$.",
-    "Incorrect. This uses $9$ as the diameter instead of the radius, so the circumference is taken to be $36\\pi$ rather than $18\\pi$: $\\frac{130}{360}(36\\pi) = 13\\pi$."
+    "Incorrect. This is the major arc, using the reflex angle $360 - 130 = 230$: $\\frac{230}{360}(18\\pi) = \\frac{23\\pi}{2}$. The minor arc is the shorter one, the piece of the edge between $A$ and $B$ on the side nearer the gate, and it corresponds to $130^\\circ$."
    ],
    "explanation": "The key fact is that a tangent line is perpendicular to the radius drawn to its point of contact, so $m\\angle OAP = m\\angle OBP = 90^\\circ$. Now look at quadrilateral $PAOB$, whose four angles are the one at $P$, the two right angles at $A$ and $B$, and the central angle $AOB$. The angles of any quadrilateral sum to $360^\\circ$, so $50 + 90 + 90 + m\\angle AOB = 360$, giving $m\\angle AOB = 130^\\circ$. (Equivalently, the two right angles use up $180^\\circ$, so the angle at the external point and the central angle are always supplementary: $180 - 50 = 130$.) The minor arc $AB$ is the arc cut off by this $130^\\circ$ central angle, so it is $\\frac{130}{360}$ of the circumference. The circumference is $2\\pi(9) = 18\\pi$ meters, so the minor arc measures $\\frac{130}{360}(18\\pi) = \\frac{13}{36}(18\\pi) = \\frac{13\\pi}{2}$ meters, about $20.4$ meters. A quick sanity check: $130^\\circ$ is a bit more than a third of the circle, and $\\frac{13\\pi}{2} \\approx 20.4$ is a bit more than a third of $18\\pi \\approx 56.5$.",
    "verify": {
@@ -2297,9 +2298,9 @@
     "expect": "13*pi/2",
     "choiceValues": [
      "5*pi/2",
+     "13*pi/4",
      "13*pi/2",
-     "23*pi/2",
-     "13*pi"
+     "23*pi/2"
     ]
    }
   },
@@ -2379,16 +2380,16 @@
    "prompt": "A cider company sells its cider in a cylindrical can with a volume of $330$ cubic centimeters. For a new product, the company designs a can whose diameter is $50\\%$ greater than the original can's diameter and whose height is $20\\%$ less than the original can's height. What is the volume, in cubic centimeters, of the new can?",
    "choices": [
     "$396$",
+    "$429$",
     "$594$",
-    "$742.5$",
-    "$891$"
+    "$742.5$"
    ],
-   "answer": 1,
+   "answer": 2,
    "distractorNotes": [
     "Incorrect. This scales the radius linearly instead of squaring it: $330 \\times 1.5 \\times 0.8 = 396$. In the volume formula the radius appears as $r^2$, so a factor of $1.5$ on the radius becomes a factor of $1.5^2 = 2.25$ on the volume.",
+    "Incorrect. This adds and subtracts the percent changes instead of multiplying the scale factors: $330 \\times (1 + 0.50 - 0.20) = 330 \\times 1.3 = 429$. Separate percent changes compound multiplicatively, and the diameter's factor must also be squared.",
     "Correct. The radius grows by the factor $1.5$ and the height shrinks by the factor $0.8$, so the volume is multiplied by $1.5^2 \\times 0.8 = 1.8$, giving $1.8 \\times 330 = 594$.",
-    "Incorrect. This applies the radius change but ignores the height change: $330 \\times 1.5^2 = 742.5$. The shorter can holds less than that.",
-    "Incorrect. This squares the radius factor correctly but treats the height as $20\\%$ greater rather than $20\\%$ less: $330 \\times 2.25 \\times 1.2 = 891$."
+    "Incorrect. This applies the radius change but ignores the height change: $330 \\times 1.5^2 = 742.5$. The shorter can holds less than that."
    ],
    "explanation": "The volume of a cylinder is $V = \\pi r^2 h$. Increasing the diameter by $50\\%$ increases the radius by the same factor, so the new radius is $1.5r$; decreasing the height by $20\\%$ leaves $80\\%$ of it, so the new height is $0.8h$. The new volume is therefore $\\pi (1.5r)^2 (0.8h) = (1.5)^2(0.8)\\,\\pi r^2 h = 2.25 \\times 0.8 \\times V = 1.8V$. Because the original volume is $330$ cubic centimeters, the new volume is $1.8 \\times 330 = 594$ cubic centimeters. Notice that the actual values of $r$ and $h$ are never needed: only the scale factors matter, and a length factor of $1.5$ becomes an area factor of $1.5^2$ in the base of the cylinder.",
    "verify": {
@@ -2396,9 +2397,9 @@
     "expect": "594",
     "choiceValues": [
      "396",
+     "429",
      "594",
-     "742.5",
-     "891"
+     "742.5"
     ]
    }
   },
@@ -2463,16 +2464,16 @@
    "prompt": "A wheel of cheese is a right circular cylinder whose circular top face has a radius of $6$ inches. A wedge is cut from the wheel so that the top face of the wedge is a sector of that circle with a central angle of $\\frac{2\\pi}{3}$ radians. What is the perimeter, in inches, of the top face of the wedge?",
    "choices": [
     "$4\\pi$",
+    "$12 + \\frac{2\\pi}{3}$",
     "$6 + 4\\pi$",
-    "$12 + 4\\pi$",
-    "$12 + 8\\pi$"
+    "$12 + 4\\pi$"
    ],
-   "answer": 2,
+   "answer": 3,
    "distractorNotes": [
     "Incorrect. This is only the curved arc, $s = 6 \\cdot \\frac{2\\pi}{3} = 4\\pi$. The boundary of a sector also includes the two straight cut edges.",
+    "Incorrect. This adds the two radii to the central angle itself, $12 + \\frac{2\\pi}{3}$, treating $\\frac{2\\pi}{3}$ as the arc length. An angle in radians is not a length; the arc is $s = r\\theta = 6 \\cdot \\frac{2\\pi}{3} = 4\\pi$.",
     "Incorrect. This adds only one radius to the arc. Cutting a wedge from a circle produces two straight edges, each of length $6$.",
-    "Correct. The boundary consists of two radii and the arc: $6 + 6 + 6 \\cdot \\frac{2\\pi}{3} = 12 + 4\\pi$.",
-    "Incorrect. This uses the diameter, $12$, in place of the radius in $s = r\\theta$, doubling the arc to $8\\pi$. In the arc-length formula $r$ must be the radius."
+    "Correct. The boundary consists of two radii and the arc: $6 + 6 + 6 \\cdot \\frac{2\\pi}{3} = 12 + 4\\pi$."
    ],
    "explanation": "The top face of the wedge is a sector, and its perimeter is made of three pieces: two straight radii and one curved arc. Each radius is $6$ inches, contributing $6 + 6 = 12$ inches. For the arc, use $s = r\\theta$ with $\\theta$ in radians: $s = 6 \\cdot \\frac{2\\pi}{3} = \\frac{12\\pi}{3} = 4\\pi$ inches. (Check: $\\frac{2\\pi}{3}$ radians is $120^\\circ$, one third of a full turn, and one third of the circumference $2\\pi(6) = 12\\pi$ is indeed $4\\pi$.) Adding the pieces gives a perimeter of $12 + 4\\pi$ inches, which is about $24.6$ inches.",
    "verify": {
@@ -2480,9 +2481,9 @@
     "expect": "12 + 4*pi",
     "choiceValues": [
      "4*pi",
+     "12 + 2*pi/3",
      "6 + 4*pi",
-     "12 + 4*pi",
-     "12 + 8*pi"
+     "12 + 4*pi"
     ]
    }
   },
@@ -2547,16 +2548,16 @@
    "prompt": "A pedestal for an outdoor sculpture is a single solid made of two pieces: a rectangular prism base that is $5$ feet long, $4$ feet wide, and $2$ feet tall, and a right circular cylinder of radius $3$ feet and height $2$ feet resting on top of the base. What is the total volume, in cubic feet, of the pedestal?",
    "choices": [
     "$40 + 6\\pi$",
+    "$40 + 9\\pi$",
     "$40 + 12\\pi$",
-    "$40 + 18\\pi$",
-    "$40 + 72\\pi$"
+    "$40 + 18\\pi$"
    ],
-   "answer": 2,
+   "answer": 3,
    "distractorNotes": [
     "Incorrect. This uses the cone formula $\\frac{1}{3}\\pi r^2 h = 6\\pi$ for the top piece. The top is a cylinder, so no factor of $\\frac{1}{3}$ belongs there.",
+    "Incorrect. This uses the area of the cylinder's circular base, $\\pi(3)^2 = 9\\pi$, in place of its volume, forgetting to multiply by the height of $2$ feet.",
     "Incorrect. This uses $2\\pi r h = 12\\pi$, the lateral surface area of the cylinder, in place of its volume. Surface area is measured in square feet, not cubic feet.",
-    "Correct. The prism contributes $5 \\times 4 \\times 2 = 40$ cubic feet and the cylinder contributes $\\pi(3)^2(2) = 18\\pi$ cubic feet, for a total of $40 + 18\\pi$.",
-    "Incorrect. This uses $6$, the diameter, as the radius: $\\pi(6)^2(2) = 72\\pi$. The problem gives the radius directly as $3$ feet."
+    "Correct. The prism contributes $5 \\times 4 \\times 2 = 40$ cubic feet and the cylinder contributes $\\pi(3)^2(2) = 18\\pi$ cubic feet, for a total of $40 + 18\\pi$."
    ],
    "explanation": "Because the pedestal is one solid formed by stacking two shapes, its volume is the sum of the two volumes. The base is a rectangular prism, so its volume is length times width times height: $5 \\times 4 \\times 2 = 40$ cubic feet. The top is a right circular cylinder, so its volume is $\\pi r^2 h = \\pi (3)^2 (2) = 18\\pi$ cubic feet. Adding them gives $40 + 18\\pi$ cubic feet, which is approximately $40 + 56.5 = 96.5$ cubic feet. Note that the two pieces share a face, but that does not change the total: stacking does not remove any material, so no subtraction is needed.",
    "verify": {
@@ -2564,9 +2565,9 @@
     "expect": "40 + 18*pi",
     "choiceValues": [
      "40 + 6*pi",
+     "40 + 9*pi",
      "40 + 12*pi",
-     "40 + 18*pi",
-     "40 + 72*pi"
+     "40 + 18*pi"
     ]
    }
   },
@@ -2748,15 +2749,15 @@
    "prompt": "At a student sculpture show, five judges gave one entry the scores $8$, $10$, $12$, $14$, and $16$ points. The mean of these five scores is $12$. A sixth judge then gave the same entry a score of $24$ points. What is the mean of all six scores?",
    "choices": [
     "$12$",
-    "$13$",
     "$14$",
+    "$16.8$",
     "$18$"
    ],
-   "answer": 2,
+   "answer": 1,
    "distractorNotes": [
     "Incorrect. This assumes the mean is unchanged, but the new score of $24$ is above the old mean, so the mean must rise.",
-    "Incorrect. This is the MEDIAN of the six scores, $\\frac{12 + 14}{2} = 13$, not the mean.",
     "Correct. The six scores total $84$, and $\\frac{84}{6} = 14$.",
+    "Incorrect. This adds the sixth score into the total but leaves the count at five judges, computing $\\frac{84}{5} = 16.8$. Taking on another score raises the denominator to $6$ as well.",
     "Incorrect. This averages the old mean and the new score, $\\frac{12 + 24}{2} = 18$, which wrongly gives the single new score the same weight as all five earlier scores combined."
    ],
    "explanation": "The mean is the sum of the values divided by how many values there are. The five original scores sum to $8 + 10 + 12 + 14 + 16 = 60$ (consistent with a mean of $12$, since $5 \\times 12 = 60$). Adding the sixth score gives a new sum of $60 + 24 = 84$ over $6$ values, so the new mean is $\\frac{84}{6} = 14$. The mean increased because the added value, $24$, is greater than the original mean of $12$.",
@@ -2765,8 +2766,8 @@
     "expect": "14",
     "choiceValues": [
      "12",
-     "13",
      "14",
+     "16.8",
      "18"
     ]
    }
@@ -2799,16 +2800,16 @@
    "prompt": "A chemist plotted the mass $y$, in grams, of a growing crystal against the number of days $x$ the crystal had been in solution. The line of best fit for the scatterplot is given by the equation $y = 6.5x + 4$. According to this line of best fit, what is the predicted mass, in grams, of the crystal after $8$ days?",
    "choices": [
     "$10.5$",
+    "$38.5$",
     "$52$",
-    "$56$",
-    "$84$"
+    "$56$"
    ],
-   "answer": 2,
+   "answer": 3,
    "distractorNotes": [
     "Incorrect. This adds the slope and the intercept, $6.5 + 4$, instead of substituting $x = 8$ into the equation.",
+    "Incorrect. This swaps the slope and the intercept, evaluating $y = 4x + 6.5$ at $x = 8$ to get $38.5$. In $y = 6.5x + 4$ the number multiplying $x$ is $6.5$ and the constant is $4$.",
     "Incorrect. This computes $6.5 \\times 8$ but drops the constant term $4$, the predicted mass at day $0$.",
-    "Correct. Substituting $x = 8$ gives $y = 6.5(8) + 4 = 52 + 4 = 56$ grams.",
-    "Incorrect. This adds before multiplying, $(6.5 + 4) \\times 8 = 84$, violating the order of operations."
+    "Correct. Substituting $x = 8$ gives $y = 6.5(8) + 4 = 52 + 4 = 56$ grams."
    ],
    "explanation": "The line of best fit lets you predict $y$ from $x$ by substitution. Here $x$ is the number of days, so substitute $x = 8$ into $y = 6.5x + 4$: $y = 6.5(8) + 4$. First multiply: $6.5 \\times 8 = 52$. Then add the constant: $52 + 4 = 56$. The predicted mass after $8$ days is $56$ grams.",
    "verify": {
@@ -2816,9 +2817,9 @@
     "expect": "56",
     "choiceValues": [
      "10.5",
+     "38.5",
      "52",
-     "56",
-     "84"
+     "56"
     ]
    }
   },
@@ -2977,27 +2978,27 @@
    "format": "mc",
    "prompt": "A pump discharges water at a constant rate of $r$ liters per second into a pipeline that carries the water to an empty reservoir. Because of leaks in the pipeline, only $80\\%$ of the water the pump discharges reaches the reservoir. The reservoir has a capacity of $k$ kiloliters, where $1$ kiloliter equals $1{,}000$ liters. Which of the following expressions gives the number of hours the pump must run in order to fill the reservoir?",
    "choices": [
+    "$\\frac{5k}{144r}$",
     "$\\frac{2k}{9r}$",
     "$\\frac{5k}{18r}$",
-    "$\\frac{25k}{72r}$",
-    "$\\frac{72k}{25r}$"
+    "$\\frac{25k}{72r}$"
    ],
-   "answer": 2,
+   "answer": 3,
    "distractorNotes": [
+    "Incorrect. This converts kiloliters to liters with a factor of $100$ instead of $1{,}000$, so it fills only $100k$ liters: $\\frac{100k}{(0.8r)(3{,}600)}=\\frac{5k}{144r}$. A reservoir of $k$ kiloliters holds $1{,}000k$ liters, ten times as much, so the pump must run ten times as long.",
     "Incorrect. This multiplies the leak-free time by $0.8$ instead of dividing by it. Losing water to leaks must make the job take longer, so the factor $0.8$ belongs in the denominator, not the numerator.",
     "Incorrect. This is the time required if no water were lost: $\\frac{1{,}000k}{3{,}600r}=\\frac{5k}{18r}$. It ignores the statement that only $80\\%$ of the discharged water arrives.",
-    "Correct. The reservoir needs $1{,}000k$ liters, water arrives at $0.8r$ liters per second, and $1$ hour is $3{,}600$ seconds, so the time is $\\frac{1{,}000k}{(0.8r)(3{,}600)}=\\frac{25k}{72r}$ hours.",
-    "Incorrect. This is the reciprocal of the correct expression, which comes from dividing the rate by the volume instead of the volume by the rate. A check of units settles it: liters divided by liters per second gives seconds, not the other way around."
+    "Correct. The reservoir needs $1{,}000k$ liters, water arrives at $0.8r$ liters per second, and $1$ hour is $3{,}600$ seconds, so the time is $\\frac{1{,}000k}{(0.8r)(3{,}600)}=\\frac{25k}{72r}$ hours."
    ],
    "explanation": "Work in liters and seconds first, then convert to hours. The reservoir holds $k$ kiloliters, which is $1{,}000k$ liters. The pump discharges $r$ liters each second, but only $80\\%$ of that reaches the reservoir, so water accumulates at $0.8r$ liters per second. Time in seconds is volume divided by rate: $\\frac{1{,}000k}{0.8r}=\\frac{1{,}250k}{r}$ seconds. Since $1$ hour is $3{,}600$ seconds, divide by $3{,}600$: $\\frac{1{,}250k}{3{,}600r}=\\frac{25k}{72r}$ hours. Two structural checks confirm the form: doubling the capacity $k$ should double the time, and doubling the rate $r$ should halve it, which is exactly how $\\frac{25k}{72r}$ behaves.",
    "verify": {
     "code": "r, k = symbols('r k')  # plain symbols so the expression matches the choice values\nliters_needed = 1000*k\neffective_rate_per_second = Rational(80, 100)*r\nseconds = liters_needed/effective_rate_per_second\nresult = simplify(seconds/3600)",
     "expect": "25*k/(72*r)",
     "choiceValues": [
+     "5*k/(144*r)",
      "2*k/(9*r)",
      "5*k/(18*r)",
-     "25*k/(72*r)",
-     "72*k/(25*r)"
+     "25*k/(72*r)"
     ]
    }
   },
@@ -3142,9 +3143,9 @@
    "skill": "Two-variable data: models and scatterplots",
    "difficulty": "hard",
    "format": "mc",
-   "prompt": "For each of $5$ exhibits at a science museum, the table gives the number of interactive stations at the exhibit, $x$, and the mean time visitors spent at the exhibit, $y$, in minutes. A line of best fit for these data has slope $2.5$. Such a line always passes through the point whose $x$-coordinate is the mean of the $x$-values and whose $y$-coordinate is the mean of the $y$-values. What is the $y$-coordinate of the point where this line of best fit crosses the $y$-axis?",
+   "prompt": "For each of $5$ exhibits at a science museum, the table gives the number of interactive stations at the exhibit, $x$, and the mean time visitors spent at the exhibit, $y$, in minutes. The mean time for the exhibit with $12$ interactive stations is not shown. A line of best fit for these $5$ data points is $y=2.5x+17.5$. Such a line always passes through the point whose $x$-coordinate is the mean of the $x$-values and whose $y$-coordinate is the mean of the $y$-values. What is the mean time, in minutes, for the exhibit with $12$ interactive stations?",
    "table": {
-    "caption": "Interactive Stations and Mean Visit Time for 5 Exhibits",
+    "caption": "Interactive Stations and Mean Visit Time for 5 Exhibits (one entry marked ? is not shown)",
     "headers": [
      "Interactive stations ($x$)",
      "Mean time in minutes ($y$)"
@@ -3152,48 +3153,48 @@
     "rows": [
      [
       "2",
-      "23"
+      "22"
      ],
      [
-      "5",
-      "28"
+      "4",
+      "27"
      ],
      [
-      "6",
-      "34"
+      "7",
+      "37"
      ],
      [
-      "9",
-      "40"
+      "10",
+      "42"
      ],
      [
-      "13",
-      "50"
+      "12",
+      "?"
      ]
     ]
    },
    "choices": [
-    "$7$",
-    "$17.5$",
+    "$32$",
     "$35$",
-    "$52.5$"
+    "$47$",
+    "$47.5$"
    ],
-   "answer": 1,
+   "answer": 2,
    "distractorNotes": [
-    "Incorrect. This is the mean of the $x$-values. It locates the point the line passes through horizontally, but it is not where the line meets the $y$-axis.",
-    "Correct. The line passes through $(7, 35)$, so $35=2.5(7)+b$, giving $b=35-17.5=17.5$.",
-    "Incorrect. This is the mean of the $y$-values. It is the height of the line at $x=7$, not at $x=0$; the line still has to be traced back $7$ units to the $y$-axis.",
-    "Incorrect. This adds $2.5(7)$ to the mean of the $y$-values instead of subtracting it, which moves in the wrong direction along a line with positive slope."
+    "Incorrect. This is the mean of only the four times that are shown, $\\frac{22+27+37+42}{4}=32$. The point the line is guaranteed to pass through uses the mean of all five $y$-values, the missing one included.",
+    "Incorrect. This is the mean of all five $y$-values, $2.5(7)+17.5=35$. That mean is an intermediate result, not the answer; the missing single value still has to be recovered from it.",
+    "Correct. The mean of the $x$-values is $7$, so the line gives the mean of the $y$-values as $2.5(7)+17.5=35$. The five $y$-values therefore sum to $5(35)=175$, and $175-(22+27+37+42)=175-128=47$.",
+    "Incorrect. This substitutes $x=12$ into the line: $2.5(12)+17.5=47.5$. A data point need not lie on the line of best fit; only the point of means is guaranteed to."
    ],
-   "explanation": "The line of best fit has the form $y=2.5x+b$, and the stated property gives one point on it. The mean of the $x$-values is $\\frac{2+5+6+9+13}{5}=\\frac{35}{5}=7$. The mean of the $y$-values is $\\frac{23+28+34+40+50}{5}=\\frac{175}{5}=35$. So the line passes through $(7, 35)$. Substituting gives $35=2.5(7)+b$, so $35=17.5+b$ and $b=17.5$. The $y$-intercept is the point $(0, 17.5)$, so the $y$-coordinate asked for is $17.5$. Sanity check: at $x=13$ the model predicts $2.5(13)+17.5=50$, matching the last observation closely, as a good fit should.",
+   "explanation": "The missing value cannot be read off the line directly, because a data point need not lie on the line of best fit. What the stated property does give is one exact point on the line, and that point is built from the mean of the $y$-values, so work backward from it. The mean of the $x$-values is $\\frac{2+4+7+10+12}{5}=\\frac{35}{5}=7$, and this is a value the missing entry does not affect. Substituting $x=7$ into $y=2.5x+17.5$ gives $y=2.5(7)+17.5=35$, so the mean of all five $y$-values must be $35$. A mean of $35$ over $5$ values means the five times sum to $5(35)=175$. The four shown times sum to $22+27+37+42=128$, so the missing time is $175-128=47$ minutes. Check: the point $(12, 47)$ sits $0.5$ minute below the line's height of $47.5$ at $x=12$, which is exactly the kind of small residual a good fit leaves.",
    "verify": {
-    "code": "xs = [2, 5, 6, 9, 13]\nys = [23, 28, 34, 40, 50]\nx_mean = Rational(sum(xs), len(xs))\ny_mean = Rational(sum(ys), len(ys))\nslope = Rational(5, 2)\nb = symbols('b')\nresult = solve(Eq(y_mean, slope*x_mean + b), b)[0]",
-    "expect": "17.5",
+    "code": "xs = [2, 4, 7, 10, 12]\nknown_ys = [22, 27, 37, 42]        # the mean time at x = 12 is not shown\nslope = Rational(5, 2)\nintercept = Rational(35, 2)\nk = symbols('k')\nx_mean = Rational(sum(xs), len(xs))\ny_mean = slope*x_mean + intercept  # the line passes through the point of means\nmissing = solve(Eq((sum(known_ys) + k)/len(xs), y_mean), k)[0]\nys = known_ys + [missing]\n# cross-check: the stated line really is the least-squares line for the completed data\nym = Rational(sum(ys), len(ys))\nsxy = sum((x - x_mean)*(y - ym) for x, y in zip(xs, ys))\nsxx = sum((x - x_mean)**2 for x in xs)\nfit_slope = simplify(sxy/sxx)\nfit_intercept = simplify(ym - fit_slope*x_mean)\nresult = missing if (fit_slope == slope and fit_intercept == intercept) else None",
+    "expect": "47",
     "choiceValues": [
-     "7",
-     "17.5",
+     "32",
      "35",
-     "52.5"
+     "47",
+     "47.5"
     ]
    }
   },
@@ -3383,29 +3384,29 @@
    "skill": "Percentages",
    "difficulty": "medium",
    "format": "mc",
-   "prompt": "At the start of 2022, the Halvorsen Regional Theater raised the price of a standard admission ticket by $25\\%$. At the start of 2023, the theater lowered the price of a standard admission ticket by $12\\%$ of its 2022 price. The 2023 price is what percent greater than the price before the 2022 increase?",
+   "prompt": "A regional science fair received $240$ entries in the junior division and $160$ entries in the senior division. In the junior division, $35\\%$ of the entries were team entries, and in the senior division, $55\\%$ of the entries were team entries. What percent of all the entries the fair received were team entries?",
    "choices": [
-    "$10\\%$",
-    "$13\\%$",
-    "$22\\%$",
-    "$37\\%$"
+    "$43\\%$",
+    "$45\\%$",
+    "$47\\%$",
+    "$57\\%$"
    ],
    "answer": 0,
-   "explanation": "Let $p$ be the price before the 2022 increase. Raising a price by $25\\%$ multiplies it by $1.25$, so the 2022 price is $1.25p$. Lowering that by $12\\%$ multiplies it by $0.88$, so the 2023 price is $0.88 \\times 1.25p = 1.1p$. Since $1.1p = p + 0.1p$, the 2023 price is $0.1$, or $10\\%$, greater than the original price. The key point is that successive percent changes multiply rather than add, because the second change is computed on the already-changed price.",
+   "explanation": "The two divisions are not the same size, so the two percents cannot simply be averaged. Count the team entries in each division first. In the junior division, $35\\%$ of $240$ entries is $0.35 \\times 240 = 84$ team entries; in the senior division, $55\\%$ of $160$ entries is $0.55 \\times 160 = 88$ team entries. The fair received $240 + 160 = 400$ entries in all, of which $84 + 88 = 172$ were team entries. As a percent of every entry received, that is $\\frac{172}{400} = 0.43$, or $43\\%$. The result lands below the midpoint of $35\\%$ and $55\\%$ because the division with the lower percent is the one that contributed more entries.",
    "distractorNotes": [
-    "Correct. The two changes compose as $1.25 \\times 0.88 = 1.1$, a net increase of $10\\%$.",
-    "Incorrect. $25 - 12 = 13$ treats both percents as applying to the same base. The $12\\%$ decrease is taken from the larger 2022 price, so it removes $0.12 \\times 1.25p = 0.15p$, not $0.12p$.",
-    "Incorrect. This applies the $12\\%$ decrease only to the amount of the increase: $0.25p$ reduced by $12\\%$ leaves $0.22p$. The decrease applies to the entire 2022 price, not just to the raise.",
-    "Incorrect. This adds the two percents, treating the 2023 decrease as though it were another increase."
+    "Correct. The junior division contributed $0.35 \\times 240 = 84$ team entries and the senior division $0.55 \\times 160 = 88$, so $172$ of the $400$ entries were team entries, and $\\frac{172}{400} = 43\\%$.",
+    "Incorrect. $45\\%$ is the average of $35\\%$ and $55\\%$. Averaging the two percents treats the divisions as equally large, but the junior division had $240$ entries and the senior division only $160$, so the two percents carry different weight.",
+    "Incorrect. This attaches each percent to the wrong division: $0.35 \\times 160 + 0.55 \\times 240 = 188$ entries, and $\\frac{188}{400} = 47\\%$.",
+    "Incorrect. $57\\%$ is the percent of the entries that were not team entries, since $400 - 172 = 228$ and $\\frac{228}{400} = 57\\%$. The question asks for the percent that were team entries."
    ],
    "verify": {
-    "code": "p = symbols('p', positive=True)\nprice_2022 = p * Rational(125, 100)\nprice_2023 = price_2022 * (1 - Rational(12, 100))\nresult = simplify((price_2023 - p) / p * 100)\n",
-    "expect": "10",
+    "code": "junior_entries = 240\nsenior_entries = 160\njunior_team = Rational(35, 100) * junior_entries\nsenior_team = Rational(55, 100) * senior_entries\ntotal_entries = junior_entries + senior_entries\nresult = (junior_team + senior_team) / total_entries * 100\n",
+    "expect": "43",
     "choiceValues": [
-     "10",
-     "13",
-     "22",
-     "37"
+     "43",
+     "45",
+     "47",
+     "57"
     ]
    }
   },
@@ -3424,7 +3425,7 @@
     "$4$"
    ],
    "answer": 1,
-   "explanation": "The seven original values sum to $84$, so the eight values sum to $84 + 36 = 120$ and the new mean is $120 \\div 8 = 15$ hours. The eight values in order are $6$, $8$, $8$, $11$, $14$, $15$, $22$, $36$; with an even number of values the median is the average of the fourth and fifth, $(11 + 14) \\div 2 = 12.5$ hours. The mean minus the median is therefore $15 - 12.5 = 2.5$. The single large value pulls the mean up sharply while moving the median only from $11$ to $12.5$, which is why the mean now sits above the median.",
+   "explanation": "The seven original values sum to $84$, so the eight values sum to $84 + 36 = 120$ and the new mean is $120 \\div 8 = 15$ hours. The eight values in order are $6$, $8$, $8$, $11$, $14$, $15$, $22$, $36$; with an even number of values the median is the average of the fourth and fifth, $(11 + 14) \\div 2 = 12.5$ hours. The mean minus the median is therefore $15 - 12.5 = 2.5$. The single large value pulls the mean up sharply, from $12$ to $15$, while moving the median only from $11$ to $12.5$, so the gap between the two measures widens: the mean is the more sensitive of the two to an extreme value.",
    "distractorNotes": [
     "Incorrect. $1$ is the mean minus the median of the original seven values ($12 - 11$). The question asks about the new eight-value list.",
     "Correct. The new mean is $15$, the new median is $12.5$, and $15 - 12.5 = 2.5$.",
@@ -3616,26 +3617,26 @@
     ]
    },
    "choices": [
-    "$10$",
     "$15$",
     "$24$",
+    "$28$",
     "$34$"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Substitute $x = 4$ into the model: $y = 34(4) + 210 = 136 + 210 = 346$, so the line of best fit predicts $346$ trees. The row of the table for $x = 4$ records $322$ trees actually planted. The predicted number exceeds the actual number by $346 - 322 = 24$ trees, which is the vertical distance from that data point up to the line of best fit.",
    "distractorNotes": [
-    "Incorrect. This pairs the model's value at $x = 3$, which is $34(3) + 210 = 312$, with the $322$ trees planted at $x = 4$ - an off-by-one slip in reading the table.",
-    "Incorrect. $15$ is the gap at $x = 5$, where the model predicts $34(5) + 210 = 380$ and $395$ trees were planted. The question asks about $x = 4$.",
-    "Correct. The model predicts $346$ trees at $x = 4$ and $322$ were planted, so the prediction is $24$ trees greater.",
+    "Incorrect. $15$ is the size of the gap at $x = 5$, where the model predicts $34(5) + 210 = 380$ and $395$ trees were planted. The question asks about $x = 4$, and at $x = 5$ the actual value sits above the prediction rather than below it.",
+    "Correct. The model predicts $34(4) + 210 = 346$ trees at $x = 4$ and $322$ were planted, so the prediction is $24$ trees greater.",
+    "Incorrect. $28$ is $346 - 318$, an off-by-one slip in the table: it subtracts the trees planted at $x = 3$ from the value the model predicts at $x = 4$. The row for $x = 4$ records $322$ trees.",
     "Incorrect. $34$ is the slope of the line of best fit, the modeled increase in trees planted per year, not the distance between the prediction and the data at $x = 4$."
    ],
    "verify": {
     "code": "x = symbols('x')\nmodel = 34 * x + 210\nplanted = {0: 205, 1: 248, 2: 282, 3: 318, 4: 322, 5: 395}\npredicted = model.subs(x, 4)\nresult = predicted - planted[4]\n",
     "expect": "24",
     "choiceValues": [
-     "10",
      "15",
      "24",
+     "28",
      "34"
     ]
    }
@@ -3674,27 +3675,27 @@
     ]
    },
    "choices": [
+    "$10\\%$",
     "$12\\%$",
     "$13\\%$",
-    "$15\\%$",
-    "$115\\%$"
+    "$15\\%$"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Total each column before taking any percent. For 2018, $480 + 1250 + 2270 = 4000$ items; for 2023, $528 + 1400 + 2672 = 4600$ items. The increase is $4600 - 4000 = 600$ items. A percent increase compares that increase to the original amount, so it is $600 \\div 4000 = 0.15$, which is $15\\%$.",
    "distractorNotes": [
+    "Incorrect. $10\\%$ is the increase for the Maps category alone ($48 \\div 480 = 0.10$). Maps is the smallest of the three categories, so reading a single row understates the change in the collection as a whole.",
     "Incorrect. $12\\%$ is the increase for the Letters category alone ($150 \\div 1250 = 0.12$). The question asks about all three categories combined, and the categories cannot be averaged or read one at a time.",
     "Incorrect. This divides the increase by the 2023 total ($600 \\div 4600 \\approx 0.13$). Percent increase uses the earlier amount as the base.",
-    "Correct. The totals are $4000$ and $4600$, and $600 \\div 4000 = 15\\%$.",
-    "Incorrect. $4600$ is $115\\%$ of $4000$, but that is the new total as a percent of the old one. The percent by which it is greater is that value minus $100\\%$."
+    "Correct. The totals are $4000$ and $4600$, and $600 \\div 4000 = 15\\%$."
    ],
    "verify": {
     "code": "total_2018 = 480 + 1250 + 2270\ntotal_2023 = 528 + 1400 + 2672\nresult = Rational(total_2023 - total_2018, total_2018) * 100\n",
     "expect": "15",
     "choiceValues": [
+     "10",
      "12",
      "13",
-     "15",
-     "115"
+     "15"
     ]
    }
   },
@@ -4803,18 +4804,18 @@
    "difficulty": "hard",
    "format": "mc",
    "stimulus": "While researching a topic, a student has taken the following notes:\n- Two teams measured how much carbon is stored in the soil of restored prairie plots in the same county.\n- The Halloran team reported an average of 42 tonnes of carbon per hectare.\n- The Tessaro team reported an average of 68 tonnes of carbon per hectare.\n- The Halloran team took soil cores to a depth of 30 centimeters; the Tessaro team took cores to a depth of 100 centimeters.\n- Both teams studied plots that had been restored between 1995 and 2000.\n- Both teams used the same laboratory procedure to measure the carbon in each core.",
-   "prompt": "The student wants to identify a difference in the teams' methods that could account for the difference in their results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+   "prompt": "The student wants to explain how a difference in the teams' methods could account for the difference in their results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
    "choices": [
     "Working in the same county, the Halloran team reported an average of 42 tonnes of carbon per hectare in restored prairie soil, while the Tessaro team reported an average of 68 tonnes per hectare.",
     "The Halloran team cored only to 30 centimeters while the Tessaro team cored to 100 centimeters, so Tessaro's higher figure of 68 tonnes per hectare may include carbon lying deeper than Halloran's cores ever reached.",
     "The Halloran team took its soil cores to a depth of 30 centimeters, and the Tessaro team took its cores to a depth of 100 centimeters.",
-    "Because both teams studied plots restored between 1995 and 2000, the two decades the soil had to accumulate carbon may explain why the Tessaro team recorded as much as 68 tonnes per hectare."
+    "Because both teams studied plots restored between 1995 and 2000, the length of time the soil had to accumulate carbon may explain why the Tessaro team recorded as much as 68 tonnes per hectare."
    ],
    "answer": 1,
    "distractorNotes": [
     "Incorrect. This sentence states the discrepancy cleanly, and stating a discrepancy is a necessary first step, but the goal asks for something further: a methodological difference that could produce it. Nothing here distinguishes what the two teams did, so the numbers are left as an unexplained puzzle.",
     "Correct. The goal has two parts, and this sentence satisfies both. It names the one procedural difference the notes record, coring depth, and then connects that difference to the specific results, explaining how a deeper core could capture carbon a shallower one misses. Because the notes also establish that the teams shared a county, a restoration window, and a laboratory procedure, depth is the variable actually available to do the explaining, and this sentence is the only one that uses it.",
-    "Incorrect. This does isolate the relevant difference, but it stops there. The reader is told the coring depths and never told what they might account for, since neither the 42-tonne figure nor the 68-tonne figure appears. A difference in method explains a difference in results only when the two are put side by side, and this sentence supplies just one of them.",
+    "Incorrect. This does isolate the relevant difference, but it stops there. The reader is told the two coring depths and never told what they might account for, since neither the 42-tonne figure nor the 68-tonne figure appears. The goal asks for an explanation, and a difference in method explains a difference in results only when the two are set beside each other; this sentence supplies just one of them.",
     "Incorrect. Everything asserted is true of the notes, and the reasoning even sounds mechanistic. The flaw is that the restoration window is something the two teams had in common. A factor shared by both studies is present in both results and therefore cannot make one figure larger than the other. Attractive as it is, an explanation that applies equally to Halloran cannot explain why Tessaro differed from Halloran."
    ],
    "explanation": "To explain a difference between two results, a writer needs a variable on which the two studies differed. The notes are organized to make this a matter of elimination: the county is shared, the restoration years are shared, and the laboratory procedure is shared, which leaves coring depth as the only recorded difference. Choice B names that difference and links it to the reported figures, showing how 100-centimeter cores could pick up carbon that 30-centimeter cores never sampled. Choice A gives the two figures without a cause. Choice C gives the cause without the figures, so it never explains anything. Choice D reaches for the age of the plots, which is genuinely in the notes but is common to both teams; a constant cannot account for a difference. Recognizing that constraint, rather than simply finding a true statement about method, is what the item asks for."
@@ -4875,7 +4876,7 @@
    "skill": "Transitions",
    "difficulty": "hard",
    "format": "mc",
-   "stimulus": "The engineer Selam Wondimu argues that a city's water network survives a burst main not because its pipes are strong but because, at any given hour, most of them carry far less than their maximum flow. That unused capacity is what allows the system to route around a failure. During a heat wave, when demand rises everywhere at once, the unused capacity vanishes, and a single break can drain a reservoir before crews reach it. ______ what protects the network is not the pipes themselves but the slack in them, and slack is a condition that comes and goes.",
+   "stimulus": "The engineer Selam Wondimu argues that a city's water network survives a burst main not because its pipes are strong but because, at any given hour, most of them carry far less than their maximum flow. That unused capacity is what allows the system to route around a failure. During a heat wave, when demand rises everywhere at once, the unused capacity vanishes, and a single break can drain a reservoir before crews reach it. ______ a heat wave weakens no pipe; it strips away the margin that has been standing in for strength all along.",
    "blankToken": "______",
    "prompt": "Which choice completes the text with the most logical transition?",
    "choices": [
@@ -4886,12 +4887,12 @@
    ],
    "answer": 3,
    "distractorNotes": [
-    "Incorrect. 'For example' introduces a particular case that illustrates a general statement, but the sentence after the blank is the most general in the passage. The illustration has already been given, in the heat wave sentence; what follows the blank pulls back from that case rather than supplying another one.",
-    "Incorrect. 'Consequently' would present the closing sentence as a conclusion newly derived from the heat wave scenario. It is not new: the passage opened with the claim that the network survives 'not because its pipes are strong but because' capacity goes unused. A sentence cannot be the consequence of the evidence offered for it when the passage asserted it first.",
-    "Incorrect. 'Nevertheless' requires the closing sentence to hold in spite of what precedes, and nothing here is being resisted. The sentence agrees with every claim in the passage, restating Wondimu's position in the very terms the passage has been using.",
-    "Correct. The final sentence introduces no fact that the passage has not already supplied. It compresses Wondimu's argument, the point about unused capacity, and the heat wave case into a single formulation: protection lies in the slack, and slack is temporary. Recasting material already stated into clearer or more compact terms is the function of 'In other words.'"
+    "Incorrect. 'For example' introduces a particular case that falls under a more general statement just made. The heat wave is already the passage's one specific case, and the sentence after the blank does not supply a second one; it describes that same heat wave again in different words. A case cannot be an example of itself.",
+    "Incorrect. 'Consequently' would present the closing sentence as an effect of the sentence before it, but nothing new is produced here. That a heat wave weakens no pipe is not something the loss of unused capacity brings about, and 'strips away the margin' is simply another way of saying 'the unused capacity vanishes.' One event described twice is not a cause followed by its result.",
+    "Incorrect. 'Nevertheless' requires the closing sentence to hold in spite of what precedes, and nothing here is being resisted. The sentence agrees with every claim in the passage, restating the heat wave case in the very terms Wondimu's argument uses.",
+    "Correct. The final sentence reports no event the passage has not already reported: the heat wave has been described, and the margin it removes is the unused capacity named in the second sentence. What the sentence adds is a formulation, one that ties that event back to Wondimu's opening claim that strength is not what protects the network. Recasting material already stated into more pointed terms is the function of 'In other words.'"
    ],
-   "explanation": "Test the closing sentence for new information and none appears. That the pipes themselves are not the source of protection is Wondimu's opening claim; that the protective margin is unused capacity is the second sentence; that the margin can disappear is the heat wave sentence. The closing sentence gathers all three into one statement, which is what a restatement transition is for, so 'In other words' is correct. The distractors each demand a relation the passage cannot supply. 'For example' would require a specific case, but the sentence is broader than what precedes it, not narrower. 'Consequently' would require the idea to be derived here for the first time, but it was asserted at the outset and the heat wave merely supports it. 'Nevertheless' would require friction between the sentences, and there is none. The insight the item rewards is noticing that the last sentence adds nothing but clarity."
+   "explanation": "Test the closing sentence for new information and none appears. The heat wave has already been described; 'strips away the margin' restates 'the unused capacity vanishes'; and the denial that pipes are weakened restates Wondimu's opening claim that strength is not what saves the network. The sentence contributes a way of putting the case, not a further fact about it, and recasting already-stated material in sharper terms is what 'In other words' signals. The distractors each demand a relation the passage cannot supply. 'For example' would need the closing sentence to be a particular case falling under the one before it, but the heat wave is the passage's only specific case and the closing sentence is that case restated rather than a second one. 'Consequently' would make the closing sentence an effect of the heat wave sentence, yet losing capacity does not cause pipes to go unweakened; the two sentences describe a single event twice over. 'Nevertheless' would need friction between the sentences, and they agree completely. The insight the item rewards is noticing that the last sentence adds nothing but a formulation."
   },
   {
    "id": "rw-eoi-hard-007",
@@ -5001,14 +5002,14 @@
    "stimulus": "While researching a topic, a student has taken the following notes:\n- Iron gall ink, used in European manuscripts for centuries, was made from oak galls, iron salts, and gum arabic.\n- Conservator Ines Marchetti examined the ink in 40 manuscripts held by a monastery library in Trier.\n- She used X-ray fluorescence, a technique that identifies the chemical elements in a material without removing any of it.\n- Older chemical tests identified those same elements but required scraping a small sample of ink from the page.\n- All 40 manuscripts came through Marchetti's examination intact.",
    "prompt": "The student wants to explain an advantage of Marchetti's technique over the older chemical tests. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
    "choices": [
-    "Iron gall ink, made from oak galls, iron salts, and gum arabic, was used in the 40 manuscripts Marchetti examined at a monastery library in Trier.",
+    "Iron gall ink, which was made from oak galls, iron salts, and gum arabic, was used in European manuscripts for centuries, including the 40 manuscripts that Marchetti examined in the library of a monastery in Trier.",
     "Unlike the older chemical tests, which required scraping a small sample of ink from the page, X-ray fluorescence identified the elements in Marchetti's manuscripts without removing any material, and all 40 came through her examination intact.",
     "The older chemical tests identified the chemical elements in a manuscript's ink by scraping a small sample from the page.",
     "Marchetti used X-ray fluorescence to identify the chemical elements in the ink of 40 manuscripts, and the older chemical tests identified those same elements as well."
    ],
    "answer": 1,
    "distractorNotes": [
-    "Incorrect. Every detail here matches the notes, but the sentence supplies only background: what iron gall ink is made of and where Marchetti worked. Neither technique is mentioned, so no advantage of one over the other can emerge.",
+    "Incorrect. Every detail here matches the notes, but the sentence supplies only background: what iron gall ink is made of, how long it was used, and where Marchetti worked. Neither technique is named, so no advantage of one over the other can emerge from it.",
     "Correct. The goal requires a comparison whose outcome favors Marchetti's technique. This sentence names what the older tests demanded (scraping a sample off the page), states what X-ray fluorescence did instead (identified the elements without removing any material), and adds the payoff recorded in the notes (all 40 manuscripts survived intact). The word 'Unlike' sets the two methods against each other so the reader sees which one is preferable and why.",
     "Incorrect. This accurately describes the older tests, but it presents only one side of the comparison. Because nothing is said about what X-ray fluorescence does differently, the reader has no basis for concluding that Marchetti's technique is better; a drawback named in isolation is not an advantage demonstrated.",
     "Incorrect. This choice does name both techniques, but it stresses what they have in common, namely that both identify the same chemical elements, and it omits the scraping the older tests require. Presenting the two methods as equivalent is the opposite of showing that one has an advantage over the other."
@@ -5051,18 +5052,18 @@
    "prompt": "The student wants to explain how the Trelawny Quartet's arrangement changes a listener's experience of the six-note figure. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
    "choices": [
     "In Abara's piano original the six-note figure is often buried inside dense chords, but the Trelawny Quartet's arrangement hands it to a different instrument in each movement, which critics say makes the figure far easier for a listener to follow.",
-    "Lucien Abara wrote \"Six Studies in Blue\" for solo piano in 1971, and the Trelawny Quartet arranged the work for two violins, viola, and cello in 1998.",
+    "Composed for solo piano in 1971, Lucien Abara's \"Six Studies in Blue\" builds every one of its movements from the same six-note figure, and in 1998 the Trelawny Quartet arranged the piece for a string quartet of two violins, viola, and cello.",
     "Every movement of Abara's \"Six Studies in Blue\" is built from the same six-note figure, which on the piano is often buried inside dense chords.",
     "In the Trelawny Quartet's arrangement of \"Six Studies in Blue,\" the six-note figure passes to a different instrument in each movement."
    ],
    "answer": 0,
    "distractorNotes": [
     "Correct. Explaining a change in experience requires a before, an after, and the difference between them. This sentence supplies all three: on the piano the figure is buried in dense chords; in the quartet arrangement it moves from instrument to instrument; and the consequence, according to critics, is that a listener can follow it far more easily. Nothing in it goes beyond the notes.",
-    "Incorrect. This is an accurate publication history, telling the reader who wrote the piece, for what forces, and when it was arranged. It never mentions the six-note figure and never mentions what anyone hears, and a chronology of dates and instruments cannot demonstrate a change in a listener's experience.",
+    "Incorrect. This is an accurate publication history: the date, the original instrument, the figure the piece is built on, and the year and forces of the arrangement. What it never mentions is what anyone hears, and a chronology of dates and instrumentation cannot demonstrate a change in a listener's experience.",
     "Incorrect. Everything in this sentence describes the piano original: the figure recurs in every movement and tends to be swallowed by dense chords. Because the arrangement never appears, the reader is given the starting point of the change but not the change itself, so no comparison is available.",
     "Incorrect. This correctly reports the technique the arrangers used, but it stops at the technique. Rotating the figure among instruments is what the quartet does; the notes also record what that rotation does for a listener, and without that consequence the sentence describes a compositional decision rather than an altered experience."
    ],
-   "explanation": "The goal names a specific rhetorical job: show how the arrangement changes what a listener experiences when the six-note figure goes by. Meeting it takes three pieces from the notes, and only choice A has all three. It states the original condition (the figure is buried in dense chords on the piano), the alteration (each movement gives the figure to a different instrument), and the effect on the listener (critics found the figure far easier to follow). The other choices are all faithful to the notes but incomplete in different ways: B offers dates and instrumentation only, C describes the piano version alone so no change is visible, and D names the arrangers' technique but omits its effect, which is precisely the part the goal asks for."
+   "explanation": "The goal names a specific rhetorical job: show how the arrangement changes what a listener experiences when the six-note figure goes by. Meeting it takes three pieces from the notes, and only choice A has all three. It states the original condition (the figure is buried in dense chords on the piano), the alteration (each movement gives the figure to a different instrument), and the effect on the listener (critics found the figure far easier to follow). The other choices are all faithful to the notes but incomplete in different ways: B offers dates, forces, and a compositional fact but nothing a listener would notice, C describes the piano version alone so no change is visible, and D names the arrangers' technique but omits its effect, which is precisely the part the goal asks for."
   },
   {
    "id": "rw-eoi-medium-004",
@@ -5100,18 +5101,18 @@
    "prompt": "The student wants to caution readers against generalizing from Tessema's result. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
    "choices": [
     "A cover crop, such as the rye Tessema sowed on half of his plots, is a plant grown between cash-crop seasons to keep soil from lying bare.",
-    "Tessema divided an eastern Iowa field into 12 plots, sowed rye on six of them, left six bare, and weighed the topsoil that each plot lost to runoff over the winter.",
+    "To measure how much soil a cover crop saves, Tessema divided a field in eastern Iowa into 12 plots, sowed rye on six of them, left the other six bare, and weighed the topsoil that each plot lost to runoff over the course of one winter.",
     "The plots Tessema sowed with rye lost 40 percent less topsoil to runoff than the plots he left bare.",
     "Because Tessema's trial ran for a single winter on plots that all sit on gently sloping silt-loam soil, its 40 percent reduction in topsoil loss may not carry over to the steeper or sandier fields he did not test."
    ],
    "answer": 3,
    "distractorNotes": [
     "Incorrect. This is a definition. It tells a reader what a cover crop is and confirms that rye served as one in the trial, but it says nothing about what Tessema found or about how far his finding reaches. A term explained is not a result qualified.",
-    "Incorrect. This is an accurate account of the experimental design. Describing how the plots were divided and how the runoff was weighed conveys care and thoroughness, which if anything raises a reader's confidence in the result rather than tempering it, and the sentence never mentions the conditions the trial failed to cover.",
+    "Incorrect. This is an accurate account of the experimental design. It does mention that the trial covered a single winter, but it offers that as a procedural detail rather than as a limit on what the finding can support, and it never states the finding or names the steeper and sandier fields that went untested. Describing a careful method raises a reader's confidence in a result rather than tempering it.",
     "Incorrect. This reports the headline finding with no qualification attached. It is exactly the unhedged claim that a caution would need to limit, so offering it alone leaves readers freer to generalize, not more careful about doing so.",
     "Correct. A caution against generalizing has to name the finding and then identify the conditions under which it was obtained and might not hold. This sentence does both: it cites the 40 percent reduction, notes that the evidence comes from one winter on uniformly gentle silt-loam plots, and states that steeper and sandier fields went untested. Every element comes from the notes."
    ],
-   "explanation": "The goal is not to report Tessema's finding but to warn readers against assuming it applies everywhere. That requires two moves: acknowledge the result, then point to the narrowness of the conditions that produced it. Choice D makes both moves, citing the 40 percent reduction and then noting that it rests on a single winter and a single soil and slope type, with steeper and sandier fields untested. The other three choices are all faithful to the notes but decline the assignment in different ways. Choice A defines a term. Choice B recounts the procedure, which tends to bolster confidence rather than qualify the finding. Choice C states the result flatly with no limits at all. Only D turns the notes about scope into an actual caution."
+   "explanation": "The goal is not to report Tessema's finding but to warn readers against assuming it applies everywhere. That requires two moves: acknowledge the result, then point to the narrowness of the conditions that produced it. Choice D makes both moves, citing the 40 percent reduction and then noting that it rests on a single winter and a single soil and slope type, with steeper and sandier fields untested. The other three choices are all faithful to the notes but decline the assignment in different ways. Choice A defines a term. Choice B recounts the procedure; although it happens to say the trial ran one winter, it never frames that as a limit and never states the result, so it bolsters confidence rather than qualifying anything. Choice C states the result flatly with no limits at all. Only D turns the notes about scope into an actual caution."
   },
   {
    "id": "rw-eoi-medium-006",
@@ -5145,22 +5146,22 @@
    "skill": "Rhetorical Synthesis",
    "difficulty": "medium",
    "format": "mc",
-   "stimulus": "While researching a topic, a student has taken the following notes:\n- Paleontologist Wren Halloway studies fossils from a sandstone quarry in Nova Scotia.\n- A body fossil is the preserved remains of an organism itself, such as a bone, a tooth, or a shell.\n- A trace fossil is a preserved record of an organism's activity, such as a burrow, a footprint, or a feeding scrape.\n- The quarry has yielded about 300 trace fossils and 11 body fossils.\n- Halloway has catalogued 40 distinct burrow shapes at the site.",
+   "stimulus": "While researching a topic, a student has taken the following notes:\n- Paleontologist Wren Halloway studies fossils from a sandstone quarry in Nova Scotia.\n- A body fossil is the preserved remains of an organism itself, such as a bone, a tooth, or a shell.\n- A trace fossil is a preserved record of an organism's activity, such as a burrow, a footprint, or a feeding scrape.\n- Specialists call body fossils somatic remains and call trace fossils ichnofossils, defining the latter as biogenic sedimentary structures preserved through lithification of the surrounding matrix.\n- The quarry has yielded about 300 trace fossils and 11 body fossils.\n- Halloway has catalogued 40 distinct burrow shapes at the site.",
    "prompt": "The student wants to explain the difference between the two kinds of fossils to an audience unfamiliar with paleontology. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
    "choices": [
     "Halloway has catalogued 40 distinct burrow shapes among the trace fossils at the Nova Scotia quarry.",
     "The Nova Scotia quarry has yielded about 300 trace fossils but only 11 body fossils.",
     "A body fossil is the preserved remains of an organism itself, such as a bone or a shell, whereas a trace fossil is a preserved record of an organism's activity, such as a burrow or a footprint.",
-    "A trace fossil is a preserved record of an organism's activity, such as a burrow or a footprint, and Halloway has found about 300 of them at the Nova Scotia quarry."
+    "Body fossils are the preserved somatic remains of the organism itself, whereas trace fossils, or ichnofossils, are biogenic sedimentary structures preserved through lithification of the surrounding matrix rather than through preservation of the organism that produced them."
    ],
    "answer": 2,
    "distractorNotes": [
     "Incorrect. This is a narrow finding about one site. It uses the term 'trace fossils' without explaining it and never mentions body fossils at all, so a reader new to the field learns a count of burrow shapes and nothing about the two categories the goal asks about.",
     "Incorrect. This contrasts the two kinds of fossils by quantity, which may look like it satisfies the goal. But a difference in how many were found is not a difference in what they are, and the sentence never says what either term means, leaving the unfamiliar reader unable to picture either one.",
     "Correct. The goal calls for a definition of each category, stated so that an outsider can tell them apart. This sentence defines both, gives a familiar example of each, and joins them with 'whereas,' which puts remains on one side and record of activity on the other. That contrast is the actual distinction between the two kinds of fossils.",
-    "Incorrect. This defines one of the two terms and then reports how many of that kind the quarry produced. Because body fossils are never defined, the reader has only half of the pair and cannot supply the missing half; a contrast requires both sides to be spelled out."
+    "Incorrect. This sentence does define both categories, and every term in it comes from the notes, so it is not wrong about the fossils. It fails on the half of the goal that names the audience: 'somatic remains,' 'ichnofossils,' 'biogenic sedimentary structures,' and 'lithification' are the specialists' vocabulary, and a reader unfamiliar with paleontology finishes the sentence unable to picture either kind of fossil. It also offers no concrete example of either one, so there is nothing to fall back on when the terminology stops a reader."
    ],
-   "explanation": "Two features of the goal control the answer: the sentence must draw a distinction between body fossils and trace fossils, and it must do so for readers who do not already know the vocabulary. Choice C meets both conditions. It defines a body fossil as the remains of the organism, defines a trace fossil as the record of the organism's activity, illustrates each with a familiar example, and links them with 'whereas' so the contrast is explicit. The other choices fail in distinct ways: A reports a detail about burrow shapes without defining anything, B contrasts the two kinds only by number, which says nothing about what they are, and D defines trace fossils alone, leaving the other half of the comparison unexplained for an audience that cannot fill it in."
+   "explanation": "Two features of the goal control the answer: the sentence must draw the distinction between body fossils and trace fossils, and it must draw it for readers who do not already know the vocabulary. Choice C meets both conditions. It defines a body fossil as the remains of the organism, defines a trace fossil as the record of the organism's activity, illustrates each with a familiar example, and links them with 'whereas' so the contrast is explicit. The other three choices are all consistent with the notes but fail the goal in different ways. Choice A reports a count of burrow shapes and defines nothing, using 'trace fossils' as though the reader already knew the term. Choice B contrasts the two kinds only by how many of each turned up, and a difference in quantity says nothing about what either kind is. Choice D is the near miss: it defines both categories accurately, but it does so in the technical vocabulary the notes record, and a sentence built out of 'somatic remains,' 'ichnofossils,' and 'lithification' explains nothing to an audience unfamiliar with paleontology. When a goal names its audience, the audience is part of what the item tests."
   },
   {
    "id": "rw-eoi-medium-008",
@@ -5199,17 +5200,17 @@
    "choices": [
     "In 1974, excavators at Tell Sarab uncovered 220 small clay tokens, shaped as cones, spheres, and flat disks, in a single storeroom.",
     "Petra Nagel and Idris Farouk have each studied the 220 clay tokens that excavators uncovered at Tell Sarab in 1974.",
-    "Nagel and Farouk agree that all 220 of the clay tokens found at Tell Sarab were made in a single workshop.",
+    "Although the historian Petra Nagel and the archaeologist Idris Farouk have reached different conclusions about the Tell Sarab tokens they have both examined, they agree on one point: all 220 of the small clay tokens that excavators uncovered in a single storeroom in 1974 were made in one workshop.",
     "Nagel and Farouk agree that the Tell Sarab tokens came from a single workshop, but they part ways over what the tokens were for: Nagel takes them for counters that tracked quantities of grain, while Farouk takes them for pieces from a board game."
    ],
    "answer": 3,
    "distractorNotes": [
     "Incorrect. This is excavation background: when the tokens were found, how many there were, what shapes they take, and where they lay. No scholar is named and no claim is advanced, so there is no disagreement on the page for a reader to see.",
     "Incorrect. This names both scholars but reports only that each has examined the same objects. Sharing a subject is not disagreeing about it, and the two competing interpretations that the notes record are left out entirely.",
-    "Incorrect. This reports accurately, but it reports the one thing the two scholars agree on. Identifying common ground is the opposite of specifying a dispute, and a reader given only this sentence would conclude that Nagel and Farouk are of one mind.",
+    "Incorrect. This sentence goes further than the others by acknowledging that the two scholars have reached different conclusions, but acknowledging that a disagreement exists is not specifying what it is about. The only substance it delivers is the point on which they agree, that the tokens came from one workshop, so a reader learns that Nagel and Farouk differ without ever learning what either of them thinks the tokens were for.",
     "Correct. Specifying a disagreement means naming the question at issue and each side's answer to it. This sentence does that: the question is what the tokens were for, Nagel's answer is grain counters, and Farouk's is game pieces. Mentioning the workshop agreement first sharpens the contrast by isolating exactly where the two scholars diverge."
    ],
-   "explanation": "The goal asks for something precise: not that the scholars disagree, but what they disagree about. A sentence that accomplishes it must identify the disputed question and state both positions. Choice D does so, framing the issue as the tokens' purpose and pairing Nagel's counters-for-grain reading against Farouk's game-pieces reading, with the shared workshop conclusion mentioned first so the point of divergence stands out. The other choices all draw on the notes without doing that work. Choice A supplies excavation background and mentions no scholar. Choice B establishes only that both scholars studied the same objects. Choice C states the point on which they agree, which leaves a reader with the opposite impression of the one the goal requires."
+   "explanation": "The goal asks for something precise: not that the scholars disagree, but what they disagree about. A sentence that accomplishes it must identify the disputed question and state both positions. Choice D does so, framing the issue as the tokens' purpose and pairing Nagel's counters-for-grain reading against Farouk's game-pieces reading, with the shared workshop conclusion mentioned first so the point of divergence stands out. The other choices all draw on the notes without doing that work. Choice A supplies excavation background and mentions no scholar. Choice B establishes only that both scholars studied the same objects. Choice C is the near miss: it reports that the two have reached different conclusions, but the only content it supplies is their shared workshop finding, so a reader is told a dispute exists without being told what it is about."
   },
   {
    "id": "rw-eoi-medium-010",
@@ -5218,23 +5219,23 @@
    "skill": "Transitions",
    "difficulty": "medium",
    "format": "mc",
-   "stimulus": "Textbooks long explained the octopus's color changes by pointing to its eyes: the animal sees the background it is resting on and signals its skin to match. That account has an awkward problem. Behavioral tests have shown repeatedly that octopuses are colorblind. A team led by physiologist Rui Okafor has now found light-sensitive proteins in octopus skin itself, of the same family as the proteins lining the retina. On this evidence, the skin may not be waiting for instructions from the eyes at all. ______ it may be reading the surrounding light directly.",
+   "stimulus": "For decades, planners explained the sudden growth of the market town of Kestrel Ford by pointing to the railway: the line arrived in 1889, and the town's population tripled within twenty years. Tax rolls recovered from a district archive complicate that story. They show that most of the town's new workshops were registered before 1885, when the nearest track still lay forty miles away. Historian Amara Okonjo argues that the line did not create the town's boom. ______ the boom created the line, since railway companies extended track toward the freight those workshops had begun to generate.",
    "blankToken": "______",
    "prompt": "Which choice completes the text with the most logical transition?",
    "choices": [
-    "Therefore,",
+    "Similarly,",
+    "Consequently,",
     "Instead,",
-    "Likewise,",
-    "For example,"
+    "Granted,"
    ],
-   "answer": 1,
+   "answer": 2,
    "distractorNotes": [
-    "Incorrect. 'Therefore' presents the final sentence as a conclusion deduced from the one before it. But the preceding sentence is a denial, stating what the skin may not be doing, and ruling out one mechanism does not by itself establish any particular replacement. The text is swapping one explanation for another rather than deriving the second from the first.",
-    "Correct. The sentence before the blank rejects the textbook mechanism, saying the skin may not be waiting for signals from the eyes. The sentence containing the blank supplies the alternative: the skin may read light on its own. Following a rejected explanation with the one that takes its place is exactly what 'Instead' signals.",
-    "Incorrect. 'Likewise' claims that two things are alike or that a second case parallels the first. Here one sentence denies a mechanism and the next proposes a different mechanism; they are a discarded account and its substitute, not two comparable phenomena.",
-    "Incorrect. 'For example' introduces a specific instance of a general statement. Reading ambient light directly is not one illustration of the skin's not waiting for instructions from the eyes; it is a rival account of how the skin works, offered in place of the old one."
+    "Incorrect. 'Similarly' claims that what follows resembles or runs parallel to what came before. These two sentences are not parallel observations: the first rules out one causal story and the second reverses its direction, putting the boom before the railway. A rejected explanation and the explanation that supplants it are opposites, not likenesses.",
+    "Incorrect. 'Consequently' presents the second sentence as an effect of the first. Okonjo's denial that the line created the boom is not what caused the boom to draw the line; the second sentence is her positive account of what actually happened, not a result that follows from her negative one. A denial clears the ground for a replacement claim but does not produce it.",
+    "Correct. The sentence before the blank rejects the traditional explanation: the railway did not cause the town's growth. The sentence containing the blank supplies the account that takes its place, with the boom coming first and the track following the freight the workshops generated. 'Instead' is the transition for exactly that move, discarding one explanation and substituting another in its place.",
+    "Incorrect. 'Granted' concedes a point that cuts against the position being argued. The final sentence concedes nothing to the planners' account; it completes Okonjo's case against it by naming the sequence the tax rolls support. A concessive transition would put the information on the wrong side of the argument, as though the reversed chronology helped the view she is dismantling."
    ],
-   "explanation": "Track the argument. The textbook explanation routes color change through the eyes, but octopuses are colorblind, and Okafor's team has found retina-like light-sensitive proteins in the skin. The sentence before the blank draws the negative half of the conclusion: the skin may not need instructions from the eyes. The sentence containing the blank supplies the positive half: the skin may sense light itself. That negative-then-substitute pattern is what 'Instead' is for. 'Therefore' would require the alternative to follow logically from the denial, but ruling out one mechanism does not name its replacement. 'Likewise' would require the two sentences to describe parallel phenomena. 'For example' would require the second sentence to illustrate the first rather than replace what the first rejects. Only 'Instead' names the actual relationship."
+   "explanation": "Follow the argument. The traditional account credits the 1889 railway with the growth of Kestrel Ford, but the recovered tax rolls show that most of the town's workshops were already registered by 1885, when the nearest track lay forty miles off. The sentence before the blank draws the negative half of Okonjo's conclusion: the line did not create the boom. The sentence containing the blank supplies the positive half: the boom created the line, because railway companies pushed track toward freight the workshops were already producing. Rejecting one explanation and then naming its replacement is precisely the relationship 'Instead' expresses. 'Similarly' would require the two sentences to be parallel rather than opposed, 'Consequently' would require the replacement account to follow as an effect of the denial rather than simply to fill the gap the denial opens, and 'Granted' would require the last sentence to concede something to the account Okonjo is arguing against. Only 'Instead' names what is actually happening between the two sentences."
   },
   {
    "id": "rw-ii-easy-001",
@@ -6570,9 +6571,9 @@
    "answer": 0,
    "distractorNotes": [
     "Correct. Everything before the blank is a complete sentence in its own right: the subject is the noun clause \"What they had been avoiding since the first winter storm,\" the verb is \"was,\" and the complement is \"money.\" A colon may follow a complete clause in order to introduce the elaboration that fills it out, and that is exactly what the material after the blank does, spelling out which money question the commissioners were dodging.",
-    "Incorrect. A semicolon requires an independent clause on both sides. What follows the blank, \"whether to charge the repair to the fishing cooperative ... or to the town ...,\" is built on an infinitive and has no subject or finite verb; it could not stand alone as a sentence. The word \"whether\" makes it sound clause-like, but a \"whether to\" phrase is never an independent clause.",
+    "Incorrect. A semicolon is a joint between two independent clauses, and its specific requirement is that the material on its right be able to stand alone as a sentence. \"Whether to charge the repair to the fishing cooperative ... or to the town ...\" is built on the infinitive \"to charge\": no subject, no finite verb. The word \"whether\" makes it sound clause-like, but a \"whether to\" phrase is never an independent clause, so the semicolon has nothing on its right to join to.",
     "Incorrect. With no punctuation the sentence reads \"What they had been avoiding ... was money whether to charge the repair ...,\" and there is no grammatical link between \"money\" and the phrase that follows. A noun such as \"money\" cannot take a bare \"whether\" phrase as a complement; some mark is needed to introduce the elaboration.",
-    "Incorrect. The period leaves \"Whether to charge the repair to the fishing cooperative that leases the quay or to the town that approved the original design in 1968\" standing as its own sentence, and it is a fragment: an infinitive phrase with no subject and no finite verb, so it never asserts anything."
+    "Incorrect. A period does not join; it separates, and here it would sever the elaboration from the very word it exists to explain. \"Money\" is deliberately vague, and the material after the blank is what supplies its content, so the two have to stay inside one sentence. Cut loose by a period, that material is also left asserting nothing, since an infinitive phrase with no subject cannot make a statement."
    ],
    "explanation": "Two things have to be checked before any of these marks can be chosen, and each choice fails on one of them. First, what stands to the left? Here it is a full independent clause, disguised by the fact that its subject is itself a clause, \"What they had been avoiding since the first winter storm.\" Second, what stands to the right? Not a sentence, but an infinitive phrase beginning with \"whether to charge,\" which explains what the vague word \"money\" actually means. A complete clause on the left plus an elaboration on the right is precisely the colon's job. A semicolon would need a full sentence on the right and does not have one; a period would strand that same phrase as a fragment; and leaving the blank empty gives \"money\" a dangling phrase with no grammatical connection to it. The word \"whether\" is the bait, since it opens many subordinate clauses, but \"whether to charge\" is nonfinite and can never stand on its own."
   },
@@ -6584,23 +6585,23 @@
    "difficulty": "hard",
    "format": "mc",
    "stimulusNote": "The following text is adapted from a 2018 report on an archaeological survey.",
-   "stimulus": "A drainage project beneath the abbey at Wrenholt turned up more than the engineers had bargained for. Sealed under the undercroft floor, in a chest packed with wool waste, ______ three lead seals, a bundle of tally sticks, and a psalter missing its first quire. The seals alone pushed the building's documented use back by roughly forty years, and the county has suspended the drainage work while the floor is lifted by hand.",
+   "stimulus": "A drainage project beneath the abbey at Wrenholt turned up more than the engineers had bargained for. Sealed under the undercroft floor, in a chest packed with wool waste, ______ three lead seals, a bundle of tally sticks, and a psalter missing its first quire. The seals alone pushed the building's documented use back by roughly forty years. The chest and its contents are now in the county museum, and the drainage work has been suspended while the rest of the floor is lifted by hand.",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
     "was",
     "were",
-    "is",
+    "are",
     "being"
    ],
    "answer": 1,
    "distractorNotes": [
-    "Incorrect. \"Was\" is singular, and it is chosen by ear from the singular nouns sitting closest to the blank, \"a chest\" and \"wool waste.\" Those nouns are inside prepositional phrases, and a noun inside a prepositional phrase can never be the subject of the sentence. The real subject arrives after the verb and is a compound of three items, so it is plural.",
-    "Correct. The sentence is inverted: the modifiers come first and the subject follows the verb. Turn it around and the agreement is audible: \"Three lead seals, a bundle of tally sticks, and a psalter ... were sealed under the undercroft floor.\" The subject is a compound of three nouns joined by \"and,\" which makes it plural, and the passage is set in the past, so the plural past-tense \"were\" is required.",
-    "Incorrect. \"Is\" fails twice over. It is singular, so it cannot agree with the compound subject that follows it, and it is present tense in a passage whose narrative verbs are all past: the project \"turned up\" the chest and the seals \"pushed\" the dating back. A present-tense verb here would report the discovery as something happening now.",
+    "Incorrect. \"Was\" is singular, and it is chosen by ear from the singular nouns sitting closest to the blank, \"a chest\" and \"wool waste.\" Both of those nouns are inside prepositional phrases, and a noun inside a prepositional phrase can never be the subject of a sentence. The real subject arrives after the verb and is a compound of three items joined by \"and,\" so it is plural.",
+    "Correct. The sentence is inverted: two modifying phrases come first, the verb next, and the subject last. Turn it around and both requirements become audible: \"Three lead seals, a bundle of tally sticks, and a psalter ... were sealed under the undercroft floor.\" The compound subject joined by \"and\" is plural, and the discovery is narrated in the past, so the plural past-tense \"were\" is the only form that satisfies both.",
+    "Incorrect. \"Are\" is plural, so number is not what defeats it; tense is. The passage narrates the discovery in the past (\"turned up,\" \"pushed\") and then reports that the chest and its contents have since been moved to the county museum. A present-tense verb would assert that the seals, the tally sticks, and the psalter are still sealed under the abbey floor at this moment, which the passage explicitly denies.",
     "Incorrect. \"Being\" is a present participle, not a finite verb, and a sentence needs a finite verb to make an assertion. Substituting it produces no sentence at all, only a long string of modifiers followed by a list of nouns, with nothing anywhere to say what happened."
    ],
-   "explanation": "Inversion is what makes this hard: the sentence puts two modifying phrases first, then the verb, and only then the subject. Because the verb comes before the subject, there is nothing on its left to agree with, and the nearest nouns, \"a chest\" and \"wool waste,\" are both singular and both trapped inside prepositional phrases where a subject cannot live. Reorder the sentence into normal subject-verb order and the answer becomes obvious: \"Three lead seals, a bundle of tally sticks, and a psalter ... were sealed under the undercroft floor.\" A compound subject joined by \"and\" is plural, so the verb must be plural, which rules out both \"was\" and \"is.\" Tense settles the rest of the field: the surrounding sentences use \"turned up\" and \"pushed,\" so the verb belongs in the past. And \"being\" is not a candidate at all, since a participle cannot serve as a sentence's main verb."
+   "explanation": "Inversion is what makes this hard: the sentence puts two modifying phrases first, then the verb, and only then the subject. Because the verb comes before the subject, there is nothing on its left to agree with, and the nearest nouns, \"a chest\" and \"wool waste,\" are both singular and both trapped inside prepositional phrases, where a subject cannot live. Reorder the sentence into normal subject-verb order and the subject is unmistakable: \"Three lead seals, a bundle of tally sticks, and a psalter ... were sealed under the undercroft floor.\" A compound subject joined by \"and\" is plural, which eliminates the singular \"was.\" Tense then eliminates \"are\": the find is narrated in the past, and the chest and its contents have since been removed to the museum, so a present-tense verb would wrongly report them as still lying under the floor. \"Being\" is not a candidate at all, since a participle cannot serve as a sentence's main verb. The three wrong choices fail on three separate axes: number, tense, and finiteness."
   },
   {
    "id": "rw-sec-hard-007",
@@ -6676,7 +6677,7 @@
     "Incorrect. This is faulty parallelism. \"Winding\" is a gerund, and pairing it with the infinitive \"to keep\" makes the two halves of \"not only ... but also\" structurally mismatched. A correlative conjunction is a promise that whatever follows the second half will have the same shape as what followed the first.",
     "Incorrect. \"Wound\" is a finite past-tense verb, and the slot after \"but also\" calls for a phrase, not a tensed verb. Because \"not only\" was placed after \"bound itself,\" the correlative can only be pairing two things that follow \"bound itself,\" so \"wound\" is left with no subject to attach to and no way to coordinate with the infinitive across from it.",
     "Correct. The correlative pair \"not only ... but also\" must join two elements of the same grammatical form. The first element is the infinitive phrase \"to keep the almshouse roof watertight,\" so the second must be an infinitive phrase as well: \"to wind the clock on the market cross.\" Both phrases then attach cleanly to \"bound itself,\" naming the two duties the guild took on.",
-    "Incorrect. \"Having wound\" is a perfect participle, so it is not parallel with the infinitive \"to keep,\" and its aspect also reverses the chronology: it would say the guild had already finished winding the clock before it took on the obligation, when the charter is describing a duty the guild was accepting for the future."
+    "Incorrect. The perfect participle \"having wound\" places the winding earlier in time than the verb it hangs on: it says the guild had already finished winding the clock before it bound itself to anything. The charter is describing a duty accepted going forward, one the passage says sent a member up the tower every third day for two centuries, so this choice reverses the chronology and reports the opposite of what the document did. Its form does not match \"to keep\" either, but the time relation is what makes it say something the passage cannot mean."
    ],
    "explanation": "\"Not only ... but also\" is a correlative conjunction, and correlatives impose a strict symmetry: the grammatical form that follows the second half has to match the form that followed the first. Locate the first element and the answer follows mechanically. Here \"not only\" is followed by \"to keep the almshouse roof watertight,\" an infinitive phrase, so \"but also\" must be followed by an infinitive phrase, \"to wind the clock on the market cross.\" A useful check is to read the sentence with each half on its own: \"the guild bound itself to keep the almshouse roof watertight\" and \"the guild bound itself to wind the clock on the market cross.\" Both work. Try the same test with the other choices and each collapses, because \"bound itself winding,\" \"bound itself wound,\" and \"bound itself having wound\" are not English. Notice also where \"not only\" sits. It comes after \"bound itself,\" which means the correlative cannot be pairing two whole predicates; it is pairing the two duties alone."
   },
@@ -6688,23 +6689,23 @@
    "difficulty": "hard",
    "format": "mc",
    "stimulusNote": "The following text is adapted from a 2022 essay about a nineteenth-century manuscript.",
-   "stimulus": "The ledger-sized volume that surfaced in a Halifax attic in 1961 records eleven years of a whaling family's accounts and, it appears, a good deal else. Roughly a third of its pages are given over to a private script of loops and dots that matches no shorthand system in the standard reference works. Written entirely in a cipher that no one has yet cracked, ______",
+   "stimulus": "A slim volume that surfaced in a Halifax attic in 1961 has resisted every attempt to date it, largely because it contains no ordinary writing at all. Its ninety-two pages carry nothing but a private script of loops and dots that matches no shorthand system in the standard reference works, and the paper stock it is written on stayed in common use for most of the nineteenth century. Written entirely in a cipher that no one has yet cracked, ______",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
-    "three generations of scholars have failed to read the enciphered pages.",
+    "three generations of scholars have failed to read the volume.",
     "the volume's owner has never been identified.",
     "the volume has defeated three generations of scholars.",
-    "there has been no successful reading of the enciphered pages."
+    "there has been no successful reading of the volume."
    ],
    "answer": 2,
    "distractorNotes": [
-    "Incorrect. An introductory participial phrase attaches to the subject of the clause that follows it, and here that subject is \"three generations of scholars.\" The sentence therefore claims that the scholars, rather than the manuscript, were written in an uncracked cipher. The scholars are the ones doing the reading, not the thing that was written.",
-    "Incorrect. The word \"volume\" does appear, but only as the possessive \"volume's,\" which modifies the true subject, \"owner.\" A modifier cannot reach past the head noun to attach to a possessive in front of it, so the sentence says that the owner was written entirely in a cipher, which is impossible.",
-    "Correct. The introductory phrase describes something that was written in cipher, so the subject of the main clause must name that thing. Placing \"the volume\" in the subject position puts it directly beside the phrase that modifies it: the volume was written entirely in a cipher that no one has yet cracked, and the volume has defeated three generations of scholars.",
-    "Incorrect. \"There\" is an expletive, a placeholder that fills the subject slot without naming anything. That leaves the introductory phrase with no noun at all to modify, so the modifier dangles. The real content noun, \"reading,\" is buried in a prepositional phrase where a modifier cannot reach it, and in any case a reading is not what was written in cipher."
+    "Incorrect. An introductory participial phrase attaches to the subject of the clause that follows it, and here that subject is \"three generations of scholars.\" The sentence therefore claims that the scholars, not the manuscript, were written entirely in an uncracked cipher. The scholars are the ones doing the reading; they are not the thing that was written.",
+    "Incorrect. \"Volume\" does appear, but only inside the possessive \"volume's,\" where it modifies the actual subject of the clause, \"owner.\" An introductory modifier cannot reach past a head noun to attach to the possessive sitting in front of it, so this sentence says that the owner was written entirely in a cipher. A possessive form is never available as the target of a fronted participial phrase.",
+    "Correct. The introductory phrase describes something written in cipher, so the subject of the main clause has to name that thing. \"The volume\" sits directly after the phrase that modifies it, and both halves of the sentence then hold: the volume was written entirely in a cipher no one has cracked, and the volume has defeated three generations of scholars.",
+    "Incorrect. \"There\" is an expletive, a placeholder that fills the subject slot without naming anything, so the introductory phrase is left with no noun at all to modify and simply dangles. The only content noun nearby is \"reading,\" and it is buried inside a prepositional phrase where a modifier cannot reach it; in any case a reading is not what was written in cipher."
    ],
-   "explanation": "A participial phrase at the front of a sentence modifies whatever noun occupies the subject slot immediately after it, so the first question is what the phrase is meant to describe. \"Written entirely in a cipher that no one has yet cracked\" can only describe the manuscript, so the main clause has to begin with a noun naming the manuscript. Only one option does. Each of the others fails in a different way. One puts human beings in the subject slot, making the scholars the thing written in cipher. Another offers \"volume\" only inside the possessive \"volume's,\" where it is modifying \"owner\" rather than acting as the subject, and modifiers cannot attach to a possessive that precedes the head noun. The last begins with the empty placeholder \"there,\" so no noun is available in the subject position at all and the modifier has nothing to land on. Note that the meaning of the sentence stays roughly the same across all four; what changes is whether the grammar says what the writer means."
+   "explanation": "A participial phrase at the front of a sentence modifies whatever noun occupies the subject slot immediately after it, so the first question is what the phrase is meant to describe. \"Written entirely in a cipher that no one has yet cracked\" can only describe the manuscript, so the main clause has to open with a noun naming the manuscript. Only one choice does. Each of the others fails in a different way. One puts human beings in the subject slot, which makes the scholars the thing written in cipher. One offers \"volume\" only inside the possessive \"volume's,\" where it modifies \"owner\" rather than serving as the subject, and a fronted modifier cannot attach to a possessive that precedes the head noun. The last opens with the empty placeholder \"there,\" so no noun is available in subject position and the modifier has nothing to land on. Notice that all four choices report roughly the same fact about the manuscript's history; what changes is whether the grammar actually says it."
   },
   {
    "id": "rw-sec-medium-001",
@@ -6740,23 +6741,23 @@
    "difficulty": "medium",
    "format": "mc",
    "stimulusNote": "The following text is adapted from a 2022 essay on early sound recording.",
-   "stimulus": "Between 1908 and 1912, the folklorist Zsófia Márton hauled a portable phonograph through villages in the Hungarian countryside, capturing more than four thousand harvest songs, laments, and children's rhymes on wax cylinders. The cylinders spent the following decades in an unheated church loft, and most are now too cracked and warped to ______ field notebooks preserve hundreds of the melodies in a careful hand-drawn notation that present-day performers have learned to read.",
+   "stimulus": "Between 1908 and 1912, the folklorist Zsófia Márton hauled a portable phonograph through villages in the Hungarian countryside, capturing more than four thousand harvest songs, laments, and children's rhymes on wax cylinders. The cylinders spent the following decades in an unheated church loft, and most are now too cracked and warped to ______ hundreds of the melodies in a careful hand-drawn notation that present-day performers have learned to read.",
    "blankToken": "______",
    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
    "choices": [
-    "play, however, Márton's",
-    "play however Márton's",
-    "play; however Márton's",
-    "play; however, Márton's"
+    "play, however, Márton's field notebooks preserve",
+    "play; however, Márton's field notebooks preserve",
+    "play; however, Márton's field notebooks preserving",
+    "play however Márton's field notebooks preserve"
    ],
-   "answer": 3,
+   "answer": 1,
    "distractorNotes": [
-    "Incorrect. This is a comma splice. \"However\" is a conjunctive adverb, not a coordinating conjunction, so it has no power to knit two independent clauses together; a comma on either side of it leaves two complete sentences joined by commas alone.",
-    "Incorrect. With no punctuation anywhere in the blank, the two independent clauses run together into a fused sentence. The reader briefly takes \"however Márton's field notebooks preserve\" as a continuation of the first clause before the sentence collapses.",
-    "Incorrect. The semicolon correctly joins the two independent clauses, but the comma after the introductory conjunctive adverb is missing. When \"however\" opens a clause, convention requires a comma after it to mark it off from the clause it modifies.",
-    "Correct. Two independent clauses meet at the blank: \"The cylinders spent the following decades ... too cracked and warped to play\" and \"Márton's field notebooks preserve hundreds of the melodies.\" A semicolon is the mark that joins two such clauses without a coordinating conjunction, and the conjunctive adverb \"however,\" standing at the head of the second clause, takes a comma after it."
+    "Incorrect. This is a comma splice. \"However\" is a conjunctive adverb, not a coordinating conjunction, so it has no power to knit two independent clauses together. Commas alone cannot join \"most are now too cracked and warped to play\" to \"Márton's field notebooks preserve hundreds of the melodies.\"",
+    "Correct. Two independent clauses meet at the blank: \"The cylinders spent the following decades ... too cracked and warped to play\" and \"Márton's field notebooks preserve hundreds of the melodies.\" A semicolon is the mark that joins two such clauses without a coordinating conjunction, and the conjunctive adverb \"however,\" standing at the head of the second clause, is set off by the comma that follows it.",
+    "Incorrect. The semicolon itself is placed correctly, but \"preserving\" is a participle rather than a finite verb, so the word group to its right has no predicate: \"Márton's field notebooks preserving hundreds of the melodies\" names something without asserting anything about it. A semicolon requires material that could stand alone as a sentence on both sides of it, and this side cannot.",
+    "Incorrect. With no punctuation anywhere in the blank, the two independent clauses run together into a fused sentence. The reader briefly takes \"however Márton's field notebooks preserve\" as a continuation of \"too cracked and warped to play\" before the sentence collapses."
    ],
-   "explanation": "Test the material on each side of the blank. Before it: \"The cylinders spent the following decades in an unheated church loft, and most are now too cracked and warped to play\" — a complete sentence. After it: \"Márton's field notebooks preserve hundreds of the melodies\" — also a complete sentence. Two complete sentences cannot be linked by a comma, and they cannot simply be shoved together. The word \"however\" is a trap here: it signals contrast, but it is an adverb, not a conjunction, so it cannot do the joining work that \"but\" would do. That leaves the semicolon to join the clauses. One further convention decides between the two semicolon options: an introductory conjunctive adverb at the start of a clause is followed by a comma, so \"; however,\" is correct and \"; however\" is not."
+   "explanation": "Test the material on each side of the blank. Before it: \"The cylinders spent the following decades in an unheated church loft, and most are now too cracked and warped to play\" — a complete sentence. After it, in the choices themselves: \"Márton's field notebooks preserve hundreds of the melodies\" — also a complete sentence. Two complete sentences cannot be linked by a comma, and they cannot simply be shoved together with nothing between them. The word \"however\" is a trap here: it signals contrast, but it is an adverb, not a conjunction, so it cannot do the joining work that \"but\" would do. That leaves the semicolon. One more check decides between the two semicolon choices: whatever follows a semicolon has to be an independent clause, and \"Márton's field notebooks preserving hundreds of the melodies\" has a participle where its verb should be. Only \"play; however, Márton's field notebooks preserve\" puts a legal mark between two genuine clauses."
   },
   {
    "id": "rw-sec-medium-003",
@@ -6824,17 +6825,17 @@
    "choices": [
     "science: a translucent",
     "science; a translucent",
-    "science. A translucent",
+    "science, a translucent",
     "science a translucent"
    ],
    "answer": 0,
    "distractorNotes": [
     "Correct. The words before the blank form a complete statement, and the words after it name the three animals that statement has just promised. A colon is the mark that follows an independent clause to introduce the list or specification it has led up to.",
     "Incorrect. A semicolon joins independent clauses, or separates items in a series when those items already contain commas. Neither applies: what follows is a string of noun phrases with no verb among them, so the semicolon leaves a fragment hanging off the end of the sentence.",
-    "Incorrect. A period ends the sentence at \"science,\" which leaves \"A translucent snailfish with no scales, a stalked barnacle cemented to a lava cobble, and an amphipod barely two millimeters long\" standing alone as a sentence fragment — three noun phrases with no verb and nothing asserted about them.",
+    "Incorrect. A comma is not strong enough to mark the break between a complete statement and the list that specifies it, and here it is indistinguishable from the commas already separating the animals from one another. The sentence then reads as a single four-item series — \"three animals unknown to science, a translucent snailfish ..., a stalked barnacle ..., and an amphipod ...\" — which makes the haul appear to hold the three unknown animals plus three named creatures, contradicting the count the clause has just given.",
     "Incorrect. With no punctuation, the list runs directly into the clause that introduces it and the reader gets no signal that a specification is beginning. \"Three animals unknown to science a translucent snailfish\" cannot be parsed as a single noun phrase."
    ],
-   "explanation": "Two things have to be checked. First, is the material before the blank a complete statement? \"Marine biologist Théo Bassong, who supervised the analysis, reports that the haul contained three animals unknown to science\" is complete — subject, verb, and a full that-clause object. Second, is the material after the blank a complete statement? It is not: three noun phrases in a series, with no verb. That combination — a full statement, then a list that specifies something the statement mentioned — is exactly what a colon is for. A semicolon and a period both require what follows them to stand on its own, which this list cannot do, and running the list into the clause with no mark at all gives the reader nothing to work with."
+   "explanation": "Two things have to be checked. First, is the material before the blank a complete statement? \"Marine biologist Théo Bassong, who supervised the analysis, reports that the haul contained three animals unknown to science\" is complete — subject, verb, and a full that-clause object. Second, is the material after the blank a complete statement? It is not: three noun phrases in a series, with no verb among them. That combination — a full statement, then a list that specifies something the statement mentioned — is exactly what a colon is for. Each wrong choice fails differently. The semicolon is a joining mark that demands a clause able to stand alone on its right, and a string of noun phrases cannot. The comma is too weak to mark the boundary at all and blends into the commas dividing the animals, so the list appears to have four members rather than three. And running the list straight into the clause with no mark gives the reader no signal that a specification has begun."
   },
   {
    "id": "rw-sec-medium-006",
@@ -6851,16 +6852,16 @@
     "depend",
     "depends",
     "depending",
-    "have depended"
+    "had depended"
    ],
    "answer": 1,
    "distractorNotes": [
     "Incorrect. \"Depend\" is the plural form, but the subject of the main clause, \"rate,\" is singular. The choice is baited by \"stores,\" the plural noun sitting closest to the blank, but that noun is the subject of the relative clause \"at which the estuary's buried carbon stores accumulate,\" not the subject of the main clause.",
     "Correct. The subject of the main clause is the singular noun \"rate.\" Everything between it and the blank is a relative clause modifying \"rate,\" so it cannot change the verb's number. The singular subject takes the singular verb \"depends.\"",
     "Incorrect. \"Depending\" is a present participle, not a finite verb. Substituting it leaves the word group with no main verb at all, turning the first half of the sentence into a fragment that never asserts anything about the rate.",
-    "Incorrect. \"Have depended\" is plural, so it disagrees with the singular subject \"rate,\" and its present perfect aspect also misreports the meaning: the sentence states a standing general relationship between storm frequency and burial rate, not something that accumulated over a past stretch of time."
+    "Incorrect. \"Had depended\" is the past perfect, which places a situation before some other past moment. The passage supplies no such earlier-than-past reference point: the surrounding verbs are present tense — seagrass meadows \"lock\" carbon, the beds \"are\" no exception, storms \"churn\" the seabed, a severe season \"can release\" what was stored — and the sentence states a standing relationship rather than something finished before a past event."
    ],
-   "explanation": "The subject and verb are pulled apart by an intervening relative clause, which is what makes the agreement hard to hear. Strip the clause out: \"The rate ... depends heavily on how often winter storms churn the seabed.\" The subject is \"rate,\" singular, so the verb must be singular. The plural noun \"stores\" is the nearest noun to the blank and the loudest one, but it belongs to the relative clause \"at which the estuary's buried carbon stores accumulate,\" where it is already the subject of \"accumulate\"; a noun sealed inside a relative clause that way cannot also serve as the subject of the main clause. That rules out both plural forms. \"Depending\" fails for a different reason entirely: it is a participle, and a sentence needs a finite verb."
+   "explanation": "The subject and verb are pulled apart by an intervening relative clause, which is what makes the agreement hard to hear. Strip the clause out: \"The rate ... depends heavily on how often winter storms churn the seabed.\" The subject is \"rate,\" singular, so the verb must be singular. The plural noun \"stores\" is the nearest noun to the blank and the loudest one, but it belongs to the relative clause \"at which the estuary's buried carbon stores accumulate,\" where it is already the subject of \"accumulate\"; a noun sealed inside a relative clause that way cannot also serve as the subject of the main clause. That rules out \"depend.\" The other two choices fail for reasons that have nothing to do with number: \"depending\" is a participle rather than a finite verb, so it leaves the clause with nothing to assert, and \"had depended\" is a past perfect stranded in a paragraph that is written in the present tense and never establishes a past event for it to precede."
   },
   {
    "id": "rw-sec-medium-007",
