@@ -1,0 +1,301 @@
+[
+  {
+    "id": "rw-eoi-easy-023",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Tardigrades are microscopic animals, often called water bears, that measure about half a millimeter long.\n- They live in moss, soil, and ocean sediment on every continent.\n- When their surroundings dry out, tardigrades curl into a shriveled state called a tun.\n- Tardigrades in the tun state can survive for years without water.",
+    "prompt": "The student wants to introduce tardigrades to an audience unfamiliar with them. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "When their surroundings dry out, tardigrades curl into a shriveled state called a tun, and in that state they can survive for years without any water.",
+      "Found in moss, soil, and ocean sediment on every continent, tardigrades can survive for years without water by curling into a shriveled state.",
+      "Tardigrades, often called water bears, are microscopic animals that measure about half a millimeter long and live on every continent.",
+      "Tardigrades live in moss, soil, and ocean sediment, and they curl into a shriveled state called a tun when their surroundings dry out."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. It describes the tun state and how long tardigrades can survive in it, but it never says what tardigrades are, so a reader unfamiliar with them would not know.",
+      "Incorrect. It tells where tardigrades are found and that they survive without water, but it does not identify them as animals or describe their size.",
+      "Correct. It tells an unfamiliar reader what tardigrades are (microscopic animals, nicknamed water bears), how big they are, and where they live.",
+      "Incorrect. It gives their habitat and the tun state, but it never says what kind of organism a tardigrade is."
+    ],
+    "explanation": "The goal is to introduce tardigrades to readers who do not know them, so the sentence must say what a tardigrade is. Only one choice identifies tardigrades as microscopic animals, gives their common name, and indicates their size. The other choices report accurate facts about habitat and the dry tun state, but each assumes the reader already knows what a tardigrade is.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-024",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Kofi expected the community pool to be packed on the first hot Saturday of summer. ______ only a handful of swimmers showed up, and the lifeguards spent most of the afternoon watching an empty pool.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "However,",
+      "Therefore,",
+      "Similarly,",
+      "For instance,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The first sentence sets up an expectation of a crowd, and the second reports the opposite outcome. “However” signals that contrast.",
+      "Incorrect. “Therefore” would make the small turnout a result of Kofi’s expectation, which does not make sense.",
+      "Incorrect. “Similarly” signals that the second sentence matches the first, but an empty pool is the opposite of a packed one.",
+      "Incorrect. “For instance” would introduce an example of the expected crowd, but the next sentence describes the opposite."
+    ],
+    "explanation": "Kofi expected a packed pool, but only a few swimmers came. The second sentence contradicts the expectation in the first, so the transition must signal contrast. “However” does. The other choices indicate result, similarity, or example, and none of those relationships links an expected crowd to an empty pool."
+  },
+  {
+    "id": "rw-eoi-easy-025",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- A quilt is a bed covering made by sewing pieces of fabric together into a pattern.\n- A mosaic is a picture made by setting small pieces of stone or glass into plaster.\n- Quilts are soft and can be folded, while mosaics are rigid and usually become permanent parts of walls or floors.\n- Quilt pieces are joined with thread, and mosaic pieces are fixed in place with plaster or mortar.\n- Both art forms build a larger image out of many small pieces arranged in a design.",
+    "prompt": "The student wants to emphasize a similarity between quilts and mosaics. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Quilts are soft and can be folded, whereas mosaics are rigid and usually become permanent parts of walls or floors rather than objects that can be moved.",
+      "Although quilts are soft and foldable and mosaics are rigid and fixed to walls or floors, both art forms build a larger image out of many small pieces arranged in a design.",
+      "Quilt pieces of fabric are joined with thread, while the small pieces of stone or glass in a mosaic are fixed in place with plaster or mortar.",
+      "A mosaic is a picture made by setting small pieces of stone or glass into plaster, and mosaics usually become permanent parts of walls or floors."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This states a difference between quilts and mosaics, not a similarity.",
+      "Correct. It acknowledges how the two forms differ, but its main point is the shared feature: each builds a larger image from many small pieces arranged in a design.",
+      "Incorrect. This contrasts the materials and the way the pieces are joined; it does not identify anything the two have in common.",
+      "Incorrect. This describes mosaics only and makes no comparison with quilts."
+    ],
+    "explanation": "The goal is to emphasize a similarity. The notes state one shared feature: both art forms assemble many small pieces into a larger designed image. The correct choice puts that feature at the center of the sentence. Two distractors emphasize differences in softness or in the way pieces are joined, and the last describes only mosaics."
+  },
+  {
+    "id": "rw-eoi-easy-026",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "A late frost killed most of the blossoms on the Alvarez family’s plum trees. ______ their harvest that summer was only a tenth of the usual size.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "For example,",
+      "Previously,",
+      "In contrast,",
+      "As a result,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The small harvest is not one example of the frost; it is a consequence of it.",
+      "Incorrect. “Previously” would place the small harvest earlier in time than the frost, but the frost came first.",
+      "Incorrect. “In contrast” would suggest the harvest differed from what the frost would lead us to expect, but the harvest matches it.",
+      "Correct. The frost destroyed the blossoms, so little fruit grew. “As a result” signals that cause and effect."
+    ],
+    "explanation": "Blossoms become fruit, so a frost that kills most of them leads directly to a small harvest. The relationship is cause and effect, which “As a result” expresses. “For example” treats the harvest as an instance of the frost, “Previously” reverses the time order, and “In contrast” implies an opposition that is not there."
+  },
+  {
+    "id": "rw-eoi-easy-027",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- The Pellam Tide Mill is a stone mill that grinds grain using the energy of the rising and falling tides.\n- It stands on the eastern shore of Carrow Bay.\n- It was built in 1782 and operated until 1951.\n- The mill is now a museum open to visitors on weekends.\n- Its millstones, each weighing about two tons, were quarried locally.",
+    "prompt": "The student wants to specify when and where the Pellam Tide Mill was built. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "The Pellam Tide Mill, a stone grain mill powered by the tides, was built in 1782 on the eastern shore of Carrow Bay.",
+      "Standing on the eastern shore of Carrow Bay, the Pellam Tide Mill operated until 1951 and is now a museum that is open to visitors on weekends.",
+      "Built in 1782, the Pellam Tide Mill ground grain using the energy of the tides, and its millstones were quarried locally.",
+      "The Pellam Tide Mill, which operated until 1951, has millstones that weigh about two tons each and is now open to visitors on weekends."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It gives both the date of construction (1782) and the location (the eastern shore of Carrow Bay).",
+      "Incorrect. It gives the location, but 1951 is when the mill stopped operating, not when it was built.",
+      "Incorrect. It gives the date of construction but says nothing about where the mill stands.",
+      "Incorrect. It gives neither the date of construction nor the location; 1951 is when the mill stopped operating."
+    ],
+    "explanation": "The goal has two parts: when the mill was built and where. The notes give 1782 as the construction year and the eastern shore of Carrow Bay as the location. Only the correct choice supplies both. One distractor supplies the place but substitutes the closing date for the building date, one supplies the date without the place, and the last supplies neither."
+  },
+  {
+    "id": "rw-eoi-easy-028",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Many plants have ways of defending themselves from the animals that would eat them. ______ the leaves of the stinging nettle are covered with tiny hairs that inject an irritating chemical into any animal that brushes against them.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "As a result,",
+      "Afterward,",
+      "For example,",
+      "However,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The nettle’s hairs are not a result of plants having defenses; they are one of those defenses.",
+      "Incorrect. “Afterward” signals a later event, but the nettle is an illustration, not the next step in a sequence.",
+      "Correct. The first sentence makes a general claim about plant defenses, and the second gives one specific case. “For example” introduces it.",
+      "Incorrect. “However” signals contrast, but the nettle supports the general claim rather than opposing it."
+    ],
+    "explanation": "The first sentence states a general idea (plants defend themselves), and the second sentence describes one particular plant that does so. The relationship is general statement to specific example, so “For example” is the logical transition. The other choices signal result, sequence, or contrast, none of which describes how the nettle relates to the general claim.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-029",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Cumulus clouds are puffy and flat-bottomed, and they form at low altitudes.\n- Cirrus clouds are thin and wispy, and they form at high altitudes where the air is very cold.\n- Cumulus clouds are made of water droplets.\n- Cirrus clouds are made of ice crystals.\n- Both types of clouds appear on days with mostly fair weather.",
+    "prompt": "The student wants to emphasize a difference between cumulus clouds and cirrus clouds in what they are made of. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Cumulus clouds are puffy and flat-bottomed and form at low altitudes, whereas cirrus clouds are thin and wispy and form at high altitudes where the air is very cold.",
+      "Cumulus clouds and cirrus clouds differ in their appearance, but both types of clouds appear on days with mostly fair weather.",
+      "Cirrus clouds, which are thin and wispy, form at high altitudes where the air is very cold, and they appear on days with mostly fair weather.",
+      "Cumulus clouds are made of water droplets, whereas cirrus clouds, which form where the air is very cold, are made of ice crystals."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This states a difference in shape and altitude, not in what the clouds are made of.",
+      "Incorrect. This notes a difference in appearance and a similarity in weather, but it says nothing about what the clouds are made of.",
+      "Incorrect. This describes cirrus clouds only and does not say what they are made of or compare them with cumulus clouds.",
+      "Correct. It contrasts the two cloud types by composition: water droplets in cumulus clouds versus ice crystals in cirrus clouds."
+    ],
+    "explanation": "The goal is a difference in composition. The notes say that cumulus clouds are made of water droplets and cirrus clouds of ice crystals, and only the correct choice contrasts them on that point. The first distractor contrasts shape and altitude, which is a real difference but not the one requested. The other two compare appearance with weather or describe cirrus clouds alone.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-030",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The students sanded the wooden boat for two full days, smoothing every plank until the hull felt like glass. ______ they painted it deep green, and it was ready for the spring regatta.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Previously,",
+      "Afterward,",
+      "Otherwise,",
+      "For example,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Previously” would place the painting before the sanding, but the passage describes sanding first and then painting.",
+      "Correct. The students finished sanding and then painted the boat. “Afterward” marks the next step in the sequence.",
+      "Incorrect. “Otherwise” introduces what would happen if something were not done, which the passage does not discuss.",
+      "Incorrect. Painting the hull is not an example of sanding it; it is a later step."
+    ],
+    "explanation": "The passage describes two steps in a project, sanding and then painting. The sentence after the blank tells what happened once the sanding was complete, so the relationship is time sequence. “Afterward” fits. “Previously” reverses the order, “Otherwise” presents an unstated alternative, and “For example” treats painting as an instance of sanding."
+  },
+  {
+    "id": "rw-eoi-easy-031",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Zoologist Joaquin Reyes wanted to learn whether pill bugs prefer damp surfaces to dry ones.\n- He set 40 pill bugs in a tray that had a damp half and a dry half.\n- After ten minutes, he counted how many bugs were on each half of the tray.\n- Thirty-one of the pill bugs had settled on the damp half.\n- Reyes published his results in a regional zoology journal.",
+    "prompt": "The student wants to present the aim and method of Reyes’s study. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Reyes found that 31 of the 40 pill bugs in his tray had settled on the damp half after ten minutes, rather than on the dry half.",
+      "To learn whether pill bugs prefer damp surfaces, Reyes put 40 of them in a tray with a damp half and a dry half and counted how many were on each half after ten minutes.",
+      "Zoologist Joaquin Reyes studied whether pill bugs prefer damp surfaces to dry ones and published his results in a regional zoology journal.",
+      "Reyes set 40 pill bugs in a tray with a damp half and a dry half and, after ten minutes, counted how many bugs were on each half of the tray."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This reports the result of the study, not its aim or its method.",
+      "Correct. It states the aim (to learn whether pill bugs prefer damp surfaces) and the method (40 bugs in a half-damp, half-dry tray, counted after ten minutes).",
+      "Incorrect. It gives the aim but only mentions publication; it does not describe how Reyes carried out the study.",
+      "Incorrect. It describes the method accurately but never states what Reyes wanted to learn."
+    ],
+    "explanation": "The goal asks for two things: why Reyes did the study and how he did it. The correct choice includes the question being asked (do pill bugs prefer damp surfaces?) and the procedure. One distractor gives the result, one gives the aim with no procedure, and one gives the procedure with no aim.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-032",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The Riverbend summer camp teaches children to paddle a canoe and to read a trail map. ______ it gives every camper a chance to cook a meal over an open fire.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "However,",
+      "As a result,",
+      "For example,",
+      "In addition,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “However” signals contrast, but cooking over a fire does not contradict paddling or map reading.",
+      "Incorrect. “As a result” would make cooking a consequence of the earlier skills, which the passage does not suggest.",
+      "Incorrect. Cooking is not an example of paddling or map reading; it is another activity.",
+      "Correct. The second sentence adds one more thing the camp offers. “In addition” signals that."
+    ],
+    "explanation": "The first sentence lists two skills the camp teaches, and the second names a further activity. The relationship is addition, which “In addition” expresses. Contrast, result, and example do not describe how cooking relates to canoeing and map reading."
+  },
+  {
+    "id": "rw-eoi-easy-033",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- An e-reader is a handheld device that displays digital books on a screen.\n- A typical e-reader can store thousands of books but weighs less than a single paperback.\n- Most e-readers need to be recharged every few weeks.\n- A built-in light lets a person read an e-reader in a dark room.\n- E-books are often cheaper than printed books.",
+    "prompt": "The student wants to explain why an e-reader is easier to pack for a long trip than a stack of printed books. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "A typical e-reader can store thousands of books while weighing less than a single paperback, so a traveler can carry a whole library in one small device.",
+      "Most e-readers need to be recharged every few weeks, so a traveler on a long trip may have to bring a charger along with the device.",
+      "A built-in light lets a person read an e-reader in a dark room, and e-books are often cheaper than printed books, which can be an advantage for travelers.",
+      "An e-reader is a handheld device that displays digital books on a screen, and most e-readers need to be recharged every few weeks."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It explains that one e-reader stores thousands of books at less than a paperback’s weight, which is why it is easy to pack.",
+      "Incorrect. Needing a charger is a limitation, not a reason an e-reader is easier to pack than printed books.",
+      "Incorrect. A built-in light and lower prices are advantages, but neither relates to how easy the device is to pack.",
+      "Incorrect. It defines the device and mentions recharging, but it gives no reason that an e-reader is easier to pack."
+    ],
+    "explanation": "The goal is to explain packing: why an e-reader is easier to carry than printed books. The relevant facts are its storage of thousands of books and its light weight. The correct choice uses both. The other choices mention a drawback (recharging), other benefits (a light, lower prices), or a basic definition, none of which explains packing."
+  },
+  {
+    "id": "rw-eoi-easy-034",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "A bat finds insects in the dark by sending out high-pitched calls and listening for the echoes. ______ a dolphin locates fish in murky water by sending out clicks and listening for the echoes that return.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Consequently,",
+      "Instead,",
+      "Similarly,",
+      "However,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Consequently” would make the dolphin’s behavior a result of the bat’s, but they are independent.",
+      "Incorrect. “Instead” suggests that the dolphin replaces the bat, but the passage presents two parallel cases.",
+      "Correct. Both animals find prey by sending out sounds and listening for echoes. “Similarly” signals the parallel.",
+      "Incorrect. “However” signals contrast, but the two animals use the same method."
+    ],
+    "explanation": "Each sentence describes an animal that locates prey by sending out sounds and listening for the echoes. The second sentence describes a case parallel to the first, so the transition must signal similarity. “Similarly” does. Result, replacement, and contrast would misstate how the two sentences relate.",
+    "context": "science"
+  }
+]

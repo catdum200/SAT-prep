@@ -1,0 +1,399 @@
+[
+  {
+    "id": "rw-ii-hard-011",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Coral bleaching, in which a coral expels the symbiotic algae that live in its tissues and supply most of its energy, is conventionally treated as a symptom of failure. Marine biologist Odalys Treviño does not dispute that bleaching kills many colonies, but she notes that in surveys of reefs after severe heat events, colonies that had bleached and survived frequently hosted a different dominant algal species than they had before, one that tolerates higher temperatures. On her interpretation, bleaching may sometimes be the mechanism by which a coral swaps one partner for a hardier one, a possibility that, she stresses, offers no consolation to the colonies that die in the attempt.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Treviño argues that bleaching should no longer be regarded as harmful to reefs, because the corals that survive it become more tolerant of heat.",
+      "Treviño's surveys show that corals that bleach during heat events are more likely to survive than corals that do not.",
+      "Treviño has shown that corals can select which algal species to host before a heat event begins.",
+      "Treviño suggests that bleaching, though often fatal, may let some surviving corals trade their algae for more heat-tolerant partners."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. She explicitly accepts that bleaching kills many colonies and says the possible benefit offers no consolation to those that die. She does not say it is not harmful.",
+      "Incorrect. The text compares the algae hosted before and after in survivors. It never compares survival rates of bleached and unbleached colonies.",
+      "Incorrect. Her interpretation is that bleaching itself may be how the swap happens. The text reports no evidence that corals choose partners in advance.",
+      "Correct. This keeps both sides of Treviño's position: bleaching kills many colonies, yet in survivors it may serve as the means of switching to a hardier algal partner."
+    ],
+    "explanation": "The passage reports a conventional view (bleaching is a failure), then a qualified challenge to it. Treviño agrees that bleaching kills many colonies but notes that survivors often host a different, more heat-tolerant algal species afterward. Her interpretation is that bleaching may sometimes be the way a coral exchanges partners, and she adds that this offers no consolation to colonies that die. Choice D keeps that balance. Choice A drops her concession and turns a possibility into a verdict that bleaching is not harmful. Choice B invents a survival comparison. Choice C claims that the corals choose partners ahead of time, while her proposal is that the exchange happens through bleaching."
+  },
+  {
+    "id": "rw-ii-hard-012",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "When restorers uncover a fresco that was painted over in a later century, the standard practice has been to strip the overpaint and reveal the earlier surface, on the premise that the artist's original intention is the object of conservation. Art historian Leandra Okoye contends that this premise treats a work as a fixed event rather than a long process. The overpainting, she notes, records who revered the fresco enough to restore it, what each era wished it had shown, and how the wall was used over time; removing it destroys that record to recover another that is, in places, already lost. She does not oppose all removal, but argues that no layer should come off without being documented first.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Okoye opposes the removal of overpaint from frescoes in all circumstances because it destroys evidence of later eras.",
+      "Okoye contends that the artist's original intention can no longer be recovered from frescoes that have been overpainted.",
+      "Okoye argues that overpaint carries historical information that should be documented before any of it is removed to reveal the original.",
+      "Okoye maintains that restorers have usually stripped overpaint from frescoes without first knowing what the earlier surface beneath it looked like."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The text says she does not oppose all removal. Her demand is that layers be documented before they are removed.",
+      "Incorrect. She says the original surface is in places already lost, but she does not claim that the original intention can never be recovered. Her point concerns what is lost when overpaint is removed.",
+      "Correct. This captures her objection to the standard premise and her specific, limited proposal: document each layer before it is removed.",
+      "Incorrect. The text never discusses what restorers know about the surface beneath. It describes the premise on which they act."
+    ],
+    "explanation": "The passage sets a standard practice (strip later overpaint to reveal the original) against Okoye's challenge. She argues the overpaint is itself a historical record, that stripping it replaces one record with another that is partly lost, and that she accepts removal as long as each layer is documented first. Choice C states this accurately. Choice A pushes her position to an absolute opposition that the text explicitly denies. Choice B overstates her point about lost portions into a claim that original intention is unrecoverable. Choice D attributes to restorers a lack of knowledge that the text never mentions."
+  },
+  {
+    "id": "rw-ii-hard-013",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "The panes in many old cathedral windows are measurably thicker at the bottom than at the top, a fact often cited as proof that glass is a liquid that flows downward over centuries. Physicist Armando Bellweather calculates otherwise. At room temperature, he shows, the time glass would need to sag by any perceptible amount exceeds the age of the universe by many orders of magnitude. The uneven thickness is better explained by how medieval glassmakers produced sheets: spinning a molten blob into a disk and cutting panes from it yielded pieces of uneven thickness, and glaziers commonly set the heavier edge downward for stability. The windows, in short, were uneven before they were installed.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Bellweather argues that glass does flow at room temperature, but far too slowly for the movement to be detected by modern instruments.",
+      "Bellweather argues that old panes are uneven because of how the glass was made and installed, not because the glass slowly flowed.",
+      "Bellweather argues that glaziers set panes with the heavier edge downward because they knew that glass flows over time.",
+      "Bellweather argues that cathedral glass has sagged less over the centuries than one would expect of a liquid."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. His calculation says that glass would need far longer than the age of the universe to sag perceptibly, which is a claim that glass does not flow noticeably at all. It is not a claim about instrument sensitivity.",
+      "Correct. Bellweather rejects the flow explanation and offers an alternative: uneven sheets from the spinning method, with the heavy edge set downward.",
+      "Incorrect. The text gives stability as the reason for setting the heavier edge down. It does not say glaziers believed that glass flows.",
+      "Incorrect. He argues that the glass has not sagged at all in any perceptible way, since the unevenness predates installation. A comparison with the expected sag of a liquid is not what he claims."
+    ],
+    "explanation": "The passage begins with a popular belief (old panes are thick at the bottom because glass flows) and then presents Bellweather's rebuttal in two steps. First, a calculation shows that perceptible sag would take longer than the age of the universe. Second, the uneven thickness is explained by how sheets were made and by glaziers setting the heavier edge down for stability. Choice B sums up the argument. Choice A changes his claim into one about instruments. Choice C assigns glaziers a belief that the text does not mention and replaces their stated reason, stability. Choice D treats the panes as having sagged a little, which his argument denies."
+  },
+  {
+    "id": "rw-ii-hard-014",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "A young star in a catalog of variable stars dims by about two percent at regular intervals. Astronomer Ilka Verhoeven hypothesizes that the dimming is caused by a clump of dust orbiting the star and periodically passing in front of it. A competing hypothesis attributes the dimming to a large starspot that rotates into and out of view as the star spins; on this view, the dimming should repeat with the star's rotation period, which can be measured independently from the broadening of the star's spectral lines.",
+    "prompt": "Which finding, if true, would most strongly support Verhoeven's hypothesis over the competing hypothesis?",
+    "choices": [
+      "The dimming recurs every 9.3 days with steady timing across three years, while the rotation period measured from spectral-line broadening is 7.6 days.",
+      "The depth of the dimming varies slightly from one occurrence to the next, from about 1.8 percent to about 2.2 percent.",
+      "The star is young, and young stars of its type are known to have large, long-lived starspots that cover much of their surfaces.",
+      "The dimming recurs every 7.6 days with steady timing across three years, exactly matching the star's rotation period measured from spectral-line broadening."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. A rotating starspot should dim the star once per rotation. A stable 9.3-day cycle that does not match the 7.6-day rotation period is hard to explain with a spot and fits an object orbiting at its own pace.",
+      "Incorrect. Variation in depth is possible for a clump of dust, but starspots also grow and shrink, so this does not favor either hypothesis.",
+      "Incorrect. This makes the starspot hypothesis more plausible, so it supports the competing hypothesis.",
+      "Incorrect. A match with the rotation period is what the starspot hypothesis predicts, so this supports the competing explanation."
+    ],
+    "explanation": "The two hypotheses make different predictions about timing. A starspot rotating with the star should dim it once per rotation, so the dimming period should equal the star's rotation period. A dust clump orbiting at its own speed has no reason to match. Choice A reports a stable 9.3-day dimming cycle against a 7.6-day rotation period, which a starspot would not produce. Choice B is neutral, since both a dust clump and a spot could change in depth. Choice C and choice D each favor the starspot hypothesis, one by raising the plausibility of spots and the other by matching the rotation period."
+  },
+  {
+    "id": "rw-ii-hard-015",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "In a seventeenth-century river town, widows of guild bakers could petition the guild council for permission to keep running their late husbands' bakeries. Historian Marit Svensson claims that these petitions, though written in the language of financial hardship, were driven chiefly by concern for the widows' standing in the guild rather than by a need for income.",
+    "prompt": "Which quotation from a widow's petition would most directly support Svensson's claim?",
+    "choices": [
+      "\"Since my husband's passing I have no other means to pay the rent, and I beg leave to keep his oven lit.\"",
+      "\"Though my son's wages now keep our table full, I beg leave to hold my husband's oven, that his name not be struck from the guild's roll.\"",
+      "\"My husband baked for this guild for thirty years, and since he fell ill I have kept every one of his customers in good faith and full measure.\"",
+      "\"I ask leave to hold the oven until my youngest is old enough to take his father's place, that he may not begin life in want.\""
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This states a need for income as the reason for the petition, which is the explanation Svensson argues against.",
+      "Correct. The widow says her household's income is already secure, so income is not her reason. Her stated concern is that her husband's name not be removed from the guild's roll, which is a matter of standing.",
+      "Incorrect. This stresses her husband's service and the loyalty of customers, but it does not say whether the widow needs income or whether she is concerned with guild standing.",
+      "Incorrect. This concerns her youngest child's economic future and so points to material need rather than standing."
+    ],
+    "explanation": "Svensson claims that the petitions were driven by concern for guild standing, not by a need for income, even though they were written as appeals about hardship. Supporting evidence should therefore show a widow disclaiming need while naming something about reputation or membership. Choice B does both: the household is provided for, and the petition is about preserving her husband's name on the roll of bakers. Choice A and choice D present material need as the motive, which cuts against Svensson. Choice C praises her husband's record and her faithfulness to his customers without addressing the motive for the petition."
+  },
+  {
+    "id": "rw-ii-hard-016",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "After the Harlow School District gave every sixth grader a tablet loaded with adaptive math software, average math scores rose 9 points within a year. District analyst Wen Liu argues that the rise was caused by the software's ability to adjust problems to each student's level, not by the novelty of receiving a new device.",
+    "prompt": "Which finding, if true, would most seriously weaken Liu's argument?",
+    "choices": [
+      "In a neighboring district, sixth graders given identical tablets with the adaptive feature disabled showed a rise in math scores of about the same size.",
+      "Harlow students used the software for an average of 40 minutes per week, longer than the district had expected.",
+      "Harlow students' scores in reading, which the adaptive software does not cover, did not rise over the same year.",
+      "The tablets were purchased by the district at a substantial discount from the manufacturer, which saved the district money."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. If students whose software did not adapt to their level gained as much, the adaptive feature cannot be what produced the gain. Something shared by both groups, such as the novelty of the tablets, becomes the likelier cause.",
+      "Incorrect. More use of the software is consistent with it having an effect, so this does not weaken Liu.",
+      "Incorrect. If novelty alone had raised performance, reading scores might also have risen. Their staying flat supports the idea that the math software mattered.",
+      "Incorrect. The price the district paid has no bearing on what caused the scores to rise."
+    ],
+    "explanation": "Liu proposes that the adaptive feature, not novelty, explains the 9-point gain. To weaken that, a finding must show the gain can occur without the adaptive feature. Choice A describes students who received identical tablets with the feature disabled and gained about as much, so the feature is not necessary for the gain, and the shared novelty of the device becomes a more plausible cause. Choice B supports the software's role through high use. Choice C supports Liu by showing the effect was specific to math. Choice D mentions cost, which is irrelevant to causes."
+  },
+  {
+    "id": "rw-ii-hard-017",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Soil scientist Imani Brandvold compared four management practices on adjacent plots of the same field. After six years she measured soil organic carbon in the top 10 centimeters and in the layer from 10 to 30 centimeters, along with crop yield. Brandvold claims that planting a cover crop between harvests raised soil carbon in both layers regardless of whether the soil was tilled, whereas switching to no-till raised carbon in the top layer only.",
+    "table": {
+      "caption": "Soil Organic Carbon and Crop Yield after Six Years, by Management Practice",
+      "headers": [
+        "Practice",
+        "Carbon, 0 to 10 cm (g/kg)",
+        "Carbon, 10 to 30 cm (g/kg)",
+        "Yield (t/ha)"
+      ],
+      "rows": [
+        [
+          "Tilled, no cover crop",
+          "14.1",
+          "11.8",
+          "6.2"
+        ],
+        [
+          "Tilled, cover crop",
+          "15.9",
+          "12.4",
+          "6.3"
+        ],
+        [
+          "No-till, no cover crop",
+          "17.6",
+          "10.9",
+          "6.0"
+        ],
+        [
+          "No-till, cover crop",
+          "19.8",
+          "11.5",
+          "6.4"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Brandvold's claim?",
+    "choices": [
+      "The no-till plot with a cover crop had the highest carbon in the top layer, 19.8 grams per kilogram, and the highest yield, 6.4 tonnes per hectare.",
+      "Each plot with a cover crop had more carbon in both layers than the plot with the same tillage and no cover crop, and the no-till plots had more carbon than the tilled plots in both of the soil layers measured.",
+      "Each plot with a cover crop had more carbon in both layers than the plot with the same tillage and no cover crop, while no-till plots had more carbon than tilled plots in the top layer but less below it.",
+      "Carbon in the 10 to 30 centimeter layer was highest in the tilled plot with a cover crop, 12.4, and lowest in the no-till plot without one, 10.9."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is accurate, but it describes one plot with both practices combined. It does not separate the effect of the cover crop from the effect of no-till, and yield is not part of the claim.",
+      "Incorrect. The first half is correct, but the second half is false. In the 10 to 30 centimeter layer, no-till plots (10.9 and 11.5) had less carbon than tilled plots (11.8 and 12.4).",
+      "Correct. Matching plots that differ only in cover crop (tilled 14.1 and 11.8 versus 15.9 and 12.4; no-till 17.6 and 10.9 versus 19.8 and 11.5) all show higher carbon with a cover crop. Matching plots that differ only in tillage show higher top-layer carbon but lower deeper carbon with no-till.",
+      "Incorrect. The figures are accurate, but they compare plots that differ in both practices at once, so they do not separate the effect of cover crops from the effect of tillage."
+    ],
+    "explanation": "Brandvold's claim has two parts, and each calls for a comparison that holds one practice constant. For cover crops, compare plots with the same tillage: tilled plots rise from 14.1 to 15.9 in the top layer and from 11.8 to 12.4 deeper, and no-till plots rise from 17.6 to 19.8 and from 10.9 to 11.5. Carbon is higher with a cover crop in both layers each time. For tillage, compare plots with the same cover-crop status: no-till has more carbon in the top layer (17.6 versus 14.1 and 19.8 versus 15.9) but less in the deeper layer (10.9 versus 11.8 and 11.5 versus 12.4). Choice C reports both patterns. Choice A reports the best-performing plot without isolating any single practice. Choice B is wrong about the deeper layer. Choice D compares the two extreme plots, which differ in both practices."
+  },
+  {
+    "id": "rw-ii-hard-018",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "A school district offered a mentoring program to some ninth graders, and researchers followed the students for two years to see who left school. Students were classified by their eighth-grade attendance as either low-attendance or high-attendance, and within each group students were randomly assigned to receive mentoring or not. Researcher Folasade Adeyemi claims that mentoring reduced the dropout rate considerably among low-attendance students but had little effect among high-attendance students.",
+    "table": {
+      "caption": "Ninth Graders Who Dropped Out within Two Years, by Prior Attendance and Mentoring",
+      "headers": [
+        "Prior attendance",
+        "Mentoring",
+        "Students",
+        "Students who dropped out"
+      ],
+      "rows": [
+        [
+          "Low",
+          "Yes",
+          "200",
+          "30"
+        ],
+        [
+          "Low",
+          "No",
+          "180",
+          "45"
+        ],
+        [
+          "High",
+          "Yes",
+          "300",
+          "12"
+        ],
+        [
+          "High",
+          "No",
+          "320",
+          "16"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Adeyemi's claim?",
+    "choices": [
+      "Among low-attendance students, 30 mentored students dropped out, compared with 12 mentored students among the high-attendance group.",
+      "Mentoring was associated with a lower dropout rate in both attendance groups, and the rate for mentored low-attendance students (15 percent) was nearly four times the rate for mentored high-attendance students (4 percent).",
+      "The dropout rate was 25 percent among low-attendance students who were not mentored and 15 percent among high-attendance students who were not mentored.",
+      "Among low-attendance students, 15 percent of those mentored and 25 percent of those not mentored dropped out, a 10-point gap; among high-attendance students, the rates were 4 percent and 5 percent, a 1-point gap."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. These counts are accurate, but both come from mentored students, and the groups differ in size. The comparison does not show what mentoring changed.",
+      "Incorrect. This is accurate, but it compares only mentored students in the two attendance groups. That says how the groups differ, not how much mentoring helped each one.",
+      "Incorrect. The first figure is correct, but high-attendance students who were not mentored dropped out at a rate of 5 percent (16 of 320), not 15 percent.",
+      "Correct. The groups differ in size, so rates are needed: 30 of 200 is 15 percent, 45 of 180 is 25 percent, 12 of 300 is 4 percent, and 16 of 320 is 5 percent. The gap is large for low-attendance students and small for high-attendance students."
+    ],
+    "explanation": "Adeyemi's claim is about the effect of mentoring within each attendance group, so we need the dropout rate with and without mentoring in each group. The raw counts are not comparable because the groups differ in size, so each rate has to be calculated: low-attendance mentored, 30 of 200 is 15 percent; low-attendance not mentored, 45 of 180 is 25 percent; high-attendance mentored, 12 of 300 is 4 percent; high-attendance not mentored, 16 of 320 is 5 percent. The gap from mentoring is 10 points for low-attendance students and 1 point for high-attendance students, as choice D says. Choice A uses raw counts from mentored students only. Choice B compares mentored students across attendance groups rather than mentored with unmentored students. Choice C misstates the dropout rate of high-attendance students who were not mentored."
+  },
+  {
+    "id": "rw-ii-hard-019",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Marine biologist Teodoro Alves reared oyster larvae in tanks at two water temperatures, each at either normal seawater acidity (pH 8.1) or the more acidic pH 7.7 predicted for the end of the century. Each of the four conditions began with 400 larvae, and Alves recorded how many survived to day 10. Alves claims that the greater acidity reduced survival much more in warm water than in cool water, rather than reducing it by a similar amount at both temperatures.",
+    "table": {
+      "caption": "Oyster Larvae Surviving to Day 10 (of 400 Starting in Each Condition)",
+      "headers": [
+        "Temperature",
+        "pH",
+        "Larvae surviving"
+      ],
+      "rows": [
+        [
+          "16 °C",
+          "8.1",
+          "328"
+        ],
+        [
+          "16 °C",
+          "7.7",
+          "316"
+        ],
+        [
+          "22 °C",
+          "8.1",
+          "304"
+        ],
+        [
+          "22 °C",
+          "7.7",
+          "204"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Alves's claim?",
+    "choices": [
+      "Lowering the pH from 8.1 to 7.7 cost 12 surviving larvae at 16 degrees Celsius (328 to 316) but 100 at 22 degrees Celsius (304 to 204).",
+      "Survival at pH 7.7 was lower at 22 degrees Celsius (204 larvae) than at 16 degrees Celsius (316 larvae).",
+      "Of the four conditions, the combination of 22 degrees Celsius and pH 7.7 had the fewest surviving larvae, 204.",
+      "Lowering the pH from 8.1 to 7.7 cost 100 surviving larvae at 16 degrees Celsius but only 12 at 22 degrees Celsius."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The claim is about how the effect of acidity differs between temperatures. The loss from lowering pH is small in cool water (12 larvae) and large in warm water (100 larvae).",
+      "Incorrect. This is accurate, but it shows a temperature effect at one pH. Survival was also lower in warm water at pH 8.1 (304 compared with 328), so it does not isolate how acidity's effect changes with temperature.",
+      "Incorrect. This is accurate, but the lowest result could appear even if acidity and warmth each caused independent losses. It does not show that acidity mattered more in warm water.",
+      "Incorrect. The values are swapped. The loss was 12 larvae at 16 degrees Celsius and 100 at 22 degrees Celsius."
+    ],
+    "explanation": "Alves is making a claim about an interaction: the effect of acidity depends on temperature. To support it, the choice must compare the effect of changing pH within each temperature. At 16 degrees Celsius, survival dropped from 328 to 316, a loss of 12. At 22 degrees Celsius, survival dropped from 304 to 204, a loss of 100. That is choice A. Choice B compares temperatures at one acidity, but warmth also lowered survival at normal pH, so it does not isolate the acidity effect. Choice C reports the lowest cell, which would occur even with two independent effects. Choice D reverses the two losses."
+  },
+  {
+    "id": "rw-ii-hard-020",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Radiocarbon dating assumes that an organism took in carbon with the same isotopic makeup as the atmosphere at the time it lived. Land plants meet this assumption closely, because they draw carbon straight from the air. Seawater does not, because deep ocean water has spent centuries cut off from the atmosphere, and its carbon has decayed correspondingly. Marine shells therefore contain carbon that already looks old when the animal builds its shell. At a coastal site, archaeologists took charcoal from a hearth and shells from the same sealed layer; the shells returned a radiocarbon age about four centuries older than the charcoal. Because the shells and the hearth were deposited together, the shell date most likely ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "understates the layer's age, because the shell-building animals took in carbon from freshly formed seawater.",
+      "is accurate, and the charcoal date is the one that overstates the layer's age because wood retains old carbon.",
+      "reflects a four-century gap between the time the hearth was used and the time the shellfish were gathered.",
+      "overstates the layer's age, and the charcoal date is the more reliable indicator of when the layer formed."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The text says seawater carbon looks old, so shells appear older, not younger. Freshly formed seawater is not mentioned.",
+      "Incorrect. The text says land plants take carbon directly from the air, so wood meets the assumption. It is the shells whose carbon looks old.",
+      "Incorrect. The text says the shells and the hearth were deposited together. The four-century difference arises from the seawater carbon effect, not from a gap in time.",
+      "Correct. Wood comes from a land plant that took carbon from the air, so it meets the assumption. Shells took carbon from seawater whose carbon already looked old, so their date comes out too early. Since they were deposited together, the older shell date is an artifact."
+    ],
+    "explanation": "Work through the logic of the passage in order. Radiocarbon dating assumes the sample's carbon matched the atmosphere's. Land plants, and therefore charcoal, meet that assumption. Ocean carbon does not, because deep water was cut off from the atmosphere for centuries, so marine shells already look old when formed. At the site, the shells and charcoal were deposited together yet the shells read four centuries older. The offset is therefore explained by the ocean effect, which makes the shell date too old and the charcoal date the better guide, as in choice D. Choice A reverses the direction of the error. Choice B puts the error on the charcoal. Choice C contradicts the statement that the materials were deposited together."
+  },
+  {
+    "id": "rw-ii-hard-021",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Baptismal records from the parish of St. Aldric show the number of baptisms per year rising by about sixty percent between 1555 and 1575, which some historians have read as evidence of rapid population growth. But a royal order requiring every parish to keep a register took effect in 1559, and the clerk's own notes indicate that earlier baptisms were recorded only when a family paid a fee. In the neighboring parish of St. Brannoc, where registers were kept continuously from 1530, baptisms per year held roughly steady across the same two decades. The rise at St. Aldric is therefore best interpreted as ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "proof that St. Aldric's population grew faster than St. Brannoc's during the same two decades.",
+      "a sign that families at St. Aldric began paying the clerk's fee more often after 1559.",
+      "an artifact of more complete record keeping after 1559 rather than evidence of a rising number of births.",
+      "the result of a larger share of families in St. Aldric choosing to baptize their infants in the parish church after 1559."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the reading of the earlier historians, which the passage calls into question by pointing out the change in record keeping and the steady figures at St. Brannoc.",
+      "Incorrect. The passage says the fee applied only to the earlier baptisms. After the royal order, parishes had to keep a register, so the fee does not explain the later rise.",
+      "Correct. St. Aldric's records became more complete after the royal order, and the neighboring parish, with continuous records, shows no rise. Both facts point to better record keeping as the explanation.",
+      "Incorrect. This offers another possible reason, but the passage gives no evidence for it. The evidence it does give, the 1559 order and the steady record at St. Brannoc, points to record keeping."
+    ],
+    "explanation": "The passage gives three pieces of evidence. First, St. Aldric's baptism counts rose by about sixty percent between 1555 and 1575. Second, a 1559 royal order required registers, and before it baptisms were recorded only when a family paid a fee, so earlier records were incomplete. Third, a neighboring parish with continuous registers showed no rise. The best interpretation is that the apparent growth reflects more complete recording, not more births, which is choice C. Choice A restates the earlier historians' view, which the new evidence undermines. Choice B misreads the role of the fee, which applied to the incomplete earlier records. Choice D proposes a different cause with no support in the passage."
+  },
+  {
+    "id": "rw-ii-hard-022",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Five years after the Marlowe Avenue light-rail station opened, the average assessed value of homes within a half mile of it had risen 9 percent. City officials cite the figure as evidence that the station raised property values. Yet over the same five years, assessed values for homes across the entire city, most of which lie far from any station, also rose 8 percent. Because values citywide rose nearly as much, the figures suggest that ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "the station lowered property values in neighborhoods more than a half mile away.",
+      "most of the rise in values near the station would probably have happened even without the station.",
+      "the station had no effect at all on property values near it.",
+      "homes near the station gained more value than homes anywhere else in the city."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Citywide values rose 8 percent, and the passage gives no information about homes just beyond the half-mile zone. Nothing suggests the station lowered values.",
+      "Correct. An 8 percent rise happened across the city, where most homes are far from any station. That leaves at most about a 1-point difference that might be due to the station, so most of the nearby rise looks like part of a general trend.",
+      "Incorrect. This goes too far. The 9 percent rise is slightly larger than the citywide 8 percent, so a small effect is possible. The figures suggest the effect was small, not that it was zero.",
+      "Incorrect. The figures are averages for the zone near the station and for the whole city. They do not show that no other area gained more."
+    ],
+    "explanation": "The officials compare a 9 percent rise near the station with no reference point. The passage supplies one: values across the whole city, mostly far from any station, rose 8 percent over the same period. If most of the rise near the station was matched elsewhere, then most of it was probably part of a broader trend and would have occurred anyway, which is choice B. Choice A asserts harm elsewhere with no evidence. Choice C overreaches, since 9 percent is slightly above 8 percent. Choice D draws a conclusion about every other area from two averages."
+  }
+]

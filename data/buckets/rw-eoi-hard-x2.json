@@ -1,0 +1,301 @@
+[
+  {
+    "id": "rw-eoi-hard-011",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Marine biologist Kalani Ruiz recorded how reef corals fared after a severe marine heat wave.\n- Corals in the shallow Sere Lagoon, which is warmer than the open reef on an average day, bleached less than corals on the open reef.\n- Researchers had expected the lagoon corals, already close to their heat limit, to fare worse.\n- In the lagoon, shallow water heats at low tide, producing brief temperature spikes on most afternoons.\n- In laboratory tanks, corals given brief daily heat spikes for a month bleached less in later heated water than corals kept at a steady temperature.",
+    "prompt": "The student wants to explain why the lagoon corals’ better survival, though unexpected, is consistent with the laboratory results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Researchers expected corals in the warm Sere Lagoon to fare worse in the heat wave, but those corals bleached less than corals on the open reef.",
+      "Shallow water in the Sere Lagoon heats at low tide on most afternoons, and in laboratory tanks corals given brief daily heat spikes for a month bleached less in later heated water than corals kept at a steady temperature.",
+      "Because the Sere Lagoon is warmer than the open reef on an average day, its corals bleached less than open-reef corals after the heat wave.",
+      "Although researchers expected the lagoon corals, already near their heat limit, to fare worse, they bleached less than open-reef corals, a result consistent with the laboratory finding that corals given brief daily heat spikes, as lagoon corals receive at low tide, later tolerate heat better."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This states the surprise and the outcome accurately but supplies no explanation, so the laboratory results do not appear.",
+      "Incorrect. These are the facts that explain the outcome, but the sentence never mentions the heat-wave result or the expectation it overturned, so it does not say what is being explained.",
+      "Incorrect. This offers a cause the notes do not support. Average warmth had led researchers to expect worse survival; the brief daily spikes, not the average temperature, match the laboratory treatment that built tolerance.",
+      "Correct. It states the surprising outcome, names the lagoon’s daily spikes as the feature that matches the laboratory treatment, and uses the laboratory result to make the outcome unsurprising in hindsight."
+    ],
+    "explanation": "The goal is to reconcile a surprising field result with a laboratory finding, which requires three elements: the unexpected outcome, the lagoon’s brief daily temperature spikes, and the laboratory evidence that such spikes raise heat tolerance. Only the correct choice combines all three. One distractor stops at the surprise. Another supplies the explanatory facts but never states the outcome to be explained. The last invents a causal claim from the lagoon’s average warmth, the very feature that led researchers to expect worse survival.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-012",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Of the roughly 800 nonnative plant species recorded in the county, ecologists classify fewer than 40 as invasive, meaning that they spread aggressively and displace native vegetation. The great majority of introduced plants stay where they were planted and do little harm. ______ the few that do spread can remake a habitat: one ornamental vine, introduced a century ago, now smothers the canopy over several hundred hectares of riverside forest.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Specifically,",
+      "Still,",
+      "Accordingly,",
+      "Meanwhile,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Specifically” would narrow or detail the previous sentence, but the previous sentence says introduced plants are mostly harmless, and the next describes the harmful exceptions.",
+      "Correct. The sentence after the blank concedes that invasive plants are few but insists they matter, which “Still” signals.",
+      "Incorrect. “Accordingly” would make the vine’s damage follow from the harmlessness of most plants, which is illogical.",
+      "Incorrect. “Meanwhile” signals simultaneous events, not a qualification of the point just made."
+    ],
+    "explanation": "The first two sentences establish that invasive plants are rare and most introduced plants do little harm. The final sentence does not dispute that; it grants it and then says that the rare exceptions still have large effects. That concession-and-qualification pattern is the work of “Still,”. “Specifically” would imply that the sentence after the blank elaborates on harmlessness, “Accordingly” would imply that it follows from harmlessness, and “Meanwhile” introduces no logical relationship at all.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-013",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- In 2019 the city of Marwick began offering free bus passes to residents aged 12 to 17.\n- Before the passes, teenagers made up about 15 percent of Marwick’s bus riders.\n- In the two years after the passes were introduced, ridership among teenagers rose 40 percent.\n- Over the same two years, total bus ridership in Marwick rose 6 percent.\n- The city paid for the program with a transportation levy approved by voters in 2018.",
+    "prompt": "The student wants to show that the rise in Marwick’s total bus ridership can be attributed entirely to teenage riders. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Teenagers made up about 15 percent of Marwick’s bus riders before the free passes, so their 40 percent increase in ridership is by itself enough to account for the 6 percent rise in total ridership.",
+      "After Marwick began offering free bus passes to residents aged 12 to 17 in 2019, ridership among teenagers rose 40 percent over the next two years, and total bus ridership in the city rose 6 percent over the same period.",
+      "Marwick paid for its free teenage bus passes with a transportation levy approved by voters in 2018, and total bus ridership rose 6 percent over the next two years.",
+      "Teenagers made up about 15 percent of Marwick’s bus riders before the free passes were introduced in 2019."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It combines the teenagers’ share of riders with their rate of increase, and the product (15 percent of 40 percent is 6 percent) matches the total rise exactly.",
+      "Incorrect. It reports both increases but omits the teenagers’ 15 percent share of riders and never connects the figures, so a reader cannot tell whether teenagers explain the total rise.",
+      "Incorrect. It gives the funding source and the total rise, but nothing about teenagers’ contribution to that rise.",
+      "Incorrect. It supplies one of the two facts needed (the teenage share) but not the 40 percent increase, so the argument cannot be completed."
+    ],
+    "explanation": "To attribute the total rise to teenagers, a sentence must show that their growth is large enough, given their share of riders, to produce the whole increase. Fifteen percent of riders growing by 40 percent adds 6 percent to the total, which is exactly the observed rise. Only the correct choice supplies both the share and the growth rate and states the conclusion. The distractors report the increases side by side, mention funding, or give only the share."
+  },
+  {
+    "id": "rw-eoi-hard-014",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "When the Harlan Bridge switched from cash tolls to electronic tolls, traffic through the toll plaza, which once backed up for blocks each evening, began to flow without stopping. ______ the roadside diner and gas stations that had long depended on drivers waiting in line saw their customers dwindle.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Moreover,",
+      "Nevertheless,",
+      "Consequently,",
+      "For instance,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Moreover” adds another point in the same direction, but the previous sentence describes an improvement and this one describes a loss caused by it.",
+      "Incorrect. “Nevertheless” would indicate that the loss occurred despite the free-flowing traffic, which reverses the causal logic.",
+      "Correct. The loss of customers is a direct result of traffic no longer stopping, which “Consequently” signals.",
+      "Incorrect. “For instance” would present the lost customers as an example of the free-flowing traffic, but they are an effect of it."
+    ],
+    "explanation": "The first sentence reports that traffic stopped queuing. The second reports that businesses that depended on the queue lost customers, and the clause “that had long depended on drivers waiting in line” makes the causal link explicit. A result is introduced by “Consequently,”. “Moreover” would suggest a parallel benefit rather than a downstream cost, “Nevertheless” would reverse the logic, and “For instance” would misclassify the lost customers as a kind of free-flowing traffic."
+  },
+  {
+    "id": "rw-eoi-hard-015",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Marit Solvang’s novel Havlys takes its title from a word whose literal English meaning is “sea-light.”\n- In the novel, havlys is what villagers call the gray period just before dawn, when the sea seems to glow.\n- Translator Gareth Lowe titled the English edition “The Pale Hour.”\n- A literal title, “Sea-Light,” would suggest to many English readers a lighthouse beam, which never appears in the novel.\n- Lowe has acknowledged that his title loses the novel’s sea imagery.",
+    "prompt": "The student wants to explain why the translator chose a nonliteral title and acknowledge what that choice costs. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Havlys, the title of Marit Solvang’s novel, is what villagers in the book call the gray period just before dawn, when the sea seems to glow.",
+      "Gareth Lowe titled the English edition “The Pale Hour” and has acknowledged that this title loses the novel’s sea imagery.",
+      "Lowe titled the English edition “The Pale Hour” rather than the literal “Sea-Light,” which would suggest a lighthouse beam that never appears in the novel, although he acknowledges that his choice loses the novel’s sea imagery.",
+      "Translator Gareth Lowe avoided the literal title “Sea-Light” because it would suggest to many English readers a lighthouse beam, which never appears in Marit Solvang’s novel, and so he titled the English edition of Havlys “The Pale Hour.”"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This explains what the original word means in the novel, but it says nothing about the translator’s choice, its reason, or its cost.",
+      "Incorrect. It states the choice and its cost but gives no reason for the choice.",
+      "Correct. It gives the reason for the departure from the literal title (the misleading lighthouse suggestion) and concedes the cost in the same sentence.",
+      "Incorrect. It gives the reason for the choice but leaves out the cost that Lowe acknowledges."
+    ],
+    "explanation": "The goal has two requirements: a reason for the nonliteral title and an acknowledgment of its cost. Two distractors each meet one requirement, supplying the cost without a reason or the reason without a cost, and the third explains only the original word. The correct choice combines the lighthouse problem with the loss of the sea imagery, and so completes the argument fairly."
+  },
+  {
+    "id": "rw-eoi-hard-016",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Critics of the museum’s renovation did not object to the project as a whole. Their complaint, in fact, was narrow: it concerned a single decision. ______ they objected to the removal of the gallery’s original oak floors, which the architects replaced with polished concrete.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Specifically,",
+      "For example,",
+      "Nevertheless,",
+      "Consequently,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The sentence after the blank states exactly what the narrow complaint was, which “Specifically” introduces.",
+      "Incorrect. “For example” implies that the floors are one of several complaints, but the preceding sentence says the complaint concerned a single decision.",
+      "Incorrect. “Nevertheless” would signal that the objection holds despite something stated earlier, but the sentence specifies the complaint rather than qualifying it.",
+      "Incorrect. “Consequently” would make the objection a result of the narrowness of the complaint, which reverses the relationship."
+    ],
+    "explanation": "The preceding sentence says the critics’ complaint was narrow and concerned a single decision. The next sentence identifies that decision, which is a specification of the complaint rather than an illustration of it. “Specifically,” marks that exactly. “For example” would wrongly suggest that other objections exist, because an example is one of several possible cases, whereas here the single decision is the complete answer. “Nevertheless” and “Consequently” misstate the logic."
+  },
+  {
+    "id": "rw-eoi-hard-017",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Cognitive scientist Mei-Lin Okafor had 120 volunteers study a list of word pairs and tested their recall the next day.\n- Half of the volunteers napped for 90 minutes after studying; the other half stayed awake.\n- On average, the nappers recalled about 10 percent more pairs than the volunteers who stayed awake.\n- Brain recordings showed that one-third of the nappers reached deep sleep.\n- Nappers who reached deep sleep recalled roughly 30 percent more pairs than the awake group; nappers who did not reach deep sleep recalled no more than the awake group.",
+    "prompt": "The student wants to emphasize that the benefit of napping in Okafor’s study depended on reaching deep sleep rather than on napping alone. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Okafor’s volunteers who napped for 90 minutes after studying word pairs recalled about 10 percent more of them the next day, on average, than volunteers who stayed awake.",
+      "About one-third of Okafor’s napping volunteers reached deep sleep, and those volunteers recalled roughly 30 percent more word pairs than volunteers who stayed awake.",
+      "Okafor had 120 volunteers study word pairs and tested their recall the next day, with half of them napping for 90 minutes after studying.",
+      "Although Okafor’s napping volunteers recalled about 10 percent more word pairs than those who stayed awake, the benefit came entirely from the one-third who reached deep sleep, who recalled roughly 30 percent more, while the other nappers recalled no more than the awake group."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This reports only the average benefit of napping, which supports the opposite emphasis: that napping alone helps.",
+      "Incorrect. It reports the deep-sleep nappers’ advantage, but without noting that the other nappers gained nothing, it does not show that the benefit depended on deep sleep rather than on napping.",
+      "Incorrect. This describes the design of the study and reports no result.",
+      "Correct. It reports the average benefit, then shows that deep-sleep nappers produced all of it while the rest of the nappers gained nothing, which is the dependence the student wants to stress."
+    ],
+    "explanation": "To show that deep sleep rather than napping itself drove the benefit, a sentence needs both halves of the evidence: the deep-sleep nappers recalled far more, and the nappers who did not reach deep sleep recalled no more than the awake group. Only the correct choice includes both, and it also explains how a 10 percent average arises from a one-third subgroup with a 30 percent advantage. The distractors give the average alone, the subgroup alone, or only the study’s design.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-018",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Astronomers long attributed the faint haze surrounding a certain galaxy cluster to billions of dim stars too far apart to be seen individually. Careful star counts at the haze’s edge found far too few stars to produce the observed light. ______ the glow comes from extremely thin gas, heated by the cluster’s own gravity, that radiates in the X-ray band, a source no one had been counting.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Likewise,",
+      "Instead,",
+      "Consequently,",
+      "For example,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Likewise” would suggest that gas is a second, similar explanation, but the passage presents it as the replacement for the star explanation.",
+      "Correct. The glow’s real source replaces the rejected one (dim stars), which “Instead” signals.",
+      "Incorrect. “Consequently” would make the gas the logical result of the star counts, but a shortage of stars does not cause the gas to exist.",
+      "Incorrect. “For example” would present gas as one instance of dim stars, but gas is not a kind of star."
+    ],
+    "explanation": "The second sentence rules out the star explanation, and the third gives a different source for the glow. When a rejected explanation is replaced by another, the transition is “Instead,”. “Likewise” would treat the gas as a parallel explanation, “Consequently” would treat the gas as caused by the failed star counts, and “For example” would treat it as a kind of star.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-019",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- In the 1960s, the Fenwick Plan widened the main roads leading into the city center.\n- Planners projected that the wider roads would cut commuting times by about a quarter.\n- Five years after the work was finished, average commuting times had fallen by only 3 percent.\n- During those five years, the number of commuters driving into the center rose by roughly a third.\n- Traffic engineers call this effect induced demand: new road capacity attracts drivers who previously avoided the congestion.",
+    "prompt": "The student wants to explain why the Fenwick Plan fell short of what planners projected. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Planners projected that the Fenwick Plan’s wider roads would cut commuting times by about a quarter, but five years after the work was finished, commuting times had fallen by only 3 percent.",
+      "The Fenwick Plan’s wider roads were projected to cut commuting times by about a quarter but cut them by only 3 percent, a shortfall that traffic engineers attribute to induced demand, as the number of commuters driving into the center rose by roughly a third.",
+      "Traffic engineers use the term induced demand for new road capacity that attracts drivers who previously avoided the congestion, and in the five years after the Fenwick Plan’s road widening was finished, the number of commuters driving into the center rose by roughly a third.",
+      "The Fenwick Plan widened the main roads into the city center in the 1960s, a project that planners projected would cut commuting times by about a quarter."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. It documents the shortfall but offers no explanation for it.",
+      "Correct. It states the shortfall (a quarter projected, 3 percent achieved) and gives the reason (induced demand, with the rise in commuters as evidence).",
+      "Incorrect. It offers the explanation (induced demand, a third more commuters) but never states the shortfall that needs explaining, so the reader does not see what the explanation is for.",
+      "Incorrect. It gives only the plan and the projection, so neither the shortfall nor its cause appears."
+    ],
+    "explanation": "Explaining a shortfall requires stating what fell short and why. The correct choice sets the projected quarter reduction against the actual 3 percent reduction and attributes the gap to induced demand, citing the rise in commuters. The first distractor stops at the shortfall, the second gives the cause without the shortfall, and the third gives only the projection."
+  },
+  {
+    "id": "rw-eoi-hard-020",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "A fossil can be far older than the rock in which it is found, since river currents or landslides may carry bones from an older layer into a younger one. ______ the age of a fossil and the age of the rock surrounding it are two separate questions, and answering one does not answer the other.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "For example,",
+      "Nevertheless,",
+      "Likewise,",
+      "In other words,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “For example” would introduce a specific case, but the second sentence is a general statement, not a particular instance.",
+      "Incorrect. “Nevertheless” signals that something holds despite what was just said, but the second sentence follows from the first.",
+      "Incorrect. “Likewise” would add a parallel point, but the second sentence restates the first rather than adding a similar one.",
+      "Correct. The sentence after the blank restates the implication of the first sentence in general terms, which “In other words” signals."
+    ],
+    "explanation": "The first sentence says a fossil may be older than its surrounding rock and explains how this happens. The second sentence restates the point as a general principle: the two ages are separate questions. A restatement is signaled by “In other words,”. “For example” fails because the second sentence is more general, not more specific; “Nevertheless” fails because there is no concession; and “Likewise” fails because it adds no new, parallel claim.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-021",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- In a standard fugue, the voices enter one at a time, and each enters with the same short melody, called the subject.\n- Composer Naledi Dube’s “Fugue for Eight Cellos” premiered in Cape Town in 2014.\n- In Dube’s piece, the cellos also enter one at a time, but each enters with a different subject.\n- Critics praised the piece for staying clear even with eight melodies sounding at once.\n- Dube has said she wrote the piece to hear how many melodies a listener can follow at once.",
+    "prompt": "The student wants to introduce Dube’s piece to an audience familiar with standard fugues by emphasizing how it departs from the form. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Like a standard fugue, Dube’s “Fugue for Eight Cellos” brings its voices in one at a time.",
+      "Dube’s “Fugue for Eight Cellos” premiered in Cape Town in 2014, and critics praised the piece for staying clear even when all eight of its melodies were sounding at once.",
+      "Unlike a standard fugue, in which every voice enters with the same subject, the cellos in Dube’s “Fugue for Eight Cellos” each enter with a different one.",
+      "Dube has said she wrote “Fugue for Eight Cellos” to hear how many melodies a listener can follow at once."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This notes a similarity with the standard form, the one-at-a-time entries, rather than the departure the student wants to emphasize.",
+      "Incorrect. This reports the premiere and critical reception but never says how the piece differs from a standard fugue.",
+      "Correct. It sets the standard form (the same subject in every voice) against Dube’s version (a different subject in each cello), so the departure is explicit.",
+      "Incorrect. This gives Dube’s motive, which hints at multiplicity of melodies, but it does not state the departure from the form."
+    ],
+    "explanation": "The audience already knows standard fugues, so the strongest introduction states precisely where this piece breaks from them. The notes show that the piece keeps the staggered entries but gives each voice its own subject. The correct choice isolates that difference. One distractor emphasizes the shared feature instead, one reports reception, and one reports the composer’s motive without stating any difference."
+  },
+  {
+    "id": "rw-eoi-hard-022",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Neither the harbor board nor the rail company would agree to pay for the new bridge, each arguing that the other stood to gain more from it. ______ the city council, which had the power to borrow money for the project, declined to take it on.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Likewise,",
+      "Instead,",
+      "However,",
+      "Therefore,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The council also refused to pay, joining the other two parties, which “Likewise” signals even though the council had the power to borrow money for the project.",
+      "Incorrect. “Instead” would mean that the council took a different action, but it refused just as the others did.",
+      "Incorrect. “However” would signal that the council acted differently, and the clause about its borrowing power may tempt this reading, but the council also declined.",
+      "Incorrect. “Therefore” would make the council’s refusal a consequence of the other parties’ refusals, but the passage gives no such link."
+    ],
+    "explanation": "The first sentence reports that two parties refused to fund the bridge. The second reports that a third party, the city council, also refused. The clause about the council’s borrowing power creates a tempting contrast, but the main verb shows the council doing the same thing as the others, so “Likewise,” is correct. “However” and “Instead” would indicate that the council acted differently, and “Therefore” would imply that its refusal was caused by theirs."
+  }
+]

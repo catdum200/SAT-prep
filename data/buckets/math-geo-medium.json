@@ -35,6 +35,20 @@
     "difficulty": "medium",
     "format": "spr",
     "prompt": "In a drawing of a bridge truss, lines $m$ and $n$ are parallel and line $t$ intersects both of them. Two of the angles formed are interior angles lying on the same side of line $t$: one has measure $(3x + 10)^\\circ$ and the other has measure $(2x + 20)^\\circ$. What is the measure, in degrees, of the smaller of these two angles?",
+    "figure": {
+      "type": "geom",
+      "alt": "Parallel lines m and n crossed by line t. The two interior angles on the same side of t are labeled (3x + 10)° and (2x + 20)°.",
+      "points": {"_m1": [0, 4], "_m2": [10, 4], "_n1": [0, 0], "_n2": [10, 0], "_p": [5, 4], "_q": [4.295, 0]},
+      "lines": [
+        {"through": ["_m1", "_m2"], "label": "m"},
+        {"through": ["_n1", "_n2"], "label": "n"},
+        {"through": ["_q", "_p"], "label": "t"}
+      ],
+      "angles": [
+        {"at": "_p", "from": "_m2", "to": "_q", "label": "(3x + 10)°"},
+        {"at": "_q", "from": "_p", "to": "_n2", "label": "(2x + 20)°"}
+      ]
+    },
     "answerValue": 80,
     "acceptedAnswers": ["80"],
     "explanation": "When two parallel lines are cut by a transversal, interior angles on the same side of the transversal are supplementary, so their measures add to $180$. That gives $(3x + 10) + (2x + 20) = 180$, or $5x + 30 = 180$. Subtracting $30$ from both sides gives $5x = 150$, so $x = 30$. Now substitute back: the first angle measures $3(30) + 10 = 100$ degrees and the second measures $2(30) + 20 = 80$ degrees. As a check, $100 + 80 = 180$, as required. The question asks for the smaller of the two, which is $80$ degrees. A common misstep here is to stop at $x = 30$ or to set the two expressions equal to each other, but same-side interior angles are equal only in the special case where the transversal is perpendicular to both lines.",
@@ -51,6 +65,19 @@
     "difficulty": "medium",
     "format": "mc",
     "prompt": "A pennant is cut in the shape of right triangle $ABC$, where angle $C$ is a right angle, $AC = 24$ inches, and $BC = 7$ inches. What is the value of $\\cos B$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Right triangle ABC with the right angle at C, AC = 24 inches, and BC = 7 inches.",
+      "points": {"A": [24, 0], "B": [0, 7], "C": [0, 0]},
+      "polygons": [["A", "B", "C"]],
+      "segments": [
+        {"from": "A", "to": "C", "label": "24"},
+        {"from": "B", "to": "C", "label": "7"}
+      ],
+      "angles": [
+        {"at": "C", "from": "A", "to": "B", "right": true}
+      ]
+    },
     "choices": [
       "$\\frac{7}{25}$",
       "$\\frac{7}{24}$",
@@ -179,6 +206,18 @@
     "difficulty": "medium",
     "format": "spr",
     "prompt": "In triangle $RST$, point $U$ lies on side $\\overline{RS}$ and point $V$ lies on side $\\overline{RT}$ so that $\\overline{UV}$ is parallel to $\\overline{ST}$. If $RU = 8$, $US = 12$, and $ST = 25$, what is the length of $\\overline{UV}$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Triangle RST with point U on side RS and point V on side RT so that UV is parallel to ST; RU = 8, US = 12, and ST = 25.",
+      "points": {"R": [7.492, 18.544], "S": [0, 0], "T": [25, 0], "U": [4.495, 11.126], "V": [14.495, 11.126]},
+      "segments": [
+        {"from": "R", "to": "U", "label": "8"},
+        {"from": "U", "to": "S", "label": "12"},
+        {"from": "S", "to": "T", "label": "25"},
+        ["T", "R"],
+        ["U", "V"]
+      ]
+    },
     "answerValue": 10,
     "acceptedAnswers": ["10"],
     "explanation": "Because $\\overline{UV}$ is parallel to $\\overline{ST}$, angle $RUV$ and angle $RST$ are corresponding angles and are congruent, and the two triangles share angle $R$. By angle-angle, triangle $RUV$ is similar to triangle $RST$, with $U$ corresponding to $S$ and $V$ corresponding to $T$. In similar triangles, corresponding sides are in a constant ratio: $\\frac{UV}{ST} = \\frac{RU}{RS}$. The key step is that $RS$ is the whole side, not just the piece $RU$: $RS = RU + US = 8 + 12 = 20$. So $\\frac{UV}{25} = \\frac{8}{20} = \\frac{2}{5}$, which gives $UV = 25 \\cdot \\frac{2}{5} = 10$. A frequent error is to use the ratio $\\frac{RU}{US} = \\frac{8}{12}$, which compares two pieces of one side rather than a small triangle's side to the corresponding side of the large triangle.",
@@ -223,6 +262,18 @@
     "difficulty": "medium",
     "format": "mc",
     "prompt": "In right triangle $JKL$, angle $K$ is a right angle, the length of the hypotenuse $\\overline{JL}$ is $20$, and $\\tan J = \\frac{3}{4}$. What is the length of $\\overline{KL}$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Right triangle JKL with the right angle at K and hypotenuse JL = 20.",
+      "points": {"J": [16, 0], "K": [0, 0], "L": [0, 12]},
+      "polygons": [["J", "K", "L"]],
+      "segments": [
+        {"from": "J", "to": "L", "label": "20"}
+      ],
+      "angles": [
+        {"at": "K", "from": "J", "to": "L", "right": true}
+      ]
+    },
     "choices": [
       "$4$",
       "$12$",

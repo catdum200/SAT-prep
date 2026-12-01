@@ -2,18 +2,47 @@
  * On-screen calculator, available for the whole Math section exactly as on the
  * real test.
  *
- * The live test embeds Desmos. Desmos's API terms do not permit redistributing
- * or self-hosting their bundle as a local asset, and this app is not allowed to
- * make network calls, so this is an original implementation built on the
- * expression evaluator in expr.js: a scientific keypad and a graphing panel
- * with pan, zoom, and trace. It is a genuinely working calculator, not a
- * placeholder.
+ * Two engines share one draggable panel:
+ * - Desmos (default): Desmos's own College Board pages, the same calculator the
+ *   real test embeds, shown in a frame. Like Bluebook it offers a graphing and a
+ *   scientific version, switchable at any time. It loads from desmos.com, so it
+ *   needs an internet connection; nothing in the app is sent to it, and each
+ *   frame is kept alive between questions so its work persists like on test day.
+ * - Built-in: an original implementation on the expression evaluator in
+ *   expr.js (scientific keypad, graphing with pan, zoom and trace). It works
+ *   offline, and the panel switches to it automatically when there is no
+ *   connection. Desmos's terms do not allow bundling their code locally, which
+ *   is why the offline engine is our own.
  */
 
 import { el, clear, makeDraggable, toast } from './util.js';
 import { compile, evaluateExpression, formatResult, asFraction, ExprError } from './expr.js';
 
 const GRAPH_COLORS = ['#1b4fd8', '#c2410c', '#0f766e', '#7c3aed'];
+
+/** Desmos's pages with the College Board test configuration. */
+export const DESMOS_URL = 'https://www.desmos.com/testing/collegeboard/graphing';
+export const DESMOS_SCIENTIFIC_URL = 'https://www.desmos.com/testing/collegeboard/scientific';
+const DESMOS_PAGES = {
+  graphing: { url: DESMOS_URL, label: 'Graphing', title: 'Desmos graphing calculator, College Board version' },
+  scientific: { url: DESMOS_SCIENTIFIC_URL, label: 'Scientific', title: 'Desmos scientific calculator, College Board version' },
+};
+const ENGINE_KEY = 'sat-prep-calc-engine';
+const DESMOS_MODE_KEY = 'sat-prep-desmos-mode';
+
+/** 'graphing' unless the student last picked Desmos's scientific version. */
+function storedDesmosMode() {
+  try { return localStorage.getItem(DESMOS_MODE_KEY) === 'scientific' ? 'scientific' : 'graphing'; } catch { return 'graphing'; }
+}
+
+/** 'desmos' unless the student chose the built-in calculator. */
+export function calculatorEngine() {
+  try { return localStorage.getItem(ENGINE_KEY) === 'builtin' ? 'builtin' : 'desmos'; } catch { return 'desmos'; }
+}
+
+function storeEngine(engine) {
+  try { localStorage.setItem(ENGINE_KEY, engine); } catch { /* private mode: keep it for this visit */ }
+}
 
 const SCI_KEYS = [
   [
@@ -82,7 +111,16 @@ export class Calculator {
     this.trace = null;
 
     this.built = false;
+    this.engine = calculatorEngine();
+    this.desmosMode = storedDesmosMode();
+    this.desmosFrames = {};
+    this.desmosModeBtns = null;
     this.onKeyDown = this.onKeyDown.bind(this);
+  }
+
+  /** True when the Desmos frame is what the student sees right now. */
+  get showingDesmos() {
+    return this.engine === 'desmos' && navigator.onLine !== false;
   }
 
   /* ------------------------------------------------------------- lifecycle */
@@ -105,8 +143,11 @@ export class Calculator {
       this.host.style.top = `${Math.max(8, window.innerHeight - this.host.offsetHeight - 90)}px`;
     }
     document.addEventListener('keydown', this.onKeyDown);
-    if (this.tab === 'graph') this.drawGraph();
-    this.inputEl?.focus();
+    this.applyEngine();
+    if (!this.showingDesmos) {
+      if (this.tab === 'graph') this.drawGraph();
+      this.inputEl?.focus();
+    }
   }
 
   close() {
@@ -120,8 +161,23 @@ export class Calculator {
     this.built = true;
     clear(this.host);
 
+    this.engineBtns = {
+      desmos: el('button', {
+        class: 'calc__engine', type: 'button', 'aria-pressed': 'false',
+        title: 'Desmos, the calculator built into the real test (needs internet)',
+        onclick: () => this.setEngine('desmos'),
+      }, 'Desmos'),
+      builtin: el('button', {
+        class: 'calc__engine', type: 'button', 'aria-pressed': 'false',
+        title: 'The built-in calculator, which works offline',
+        onclick: () => this.setEngine('builtin'),
+      }, 'Built-in'),
+    };
+
     const bar = el('div', { class: 'calc__bar' },
       el('span', { class: 'calc__title', text: 'Calculator' }),
+      el('div', { class: 'calc__engines', role: 'group', 'aria-label': 'Calculator type' },
+        this.engineBtns.desmos, this.engineBtns.builtin),
       el('button', {
         class: 'iconbtn', type: 'button', title: 'Close calculator', 'aria-label': 'Close calculator',
         onclick: () => this.close(),
@@ -141,9 +197,98 @@ export class Calculator {
 
     this.panel = el('div', { class: 'calc__panel' });
 
-    this.host.append(bar, tabs, this.panel);
+    this.offlineNote = el('p', {
+      class: 'calc__note', hidden: true,
+      text: 'You are offline, so this is the built-in calculator. Desmos comes back when you reconnect.',
+    });
+    this.builtinWrap = el('div', { class: 'calc__builtin' }, this.offlineNote, tabs, this.panel);
+    this.desmosWrap = el('div', { class: 'calc__desmos', hidden: true });
+
+    this.host.append(bar, this.desmosWrap, this.builtinWrap);
     makeDraggable(this.host, bar);
     this.renderPanel();
+    window.addEventListener('online', () => this.applyEngine());
+    window.addEventListener('offline', () => this.applyEngine());
+    // A panel dragged on a wide window must not end up off-screen when it narrows.
+    window.addEventListener('resize', () => this.keepInView());
+  }
+
+  /* --------------------------------------------------------------- engine */
+
+  setEngine(engine) {
+    if (engine === this.engine) return;
+    this.engine = engine;
+    storeEngine(engine);
+    // Each engine has its own natural size; drop any size from a manual resize.
+    this.host.style.width = '';
+    this.host.style.height = '';
+    this.applyEngine();
+    if (!this.showingDesmos) this.inputEl?.focus();
+  }
+
+  applyEngine() {
+    if (!this.built) return;
+    const desmos = this.showingDesmos;
+    this.engineBtns.desmos.setAttribute('aria-pressed', String(this.engine === 'desmos'));
+    this.engineBtns.builtin.setAttribute('aria-pressed', String(this.engine === 'builtin'));
+    if (desmos && !this.desmosModeBtns) {
+      this.desmosModeBtns = {};
+      for (const [mode, page] of Object.entries(DESMOS_PAGES)) {
+        this.desmosModeBtns[mode] = el('button', {
+          class: 'calc__mode', type: 'button', role: 'tab', 'aria-selected': 'false',
+          onclick: () => this.setDesmosMode(mode),
+        }, page.label);
+      }
+      this.desmosFrameHost = el('div', { class: 'calc__frames' });
+      this.desmosWrap.append(
+        el('div', { class: 'calc__modes', role: 'tablist', 'aria-label': 'Desmos calculator' },
+          this.desmosModeBtns.graphing, this.desmosModeBtns.scientific),
+        this.desmosFrameHost,
+        el('p', { class: 'calc__note' },
+          'Desmos loads from desmos.com. Not loading? ',
+          el('button', { class: 'calc__link', type: 'button', onclick: () => this.setEngine('builtin') },
+            'Use the built-in calculator')));
+    }
+    if (desmos) this.showDesmosMode();
+    this.desmosWrap.hidden = !desmos;
+    this.builtinWrap.hidden = desmos;
+    this.offlineNote.hidden = !(this.engine === 'desmos' && !desmos);
+    this.host.classList.toggle('calc-host--desmos', desmos);
+    if (!desmos && this.tab === 'graph' && !this.host.hidden) requestAnimationFrame(() => this.drawGraph());
+    this.keepInView();
+  }
+
+  /** Switch between Desmos's graphing and scientific versions, as Bluebook allows. */
+  setDesmosMode(mode) {
+    if (!DESMOS_PAGES[mode] || mode === this.desmosMode) return;
+    this.desmosMode = mode;
+    try { localStorage.setItem(DESMOS_MODE_KEY, mode); } catch { /* private mode: keep it for this visit */ }
+    this.showDesmosMode();
+  }
+
+  showDesmosMode() {
+    const mode = this.desmosMode;
+    if (!this.desmosFrames[mode]) {
+      // Created on first use only, so nothing loads from desmos.com until the
+      // student opens that version. Then kept, so work survives between questions.
+      const page = DESMOS_PAGES[mode];
+      this.desmosFrames[mode] = el('iframe', {
+        class: 'calc__frame', src: page.url, title: page.title, referrerpolicy: 'no-referrer',
+      });
+      this.desmosFrameHost.append(this.desmosFrames[mode]);
+    }
+    for (const [m, frame] of Object.entries(this.desmosFrames)) frame.hidden = m !== mode;
+    for (const [m, btn] of Object.entries(this.desmosModeBtns)) btn.setAttribute('aria-selected', String(m === mode));
+  }
+
+  /** After a size change, pull the panel back inside the window. */
+  keepInView() {
+    if (this.host.hidden || !this.host.style.left) return;
+    const r = this.host.getBoundingClientRect();
+    const left = Math.min(Math.max(4, r.left), Math.max(4, window.innerWidth - r.width - 4));
+    const top = Math.min(Math.max(4, r.top), Math.max(4, window.innerHeight - r.height - 4));
+    this.host.style.left = `${left}px`;
+    this.host.style.top = `${top}px`;
   }
 
   setTab(tab) {

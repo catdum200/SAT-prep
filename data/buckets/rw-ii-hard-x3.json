@@ -1,0 +1,384 @@
+[
+  {
+    "id": "rw-ii-hard-023",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Bacterial infections that return after a full course of antibiotics are often attributed to resistance, in which a mutation lets bacteria keep growing despite the drug. Microbiologist Anselm Duarte stresses that relapse can have a different origin. In any large bacterial population, a small fraction of cells enter a dormant state in which they do not divide; because most antibiotics act by disrupting processes that occur during growth, these dormant cells survive treatment even though they carry no resistance mutation. When the drug is withdrawn, the survivors resume dividing, and their descendants are as vulnerable to the antibiotic as the original population was. Duarte therefore argues that clinicians who test only for resistance may misjudge why a treatment appears to fail.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Duarte argues that dormant cells acquire resistance mutations during treatment and then pass them on to the cells that regrow after the antibiotic is withdrawn.",
+      "Duarte argues that dormant, nonresistant cells can outlast an antibiotic and then regrow, so testing only for resistance can misdiagnose a relapse.",
+      "Duarte argues that resistance mutations are rarer than clinicians believe, so most relapses probably come from cells the antibiotic never reached in the first place.",
+      "Duarte argues that antibiotics which disrupt processes occurring during growth should be replaced by drugs that can also act on dormant cells."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The text says the survivors carry no resistance mutation and that their descendants are as vulnerable as the original population. Their survival is not a result of resistance.",
+      "Correct. The passage presents an alternative to resistance, dormant cells that survive because the drug works on growing cells, and draws Duarte’s conclusion about the limits of resistance testing.",
+      "Incorrect. Duarte does not say resistance is rare or that the drug fails to reach the cells. The dormant cells are exposed to the drug and survive because they are not growing.",
+      "Incorrect. The text notes why most antibiotics miss dormant cells, but Duarte’s conclusion concerns how clinicians interpret treatment failure. He makes no recommendation about new drugs."
+    ],
+    "explanation": "The passage first describes the usual explanation for relapse (resistance), then offers Duarte’s alternative: dormant cells survive treatment because most antibiotics act on growing cells, and they resume dividing once the drug is gone. Their descendants are not resistant, which is why testing only for resistance may misjudge the cause of a failure. The correct choice combines the mechanism with the conclusion. The choice about dormant cells acquiring mutations contradicts the passage. The choice about rare mutations and unreached cells invents a claim. The choice about replacing drugs turns a supporting detail into an unstated recommendation."
+  },
+  {
+    "id": "rw-ii-hard-024",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "In the novel Provenance, scholarly footnotes written by a fictional editor accompany a diary supposedly discovered in an attic. Literary critic Imre Solano observes that readers tend to treat such footnotes as neutral scaffolding that supplies dates and translations while the diarist does the speaking. In Provenance, however, the editor’s notes begin by disputing the diarist’s account, move on to quoting the editor’s own memories, and finally take up more of the page than the diary does. Solano argues that the footnotes therefore do not stand outside the story but become a second narrative, one that gradually displaces the first.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Solano argues that the footnotes in Provenance are unusual because they supply the dates and translations that the diarist’s account leaves out, which readers rarely get.",
+      "Solano argues that the diarist’s account in Provenance is unreliable, which justifies the editor’s decision to dispute it in the footnotes as the diary proceeds.",
+      "Solano suggests that the editor’s own memories are more compelling than the diary, which is why the notes come to occupy so much of the page.",
+      "Solano argues that the editor’s footnotes in Provenance, ordinarily read as neutral, grow into a competing narrative that overshadows the diary."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Supplying dates and translations is the usual role of footnotes that the passage describes. Provenance is unusual because its notes go well beyond that role.",
+      "Incorrect. The passage reports that the editor disputes the diary, but Solano does not say the diarist is unreliable or that the editor is justified.",
+      "Incorrect. Solano’s point is about the function of the footnotes as a second narrative. The passage never ranks the editor’s memories above the diary or explains the notes’ length that way.",
+      "Correct. The passage contrasts the usual neutral role of footnotes with what happens in Provenance, where they dispute, personalize, and eventually dominate the diary, as Solano argues."
+    ],
+    "explanation": "The passage moves from a general observation (footnotes are usually read as neutral scaffolding) to a specific case in which the notes dispute the diarist, quote the editor’s memories, and eventually take up more of the page than the diary. Solano concludes that the notes become a second narrative that displaces the first. The correct choice captures that argument. One distractor mistakes the typical role of footnotes for what is unusual here. Another credits Solano with judging the diarist’s reliability. The last attributes a motive for the notes’ length that the passage never gives."
+  },
+  {
+    "id": "rw-ii-hard-025",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "A buffer is a solution that resists changes in pH when small amounts of acid or base are added. It contains a weak acid together with its conjugate base, the form the acid takes once it has donated a proton, and each partner neutralizes one kind of intruder: the base absorbs added acid, and the acid absorbs added base. A buffer’s pH is set by the ratio of the two partners, but how much acid or base it can absorb before its pH shifts sharply, a property known as its capacity, depends on how much of each partner is present. Two buffers of identical pH may therefore differ greatly in capacity if one is a hundred times more concentrated than the other.",
+    "prompt": "According to the text, what determines a buffer’s capacity?",
+    "choices": [
+      "The amounts of the weak acid and of its conjugate base that the solution contains at the start.",
+      "The ratio of the weak acid to its conjugate base, which also fixes the pH of the buffer.",
+      "The pH at which the buffer is prepared, since buffers that begin at the same pH have the same capacity.",
+      "The strength of the acid or base that is added to the solution, since stronger additions shift the pH sooner."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The text says capacity depends on how much of each partner is present, which is why equal-pH buffers can differ greatly in capacity.",
+      "Incorrect. The text says the ratio sets the buffer’s pH. Capacity depends on the amounts of the two partners, and buffers of equal pH can have very different capacities.",
+      "Incorrect. The last sentence says that two buffers of identical pH may differ greatly in capacity, so the starting pH does not determine it.",
+      "Incorrect. The text defines capacity by how much acid or base can be absorbed before the pH shifts. It does not discuss the strength of what is added."
+    ],
+    "explanation": "This detail question depends on separating two properties that the passage links to different causes. The ratio of the weak acid to its conjugate base sets the pH, while capacity depends on how much of each partner is present. The final sentence confirms this by noting that equal-pH buffers can differ in capacity if one is far more concentrated. The ratio choice offers the cause of pH rather than the cause of capacity, the choice about starting pH contradicts the last sentence, and the choice about the strength of added substances brings in an idea the passage does not discuss."
+  },
+  {
+    "id": "rw-ii-hard-026",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Many songbirds migrate at night, and ornithologists have long wondered how they hold a course. Biologist Leona Fitch hypothesizes that migrating birds steer mainly by the rotation of the night sky around its central point, rather than by the positions of individual stars. In planetarium trials, caged birds showing migratory restlessness hopped consistently toward one direction when the artificial sky rotated normally about its center, but hopped in random directions when the same sky rotated about an off-center point.",
+    "prompt": "Which finding, if true, would most directly weaken Fitch’s hypothesis?",
+    "choices": [
+      "Birds placed under a sky showing only the brightest stars, rotating normally about its center, hopped as consistently as birds under the full sky.",
+      "Birds placed under a uniformly dark dome, with no stars and no rotation, hopped in random directions, as the caged birds did under the off-center sky.",
+      "Birds placed under a sky whose individual stars were scrambled at random, but which rotated normally about its center, hopped in random directions.",
+      "Birds that had never seen the night sky before the trials hopped less consistently under the normally rotating sky than birds that had seen it."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This would support the hypothesis, because it suggests that the rotation, rather than the full pattern of individual stars, guides the birds.",
+      "Incorrect. This is consistent with the hypothesis. With no sky to follow, disorientation is expected, and the result does not test whether rotation or individual stars matter.",
+      "Correct. If the rotation pattern alone mattered, birds under a sky that rotated normally should still have oriented, even with scrambled stars. Their disorientation suggests that the positions of individual stars matter.",
+      "Incorrect. This suggests that experience improves orientation, but it does not address whether the birds use rotation or individual stars, so it does not weaken the hypothesis."
+    ],
+    "explanation": "Fitch’s hypothesis predicts that birds should orient whenever the sky rotates normally about its center, even if the individual stars are unreliable. A finding that most directly weakens it would show birds failing to orient under a normally rotating sky whose individual stars have been scrambled. The correct choice does that. The choice about only the brightest stars supports the hypothesis. The choice about a dark, nonrotating dome fits any hypothesis. The choice about birds without sky experience concerns learning, not the cue the birds use."
+  },
+  {
+    "id": "rw-ii-hard-027",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following describes a fictional poem sequence.",
+    "stimulus": "The poem sequence “Inventory of a House” follows a speaker as she lists the rooms of her childhood home. A critic claims that the sequence portrays memory as unreliable by having the speaker, in later poems, contradict details that she stated with full confidence in earlier ones.",
+    "prompt": "Which quotation from the sequence most effectively illustrates the claim?",
+    "choices": [
+      "“Some rooms I can still see whole, though the wallpaper has faded in my mind to a pale and uncertain shade of green.”",
+      "“The stair had thirteen steps, and I counted them every night, so that I would never stumble in the dark as a child.”",
+      "“Earlier I swore the stair had thirteen steps; counting them again tonight, my fingers keep arriving at eleven.”",
+      "“My sister insists the stair had twelve steps, but I have never doubted my own count, and I say so plainly every time she asks.”"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This admits that memory fades, but the speaker does not contradict an earlier, confidently stated detail.",
+      "Incorrect. This states the detail with confidence, but nothing in the quotation contradicts it. The speaker’s memory is presented as reliable.",
+      "Correct. The speaker revises a detail she had stated with certainty, which is exactly the kind of self-contradiction the critic describes.",
+      "Incorrect. The speaker meets a contradiction from another person, not from her own later account, and she remains fully confident rather than showing her memory to be unreliable."
+    ],
+    "explanation": "The critic’s claim has a specific structure: a later poem contradicts a detail the speaker earlier asserted with confidence. The correct quotation fits it precisely, because the speaker first swore to thirteen steps and later counts eleven. The quotation about the fading wallpaper shows memory weakening but not a contradiction. The quotation about thirteen steps asserts the detail without reversing it. The quotation about the sister locates the disagreement outside the speaker and ends with unshaken confidence."
+  },
+  {
+    "id": "rw-ii-hard-028",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Education researcher Noor Feldman claims that the gains students make from after-school tutoring depend on how regularly they attend, not merely on how many hours of tutoring they receive in total. To test the claim, she tracked students in one district’s tutoring program over a single term and compared their improvement on a standardized math assessment.",
+    "prompt": "Which finding, if true, would most directly support Feldman’s claim?",
+    "choices": [
+      "Among students with about the same total hours of tutoring, those who attended every week improved more than those whose hours came in a few long sessions.",
+      "Students who received the most total hours of tutoring over the term improved more than students who received the fewest total hours, whatever their attendance pattern.",
+      "Students who attended every week also received more total hours of tutoring than students who attended irregularly, and they improved more on the assessment.",
+      "Students who said they enjoyed tutoring sessions attended more regularly over the term than students who said they did not enjoy them, according to a survey."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Holding total hours roughly constant isolates attendance pattern. If weekly attenders improved more, regularity matters beyond total hours, as Feldman claims.",
+      "Incorrect. This ties improvement to total hours, which is the factor Feldman argues is not the whole story. It would weaken or at least not support the claim.",
+      "Incorrect. Because weekly attenders also had more total hours, this finding does not separate the effect of regularity from the effect of total hours.",
+      "Incorrect. This concerns what predicts regular attendance, not whether regular attendance leads to larger improvement."
+    ],
+    "explanation": "Feldman’s claim separates two factors: regularity of attendance and total hours. Evidence for it must compare students who differ in regularity but not in total hours. The correct choice does so and finds that regular attenders improved more. The choice about total hours alone favors the other factor. The choice about weekly attenders receiving more hours is confounded, because it cannot tell whether regularity or the extra hours explains the gain. The choice about enjoyment explains attendance but not improvement."
+  },
+  {
+    "id": "rw-ii-hard-029",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Ecologist Simone Adeyemi counted pollinator visits to a sunflower crop at three distances from a hedgerow, separating visits by wild bees from visits by honeybees, which come from managed hives. Her measure was visits per 100 flowers per hour. Adeyemi claims that the overall decline in visits farther from the hedgerow is due to wild bees, whose visits fall steeply with distance, while honeybee visits do not depend on distance.",
+    "table": {
+      "caption": "Pollinator Visits to Sunflower Flowers by Distance from a Hedgerow (Visits per 100 Flowers per Hour)",
+      "headers": [
+        "Distance from hedgerow (m)",
+        "Wild bees",
+        "Honeybees"
+      ],
+      "rows": [
+        [
+          "10",
+          "38",
+          "12"
+        ],
+        [
+          "50",
+          "21",
+          "13"
+        ],
+        [
+          "150",
+          "7",
+          "12"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Adeyemi’s claim?",
+    "choices": [
+      "Total visits fell from 50 at 10 meters to 19 at 150 meters, and wild bees made more visits than honeybees at 10 meters, 38 compared with 12.",
+      "Honeybees made fewer visits than wild bees at 10 and 50 meters but more at 150 meters, where they made 12 visits compared with 7 for wild bees.",
+      "Wild bee visits fell by more than half between 10 and 50 meters and again between 50 and 150 meters, while honeybee visits were nearly unchanged.",
+      "Wild bee visits fell from 38 to 21 to 7 as distance increased from 10 to 50 to 150 meters, while honeybee visits stayed at 12 or 13 throughout."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. These figures are accurate, but they show only a decline in total visits and a difference at one distance. They do not show that honeybee visits stayed constant.",
+      "Incorrect. This is accurate, but it only compares the two kinds of bees at each distance. It does not show that wild bee visits fell steeply or that honeybee visits stayed constant.",
+      "Incorrect. The second drop is more than half (21 to 7), but the first is not, because 38 to 21 is a decrease of about 45 percent.",
+      "Correct. The wild bee counts drop sharply with distance while honeybee counts barely move, so the drop in total visits comes from the wild bees."
+    ],
+    "explanation": "Adeyemi’s claim has two parts: wild bee visits drop steeply with distance, and honeybee visits are unaffected. The table gives wild bee visits of 38, 21, and 7 and honeybee visits of 12, 13, and 12 at 10, 50, and 150 meters, so the correct choice reports both. The first distractor gives true totals and one comparison but nothing about honeybees staying steady. The second reports the crossover at 150 meters, which does not address the pattern in either group. The third contains a calculation error, because the decrease from 38 to 21 is less than half."
+  },
+  {
+    "id": "rw-ii-hard-030",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "A regional planner, Dara Whitcombe, compared how commuters traveled to work in 2015 and in 2023, grouping commuters by the length of their trip. She claims that the growth in cycling was concentrated among short commutes, while the growth in public transit was concentrated among long commutes.",
+    "table": {
+      "caption": "Share of Commuters Using Each Mode, by Trip Length and Year (Percent)",
+      "headers": [
+        "Trip length",
+        "Cycling, 2015",
+        "Cycling, 2023",
+        "Transit, 2015",
+        "Transit, 2023"
+      ],
+      "rows": [
+        [
+          "Under 3 km",
+          "9",
+          "21",
+          "6",
+          "5"
+        ],
+        [
+          "3 to 8 km",
+          "5",
+          "9",
+          "22",
+          "24"
+        ],
+        [
+          "Over 8 km",
+          "1",
+          "2",
+          "31",
+          "44"
+        ]
+      ]
+    },
+    "prompt": "Which choice best uses data from the table to support Whitcombe’s claim?",
+    "choices": [
+      "The increase in cycling for commutes under 3 kilometers, 12 points, was nearly as large as the increase in transit for commutes over 8 kilometers, 13 points, between 2015 and 2023.",
+      "Cycling rose 12 points for commutes under 3 kilometers but only 1 point over 8 kilometers, while transit rose 13 points over 8 kilometers but fell 1 point under 3 kilometers.",
+      "Between 2015 and 2023, cycling’s share rose in all three distance bands, and so did transit’s share in every one of them, whatever the length of the trip.",
+      "Cycling’s share rose most for commutes of 3 to 8 kilometers, while transit’s share rose most for commutes under 3 kilometers, the shortest trips in the table."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. These figures are accurate, but comparing two increases to each other does not show where each mode grew most, as the claim requires.",
+      "Correct. The cycling gain is large only in the shortest band, and the transit gain is large only in the longest band, which matches both halves of the claim.",
+      "Incorrect. Rising in every band would not show concentration. It is also inaccurate, because transit’s share fell from 6 to 5 percent for commutes under 3 kilometers.",
+      "Incorrect. Cycling rose by only 4 points in the middle band, and transit’s share rose by 13 points for commutes over 8 kilometers, not for the shortest commutes."
+    ],
+    "explanation": "Whitcombe’s claim is about where growth occurred, so the answer must compare changes across distance bands. Cycling rose from 9 to 21 percent (12 points) for commutes under 3 kilometers, from 5 to 9 (4 points) for 3 to 8 kilometers, and from 1 to 2 (1 point) for commutes over 8 kilometers. Transit fell from 6 to 5 percent for the shortest commutes, rose from 22 to 24 for the middle band, and rose from 31 to 44 (13 points) for the longest. The correct choice reports the contrast. The first distractor compares gains in different bands, and the other two make inaccurate statements about the pattern."
+  },
+  {
+    "id": "rw-ii-hard-031",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "A chemist measured how much of each of three salts dissolves in 100 grams of water at three temperatures. She claims that salt X is less soluble than salt Y at the lowest temperature but more soluble at the highest temperature, and that salt Z is the only one of the three whose solubility falls as the water gets warmer.",
+    "table": {
+      "caption": "Solubility of Three Salts in Water (Grams per 100 Grams of Water)",
+      "headers": [
+        "Temperature (°C)",
+        "Salt X",
+        "Salt Y",
+        "Salt Z"
+      ],
+      "rows": [
+        [
+          "10",
+          "21",
+          "35",
+          "52"
+        ],
+        [
+          "40",
+          "40",
+          "36",
+          "34"
+        ],
+        [
+          "70",
+          "70",
+          "38",
+          "19"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support the chemist’s claim?",
+    "choices": [
+      "At 10°C salt X dissolved 21 grams to salt Y’s 35, but at 70°C it dissolved 70 to Y’s 38, and only salt Z’s values fell, from 52 to 34 to 19.",
+      "Salt X’s solubility rose from 21 to 70 grams per 100 grams of water between 10°C and 70°C, a larger increase than the rise from 35 to 38 for salt Y.",
+      "At 40°C salt X dissolved 40 grams per 100 grams of water, more than the 36 grams for salt Y, and salt Z dissolved less than either at that temperature.",
+      "At 10°C salt Z was the most soluble of the three salts, at 52 grams, and at 70°C it was the least soluble of the three, at only 19 grams."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The comparison of X and Y reverses between the lowest and highest temperatures, and Z is the only salt whose values decline as the temperature rises.",
+      "Incorrect. These figures are accurate and show that X’s solubility increased more, but they do not show that X was less soluble than Y at 10°C or that Z’s solubility fell.",
+      "Incorrect. These values are accurate, but they describe only one temperature. They do not show X below Y at the lowest temperature or Z falling as the water gets warmer.",
+      "Incorrect. This supports the claim about Z but says nothing about salts X and Y or about how they compare, so it covers only part of the claim."
+    ],
+    "explanation": "The claim has two parts. First, salt X should be less soluble than Y at 10°C and more soluble at 70°C. The table gives 21 against 35 at 10°C and 70 against 38 at 70°C. Second, only salt Z should decline with temperature, and Z drops from 52 to 34 to 19 while X and Y rise. The correct choice reports both parts. The other choices each cover only a fragment: one shows X rising more than Y, one describes the middle temperature, and one describes Z alone."
+  },
+  {
+    "id": "rw-ii-hard-032",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "A hospital compared patients recovering from the same type of surgery and found that those whose rooms held potted plants went home an average of one day sooner than those whose rooms did not. Administrators credited the plants. But the plants had been placed only in rooms on the building’s sunny south side, patients had not been assigned to rooms at random, and earlier studies elsewhere have linked exposure to bright natural light with faster recovery. The comparison therefore leaves open the possibility that ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "the plants shortened every patient’s stay by one day, whatever the sunlight in the room, because the plants cleaned the air.",
+      "patients in rooms without plants stayed longer because they had undergone a different type of surgery from the others.",
+      "the greater sunlight in the south-side rooms, rather than the plants themselves, accounts for the shorter stays among those patients.",
+      "sunlight lengthened the stays of patients in the south-side rooms, while the plants in those rooms shortened them by a day."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The stay was one day shorter on average, not for every patient, and the text says nothing about plants cleaning the air.",
+      "Incorrect. The text says all the patients were recovering from the same type of surgery, so a difference in surgery type cannot explain the gap. The text points instead to sunlight as the unaddressed difference.",
+      "Correct. The plants and the sunlight were found together in the south-side rooms, so the comparison cannot separate them. Earlier studies make sunlight a plausible alternative cause.",
+      "Incorrect. The text links bright light with faster recovery, not slower recovery, and nothing in it suggests that sunlight lengthens stays."
+    ],
+    "explanation": "The plants appeared only in south-side rooms, so any difference between rooms with and without plants could instead reflect sunlight, which earlier studies connect with faster recovery. Since patients were not assigned to rooms at random, the comparison cannot separate the two factors. The correct choice names this alternative. The choice about every patient and air cleaning adds an unsupported claim. The choice about a different type of surgery contradicts the information that the surgery was the same type. The choice about sunlight lengthening stays reverses the cited link between light and recovery."
+  },
+  {
+    "id": "rw-ii-hard-033",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Ice that floats displaces its own weight of water, so when a floating ice shelf melts, the ocean’s level hardly changes, much as a melting ice cube barely changes the level of a full glass. Ice resting on land is different: when it melts or slides into the sea, it adds water that had been stored on land. Glaciologists have observed that many ice shelves act as buttresses, pressing back against land-based glaciers that would otherwise flow faster toward the coast. It follows that the loss of an ice shelf, although it would not itself raise sea level appreciably, could ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "lower sea level slightly, since the water from the melted shelf takes up less space than the floating ice did.",
+      "raise sea level indirectly, by freeing the glaciers it had held back to deliver much more land ice to the ocean.",
+      "raise sea level directly, since the shelf’s meltwater adds to the ocean the water that had been stored on land.",
+      "leave sea level unaffected, since the speed at which land-based glaciers flow does not depend on neighboring shelves."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The text compares the melting shelf to a melting ice cube, which barely changes the level. It does not say the water takes up less space than the ice.",
+      "Correct. A floating shelf contributes little itself, but its buttressing role means that losing it could speed up land-based glaciers, which add water that had been stored on land.",
+      "Incorrect. A floating shelf is not resting on land, so melting it does not add water that had been stored there. The text says the effect is small.",
+      "Incorrect. The text says shelves act as buttresses that press back against glaciers, so the speed of glaciers can depend on whether shelves remain."
+    ],
+    "explanation": "The passage sets out two facts and a link. Floating ice barely changes sea level when it melts, land ice adds water when it reaches the sea, and shelves hold back land-based glaciers. Putting these together, losing a shelf would not change sea level much by itself, but it could release glaciers that then deliver more land ice. The correct choice states that indirect effect. The choice about lowering the level misreads the ice cube comparison. The choice about direct rise treats shelf ice as land ice. The choice about no effect contradicts the buttress role."
+  },
+  {
+    "id": "rw-ii-hard-034",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "A museum holds 3,000 undated letters from a trading firm. Handwriting experts matched 1,200 of them to one of the firm’s five known clerks, and every one of those 1,200 letters is written in iron-gall ink. Of the remaining 1,800 letters, 600 are in iron-gall ink and 1,200 are in a carbon-based ink that appears in none of the matched letters. A researcher proposes that the five clerks wrote all 3,000 letters. The ink evidence does not rule this out for the 600 iron-gall letters, but it complicates the proposal for the carbon-ink letters, because ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "the carbon-based ink probably dates from after the clerks’ years at the firm, so the clerks cannot have written those letters.",
+      "the 600 letters in iron-gall ink among the unmatched letters were probably all written by the clerks, since the ink is the same.",
+      "the 1,200 matched letters cannot have been written by the clerks, since they are in a different ink from the unmatched letters.",
+      "none of the matched letters used carbon ink, so the carbon-ink letters are the ones most likely to have come from another writer."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The text gives no information about when the carbon-based ink was first used, so this adds an unsupported claim and an unwarranted certainty.",
+      "Incorrect. A shared ink does not establish authorship. The text says only that the ink evidence does not rule out the clerks as writers of those letters.",
+      "Incorrect. The matched letters were attributed by handwriting experts, and 600 of the unmatched letters share their ink, so the ink difference applies only to the carbon-ink letters.",
+      "Correct. The clerks’ matched letters are all in iron-gall ink, so letters in an ink they never used are the ones for which the clerks’ authorship is least secure."
+    ],
+    "explanation": "The researcher’s proposal is that the clerks wrote everything. The ink evidence bears on it unevenly. The iron-gall letters match the ink of every letter already attributed to the clerks, so they pose no problem. The carbon-ink letters use an ink that appears in none of the matched letters, so the proposal is weakest for them, and another writer is the more likely source. The correct choice says that. The choice about dating adds unsupported information. The choice about the 600 iron-gall letters treats a shared ink as proof of authorship. The choice about the 1,200 matched letters misapplies the ink difference to letters that were identified by handwriting."
+  }
+]

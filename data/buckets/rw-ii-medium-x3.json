@@ -1,0 +1,391 @@
+[
+  {
+    "id": "rw-ii-medium-023",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "When a small crustacean brushes against a glowing dinoflagellate, a single-celled marine organism, the cell flashes blue light. Biologists once assumed the flash was merely a by-product of the cell’s chemistry. But oceanographer Kiri Halloran notes that dinoflagellates flash only when disturbed, and that a flash is often followed by the arrival of larger fish that attack whatever crustacean set it off. Halloran proposes that the flash works like a burglar alarm: by lighting up the crustacean, it draws in the crustacean’s predators, which reduces the number of grazers feeding on the dinoflagellates.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Halloran has shown that the larger fish arriving after a flash feed mainly on the dinoflagellates that produced it, rather than on any crustacean.",
+      "Biologists have established that dinoflagellates flash continuously, whether or not a crustacean has touched the cell.",
+      "Halloran argues that crustaceans may learn to avoid glowing dinoflagellates once a flash has drawn predators toward them, so fewer grazers return.",
+      "Halloran proposes that a dinoflagellate’s flash is not a chemical by-product but a signal that draws in predators of the crustacean disturbing it."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The text says the fish attack the crustacean that set off the flash. The dinoflagellates benefit; they are not the fish’s target.",
+      "Incorrect. The text says dinoflagellates flash only when disturbed, and the continuous flashing described here contradicts that.",
+      "Incorrect. The passage never says crustaceans learn anything. Its proposal concerns how the flash draws in the crustaceans’ predators.",
+      "Correct. The passage contrasts the older by-product view with Halloran’s proposal that the flash draws in predators of the disturbing crustacean, protecting the dinoflagellates."
+    ],
+    "explanation": "The passage sets an older assumption (the flash is a chemical by-product) against Halloran’s proposal that the flash functions as an alarm. Because dinoflagellates flash only when disturbed, and because predatory fish tend to follow a flash and attack the disturbing crustacean, she suggests that the light protects the cell by drawing predators to its grazers. The correct choice captures both the shift from by-product to signal and the role of the predators. The choice about fish eating dinoflagellates reverses who is attacked. The choice about continuous flashing contradicts the text. The choice about crustaceans learning is unsupported."
+  },
+  {
+    "id": "rw-ii-medium-024",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Many city planners treat a sidewalk as a channel whose job is to move pedestrians along as quickly as possible. Urbanist Teodor Nakamura argues that this view misses what sidewalks actually do. In his survey of shopping streets in six cities, shoppers on streets with sidewalks wide enough to stop on without blocking others spent more time on the street and stepped into more shops per trip than shoppers on narrower streets. Nakamura concludes that a sidewalk wide enough to linger on is better understood as part of a commercial district than as a mere route through it.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Nakamura found that shoppers on streets with wide sidewalks walked faster and entered fewer shops per trip than shoppers on narrower streets in the six cities.",
+      "Nakamura argues that sidewalks wide enough for shoppers to linger support commercial districts and are not just routes for moving pedestrians.",
+      "Nakamura argues that sidewalks should be built to move pedestrians along as quickly as possible, which is how planners already treat them.",
+      "Nakamura’s survey of six cities suggests that shoppers prefer streets with fewer shops and with more places to sit along the wide sidewalks."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This reverses his findings. Shoppers on streets with wide sidewalks spent more time on the street and entered more shops.",
+      "Correct. The passage contrasts the planners’ channel view with Nakamura’s conclusion, based on his survey, that roomy sidewalks function as part of the district.",
+      "Incorrect. This is the view Nakamura criticizes. He argues that it misses what sidewalks actually do.",
+      "Incorrect. The survey compared sidewalk width and shopping behavior. Shop numbers and seating are not mentioned in the text."
+    ],
+    "explanation": "The passage opens with a common view among planners, then introduces Nakamura’s objection and the survey results behind it. Shoppers on streets with sidewalks wide enough to stop on without blocking others spent more time and entered more shops, so Nakamura concludes that such sidewalks belong to the commercial district rather than serving only as routes. The correct choice states that conclusion. The other choices either reverse the findings, restate the planners’ position that Nakamura rejects, or add details about shop numbers and seating that the passage never mentions."
+  },
+  {
+    "id": "rw-ii-medium-025",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Many ground-nesting birds lay eggs speckled with brown spots, and the pattern differs from nest to nest. Ornithologist Dara Whitlock placed look-alike clay eggs in a shoreline colony, painting some with spots that matched the surrounding pebbles and others a plain pale color. Crows ate nearly half of the plain eggs within a week but found far fewer of the spotted ones. Whitlock also noted that real eggs laid on darker, mossy ground tended to carry spots that were larger and darker than those on eggs laid on pale gravel, as though the spots had been matched to the ground beneath them.",
+    "prompt": "According to the text, how did eggs laid on darker, mossy ground generally differ from eggs laid on pale gravel?",
+    "choices": [
+      "Their spots tended to be larger and darker than those of eggs laid on pale gravel.",
+      "They were eaten by crows more often than the plain pale clay eggs were during the first week.",
+      "They tended to be plain and pale, so that they blended in with the moss growing around the nests.",
+      "They tended to be larger overall than eggs laid on gravel, which made their spots easier for crows to see."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The final sentence says eggs on mossy ground tended to have larger, darker spots than eggs on pale gravel.",
+      "Incorrect. The crows’ preference for the plain clay eggs is a separate finding from the clay-egg experiment. It was not a comparison of eggs on mossy ground and on gravel.",
+      "Incorrect. This reverses the observation. The eggs on mossy ground carried larger, darker spots, not a plain pale color.",
+      "Incorrect. The text says the spots were larger, not the eggs. Nothing says the spots made the eggs easier for crows to see."
+    ],
+    "explanation": "This detail question asks about real eggs on mossy ground versus pale gravel, which the last sentence addresses: the eggs on mossy ground tended to carry larger, darker spots. The correct choice says so in a few words. One distractor mixes this observation with the clay-egg experiment, which is about plain versus spotted eggs. Another reverses the pattern by making the eggs plain and pale. The last turns larger spots into larger eggs and adds a claim about visibility that the text does not make."
+  },
+  {
+    "id": "rw-ii-medium-026",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "In many western pine forests, low-intensity fires once swept through every few decades, killing small shade-tolerant fir saplings while leaving thick-barked pines alive. Ecologist Mei Takahashi hypothesizes that decades of fire suppression have allowed fir saplings to fill the understory of a particular pine forest, where they now crowd the ground beneath the pines.",
+    "prompt": "Which finding, if true, would most directly support Takahashi’s hypothesis?",
+    "choices": [
+      "Fir saplings are about as numerous in forest plots that burned within the past twenty years as in forest plots that last burned over eighty years ago.",
+      "Pine seedlings are scarcer in forest plots crowded with fir saplings than in plots where fir saplings are few, according to counts made in the same forest.",
+      "Fir saplings are far more numerous in forest plots that last burned over eighty years ago than in plots that burned within the past twenty years.",
+      "Fir saplings grow more slowly beneath the shade of mature pines than they do in open clearings between the pines, as measured over several seasons."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This would weaken the hypothesis, because it suggests that recent fire made little difference to how many fir saplings grew.",
+      "Incorrect. This may be true, but it concerns an effect on pine seedlings. It does not connect the number of saplings to the history of fire.",
+      "Correct. If saplings are most numerous where fire has been absent longest, this fits the idea that suppressing fire let them fill the understory.",
+      "Incorrect. This describes how shade affects growth. It does not compare forest plots that burned recently with plots that have not burned for decades."
+    ],
+    "explanation": "Takahashi’s hypothesis ties the abundance of fir saplings to the suppression of fire. Supporting evidence should therefore compare places with different fire histories and show more saplings where fire has been absent the longest. Only the correct choice does that. The choice describing similar numbers everywhere would weaken the hypothesis. The choice about pine seedlings and the choice about growth in shade each describe real-sounding facts that never relate the number of saplings to how recently a plot burned."
+  },
+  {
+    "id": "rw-ii-medium-027",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following describes a fictional novel.",
+    "stimulus": "In the novel The Lamplit Year, the narrator Edda returns to the small coastal town where she grew up. A critic claims that the novel shows Edda feeling like a stranger in the town even though almost nothing in it has physically changed.",
+    "prompt": "Which quotation from the novel most effectively illustrates the claim?",
+    "choices": [
+      "“The awning, the elms, and the post office were all as I had left them, yet I walked beneath them like a visitor handed the wrong map.”",
+      "“Nothing in the square had changed, and my feet remembered every crack in the pavement as easily as they had when I was ten.”",
+      "“The bakery was now a pharmacy and the elms were gone, so that I hardly recognized the street on which I had been raised.”",
+      "“I had expected the old grief to meet me at the harbor, but the town only made me hungry, and I went to find some bread.”"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The details show the town unchanged, while the image of a visitor with the wrong map shows Edda feeling like a stranger.",
+      "Incorrect. The town is unchanged here too, but Edda feels at home in it. The quotation shows familiarity, not estrangement.",
+      "Incorrect. This shows that the town has changed a great deal, which is the opposite of the condition in the critic’s claim.",
+      "Incorrect. This describes an unexpected lack of grief and a practical wish for food. It does not suggest that Edda feels like a stranger."
+    ],
+    "explanation": "The critic’s claim has two parts: the town is largely unchanged, and Edda feels like a stranger in it. The correct quotation presents the unchanged awning and elms and then compares Edda to a visitor with the wrong map. The quotation about feet remembering the pavement shows an unchanged town but a narrator who feels at home. The quotation about the pharmacy and missing elms shows a changed town. The quotation about hunger shows neither a changed town nor a sense of being a stranger."
+  },
+  {
+    "id": "rw-ii-medium-028",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Traffic engineer Alma Reyes-Ford claims that repainting crosswalks in bright yellow makes drivers slow down as they approach. At twelve downtown intersections where the crosswalks were repainted, she measured drivers’ average speed on approach before and after the repainting and found that it fell by about four miles per hour in the following months.",
+    "prompt": "Which finding, if true, would most directly support Reyes-Ford’s claim?",
+    "choices": [
+      "Drivers who were interviewed said that they had noticed the new yellow crosswalks at about half of the repainted downtown intersections they passed.",
+      "During the same months, lower speed limit signs were posted at several of the repainted downtown intersections as part of a separate citywide safety project.",
+      "At twelve similar intersections whose crosswalks were left unpainted, drivers’ average approach speed did not change over the same months.",
+      "The twelve repainted downtown intersections were among the busiest in the city, with many pedestrians crossing at every hour of the day."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Noticing the paint does not show that drivers slowed down because of it, so this does not separate the paint from other possible causes.",
+      "Incorrect. This offers another possible reason for the drop in speed, so it would weaken, not support, Reyes-Ford’s claim.",
+      "Correct. If speeds held steady at similar intersections without new paint, the drop at the repainted crosswalks is more likely to be due to the paint rather than other changes over those months.",
+      "Incorrect. This describes the intersections, but it does not show whether the paint, rather than something else, caused drivers to slow down."
+    ],
+    "explanation": "Reyes-Ford infers that the paint caused the drop in speed. Stronger evidence would rule out other explanations, such as seasonal changes or traffic trends that might have affected every intersection. If similar intersections without repainting showed no change in approach speed, the paint becomes the more likely cause. The choice about drivers noticing the paint does not link noticing to behavior. The choice about lower speed limit signs supplies a competing cause. The choice about busy intersections gives background that does not bear on the cause."
+  },
+  {
+    "id": "rw-ii-medium-029",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Conservation biologist Anwen Pryce studied four island colonies of petrels, two from which invasive rats had been removed several years earlier and two where rats remained. For each island she recorded the percentage of nests lost to predators and the average number of chicks fledged per nest in one breeding season. Pryce concludes that removing rats improved breeding success largely by reducing nest predation.",
+    "table": {
+      "caption": "Nest Losses and Chicks Fledged on Four Petrel Islands",
+      "headers": [
+        "Island",
+        "Rats",
+        "Nests lost to predators (%)",
+        "Chicks fledged per nest"
+      ],
+      "rows": [
+        [
+          "A",
+          "Removed",
+          "8",
+          "0.82"
+        ],
+        [
+          "B",
+          "Removed",
+          "11",
+          "0.76"
+        ],
+        [
+          "C",
+          "Present",
+          "46",
+          "0.38"
+        ],
+        [
+          "D",
+          "Present",
+          "52",
+          "0.31"
+        ]
+      ]
+    },
+    "prompt": "Which choice best uses data from the table to support Pryce’s conclusion?",
+    "choices": [
+      "The two islands without rats averaged about 0.79 chicks fledged per nest, more than twice the average of about 0.35 on the two islands where rats remained, in the same breeding season.",
+      "On the two islands without rats, 8 and 11 percent of nests were lost and 0.82 and 0.76 chicks fledged per nest; on the two with rats, 46 and 52 percent were lost and 0.38 and 0.31 fledged.",
+      "Among the islands without rats, island B lost a higher percentage of nests to predators than island A did, 11 percent compared with 8 percent, though both had had rats removed.",
+      "On the two islands without rats, 46 and 52 percent of nests were lost and 0.38 and 0.31 chicks fledged per nest; on the two islands with rats, 8 and 11 percent were lost."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The averages are accurate, but they show only the difference in fledging. Without the nest-loss data, they do not show that predation was the reason.",
+      "Correct. The rat-free islands have both far fewer nests lost to predators and many more chicks fledged, which together fit the claim that rat removal helped by reducing predation.",
+      "Incorrect. This is accurate, but it compares two islands that both had rats removed, so it says nothing about the effect of removing rats.",
+      "Incorrect. The groups are swapped. The nest-loss and fledging figures given for the rat-free islands actually belong to the islands where rats remained."
+    ],
+    "explanation": "Pryce’s claim links two measures: rats were removed, nest losses to predators fell, and breeding success rose. To support the claim, the data must show both measures. The islands without rats lost 8 and 11 percent of their nests and fledged 0.82 and 0.76 chicks per nest, while the islands with rats lost 46 and 52 percent and fledged 0.38 and 0.31. The averages choice gives only the fledging difference. The choice comparing island B with island A compares two islands within the same group. The last choice swaps the two groups."
+  },
+  {
+    "id": "rw-ii-medium-030",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Media researcher Hana Vickers surveyed readers in three age groups about how they read the news. Each reader was classified as reading print only, digital only (website or app), or both. Vickers claims that as readers get older, they become less likely to read the news only digitally and more likely to read it only in print.",
+    "table": {
+      "caption": "How Readers Get the News, by Age Group (Percent of Readers Surveyed)",
+      "headers": [
+        "Age group",
+        "Print only",
+        "Digital only",
+        "Both"
+      ],
+      "rows": [
+        [
+          "18–29",
+          "6",
+          "61",
+          "33"
+        ],
+        [
+          "30–59",
+          "18",
+          "37",
+          "45"
+        ],
+        [
+          "60 and over",
+          "41",
+          "12",
+          "47"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Vickers’s claim?",
+    "choices": [
+      "Readers who use both print and digital formats made up the largest share of the 60-and-over group, at 47 percent, and of the 30–59 group, at 45 percent.",
+      "Digital-only readers rose from 12 percent of the 18–29 group to 37 percent of the 30–59 group to 61 percent of the 60-and-over group, while print-only readers fell from 41 to 18 to 6 percent.",
+      "In each age group, more readers read digitally only than read in print only, though the gap narrows among the oldest readers.",
+      "Digital-only readers fell from 61 percent of the 18–29 group to 37 percent of the 30–59 group to 12 percent of the 60-and-over group, while print-only readers rose from 6 to 18 to 41 percent."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. These values are accurate, but they concern readers who use both formats, which the claim does not address.",
+      "Incorrect. The age groups are in reverse order, which turns the pattern around. Digital-only reading is actually highest among the youngest readers.",
+      "Incorrect. Among readers 60 and over, 41 percent read in print only and only 12 percent read digitally only, so the statement is false for that group.",
+      "Correct. Across the three age groups, digital-only reading steadily falls and print-only reading steadily rises, which is exactly the pattern in the claim."
+    ],
+    "explanation": "Vickers’s claim describes two trends across age: digital-only reading declines and print-only reading increases. The table shows digital-only readers at 61, 37, and 12 percent from the youngest to the oldest group, and print-only readers at 6, 18, and 41 percent. The correct choice reports both trends. The choice about readers using both formats is accurate but off point. The reversed-order choice flips the age groups. The last choice makes a false statement about the oldest group, where print-only readers outnumber digital-only readers."
+  },
+  {
+    "id": "rw-ii-medium-031",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Chemistry student Omar Belkacem timed how long a hydrogen peroxide solution took to finish bubbling at two temperatures, first with no catalyst and then with a catalyst added. He claims that adding the catalyst shortened the reaction time more than raising the temperature from 20°C to 40°C did, whether or not the other change was also made.",
+    "table": {
+      "caption": "Time for Hydrogen Peroxide Reaction to Finish, by Temperature and Catalyst",
+      "headers": [
+        "Temperature (°C)",
+        "Catalyst",
+        "Time (seconds)"
+      ],
+      "rows": [
+        [
+          "20",
+          "None",
+          "410"
+        ],
+        [
+          "40",
+          "None",
+          "230"
+        ],
+        [
+          "20",
+          "Added",
+          "62"
+        ],
+        [
+          "40",
+          "Added",
+          "31"
+        ]
+      ]
+    },
+    "prompt": "Which choice best uses data from the table to support Omar’s claim?",
+    "choices": [
+      "The reaction finished faster at 40°C than at 20°C both with the catalyst and without it, taking 31 seconds compared with 62 seconds and 230 seconds compared with 410 seconds, in each case.",
+      "The fastest reaction, 31 seconds, took place at 40°C with the catalyst, and the slowest reaction, 410 seconds, took place at 20°C without it, so the two changes together made the biggest difference.",
+      "The catalyst cut the time from 410 to 62 seconds at 20°C and from 230 to 31 seconds at 40°C, while raising the temperature cut it by only 180 seconds without the catalyst and 31 with it.",
+      "At 20°C, adding the catalyst cut the reaction time by about as much as raising the temperature to 40°C did, from 410 seconds to about 230 seconds in each case."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. These values are accurate, but they describe only the effect of temperature. They do not compare that effect with the effect of the catalyst.",
+      "Incorrect. These extremes are accurate, but they combine both changes at once, so they cannot show which change shortened the time more.",
+      "Correct. At both temperatures the catalyst produces a larger drop in time (348 and 199 seconds) than the temperature rise does at either catalyst setting (180 and 31 seconds).",
+      "Incorrect. Only the temperature rise brought the time down to about 230 seconds. At 20°C the catalyst cut it to 62 seconds, a much larger drop."
+    ],
+    "explanation": "Omar’s claim compares the size of two effects. At 20°C the catalyst reduced the time from 410 to 62 seconds, a drop of 348 seconds, and at 40°C it reduced the time from 230 to 31 seconds, a drop of 199 seconds. The temperature rise reduced the time by 180 seconds without the catalyst and by only 31 seconds with it. The correct choice reports all four comparisons. The choice about temperature alone and the choice about extremes are accurate but do not set the two effects side by side. The last choice misstates the catalyst’s effect."
+  },
+  {
+    "id": "rw-ii-medium-032",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Violin teacher Hollis Reeve assigned half of his beginning students to learn each new piece by ear before looking at the notation and the other half to read the notation from the first lesson. At the end of the year, the ear-first students played their pieces from memory more reliably, but they were noticeably slower than the notation-first students at reading unfamiliar music at sight. If a teacher’s students will often be asked to play unfamiliar music at sight, then Reeve’s results suggest that the teacher should ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "introduce notation at the start of each new piece, even though students then memorize those pieces somewhat less reliably.",
+      "have students learn each new piece by ear first, since the ear-first students memorized their pieces more reliably than the others.",
+      "keep all students from seeing notation for the whole year, since memorizing pieces by ear would improve their reading at sight.",
+      "let students choose whether to begin each piece by ear or with notation, since the two methods produced the same results."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The notation-first students read unfamiliar music faster, so a teacher whose students must sight-read should introduce notation early, accepting weaker memorization.",
+      "Incorrect. Reliable memorizing is a benefit of the ear-first method, but the teacher’s goal is sight-reading, and the ear-first students were the slower sight-readers.",
+      "Incorrect. The ear-first students were slower at sight-reading, so memorizing by ear did not improve reading at sight.",
+      "Incorrect. The text reports that the methods produced different results: better memorization for the ear-first students and faster sight-reading for the notation-first students."
+    ],
+    "explanation": "The results show a tradeoff: ear-first students memorized more reliably, while notation-first students read unfamiliar music faster. The question asks what a teacher whose students must often sight-read should do, so the goal is faster sight-reading. That points to introducing notation from the start, even at the cost of less reliable memory. The ear-first suggestions go against the sight-reading results, and the suggestion that students choose freely ignores that the methods produced different outcomes."
+  },
+  {
+    "id": "rw-ii-medium-033",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Cave-dwelling beetles usually lack the dark pigment that their surface-dwelling relatives have. Biologists have offered two explanations. The first holds that constant darkness prevents pigment from developing in each individual beetle. The second holds that the lack of pigment is inherited, because genes needed to make pigment stopped working in cave populations over many generations. A researcher raised cave beetle larvae from hatching under bright, regular daily light, much like the light surface beetles experience. The adults were still pale. This result fits the second explanation better than the first, because ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "the adults stayed pale in bright light, which shows that light itself prevents pigment from developing in cave beetles and explains why they are pale.",
+      "the larvae raised in bright light grew more slowly than larvae raised in darkness would have, which delayed their pigment well past the usual age.",
+      "the adults showed the same dark pigment as surface beetles, which proves that pigment-making genes still work in cave populations after all.",
+      "the adults stayed pale even though the darkness that the first explanation blames for preventing pigment was absent during their development."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The adults were raised in bright light and stayed pale, but nothing suggests that the light caused their paleness. Cave beetles are pale in darkness too.",
+      "Incorrect. The passage reports nothing about growth rates or about larvae raised in darkness, so this introduces information that is not in the text.",
+      "Incorrect. This contradicts the result. The adults were still pale, which is why the test fits the second explanation better than the first.",
+      "Correct. If darkness were the cause, beetles raised in bright light should have developed pigment. They did not, which fits an inherited loss of pigment-making genes."
+    ],
+    "explanation": "The first explanation predicts that beetles raised in light should develop pigment, since darkness is what blocks it. The adults raised in bright light were still pale, so the absence of darkness did not restore pigment. That fits the second explanation, in which the lack of pigment is inherited. The correct choice states this reasoning. One distractor wrongly blames light. Another adds growth-rate information the text never gives. The last reports a result (dark pigment) opposite to what the researcher observed."
+  },
+  {
+    "id": "rw-ii-medium-034",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "A cryptanalyst is studying a long message written in a substitution cipher, in which every letter of the original text has been replaced by one fixed symbol. She counts the symbols and finds that one of them appears far more often than any other. In ordinary English prose, the letter e is by far the most common letter. Because the original message appears to be in English, the cryptanalyst concludes that the most frequent symbol ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "most likely stands for the letter a, since the first letter of the alphabet is the one that ciphers most often assign to the most common symbol.",
+      "most likely stands for the letter e, since a one-for-one substitution leaves each letter’s frequency intact in the message.",
+      "most likely stands for a rare letter, since a substitution cipher reverses how often each letter appears in the original text.",
+      "could stand for any letter of the alphabet, since a substitution cipher hides how often each letter appears in the original text."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The text gives no such rule about ciphers. It says that e, not a, is by far the most common letter in English prose.",
+      "Correct. In a fixed one-for-one substitution, the most common symbol should correspond to the most common letter of the original text, which in English prose is e.",
+      "Incorrect. Replacing each letter with one fixed symbol preserves how often it appears. It does not reverse the frequencies.",
+      "Incorrect. A one-for-one substitution leaves the frequencies visible, which is why counting symbols is useful in the first place."
+    ],
+    "explanation": "Because each letter is replaced by one fixed symbol, the cipher changes the symbols but not the counts: a letter that is common in the original will correspond to a symbol that is common in the message. The text tells us that e is by far the most common letter in English prose and that one symbol is far more common than any other, so that symbol most likely stands for e. The other choices either invent a rule about the letter a that the text never states, or claim that the cipher reverses or hides frequencies, which a one-for-one substitution does not do."
+  }
+]

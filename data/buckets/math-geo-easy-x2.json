@@ -1,0 +1,283 @@
+[
+  {
+    "id": "math-geo-easy-011",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A rectangular aquarium has inside dimensions of $60$ centimeters long, $30$ centimeters wide, and $40$ centimeters tall. It is filled with water to a depth of $30$ centimeters. How many liters of water are in the aquarium? ($1$ liter $= 1000$ cubic centimeters.)",
+    "choices": [
+      "$18$",
+      "$54$",
+      "$72$",
+      "$54{,}000$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is the volume of the $10$ centimeters of empty space at the top, $60 \\times 30 \\times 10 = 18{,}000$ cubic centimeters, which is $18$ liters. The question asks for the water.",
+      "Correct. The water forms a box $60$ by $30$ by $30$, with volume $54{,}000$ cubic centimeters, which is $54$ liters.",
+      "Incorrect. This is the capacity of the full aquarium, $60 \\times 30 \\times 40 = 72{,}000$ cubic centimeters, which is $72$ liters. The tank is not full.",
+      "Incorrect. This is the volume in cubic centimeters. It must be divided by $1000$ to convert to liters."
+    ],
+    "explanation": "The water fills the tank's base to a depth of $30$ centimeters, so it occupies a rectangular box measuring $60$ by $30$ by $30$ centimeters. Its volume is $60 \\times 30 \\times 30 = 54{,}000$ cubic centimeters. Since $1$ liter is $1000$ cubic centimeters, the amount of water is $\\frac{54{,}000}{1000} = 54$ liters.",
+    "verify": {
+      "code": "length, width, depth = 60, 30, 30\nvolume_cm3 = length * width * depth\nresult = Rational(volume_cm3, 1000)\n",
+      "expect": "54",
+      "choiceValues": [
+        "18",
+        "54",
+        "72",
+        "54000"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-012",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "easy",
+    "format": "spr",
+    "context": "science",
+    "prompt": "A cube-shaped block of ice used in a physics lab has a total surface area of $150$ square centimeters. What is the volume, in cubic centimeters, of the block?",
+    "answerValue": 125,
+    "acceptedAnswers": [
+      "125"
+    ],
+    "explanation": "A cube has $6$ identical square faces, so each face has area $\\frac{150}{6} = 25$ square centimeters. Each edge is therefore $\\sqrt{25} = 5$ centimeters. The volume is $5^3 = 125$ cubic centimeters.",
+    "verify": {
+      "code": "s = symbols('s', positive=True)\nedge = solve(Eq(6 * s**2, 150), s)[0]\nresult = edge**3\n",
+      "expect": "125"
+    }
+  },
+  {
+    "id": "math-geo-easy-013",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "In triangle $ABC$, side $\\overline{BC}$ is extended past $C$ to a point $D$. The measure of angle $A$ is $(2x + 9)^\\circ$, the measure of angle $B$ is $(x + 27)^\\circ$, and the measure of exterior angle $ACD$ is $(5x - 12)^\\circ$. What is the measure, in degrees, of angle $ACD$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Triangle ABC with side BC extended past C to point D. Angle A is labeled (2x + 9)°, angle B is labeled (x + 27)°, and exterior angle ACD is labeled (5x − 12)°.",
+      "points": {"A": [4.282, 5.288], "B": [0, 0], "C": [6, 0], "D": [9.5, 0]},
+      "polygons": [["A", "B", "C"]],
+      "segments": [["C", "D"]],
+      "angles": [
+        {"at": "A", "from": "B", "to": "C", "label": "(2x + 9)°", "r": 36},
+        {"at": "B", "from": "C", "to": "A", "label": "(x + 27)°"},
+        {"at": "C", "from": "D", "to": "A", "label": "(5x − 12)°"}
+      ]
+    },
+    "choices": [
+      "$24$",
+      "$72$",
+      "$108$",
+      "$132$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the value of $x$, not the measure of the angle. Substitute $x = 24$ into $5x - 12$ to get the angle.",
+      "Incorrect. This is the measure of interior angle $ACB$, $180 - 108 = 72$. Angle $ACD$ is the exterior angle.",
+      "Correct. An exterior angle equals the sum of the two remote interior angles: $5x - 12 = (2x + 9) + (x + 27)$ gives $x = 24$, and $5(24) - 12 = 108$.",
+      "Incorrect. This comes from a sign error, $5(24) + 12 = 132$, when evaluating the exterior angle."
+    ],
+    "explanation": "The measure of an exterior angle of a triangle equals the sum of the two remote interior angles, which here are angles $A$ and $B$. So $5x - 12 = (2x + 9) + (x + 27) = 3x + 36$. Subtracting $3x$ and adding $12$ gives $2x = 48$, so $x = 24$. Angle $ACD$ measures $5(24) - 12 = 108^\\circ$. Check: angle $A = 57^\\circ$, angle $B = 51^\\circ$, so angle $ACB = 180 - 57 - 51 = 72^\\circ$, and $72 + 108 = 180$, as it must for angles on a line.",
+    "verify": {
+      "code": "x = symbols('x')\nangle_A = 2*x + 9\nangle_B = x + 27\nexterior = 5*x - 12\nx_val = solve(Eq(exterior, angle_A + angle_B), x)[0]\nresult = exterior.subs(x, x_val)\n# cross-check with the interior angle at C\nassert angle_A.subs(x, x_val) + angle_B.subs(x, x_val) + (180 - result) == 180\n",
+      "expect": "108",
+      "choiceValues": [
+        "24",
+        "72",
+        "108",
+        "132"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-014",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "prompt": "On a sunny afternoon, a field biologist stands a $2$-meter pole upright on level ground next to a tree. The pole casts a shadow $3$ meters long, and at the same moment the tree casts a shadow $12$ meters long. Assuming the tree stands straight up on the same level ground, what is the height of the tree, in meters?",
+    "choices": [
+      "$8$",
+      "$11$",
+      "$18$",
+      "$24$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The pole and its shadow and the tree and its shadow form similar right triangles, so $\\frac{\\text{tree}}{12} = \\frac{2}{3}$, giving a height of $8$ meters.",
+      "Incorrect. This applies the difference between the pole's shadow and the pole's height ($3 - 2 = 1$) to the tree's shadow, $12 - 1$. Similar figures are related by a ratio, not by a difference.",
+      "Incorrect. This inverts the ratio and uses $\\frac{3}{2}$ instead of $\\frac{2}{3}$, giving $12 \\times \\frac{3}{2} = 18$. The tree's height must be less than its shadow because the pole's height is less than its shadow.",
+      "Incorrect. This multiplies the pole's height by the tree's shadow length, $2 \\times 12$. The two lengths should be compared by a proportion, not multiplied."
+    ],
+    "explanation": "At the same moment, the sun's rays strike the ground at the same angle, so the pole with its shadow and the tree with its shadow form similar right triangles. Corresponding sides are proportional: $\\frac{\\text{pole height}}{\\text{pole shadow}} = \\frac{\\text{tree height}}{\\text{tree shadow}}$, so $\\frac{2}{3} = \\frac{h}{12}$. Then $h = 12 \\times \\frac{2}{3} = 8$ meters.",
+    "verify": {
+      "code": "pole_height = 2\npole_shadow = 3\ntree_shadow = 12\nh = symbols('h', positive=True)\nresult = solve(Eq(Rational(pole_height, pole_shadow), h / tree_shadow), h)[0]\n",
+      "expect": "8",
+      "choiceValues": [
+        "8",
+        "11",
+        "18",
+        "24"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-015",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "In right triangle $ABC$, angle $B$ is the right angle, $AB = 20$, and $BC = 21$. What is the value of $\\sin C$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Right triangle ABC with the right angle at B, AB = 20, and BC = 21.",
+      "points": {"A": [0, 20], "B": [0, 0], "C": [21, 0]},
+      "polygons": [["A", "B", "C"]],
+      "segments": [
+        {"from": "A", "to": "B", "label": "20"},
+        {"from": "B", "to": "C", "label": "21"}
+      ],
+      "angles": [
+        {"at": "B", "from": "A", "to": "C", "right": true}
+      ]
+    },
+    "choices": [
+      "$\\frac{20}{41}$",
+      "$\\frac{20}{29}$",
+      "$\\frac{21}{29}$",
+      "$\\frac{20}{21}$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This uses $20 + 21 = 41$ as the hypotenuse. The hypotenuse is found with the Pythagorean theorem, not by adding the legs.",
+      "Correct. The hypotenuse is $AC = \\sqrt{20^2 + 21^2} = 29$. The side opposite angle $C$ is $AB = 20$, so $\\sin C = \\frac{20}{29}$.",
+      "Incorrect. This is $\\cos C$, the adjacent side $BC = 21$ over the hypotenuse $29$. Sine uses the opposite side.",
+      "Incorrect. This is $\\tan C$, opposite over adjacent. Sine divides the opposite side by the hypotenuse."
+    ],
+    "explanation": "Sine is the length of the side opposite the angle divided by the length of the hypotenuse. The side opposite angle $C$ is $\\overline{AB}$, with length $20$. The hypotenuse is $\\overline{AC}$, which by the Pythagorean theorem has length $\\sqrt{20^2 + 21^2} = \\sqrt{400 + 441} = \\sqrt{841} = 29$. So $\\sin C = \\frac{20}{29}$.",
+    "verify": {
+      "code": "AB, BC = 20, 21\nAC = sqrt(AB**2 + BC**2)\nresult = simplify(AB / AC)       # opposite over hypotenuse for angle C\n",
+      "expect": "20/29",
+      "choiceValues": [
+        "20/41",
+        "20/29",
+        "21/29",
+        "20/21"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-016",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A glass prism used in an optics lab has faces shaped like right isosceles triangles. The two equal sides of each triangular face measure $12$ centimeters. What is the length, in centimeters, of the longest side of a triangular face?",
+    "choices": [
+      "$12$",
+      "$12\\sqrt{2}$",
+      "$12\\sqrt{3}$",
+      "$24$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The longest side of a right triangle is the hypotenuse, which is longer than either leg. A length of $12$ would make the hypotenuse equal to a leg.",
+      "Correct. In a $45^\\circ$-$45^\\circ$-$90^\\circ$ triangle the hypotenuse is $\\sqrt{2}$ times a leg, and $\\sqrt{12^2 + 12^2} = 12\\sqrt{2}$.",
+      "Incorrect. A factor of $\\sqrt{3}$ belongs to the $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle, not to a right isosceles triangle.",
+      "Incorrect. This adds the two legs, $12 + 12$. In a triangle, the longest side is shorter than the sum of the other two."
+    ],
+    "explanation": "A right isosceles triangle is a $45^\\circ$-$45^\\circ$-$90^\\circ$ triangle, so the two equal sides are its legs. By the Pythagorean theorem, the hypotenuse is $\\sqrt{12^2 + 12^2} = \\sqrt{288} = \\sqrt{144 \\cdot 2} = 12\\sqrt{2}$ centimeters. This matches the special-triangle ratio $1 : 1 : \\sqrt{2}$. The hypotenuse is the longest side, about $17$ centimeters.",
+    "verify": {
+      "code": "leg = 12\nresult = simplify(sqrt(leg**2 + leg**2))\n",
+      "expect": "12*sqrt(2)",
+      "choiceValues": [
+        "12",
+        "12*sqrt(2)",
+        "12*sqrt(3)",
+        "24"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-017",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A circular pizza has a radius of $9$ inches. One slice is cut so that the curved crust edge of the slice has length $3\\pi$ inches. What is the measure, in degrees, of the central angle of the slice?",
+    "choices": [
+      "$\\frac{\\pi}{3}$",
+      "$30$",
+      "$60$",
+      "$120$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the central angle in radians, $\\frac{3\\pi}{9}$. The question asks for degrees; $\\frac{\\pi}{3}$ radians equals $60^\\circ$.",
+      "Incorrect. This uses the diameter, $18$, in place of the radius: $\\frac{3\\pi}{2\\pi \\cdot 18} \\times 360 = 30$.",
+      "Correct. The full circumference is $2\\pi(9) = 18\\pi$, and $\\frac{3\\pi}{18\\pi} = \\frac{1}{6}$ of the circle is $\\frac{1}{6} \\times 360 = 60$ degrees.",
+      "Incorrect. This uses $\\pi r = 9\\pi$ as the circumference, which gives $\\frac{3\\pi}{9\\pi} = \\frac{1}{3}$ of the circle. The circumference is $2\\pi r$."
+    ],
+    "explanation": "The crust edge is an arc, and its length is the same fraction of the circumference as the central angle is of $360^\\circ$. The circumference is $2\\pi r = 2\\pi(9) = 18\\pi$ inches. The arc is $\\frac{3\\pi}{18\\pi} = \\frac{1}{6}$ of the circumference, so the central angle is $\\frac{1}{6} \\times 360^\\circ = 60^\\circ$. Equivalently, in radians the angle is $\\frac{\\text{arc length}}{\\text{radius}} = \\frac{3\\pi}{9} = \\frac{\\pi}{3}$, which is $60^\\circ$.",
+    "verify": {
+      "code": "radius = 9\narc = 3 * pi\ncircumference = 2 * pi * radius\nresult = simplify(arc / circumference * 360)\n",
+      "expect": "60",
+      "choiceValues": [
+        "pi/3",
+        "30",
+        "60",
+        "120"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-easy-018",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "Point $O$ is the center of a circle with a radius of $6$. Point $Q$ lies outside the circle, $10$ units from $O$. A line through $Q$ is tangent to the circle at point $P$. What is the length of $\\overline{QP}$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Circle with center O and radius 6. Point Q is outside the circle, 10 units from O, and a line through Q is tangent to the circle at P.",
+      "points": {"O": [0, 0], "P": [3.6, 4.8], "Q": [10, 0]},
+      "circles": [
+        {"center": "O", "r": 6}
+      ],
+      "segments": [
+        {"from": "O", "to": "P", "label": "6"},
+        {"from": "O", "to": "Q", "label": "10"}
+      ],
+      "lines": [
+        {"through": ["Q", "P"]}
+      ],
+      "angles": [
+        {"at": "P", "from": "O", "to": "Q", "right": true}
+      ],
+      "dots": ["O"]
+    },
+    "answerValue": 8,
+    "acceptedAnswers": [
+      "8"
+    ],
+    "explanation": "A tangent line is perpendicular to the radius drawn to the point of tangency, so angle $OPQ$ is a right angle. Triangle $OPQ$ is a right triangle with legs $OP = 6$ (a radius) and $QP$, and hypotenuse $OQ = 10$. By the Pythagorean theorem, $QP^2 + 6^2 = 10^2$, so $QP^2 = 100 - 36 = 64$ and $QP = 8$.",
+    "verify": {
+      "code": "r = 6\nOQ = 10\n# tangent is perpendicular to the radius at P, so OPQ is a right angle with hypotenuse OQ\nresult = sqrt(OQ**2 - r**2)\n",
+      "expect": "8"
+    }
+  }
+]

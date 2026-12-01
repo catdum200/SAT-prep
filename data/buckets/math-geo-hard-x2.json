@@ -1,0 +1,279 @@
+[
+  {
+    "id": "math-geo-hard-011",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A solid sphere is placed inside a cube of edge length $6$ so that the sphere touches all six faces of the cube. A second, smaller cube is then placed inside the sphere so that all eight of its vertices lie on the sphere. What is the volume of the smaller cube?",
+    "choices": [
+      "$12$",
+      "$27$",
+      "$24\\sqrt{3}$",
+      "$54\\sqrt{2}$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the square of the smaller cube's edge, $(2\\sqrt{3})^2 = 12$, an area, not a volume.",
+      "Incorrect. This treats the smaller cube's edge as the sphere's radius, $3$. The radius is half the sphere's diameter, which is the long diagonal of the smaller cube, not its edge.",
+      "Correct. The sphere's diameter is $6$, which is the space diagonal of the smaller cube, so its edge is $\\frac{6}{\\sqrt{3}} = 2\\sqrt{3}$ and its volume is $(2\\sqrt{3})^3 = 24\\sqrt{3}$.",
+      "Incorrect. This treats the sphere's diameter as a face diagonal of the smaller cube, giving an edge of $\\frac{6}{\\sqrt{2}} = 3\\sqrt{2}$ and a volume of $(3\\sqrt{2})^3 = 54\\sqrt{2}$."
+    ],
+    "explanation": "The sphere touches all six faces of the cube of edge $6$, so its diameter is $6$ and its radius is $3$. A cube whose eight vertices lie on the sphere has its space diagonal passing through the center of the sphere, so the space diagonal equals the sphere's diameter, $6$. A cube with edge $s$ has space diagonal $s\\sqrt{3}$, so $s\\sqrt{3} = 6$ and $s = \\frac{6}{\\sqrt{3}} = 2\\sqrt{3}$. The volume is $s^3 = (2\\sqrt{3})^3 = 8 \\cdot 3\\sqrt{3} = 24\\sqrt{3}$, which is about $41.6$. The space diagonal, not the face diagonal, is the one that equals the sphere's diameter.",
+    "verify": {
+      "code": "big_edge = 6\ndiameter = big_edge                   # sphere touches opposite faces\ns = symbols('s', positive=True)\n# space diagonal of a cube of edge s is sqrt(s^2 + s^2 + s^2); it equals the diameter\nedge = solve(Eq(sqrt(3 * s**2), diameter), s)[0]\nresult = simplify(edge**3)\n",
+      "expect": "24*sqrt(3)",
+      "choiceValues": [
+        "12",
+        "27",
+        "24*sqrt(3)",
+        "54*sqrt(2)"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-012",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A cylindrical rock core sample has a lateral surface area (the curved surface only, not the circular ends) of $120\\pi$ square centimeters and a volume of $600\\pi$ cubic centimeters. What is the radius, in centimeters, of the core sample?",
+    "choices": [
+      "$5$",
+      "$10$",
+      "$20$",
+      "$60$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is $\\frac{V}{L} = \\frac{600\\pi}{120\\pi} = 5$, which equals $\\frac{r}{2}$, not $r$.",
+      "Correct. From $2\\pi rh = 120\\pi$, $rh = 60$. Then $V = \\pi r(rh) = \\pi r(60) = 600\\pi$, so $r = 10$.",
+      "Incorrect. This is the diameter, $2 \\times 10$. The question asks for the radius.",
+      "Incorrect. This is the product $rh = 60$ found from the lateral area, not the radius itself."
+    ],
+    "explanation": "Write the two given quantities as equations in the radius $r$ and height $h$. The lateral surface area is $2\\pi r h = 120\\pi$, so $rh = 60$. The volume is $\\pi r^2 h = 600\\pi$, so $r^2 h = 600$. Divide the second equation by the first: $\\frac{r^2 h}{rh} = \\frac{600}{60}$, so $r = 10$. Then $h = \\frac{60}{10} = 6$. Check: lateral area $= 2\\pi(10)(6) = 120\\pi$ and volume $= \\pi(100)(6) = 600\\pi$.",
+    "verify": {
+      "code": "r, h = symbols('r h', positive=True)\nlateral = Eq(2 * pi * r * h, 120 * pi)\nvolume = Eq(pi * r**2 * h, 600 * pi)\nsol = solve([lateral, volume], [r, h], dict=True)[0]\nresult = sol[r]\n",
+      "expect": "10",
+      "choiceValues": [
+        "5",
+        "10",
+        "20",
+        "60"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-013",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "In triangle $ABC$, $AB = AC = 1$ and the measure of angle $A$ is $36^\\circ$. The bisector of angle $B$ meets side $\\overline{AC}$ at point $D$. What is the length of $\\overline{BC}$? Round your answer to the nearest thousandth.",
+    "figure": {
+      "type": "geom",
+      "alt": "Triangle ABC with AB = AC = 1 and a 36° angle at A. Segment BD bisects angle B and meets side AC at D.",
+      "points": {"A": [0, 0.951], "B": [-0.309, 0], "C": [0.309, 0], "D": [0.191, 0.363]},
+      "segments": [
+        {"from": "A", "to": "B", "label": "1"},
+        {"from": "A", "to": "C", "label": "1"},
+        ["B", "C"],
+        ["B", "D"]
+      ],
+      "angles": [
+        {"at": "A", "from": "B", "to": "C", "label": "36°"},
+        {"at": "B", "from": "C", "to": "D"},
+        {"at": "B", "from": "D", "to": "A"}
+      ]
+    },
+    "answerValue": 0.6180339887498949,
+    "acceptedAnswers": [
+      ".618",
+      "0.618",
+      ".6180"
+    ],
+    "answerNote": "Any value that rounds to 0.618 is credited.",
+    "explanation": "Since $AB = AC$, the base angles are equal: $\\angle B = \\angle C = \\frac{180^\\circ - 36^\\circ}{2} = 72^\\circ$. The bisector of angle $B$ splits it into two $36^\\circ$ angles. In triangle $BDC$, the angles are $\\angle C = 72^\\circ$, $\\angle DBC = 36^\\circ$, and so $\\angle BDC = 72^\\circ$; two equal angles mean $BD = BC$. In triangle $ABD$, $\\angle A = 36^\\circ$ and $\\angle ABD = 36^\\circ$, so $AD = BD$. Let $x = BC$; then $BD = AD = x$ and $DC = 1 - x$. Triangle $BCD$ has angles $36^\\circ, 72^\\circ, 72^\\circ$, the same as triangle $ABC$, so the triangles are similar and $\\frac{BC}{AB} = \\frac{CD}{BC}$, that is, $\\frac{x}{1} = \\frac{1 - x}{x}$. This gives $x^2 + x - 1 = 0$, so $x = \\frac{-1 + \\sqrt{5}}{2} \\approx 0.618$. (As a check, the law of cosines gives $BC = \\sqrt{2 - 2\\cos 36^\\circ} \\approx 0.618$.)",
+    "verify": {
+      "code": "x = symbols('x', positive=True)\n# similar triangles BCD ~ ABC (angles 36, 72, 72): BC/AB = CD/BC with AB = 1, CD = 1 - BC\nroots = solve(Eq(x / 1, (1 - x) / x), x)\nbc = roots[0]\n# independent check with the law of cosines in triangle ABC\nbc_cosines = sqrt(2 - 2 * cos(pi / 5))\nassert abs(N(bc) - N(bc_cosines)) < 1e-12\nresult = simplify(bc)\n",
+      "expect": "(sqrt(5) - 1)/2"
+    }
+  },
+  {
+    "id": "math-geo-hard-014",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In triangle $ABC$, point $D$ lies on side $\\overline{AB}$ and point $E$ lies on side $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$ and $AD : DB = 2 : 3$. The area of quadrilateral $DBCE$ is $63$ square units. What is the area, in square units, of triangle $ABC$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Triangle ABC with point D on side AB and point E on side AC so that DE is parallel to BC; quadrilateral DBCE is shaded.",
+      "points": {"A": [3.5, 7], "B": [0, 0], "C": [10, 0], "D": [2.1, 4.2], "E": [6.1, 4.2]},
+      "polygons": [
+        {"pts": ["D", "B", "C", "E"], "shade": true},
+        ["A", "B", "C"]
+      ]
+    },
+    "choices": [
+      "$12$",
+      "$75$",
+      "$105$",
+      "$175$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is the area of the small triangle $ADE$, $\\frac{4}{25}$ of $75$, which is an intermediate result. The question asks for the area of the whole triangle $ABC$.",
+      "Correct. Triangle $ADE$ is similar to triangle $ABC$ with ratio $\\frac{2}{5}$, so its area is $\\frac{4}{25}$ of the whole and quadrilateral $DBCE$ is $\\frac{21}{25}$ of it: $\\frac{63}{21/25} = 75$.",
+      "Incorrect. This takes quadrilateral $DBCE$ to be $\\frac{3}{5}$ of the triangle, using the length ratio $3 : 5$ as an area ratio: $63 \\div \\frac{3}{5} = 105$.",
+      "Incorrect. This takes quadrilateral $DBCE$ to be $\\frac{9}{25}$ of the triangle, squaring the ratio $\\frac{3}{5}$ for the quadrilateral. The square applies to triangle $ADE$, and the quadrilateral is what is left over."
+    ],
+    "explanation": "Because $\\overline{DE} \\parallel \\overline{BC}$, triangle $ADE$ is similar to triangle $ABC$. Since $AD : DB = 2 : 3$, we have $AD : AB = 2 : 5$, so the similarity ratio is $\\frac{2}{5}$. Areas are in the ratio of the squares: $\\frac{\\text{area}(ADE)}{\\text{area}(ABC)} = \\frac{4}{25}$. The quadrilateral $DBCE$ is the part of triangle $ABC$ outside triangle $ADE$, so it is $1 - \\frac{4}{25} = \\frac{21}{25}$ of the area of $ABC$. Therefore $\\frac{21}{25} \\cdot \\text{area}(ABC) = 63$, and $\\text{area}(ABC) = 63 \\cdot \\frac{25}{21} = 75$ square units. Check: triangle $ADE$ has area $\\frac{4}{25}(75) = 12$, and $12 + 63 = 75$.",
+    "verify": {
+      "code": "ad, db = 2, 3\ntrapezoid = 63\nratio = Rational(ad, ad + db)           # AD/AB, the similarity ratio of ADE to ABC\nsmall_fraction = ratio**2               # area(ADE)/area(ABC)\nwhole = symbols('whole', positive=True)\nresult = solve(Eq((1 - small_fraction) * whole, trapezoid), whole)[0]\n",
+      "expect": "75",
+      "choiceValues": [
+        "12",
+        "75",
+        "105",
+        "175"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-015",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In right triangle $ABC$, the right angle is at $C$, and $\\sin A = \\frac{3}{5}$. The altitude from $C$ to hypotenuse $\\overline{AB}$ has length $12$. What is the length of $\\overline{AB}$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Right triangle ABC with the right angle at C and an altitude of length 12 drawn from C to hypotenuse AB.",
+      "points": {"A": [0, 0], "B": [25, 0], "C": [16, 12], "_H": [16, 0]},
+      "polygons": [["A", "B", "C"]],
+      "segments": [
+        {"from": "C", "to": "_H", "label": "12"}
+      ],
+      "angles": [
+        {"at": "C", "from": "A", "to": "B", "right": true},
+        {"at": "_H", "from": "B", "to": "C", "right": true}
+      ]
+    },
+    "choices": [
+      "$15$",
+      "$20$",
+      "$25$",
+      "$\\frac{100}{3}$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This treats the altitude as if it were leg $AC$ (so $AC = 12$, $AB = \\frac{12}{4/5} = 15$). The altitude is shorter than both legs.",
+      "Incorrect. This treats the altitude as if it were leg $BC$ (so $BC = 12$ and $AB = \\frac{12}{3/5} = 20$). The altitude is shorter than both legs.",
+      "Correct. With $BC = 3k$, $AC = 4k$, $AB = 5k$, the altitude is $\\frac{(3k)(4k)}{5k} = \\frac{12k}{5} = 12$, so $k = 5$ and $AB = 25$.",
+      "Incorrect. This uses $\\sin B = \\frac{3}{5}$ in triangle $BCD$, giving $BC = 20$, and then scales to $AB = 20 \\cdot \\frac{5}{3}$. But $\\sin B = \\cos A = \\frac{4}{5}$, not $\\frac{3}{5}$."
+    ],
+    "explanation": "Since $\\sin A = \\frac{3}{5}$, the sides of triangle $ABC$ are in a $3 : 4 : 5$ ratio: $BC = 3k$ (opposite $A$), $AC = 4k$, and $AB = 5k$ for some $k > 0$. The area of the triangle can be computed two ways: $\\frac{1}{2}(AC)(BC) = \\frac{1}{2}(AB)(CD)$ where $CD$ is the altitude to the hypotenuse. So $CD = \\frac{(AC)(BC)}{AB} = \\frac{(4k)(3k)}{5k} = \\frac{12k}{5}$. Setting $\\frac{12k}{5} = 12$ gives $k = 5$, so $AB = 5k = 25$. Check: $BC = 15$, $AC = 20$, $AB = 25$, and the altitude is $\\frac{15 \\cdot 20}{25} = 12$.",
+    "verify": {
+      "code": "k = symbols('k', positive=True)\nBC, AC, AB = 3*k, 4*k, 5*k          # sin A = BC/AB = 3/5 and right angle at C\naltitude = AC * BC / AB             # area computed two ways\nk_val = solve(Eq(altitude, 12), k)[0]\nresult = AB.subs(k, k_val)\n",
+      "expect": "25",
+      "choiceValues": [
+        "15",
+        "20",
+        "25",
+        "100/3"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-016",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "hard",
+    "format": "spr",
+    "context": "science",
+    "prompt": "A forest ecologist stands on level ground and finds that the tangent of the angle of elevation to the top of a tall vertical tree is $\\frac{3}{5}$. She walks $24$ meters directly toward the base of the tree and finds that the angle of elevation to the top is now $45^\\circ$. Ignoring the ecologist's height, what is the height of the tree, in meters?",
+    "answerValue": 36,
+    "acceptedAnswers": [
+      "36"
+    ],
+    "explanation": "Let $h$ be the tree's height and $d$ the ecologist's original distance from its base. From the first position, $\\tan\\theta = \\frac{h}{d} = \\frac{3}{5}$, so $d = \\frac{5h}{3}$. After walking $24$ meters closer, her distance is $d - 24$, and the angle of elevation is $45^\\circ$, so $\\tan 45^\\circ = 1 = \\frac{h}{d - 24}$, which gives $h = d - 24$. Substituting $d = \\frac{5h}{3}$: $h = \\frac{5h}{3} - 24$, so $24 = \\frac{2h}{3}$ and $h = 36$ meters. Check: $d = 60$, $\\frac{36}{60} = \\frac{3}{5}$, and at $d = 36$ the tree is $36$ meters tall, giving a $45^\\circ$ angle.",
+    "verify": {
+      "code": "h, d = symbols('h d', positive=True)\nfirst = Eq(h / d, Rational(3, 5))             # tan of the first angle of elevation\nsecond = Eq(h / (d - 24), tan(pi / 4))        # 45 degrees after walking 24 m closer\nsol = solve([first, second], [h, d], dict=True)[0]\nresult = sol[h]\n",
+      "expect": "36"
+    }
+  },
+  {
+    "id": "math-geo-hard-017",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In the $xy$-plane, a circle has the equation $x^2 + y^2 - 4x + 6y - 12 = 0$. The point $(6, 0)$ lies on the circle. A line tangent to the circle at $(6, 0)$ crosses the $y$-axis at the point $(0, k)$. What is the value of $k$?",
+    "choices": [
+      "$-8$",
+      "$-4.5$",
+      "$4.5$",
+      "$8$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This uses a tangent slope of $+\\frac{4}{3}$: the negative reciprocal of the radius's slope $\\frac{3}{4}$ is $-\\frac{4}{3}$, and the sign was dropped.",
+      "Incorrect. This uses the slope of the radius, $\\frac{3}{4}$, as the slope of the tangent line. The tangent is perpendicular to the radius.",
+      "Incorrect. This uses a slope of $-\\frac{3}{4}$, the negative of the radius's slope. A perpendicular slope is the negative reciprocal, $-\\frac{4}{3}$.",
+      "Correct. The center is $(2, -3)$, the radius has slope $\\frac{3}{4}$, the tangent has slope $-\\frac{4}{3}$, and $y = -\\frac{4}{3}(x - 6)$ has $y$-intercept $8$."
+    ],
+    "explanation": "Complete the square: $(x^2 - 4x + 4) + (y^2 + 6y + 9) = 12 + 4 + 9$, so $(x - 2)^2 + (y + 3)^2 = 25$. The center is $(2, -3)$ and the radius is $5$. (Check that $(6, 0)$ is on the circle: $4^2 + 3^2 = 25$.) The radius to $(6, 0)$ has slope $\\frac{0 - (-3)}{6 - 2} = \\frac{3}{4}$. A tangent line is perpendicular to the radius at the point of tangency, so its slope is the negative reciprocal, $-\\frac{4}{3}$. The tangent line is $y - 0 = -\\frac{4}{3}(x - 6)$, and at $x = 0$ it gives $y = -\\frac{4}{3}(-6) = 8$. So $k = 8$.",
+    "verify": {
+      "code": "x, y = symbols('x y')\ncircle = x**2 + y**2 - 4*x + 6*y - 12\npoint = (6, 0)\nassert circle.subs({x: point[0], y: point[1]}) == 0\n# gradient of the circle's equation at the point is normal to the tangent line\ngx = diff(circle, x).subs({x: point[0], y: point[1]})\ngy = diff(circle, y).subs({x: point[0], y: point[1]})\ntangent = Eq(gx * (x - point[0]) + gy * (y - point[1]), 0)\nresult = solve(tangent.subs(x, 0), y)[0]\n",
+      "expect": "8",
+      "choiceValues": [
+        "-8",
+        "-9/2",
+        "9/2",
+        "8"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-hard-018",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A circular sector has an arc length of $12$ centimeters and an area of $48$ square centimeters. What is the measure, in radians, of the central angle of the sector?",
+    "choices": [
+      "$1.5$",
+      "$3$",
+      "$4$",
+      "$8$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. With arc length $s = r\\theta = 12$ and area $\\frac{1}{2}r^2\\theta = 48$, dividing gives $\\frac{r}{2} = 4$, so $r = 8$ and $\\theta = \\frac{12}{8} = 1.5$.",
+      "Incorrect. This uses area $= r^2\\theta$ (forgetting the factor $\\frac{1}{2}$) with $r\\theta = 12$, which gives $r = 4$ and $\\theta = 3$.",
+      "Incorrect. This is $\\frac{48}{12}$, the area divided by the arc length. That quotient equals $\\frac{r}{2}$, not the angle.",
+      "Incorrect. This is the radius, $r = 8$, which is an intermediate result. The question asks for the central angle."
+    ],
+    "explanation": "For a sector with radius $r$ and central angle $\\theta$ in radians, the arc length is $s = r\\theta$ and the area is $A = \\frac{1}{2}r^2\\theta = \\frac{1}{2}rs$. From the area, $48 = \\frac{1}{2}r(12) = 6r$, so $r = 8$ centimeters. Then $\\theta = \\frac{s}{r} = \\frac{12}{8} = 1.5$ radians. Check: $\\frac{1}{2}(8)^2(1.5) = \\frac{1}{2}(64)(1.5) = 48$.",
+    "verify": {
+      "code": "arc = 12\narea = 48\nr = symbols('r', positive=True)\nradius = solve(Eq(Rational(1, 2) * r * arc, area), r)[0]   # A = (1/2) r s\nresult = Rational(arc) / radius                             # theta = s / r\n",
+      "expect": "3/2",
+      "choiceValues": [
+        "3/2",
+        "3",
+        "4",
+        "8"
+      ]
+    }
+  }
+]

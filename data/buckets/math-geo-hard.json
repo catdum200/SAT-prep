@@ -73,6 +73,15 @@
     "difficulty": "hard",
     "format": "mc",
     "prompt": "In right triangle $JKL$, the right angle is at $K$, and the acute angle at $J$ satisfies $\\sin(J) = 2\\cos(J)$. What is the value of $\\sin(L)\\cos(L)$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Right triangle JKL with the right angle at K.",
+      "points": {"J": [0, 4], "K": [0, 0], "L": [8, 0]},
+      "polygons": [["J", "K", "L"]],
+      "angles": [
+        {"at": "K", "from": "L", "to": "J", "right": true}
+      ]
+    },
     "choices": [
       "$\\frac{2}{5}$",
       "$\\frac{\\sqrt{5}}{5}$",
@@ -106,6 +115,20 @@
     "difficulty": "hard",
     "format": "spr",
     "prompt": "A surveyor maps a triangular nature preserve with corners $A$, $B$, and $C$. Inside the preserve, the ray that bisects angle $B$ and the ray that bisects angle $C$ meet at point $P$. The measure of angle $BPC$ is $118^\\circ$. What is the measure, in degrees, of angle $A$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Triangle ABC with the bisectors of angle B and angle C meeting at point P inside the triangle; angle BPC is 118°.",
+      "points": {"A": [3.663, 7.511], "B": [0, 0], "C": [8, 0], "P": [3.842, 2.401]},
+      "polygons": [["A", "B", "C"]],
+      "segments": [["B", "P"], ["C", "P"]],
+      "angles": [
+        {"at": "P", "from": "B", "to": "C", "label": "118°"},
+        {"at": "B", "from": "C", "to": "P"},
+        {"at": "B", "from": "P", "to": "A"},
+        {"at": "C", "from": "A", "to": "P", "marks": 2},
+        {"at": "C", "from": "P", "to": "B", "marks": 2}
+      ]
+    },
     "answerValue": 56,
     "acceptedAnswers": [
       "56"
@@ -157,6 +180,19 @@
     "difficulty": "hard",
     "format": "mc",
     "prompt": "A carpenter lays out a right triangle $ABC$ with the right angle at $C$. The altitude drawn from $C$ to hypotenuse $\\overline{AB}$ has length $6$ inches, and its foot divides $\\overline{AB}$ into two segments, one of which is $4$ times as long as the other. What is the length, in inches, of $\\overline{AB}$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Right triangle ABC with the right angle at C and an altitude of length 6 drawn from C to hypotenuse AB.",
+      "points": {"A": [0, 0], "B": [15, 0], "C": [3, 6], "_H": [3, 0]},
+      "polygons": [["A", "B", "C"]],
+      "segments": [
+        {"from": "C", "to": "_H", "label": "6"}
+      ],
+      "angles": [
+        {"at": "C", "from": "A", "to": "B", "right": true},
+        {"at": "_H", "from": "B", "to": "C", "right": true}
+      ]
+    },
     "choices": [
       "$3\\sqrt{5}$",
       "$12$",
@@ -208,6 +244,29 @@
     "difficulty": "hard",
     "format": "mc",
     "prompt": "A circular koi pond with center $O$ has a radius of $9$ meters. From a gate at point $P$ outside the pond, two straight stone paths run to the water's edge and are tangent to it, one touching at point $A$ and the other touching at point $B$. The two paths meet at $P$ at an angle of $50^\\circ$. What is the length, in meters, of the minor arc $AB$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Circle with center O and radius 9. Two segments from point P outside the circle are tangent to it at A and B and meet at P at a 50° angle; minor arc AB is drawn in bold.",
+      "points": {"O": [0, 0], "P": [21.296, 0], "A": [3.804, 8.157], "B": [3.804, -8.157]},
+      "circles": [
+        {"center": "O", "r": 9}
+      ],
+      "arcs": [
+        {"center": "O", "from": "B", "to": "A", "bold": true}
+      ],
+      "segments": [
+        ["P", "A"],
+        ["P", "B"],
+        {"from": "O", "to": "A", "label": "9"},
+        ["O", "B"]
+      ],
+      "angles": [
+        {"at": "P", "from": "A", "to": "B", "label": "50°"},
+        {"at": "A", "from": "O", "to": "P", "right": true},
+        {"at": "B", "from": "O", "to": "P", "right": true}
+      ],
+      "dots": ["O"]
+    },
     "choices": [
       "$\\frac{5\\pi}{2}$",
       "$\\frac{13\\pi}{4}$",
@@ -241,6 +300,21 @@
     "difficulty": "hard",
     "format": "mc",
     "prompt": "A sailmaker cuts a triangular sail $ABC$. Point $D$ lies on side $\\overline{AB}$ and point $E$ lies on side $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$. Given that $AD = 6$ feet, $DB = 4$ feet, and the area of triangle $ADE$ is $45$ square feet, what is the area, in square feet, of quadrilateral $DBCE$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Triangle ABC with point D on side AB and point E on side AC so that DE is parallel to BC; AD = 6, DB = 4, and quadrilateral DBCE is shaded.",
+      "points": {"A": [2.183, 9.759], "B": [0, 0], "C": [25.618, 0], "D": [0.873, 3.904], "E": [16.244, 3.904]},
+      "width": 340,
+      "polygons": [
+        {"pts": ["D", "B", "C", "E"], "shade": true}
+      ],
+      "segments": [
+        {"from": "A", "to": "D", "label": "6"},
+        {"from": "D", "to": "B", "label": "4"},
+        ["A", "E"],
+        ["E", "C"]
+      ]
+    },
     "choices": [
       "$30$",
       "$75$",
@@ -274,6 +348,39 @@
     "difficulty": "hard",
     "format": "mc",
     "prompt": "A shipping crate has the shape of a rectangular box. Its base is a rectangle measuring $12$ inches by $9$ inches, and its height is $8$ inches. A straight rod is packed inside so that it runs from one corner of the base to the corner of the top face farthest from it. What is the sine of the acute angle formed at the rod's lower end by the rod and the diagonal of the base drawn from that same corner?",
+    "figure": {
+      "type": "geom",
+      "alt": "Rectangular box 12 inches long, 9 inches wide, and 8 inches tall, with a rod from one corner of the base to the farthest corner of the top face and the diagonal of the base drawn from the same corner.",
+      "points": {
+        "_a": [0, 0],
+        "_b": [12, 0],
+        "_c": [15.686, 2.581],
+        "_e": [3.686, 2.581],
+        "_a2": [0, 8],
+        "_b2": [12, 8],
+        "_c2": [15.686, 10.581],
+        "_e2": [3.686, 10.581]
+      },
+      "segments": [
+        {"from": "_a", "to": "_b", "label": "12"},
+        {"from": "_b", "to": "_c", "label": "9"},
+        {"from": "_a", "to": "_a2", "label": "8"},
+        ["_b", "_b2"],
+        ["_c", "_c2"],
+        ["_a2", "_b2"],
+        ["_b2", "_c2"],
+        ["_c2", "_e2"],
+        ["_e2", "_a2"],
+        {"from": "_a", "to": "_e", "dashed": true},
+        {"from": "_e", "to": "_c", "dashed": true},
+        {"from": "_e", "to": "_e2", "dashed": true},
+        {"from": "_b", "to": "_e", "dashed": true},
+        {"from": "_b", "to": "_e2", "bold": true}
+      ],
+      "angles": [
+        {"at": "_b", "from": "_e2", "to": "_e"}
+      ]
+    },
     "choices": [
       "$\\frac{8}{17}$",
       "$\\frac{8}{15}$",

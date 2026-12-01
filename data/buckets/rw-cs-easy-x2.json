@@ -1,0 +1,311 @@
+[
+  {
+    "id": "rw-cs-easy-011",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 article about insect behavior.",
+    "stimulus": "Honeybees that find a rich patch of flowers return to the hive and perform a dance whose angle and length describe where the patch is. In one experiment, biologists placed a sugar feeder at a measured distance from the hive and watched where the bees that had followed a dancer flew. Nearly every follower landed at the feeder, which suggests that the dance is a remarkably ______ way of sharing directions.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "secretive",
+      "wasteful",
+      "precise",
+      "unpredictable"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Nothing in the text suggests the bees hide the dance; followers watch it openly and act on it. Secrecy would also work against the success the experiment reports.",
+      "Incorrect. The text never mentions energy or effort being lost. The followers reach the feeder, so the dance accomplishes its purpose rather than wasting anything.",
+      "Correct. The experiment shows that nearly all the bees that followed the dancer ended up at the feeder, the exact place the dance described. A way of sharing directions that sends followers to the right spot almost every time is precise.",
+      "Incorrect. This reverses the evidence. If the dance were unpredictable, followers would scatter, but nearly all of them landed at the same feeder."
+    ],
+    "explanation": "The blank describes the dance as a way of sharing directions, and the sentence before it supplies the test: nearly every follower landed at the feeder the dancer's angle and length pointed toward. A method that delivers almost every follower to the right location is precise. 'Secretive' and 'wasteful' bring in ideas (hiding the information, losing effort) that the passage never raises, and 'unpredictable' contradicts the result, since predictable arrival at the feeder is exactly what the experiment found.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-easy-012",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 report on a chemistry experiment.",
+    "stimulus": "Iron rusts when it is exposed to water and air. To test a possible remedy, a chemist coated half of a batch of iron nails with a thin layer of zinc and left all of the nails in a rain barrel for six months. The uncoated nails were covered in orange rust, while the zinc-coated nails looked nearly unchanged. The coating, the chemist concluded, had ______ the iron from moisture.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "shielded",
+      "dissolved",
+      "attracted",
+      "warmed"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The coated nails stayed nearly unchanged while the uncoated ones rusted, so the zinc layer kept water from reaching the iron. To shield something from moisture is to keep it safe from it.",
+      "Incorrect. The chemist is explaining why the coated nails stayed intact, so a coating that dissolved the iron would be the opposite of what was observed.",
+      "Incorrect. If the coating had attracted moisture to the iron, the zinc-coated nails would have rusted at least as much as the bare ones, but they looked nearly unchanged.",
+      "Incorrect. Temperature plays no part in the passage. The comparison is between rusted and unrusted nails left in the same barrel, and warming would not explain the difference."
+    ],
+    "explanation": "The experiment compares two groups of nails kept in identical conditions. The bare nails rusted heavily and the zinc-coated nails did not, so the only difference, the coating, must be what kept the moisture away from the iron. 'Shielded' says exactly that. 'Dissolved' and 'attracted' describe effects that would lead to more damage, not less, and 'warmed' introduces a temperature factor the passage never mentions.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-easy-013",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 short story.",
+    "stimulus": "Mara had rehearsed her speech for a week, but when she finally stood before the town council, her voice came out so ______ that people in the back rows leaned forward and asked her to repeat herself. The council members, who had known her since she was a child, waited politely while she began again.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "cheerful",
+      "booming",
+      "rehearsed",
+      "faint"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A cheerful voice describes mood, not volume. The audience's trouble is hearing her, and nothing in the text says Mara sounded happy.",
+      "Incorrect. A booming voice would carry easily to the back rows, so nobody would need to lean forward or ask her to repeat herself.",
+      "Incorrect. She did rehearse, but a rehearsed voice would not cause the listeners to miss her words. The problem described is one of volume.",
+      "Correct. People in the back rows leaning forward and asking her to repeat herself means they could barely hear her. A voice that is hard to hear from a distance is faint."
+    ],
+    "explanation": "The key clue is what the listeners do: they lean forward and ask her to repeat herself. People do this when they cannot hear well, so Mara's voice must have been very quiet, which 'faint' captures. 'Booming' is the opposite and would not lead anyone to lean in. 'Cheerful' and 'rehearsed' might describe a speaker, but neither explains why the people in the back rows could not hear her."
+  },
+  {
+    "id": "rw-cs-easy-014",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2018 article about regional transportation history.",
+    "stimulus": "For most of the nineteenth century, the Larkin Canal carried grain, timber, and coal to the coast, and barge captains competed for the best berths along its docks. By 1920, however, trucks could deliver the same cargo in half the time and at lower cost. Within a decade the canal had become ______: its docks sat empty, and the few barges still in use carried tourists rather than freight.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "unfinished",
+      "obsolete",
+      "crowded",
+      "unregulated"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The text describes a canal that was already busy for decades, so it was complete and working. It declined because of competition, not because construction was never completed.",
+      "Correct. Trucks replaced the canal for hauling cargo, leaving its docks empty and its barges carrying tourists. Something that is no longer needed for its original purpose because something better has replaced it is obsolete.",
+      "Incorrect. This is the reverse of what the passage says: the docks 'sat empty.' Crowding describes the canal in its earlier, busier years.",
+      "Incorrect. Nothing in the text concerns laws or oversight. The change described is economic: a faster, cheaper form of transport took over its work."
+    ],
+    "explanation": "The passage sets up a contrast. Earlier, captains competed for berths on a busy canal; by the 1920s, trucks were faster and cheaper, and the blank is explained after the colon by empty docks and barges that carried tourists instead of freight. The canal had been replaced for its original job, which is what 'obsolete' means. 'Crowded' describes the earlier period, 'unfinished' contradicts the fact that the canal had long been in use, and 'unregulated' raises a topic the passage does not address."
+  },
+  {
+    "id": "rw-cs-easy-015",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 article about earth science.",
+    "stimulus": "Some island chains form as a tectonic plate slides slowly over a fixed hot spot deep in the mantle. Magma rises from the hot spot and builds a volcano until it breaks the ocean surface. As the plate moves on, the volcano is carried away from its source and goes quiet, and a new volcano begins to grow over the hot spot. As a result, the islands in such a chain are oldest and most worn down at one end and youngest at the other.",
+    "prompt": "Which choice best states the main purpose of the text?",
+    "choices": [
+      "To explain how a geological process produces a pattern in the ages of islands.",
+      "To argue that volcanoes in island chains are more dangerous than volcanoes on continents.",
+      "To compare hot spots with the boundaries between tectonic plates.",
+      "To describe how scientists measure the age of volcanic rocks."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The text walks through the steps of the process (magma rising, a volcano forming, the plate carrying it away, a new volcano starting) and ends by stating the resulting pattern: islands that run from oldest to youngest along the chain.",
+      "Incorrect. The text never compares island volcanoes with continental ones and says nothing about danger. It describes a process, not a risk.",
+      "Incorrect. Plate boundaries are not discussed. The plate is mentioned only as the thing moving over the hot spot.",
+      "Incorrect. The text states that the islands differ in age but never explains any method of measuring it."
+    ],
+    "explanation": "The first sentences describe a sequence of events, and the final sentence begins 'As a result,' which signals that the process explains something: the islands in the chain differ in age and wear depending on where they sit. The purpose is therefore to explain how a process creates a pattern. The other choices describe topics (volcanic danger, plate boundaries, dating methods) that the text does not address.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-easy-016",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2017 short story.",
+    "stimulus": "The bakery on Alder Street had only one table. Mr. Okoye said that was plenty. “A bakery is for buying bread, not for sitting,” he told anyone who asked. Yet every Friday he cleared the table, spread a white cloth over it, and set two cups of coffee, one at each seat.",
+    "prompt": "Which choice best describes the function of the sentence “Yet every Friday he cleared the table, spread a white cloth over it, and set two cups of coffee, one at each seat” in the text as a whole?",
+    "choices": [
+      "It explains why customers prefer to buy bread and leave.",
+      "It describes how the bakery's business has changed over time.",
+      "It introduces a rule that Mr. Okoye applies to every customer.",
+      "It shows behavior that seems to contradict the view Mr. Okoye states earlier."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The sentence is about what Mr. Okoye does, not about customers. Nothing in it explains customers' habits.",
+      "Incorrect. No change over time is described; the sentence presents a regular Friday routine, not a shift in business.",
+      "Incorrect. The sentence describes something he does alone for a particular occasion, not a rule for customers.",
+      "Correct. The word 'Yet' signals a contrast with his statement that a bakery is not for sitting. By setting out a table and two coffees every Friday, he acts as if the table matters, which does not match what he says."
+    ],
+    "explanation": "Mr. Okoye first declares that the single table is enough and that a bakery is for buying bread, not sitting. The underlined sentence begins with 'Yet,' a signal that what follows will push against that statement. His Friday ritual with a white cloth and two cups of coffee treats the table as important, so his actions seem to conflict with his words. The other choices assign the sentence jobs it does not do: it is not about customers, not about a change in business, and not a rule for anyone."
+  },
+  {
+    "id": "rw-cs-easy-017",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 article about museums.",
+    "stimulus": "Many visitors assume that a museum shows everything it owns. In fact, most museums display only a small fraction of their collections, often less than ten percent, and keep the rest in climate-controlled storage rooms. Staff regularly rotate objects in and out of the galleries so that fragile items, especially textiles and paper, are not exposed to light for too long.",
+    "prompt": "Which choice best describes the overall purpose of the text?",
+    "choices": [
+      "To argue that museums should display a larger share of their collections.",
+      "To correct a common assumption and describe a practice that follows from the facts.",
+      "To describe the kinds of objects that museums collect most often.",
+      "To compare how different museums protect their collections from light."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The text never says museums should change anything. It reports how things are, without recommending a different practice.",
+      "Correct. The text opens with a common assumption, corrects it ('In fact...'), and then explains the practice of rotating objects that results from most items being in storage.",
+      "Incorrect. Textiles and paper are mentioned only as examples of fragile items. The text does not discuss what museums collect most often.",
+      "Incorrect. The text refers to museums in general and gives no comparison among them."
+    ],
+    "explanation": "The first sentence states what many visitors assume. 'In fact' in the second sentence introduces a correction, and the third sentence describes what staff do as a result, rotating objects so fragile ones are not overexposed. So the text corrects a misconception and explains a related practice. It does not argue for change, since it makes no recommendation, and it neither surveys what museums collect nor compares particular museums."
+  },
+  {
+    "id": "rw-cs-easy-018",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 article about plant biology.",
+    "stimulus": "Plants need nitrogen to grow, but the nitrogen gas that makes up most of the air is useless to them. Bacteria living in small nodules on the roots of beans and peas solve the problem by converting the gas into a form the plant can absorb. In return, the plant supplies the bacteria with sugars it makes through photosynthesis. Farmers take advantage of this partnership by planting beans in fields where grain crops have used up the soil's nitrogen.",
+    "prompt": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      "It describes a plant's growth cycle and then lists the nutrients whose absence does the most harm.",
+      "It compares two kinds of bacteria and explains why one is more useful to farmers.",
+      "It poses a problem, explains how a natural partnership addresses it, and notes a practical use of that partnership.",
+      "It presents a widely held assumption and then offers evidence that disproves it."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The text does not describe a growth cycle or list nutrients; it concentrates on nitrogen alone.",
+      "Incorrect. Only one kind of bacteria is described. No comparison is made.",
+      "Correct. The first sentence states the problem (plants cannot use nitrogen gas), the next two sentences explain the bacteria-plant partnership that solves it, and the last sentence describes how farmers use it.",
+      "Incorrect. No assumption is identified as widely held, and nothing in the text is presented as disproved."
+    ],
+    "explanation": "Follow the text sentence by sentence. Sentence one names a problem: the nitrogen in air cannot be used by plants. Sentences two and three explain how root bacteria convert it and what the plant gives in return, which is the natural solution. Sentence four turns to a practical use, as farmers plant beans where nitrogen is depleted. That sequence of problem, natural solution, and application matches the correct choice. The others describe structures (a growth cycle, a comparison of bacteria, a debunked assumption) that do not appear.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-easy-019",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent pieces about public libraries.",
+    "stimulus": "Text 1\nPrint circulation at the Brightwater library has fallen by a third in ten years, while e-book checkouts have tripled. Library trustees should follow the readers. Shifting most of the book budget from paper to digital titles would let the library offer more books to more people for the same money.\n\nText 2\nFalling print circulation is real, but it is a poor guide to what a library is for. Visits to the Brightwater library have risen every year, driven by job-search workshops, free computer access, and children's story hours. A trustee who looks only at checkouts will miss why people come through the door.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the recommendation in Text 1?",
+    "choices": [
+      "By insisting that e-book checkouts at the library have not actually increased.",
+      "By proposing that the library close its computer lab to pay for more print books.",
+      "By claiming that most readers still prefer print books because digital titles are hard to borrow and awkward to read.",
+      "By arguing that checkout numbers alone give an incomplete picture of how the library serves its community."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Text 2 never disputes the e-book figures; it grants that print circulation has fallen and does not mention e-books.",
+      "Incorrect. Text 2 lists computer access as one of the valuable reasons people visit, so it would not recommend closing it.",
+      "Incorrect. Text 2 says nothing about reader preferences or about how easy digital titles are to borrow or read.",
+      "Correct. Text 2 accepts that print circulation has fallen but says checkouts are 'a poor guide' because visits are rising for other reasons such as workshops, computers, and story hours. That is an objection to relying on checkouts alone."
+    ],
+    "explanation": "Text 1 recommends moving the book budget to digital titles because print circulation is down and e-book checkouts are up. Text 2 begins by granting the first point ('Falling print circulation is real') and then objects to the way it is being used: checkouts are 'a poor guide' to what the library does, since visits have risen for reasons like workshops, computer access, and story hours. So Text 2 would respond that checkout figures alone are an incomplete picture. The other choices attribute to Text 2 claims it never makes about e-book numbers, the computer lab, or reader preferences."
+  },
+  {
+    "id": "rw-cs-easy-020",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent pieces about a lake ecosystem.",
+    "stimulus": "Text 1\nFrogs have nearly vanished from Pine Lake since nonnative bass were stocked there in 2012. Wildlife biologist Dana Ortiz argues that the bass are the cause: bass eat tadpoles, and a tadpole that is eaten never grows into a breeding adult.\n\nText 2\nThe bass may well eat tadpoles, but the evidence does not yet show that they are the main problem. Frog numbers have also fallen at nearby Cedar Pond, which has never held bass. Something that affects both ponds, such as a disease or a change in rainfall, may be at work.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to Ortiz's argument in Text 1?",
+    "choices": [
+      "By citing a similar decline at a bass-free pond as reason to doubt that the bass are the main cause.",
+      "By denying that the bass in Pine Lake eat tadpoles and claiming that they feed mostly on insects and small fish.",
+      "By recommending that bass be stocked in Cedar Pond.",
+      "By arguing that the frog population at Pine Lake has recovered."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Text 2 notes that frogs have also declined at Cedar Pond, which has no bass. That fact casts doubt on the idea that the bass are the main cause and suggests another factor shared by both ponds.",
+      "Incorrect. Text 2 explicitly grants the point, saying the bass 'may well eat tadpoles,' and it says nothing else about what bass eat. Its doubt concerns whether that is the main cause.",
+      "Incorrect. Text 2 gives no recommendation about stocking and points to Cedar Pond as a place without bass where frogs are still declining.",
+      "Incorrect. Text 2 accepts that frog numbers have fallen and offers no suggestion of a recovery."
+    ],
+    "explanation": "Ortiz's argument is that bass cause the frog decline in Pine Lake because bass eat tadpoles. Text 2 does not deny that bass eat tadpoles. Instead it offers a fact that complicates the argument: frogs are also declining at Cedar Pond, where bass have never been. If the decline happens without bass, bass probably are not the main cause, and Text 2 suggests disease or rainfall as alternatives. The incorrect choices claim Text 2 denies something it concedes, makes a recommendation it never makes, or reports a recovery that neither text mentions.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-easy-021",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent pieces about community gardens.",
+    "stimulus": "Text 1\nCommunity gardens do more than grow vegetables. When neighbors share a plot, they learn one another's names, trade tools, and begin looking out for one another's homes. A garden is, above all, a machine for turning strangers into a neighborhood.\n\nText 2\nA community garden does bring neighbors together; anyone who has watched volunteers swap seedlings on a Saturday morning has seen it. But the food matters too. A single well-managed plot can supply a household with fresh vegetables for much of the summer, which counts for a great deal to families on tight budgets.",
+    "prompt": "Based on the texts, the authors of both texts would most likely agree with which statement?",
+    "choices": [
+      "Community gardens are valuable mainly because of the vegetables they produce.",
+      "Community gardens can help neighbors form connections with one another.",
+      "Families on tight budgets are the people who benefit most from community gardens.",
+      "Cities should provide funding for community gardens."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This matches only part of Text 2, and Text 1 argues the opposite, calling a garden 'above all' a way to build a neighborhood.",
+      "Correct. Text 1 says gardens turn strangers into a neighborhood, and Text 2 says a garden 'does bring neighbors together.' Both therefore agree that gardens build connections among neighbors.",
+      "Incorrect. Only Text 2 mentions families on tight budgets, and it does not say they benefit most. Text 1 never raises the topic.",
+      "Incorrect. Neither text discusses funding or what governments should do."
+    ],
+    "explanation": "The question asks for a point of agreement, so look for a claim that both texts support. Text 1 says gardens turn strangers into a neighborhood; Text 2 says a garden 'does bring neighbors together' and describes volunteers swapping seedlings. Both therefore hold that gardens help neighbors form connections. The other choices either favor one text over the other (the vegetables claim fits Text 2 only, and Text 1 contradicts it) or bring in ideas, such as who benefits most and public funding, that are not common to the two texts."
+  },
+  {
+    "id": "rw-cs-easy-022",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent pieces about piano practice.",
+    "stimulus": "Text 1\nMany young pianists practice with a metronome, but I have come to distrust it. A metronome clicks at exactly the same interval forever, and a player who follows it for years may begin to play the same way: evenly, correctly, and without breath. Music is not a machine, and it should not be trained like one.\n\nText 2\nA metronome is a tool for finding out where your tempo wanders, not a model of how to play. A pianist who uses one for ten minutes, learns where she rushes, and then puts it away has lost no expressiveness at all. What damages playing is practicing only mechanically, with a click or without one.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the concern expressed in Text 1?",
+    "choices": [
+      "By claiming that keeping a perfectly steady tempo matters more in performance than playing with expression does.",
+      "By agreeing that metronomes should be removed from practice rooms.",
+      "By arguing that the effect of a metronome depends on how it is used, not on whether it is used.",
+      "By stating that young pianists seldom practice with a metronome."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Text 2 values expressiveness, saying the metronome user 'has lost no expressiveness at all.' It does not rank tempo above expression.",
+      "Incorrect. Text 2 defends the metronome as a useful tool for spotting tempo problems, so it would not support removing it.",
+      "Correct. Text 2 says a short, purposeful session with a metronome costs a player no expressiveness, and that mechanical practice is harmful 'with a click or without one.' The effect therefore depends on the manner of use.",
+      "Incorrect. Text 2 does not discuss how common metronome use is; Text 1 is the one that says many young pianists use it."
+    ],
+    "explanation": "Text 1 worries that long practice with a metronome makes playing mechanical. Text 2 answers by redefining the metronome as a diagnostic tool used briefly, after which the pianist 'puts it away,' and by placing the real danger in mechanical practice generally, which can happen 'with a click or without one.' Text 2's position, then, is that what matters is how the metronome is used. The other options either reverse Text 2's valuing of expression, assume it wants metronomes banned, or attribute to it a claim about how rarely they are used."
+  }
+]

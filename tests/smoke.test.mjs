@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { BASICS } from '../js/basics/index.js';
 
 // Use the browser already on the machine rather than downloading one.
 const CANDIDATES = [
@@ -29,8 +30,20 @@ console.log('\n== boot ==');
 await page.goto(BASE, { waitUntil: 'networkidle' });
 await page.waitForTimeout(1200);
 
-await step('home renders', async () => {
-  await page.waitForSelector('h1:has-text("Digital SAT practice")', { timeout: 8000 });
+await step('today renders with a plan', async () => {
+  await page.waitForSelector('h1:has-text("Today")', { timeout: 8000 });
+  const n = await page.locator('.tasks .task').count();
+  if (n < 3) throw new Error('only ' + n + ' tasks');
+});
+await step('main navigation marks the current page', async () => {
+  const links = await page.locator('#appnav a').count();
+  if (links !== 7) throw new Error(links + ' nav links');
+  const current = (await page.textContent('#appnav [aria-current="page"]')).trim();
+  if (!current.startsWith('Today')) throw new Error('current = ' + current);
+});
+await step('practice page renders', async () => {
+  await page.click('#appnav a:has-text("Practice")');
+  await page.waitForSelector('h1:has-text("Practice")', { timeout: 8000 });
 });
 await step('bank stats match the shipped bank', async () => {
   // Read the expected size from the bank itself; hardcoding it goes stale
@@ -56,9 +69,18 @@ await step('open topic setup', async () => {
 await step('filter count shown', async () => {
   await page.waitForSelector('.stat__sub:has-text("match these filters")', { timeout: 5000 });
 });
+await step('format filter narrows the set', async () => {
+  // The steps below use answer choices and strikethrough, so pin the set to
+  // multiple choice; otherwise a grid-in can come up first at random.
+  await page.click('button.pill:has-text("Multiple choice")');
+  await page.waitForSelector('button.pill[aria-pressed="true"]:has-text("Multiple choice")', { timeout: 3000 });
+});
 await step('start practice', async () => {
   await page.click('button:has-text("Start practice")');
   await page.waitForSelector('.qhead', { timeout: 8000 });
+});
+await step('navigation is hidden during a test', async () => {
+  if (await page.locator('#appnav').isVisible()) throw new Error('nav visible on the test screen');
 });
 await step('layout matches whether the question has a stimulus', async () => {
   // R&W items carry a passage and use the split pane; most math items have no
@@ -171,6 +193,168 @@ await step('progress dashboard renders', async () => {
   await page.waitForSelector('h1:has-text("Progress")', { timeout: 8000 });
   if (!await page.locator('.stat__value').count()) throw new Error('no stats');
   if (!await page.locator('.bars').count()) throw new Error('no domain bars');
+});
+
+await step('missed questions are scheduled for review', async () => {
+  const tile = page.locator('.stat:has(.stat__label:has-text("Missed questions scheduled")) .stat__value');
+  const n = Number((await tile.textContent()).trim());
+  if (!(n > 0)) throw new Error('scheduled = ' + n);
+});
+
+console.log('\n== skills ==');
+await step('skills sheet lists every skill', async () => {
+  await page.click('#appnav a:has-text("Skills")');
+  await page.waitForSelector('h1:has-text("Skills")', { timeout: 8000 });
+  const n = await page.locator('.skillrow').count();
+  if (n < 25) throw new Error('only ' + n + ' skill rows');
+});
+await step('skill detail opens', async () => {
+  await page.click('.skillrow >> nth=0');
+  await page.waitForSelector('button.mode:has-text("Skill quiz")', { timeout: 8000 });
+});
+await step('skill quiz starts', async () => {
+  await page.click('button.mode:has-text("Skill quiz")');
+  await page.waitForSelector('.qhead', { timeout: 8000 });
+});
+
+console.log('\n== review ==');
+await step('flashcards: reveal and grade', async () => {
+  await page.goto(BASE + '#/review', { waitUntil: 'networkidle' });
+  await page.waitForSelector('h1:has-text("Review")', { timeout: 8000 });
+  await page.click('button:has-text("Study flashcards")');
+  await page.waitForSelector('.flash__front', { timeout: 5000 });
+  const before = (await page.textContent('.review__bar span')).trim();
+  await page.keyboard.press('Space');
+  await page.waitForSelector('.grade', { timeout: 5000 });
+  const ivl = (await page.textContent('.grade:nth-child(3) .grade__ivl')).trim();
+  if (!ivl) throw new Error('no interval on Good');
+  await page.keyboard.press('3');
+  await page.waitForFunction((b) => document.querySelector('.review__bar span')?.textContent.trim() !== b, before, { timeout: 5000 });
+});
+await step('decks list links to a single deck', async () => {
+  await page.goto(BASE + '#/review', { waitUntil: 'networkidle' });
+  await page.waitForSelector('.decks .deckrow', { timeout: 8000 });
+  const n = await page.locator('.decks .deckrow').count();
+  if (n < 8) throw new Error('only ' + n + ' decks listed');
+  await page.click('.deckrow:has-text("Words in context")');
+  await page.waitForSelector('h1:has-text("Flashcards: Words in context")', { timeout: 8000 });
+  if (await page.locator('.decks').count()) throw new Error('deck page still lists every deck');
+});
+await step('today offers to resume the open quiz', async () => {
+  await page.click('#appnav a:has-text("Today")');
+  await page.waitForSelector('.resume:has-text("in progress")', { timeout: 8000 });
+});
+
+console.log('\n== lessons ==');
+await step('lessons index lists both sections', async () => {
+  await page.click('#appnav a:has-text("Lessons")');
+  await page.waitForSelector('h1:has-text("Lessons")', { timeout: 8000 });
+  const rw = await page.locator('.lessonsheets--rw .lessonrow').count();
+  const math = await page.locator('.lessonsheets--math .lessonrow').count();
+  if (rw < 25 || math < 20) throw new Error(`only ${rw} R&W and ${math} Math lessons`);
+  if (await page.locator('.lessonsheets--rw .sheet').count() !== 4) throw new Error('R&W not grouped by its four domains');
+  if (await page.locator('.lessonsheets--math .sheet').count() < 2) throw new Error('Math not grouped by domain');
+  if (!/learned 0 of \d+ lessons/.test(await page.textContent('.lessons-top'))) throw new Error('no course count');
+});
+await step('lesson reveals its steps one at a time', async () => {
+  await page.click('.lessonsheets--math .lessonrow:not(.lessonrow--basics) >> nth=0');
+  await page.waitForSelector('.example .steps li', { timeout: 8000 });
+  const hand = page.locator('.example .steps:not(.steps--desmos) li');
+  const total = await hand.count();
+  const before = await page.locator('.example .steps:not(.steps--desmos) li:visible').count();
+  if (total < 2 || before !== 1) throw new Error(`visible ${before} of ${total}`);
+  await page.click('.example button:has-text("Show next step")');
+  const after = await page.locator('.example .steps:not(.steps--desmos) li:visible').count();
+  if (after !== 2) throw new Error('after one click ' + after + ' visible');
+  await page.click('.example button:has-text("Show all steps")');
+  await page.waitForSelector('.example .steps li.is-answer:visible', { timeout: 3000 });
+});
+await step('Desmos methods can be switched off', async () => {
+  const desmosSteps = () => page.locator('.example__desmos .steps li').count();
+  const hadDesmos = await desmosSteps();
+  await page.uncheck('.example .switch input');
+  if (await desmosSteps()) throw new Error('Desmos steps still shown');
+  await page.check('.example .switch input');
+  if (await desmosSteps() !== hadDesmos) throw new Error('Desmos steps did not come back');
+});
+await step('try one: answering shows feedback and the steps', async () => {
+  if (await page.locator('.lesson-try .choice').count()) await page.click('.lesson-try .choice >> nth=0');
+  else {
+    await page.locator('.lesson-try input').first().fill('1');
+    await page.click('.lesson-try button:has-text("Check answer")');
+  }
+  await page.waitForSelector('.lesson-try .feedback', { timeout: 5000 });
+  await page.waitForSelector('.lesson-try .stepsbox[open] .steps li', { timeout: 3000 });
+  await page.click('.lesson-try button:has-text("Try another")');
+  await page.waitForSelector('.lesson-try .feedback', { state: 'detached', timeout: 3000 });
+});
+// A basics lesson whose worked problems and check choices are plain words,
+// so the test can find the keyed choice by its text after the shuffle.
+const plainText = (t) => !/[$\\*_]/.test(t);
+const basics = BASICS.find((l) => l.examples.some((x) => 'problem' in x)
+  && l.check.every((c) => !c.figure && c.choices.every(plainText)));
+const squash = (t) => t.replace(/[^a-z0-9]/gi, '').toLowerCase();
+await step('basics lesson: its parts, words to know and worked problems render', async () => {
+  if (!basics) throw new Error('no plain-text basics lesson to test with');
+  await page.goto(BASE + '#/learn/' + basics.id, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.lesson--basics .basics__part h2', { timeout: 8000 });
+  const parts = await page.locator('.basics__part').count();
+  if (parts !== basics.sections.length) throw new Error(`${parts} parts for ${basics.sections.length} sections`);
+  const terms = await page.locator('.terms__row').count();
+  if (terms !== basics.terms.length) throw new Error(`${terms} words for ${basics.terms.length}`);
+  if (!(await page.locator('.chip--basics').count())) throw new Error('no Basics chip');
+});
+await step('basics worked problem: steps come one at a time, then the answer', async () => {
+  const ex = page.locator('.lesson--basics .example').first();
+  const visible = () => ex.locator('.steps li:visible').count();
+  if (await visible() !== 0) throw new Error('steps shown before asking');
+  await ex.locator('button:has-text("Show next step")').click();
+  if (await visible() !== 1) throw new Error('one click did not show one step');
+  await ex.locator('button:has-text("Show all steps")').click();
+  const x = basics.examples.find((e) => 'problem' in e);
+  if (await visible() !== x.steps.length + 1) throw new Error('"Show all" did not reach the answer');
+  if (await ex.locator('button:has-text("Show next step")').isVisible()) throw new Error('buttons stay after the answer');
+});
+await step('basics check: one question at a time; 3 of 4 right marks the lesson learned', async () => {
+  for (let i = 0; i < basics.check.length; i += 1) {
+    const c = basics.check[i];
+    const head = await page.textContent('.basicscheck__head');
+    if (!head.includes(`Question ${i + 1} of ${basics.check.length}`)) throw new Error('head says ' + head);
+    // Miss the first question on purpose, then get the rest right.
+    const want = squash(c.choices[i === 0 ? (c.answer + 1) % c.choices.length : c.answer]);
+    const bodies = await page.locator('.basicscheck .choice .choice__body').allTextContents();
+    const at = bodies.findIndex((b) => squash(b) === want);
+    if (at < 0) throw new Error(`question ${i + 1}: choice not found`);
+    await page.click(`.basicscheck .choice >> nth=${at}`);
+    await page.waitForSelector('.basicscheck .feedback, .basicscheck .explanation', { timeout: 3000 });
+    const last = i === basics.check.length - 1;
+    await page.click(`.basicscheck button:has-text("${last ? 'See how you did' : 'Next question'}")`);
+  }
+  await page.waitForSelector('.basicscheck__result.is-pass', { timeout: 3000 });
+  const result = await page.textContent('.basicscheck__result');
+  if (!result.includes(`3 of ${basics.check.length} right`)) throw new Error('result says ' + result);
+  const solved = await page.evaluate(() => localStorage.getItem('sat-prep-lessons-solved') || '');
+  if (!solved.includes(basics.id)) throw new Error('lesson not marked learned');
+  await page.click('.basicscheck button:has-text("Take the check again")');
+  const head = await page.textContent('.basicscheck__head');
+  if (!head.includes('Question 1 of') || !head.includes('0 right')) throw new Error('retake did not restart: ' + head);
+});
+await step('graph lesson: figure, "Picture it" after the last step, figure in try one', async () => {
+  await page.goto(BASE + '#/learn/alg-lin2-graph-equation', { waitUntil: 'networkidle' });
+  await page.waitForSelector('.example .example__problem .figure-wrap svg', { timeout: 8000 });
+  if (await page.locator('.example .stepfig:visible').count()) throw new Error('"Picture it" shown before the last step');
+  await page.click('.example button:has-text("Show all steps")');
+  await page.waitForSelector('.example .stepfig .figure-wrap svg', { state: 'visible', timeout: 3000 });
+  // The practice question refers to "the graph shown", so the graph has to be there.
+  if (!await page.locator('.lesson-try .figure-wrap svg').count()) throw new Error('try-one question has no graph');
+  await page.click('.lesson-try .choice >> nth=0');
+  await page.waitForSelector('.lesson-try .stepsbox[open] .stepfig svg', { timeout: 3000 });
+  if (!await page.locator('.lesson-try .figure-wrap svg').count()) throw new Error('graph lost after answering');
+});
+await step('math skill page links to its lessons', async () => {
+  await page.goto(BASE + '#/skills/linear-equations-in-1-variable', { waitUntil: 'networkidle' });
+  await page.waitForSelector('h2:has-text("Learn it step by step")', { timeout: 8000 });
+  if (await page.locator('.lessonrow').count() < 1) throw new Error('no lesson links');
 });
 
 console.log('\n== guide ==');

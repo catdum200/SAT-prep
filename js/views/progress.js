@@ -8,38 +8,33 @@
 
 import { el, svg, formatDuration, formatDate, groupBy, median, confirmDialog, toast } from '../util.js';
 import * as db from '../db.js';
+import * as srs from '../srs.js';
 import { DOMAINS, SECTIONS, DIFFICULTIES } from '../framework.js';
 import { barChart } from './results.js';
 
 export async function renderProgress(ctx) {
-  ctx.setTopbarCtx('Progress');
+  ctx.setTopbarCtx('');
   ctx.setBottombar(null);
 
-  const [attempts, sessions, usage] = await Promise.all([
+  const [attempts, sessions, usage, review] = await Promise.all([
     db.allAttempts(),
     db.completedSessions(),
     db.estimateUsage(),
+    srs.stats().catch(() => null),
   ]);
 
   const page = el('div', { class: 'page page--wide' });
 
-  page.appendChild(el('button', {
-    class: 'btn btn--ghost btn--sm',
-    type: 'button',
-    style: 'margin-bottom:14px;margin-left:-11px',
-    onclick: () => ctx.navigate('#/'),
-  }, '← Home'));
-
   page.append(
     el('h1', { text: 'Progress' }),
-    el('p', { class: 'lede', text: 'Everything below is stored locally in your browser via IndexedDB. Clearing site data clears it.' }),
+    el('p', { class: 'lede', text: 'Everything here is stored only in this browser. Clearing site data for this page erases it, so export a copy now and then.' }),
   );
 
   if (!attempts.length) {
     page.appendChild(el('div', { class: 'empty' },
       el('div', { class: 'empty__icon', text: '📊' }),
       el('div', { style: 'font-weight:600;margin-bottom:6px', text: 'No practice recorded yet' }),
-      el('div', { text: 'Finish a practice session and your results will show up here.' }),
+      el('div', { text: 'Finish a practice set and your results will show up here.' }),
       el('div', { style: 'margin-top:18px' },
         el('button', { class: 'btn btn--primary', type: 'button', onclick: () => ctx.navigate('#/') }, 'Start practising'))));
     ctx.setView(page);
@@ -56,8 +51,8 @@ export async function renderProgress(ctx) {
     tile('Questions attempted', String(attempts.length)),
     tile('Overall accuracy', answered.length ? `${Math.round((correct / answered.length) * 100)}%` : '—',
       `${correct} of ${answered.length} answered`),
-    tile('Median time / question', timed.length ? formatDuration(median(timed)) : '—'),
-    tile('Attempts completed', String(sessions.length))));
+    tile('Median time per question', timed.length ? formatDuration(median(timed)) : '—'),
+    tile('Sets finished', String(sessions.length))));
 
   /* ---------------- score history ---------------- */
 
@@ -113,8 +108,8 @@ export async function renderProgress(ctx) {
       el('h3', { text: 'Worth drilling next' }),
       el('ul', {}, weak.map((r) => el('li', {},
         el('strong', { text: r.name }),
-        ` — ${Math.round(r.accuracy * 100)}% across ${r.total} questions`,
-        r.medianTime ? ` · median ${formatDuration(r.medianTime)}` : ''))),
+        `: ${Math.round(r.accuracy * 100)}% across ${r.total} questions`,
+        r.medianTime ? `, median ${formatDuration(r.medianTime)} each` : ''))),
       el('div', { style: 'margin-top:12px' },
         el('button', {
           class: 'btn btn--sm',
@@ -123,6 +118,26 @@ export async function renderProgress(ctx) {
         }, 'Drill these in untimed practice'))));
     page.appendChild(el('p', { class: 'stat__sub', style: 'margin-top:8px',
       text: 'A domain is flagged once you have attempted at least 4 of its questions and are below 65%.' }));
+  }
+
+  /* ---------------- science practices ---------------- */
+
+  page.appendChild(el('h2', { text: 'Science Practices' }));
+  page.appendChild(scienceSummary(answered));
+
+  /* ---------------- spaced review ---------------- */
+
+  if (review) {
+    page.appendChild(el('h2', { text: 'Spaced review' }));
+    page.appendChild(el('div', { class: 'grid grid--4' },
+      tile('Due now', String(review.due), review.due ? 'On the Review page' : 'All caught up'),
+      tile('Coming back this week', String(review.dueNextWeek)),
+      tile('Flashcards learned', `${review.cardsLearned} of ${review.cardsTotal}`),
+      tile('Missed questions scheduled', String(review.questionsScheduled))));
+    if (review.meanRetrievability !== null && review.meanRetrievability !== undefined) {
+      page.appendChild(el('p', { class: 'stat__sub', style: 'margin-top:8px',
+        text: `Estimated chance you would recall a scheduled item right now: ${Math.round(review.meanRetrievability * 100)}%. Reviews are timed to keep it near 90%.` }));
+    }
   }
 
   /* ---------------- accuracy over time ---------------- */
@@ -161,7 +176,7 @@ export async function renderProgress(ctx) {
     el('p', { style: 'margin-top:0;color:var(--ink-2);font-size:14.5px',
       text: usage && usage.usage
         ? `Using about ${(usage.usage / 1024 / 1024).toFixed(1)} MB of browser storage${usage.quota ? ` of roughly ${(usage.quota / 1024 / 1024).toFixed(0)} MB available` : ''}.`
-        : 'Stored locally in IndexedDB.' }),
+        : 'Stored only in this browser.' }),
     el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap' },
       el('button', {
         class: 'btn btn--sm',
@@ -185,6 +200,34 @@ export async function renderProgress(ctx) {
 }
 
 /* ----------------------------------------------------------------- parts */
+
+/**
+ * Accuracy on science-context questions against everything else, per section.
+ * College Board has not said which questions feed the Science Practices and
+ * Foundations score that reports add in spring 2027; these are the likeliest.
+ */
+function scienceSummary(answered) {
+  const wrap = el('div', { class: 'card' });
+  const pct = (list) => {
+    if (!list.length) return 'None yet';
+    const right = list.filter((a) => a.correct).length;
+    return `${Math.round((right / list.length) * 100)}% of ${list.length}`;
+  };
+  const rows = ['rw', 'math'].map((section) => {
+    const inSection = answered.filter((a) => a.section === section);
+    return el('tr', {},
+      el('td', { text: SECTIONS[section].name }),
+      el('td', { text: pct(inSection.filter((a) => a.context === 'science')) }),
+      el('td', { text: pct(inSection.filter((a) => a.context !== 'science')) }));
+  });
+  wrap.append(
+    el('p', { style: 'margin-top:0', text: 'From spring 2027, score reports add a Science Practices and Foundations score. College Board has not said exactly which questions count; questions set in experiments, studies and scientific data are the likeliest, so they are tracked here. It is reported separately, does not change your total and is not sent to colleges.' }),
+    el('table', { class: 'ptable', style: 'margin-bottom:0' },
+      el('thead', {}, el('tr', {},
+        el('th', { text: 'Section' }), el('th', { text: 'Science questions' }), el('th', { text: 'Everything else' }))),
+      el('tbody', {}, rows)));
+  return wrap;
+}
 
 function tile(label, value, sub) {
   return el('div', { class: 'stat' },
@@ -211,7 +254,7 @@ function scoreHistory(sessions, ctx) {
   if (points.length === 1) {
     return el('div', {},
       el('div', { class: 'stat__value', text: String(points[0].score) }),
-      el('div', { class: 'stat__sub', text: `${formatDate(points[0].at)} — one attempt so far. A second gives you a trend.` }));
+      el('div', { class: 'stat__sub', text: `${formatDate(points[0].at)}: one attempt so far. A second gives you a trend.` }));
   }
 
   const W = 720;

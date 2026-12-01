@@ -11,13 +11,14 @@
  */
 
 const DB_NAME = 'sat-prep';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export const STORE = {
   questions: 'questions',
   attempts: 'attempts',
   sessions: 'sessions',
   meta: 'meta',
+  srs: 'srs',
 };
 
 let dbPromise = null;
@@ -64,6 +65,13 @@ function openDb() {
 
       if (!db.objectStoreNames.contains(STORE.meta)) {
         db.createObjectStore(STORE.meta, { keyPath: 'key' });
+      }
+
+      // v2: spaced-repetition schedule (missed questions, flashcards, skills).
+      if (!db.objectStoreNames.contains(STORE.srs)) {
+        const sr = db.createObjectStore(STORE.srs, { keyPath: 'id' });
+        sr.createIndex('due', 'due');
+        sr.createIndex('kind', 'kind');
       }
 
       // Older versions would migrate here, keyed off event.oldVersion.
@@ -259,12 +267,36 @@ export async function deleteSession(id) {
   await done;
 }
 
+/* -------------------------------------------------------------------- srs */
+
+export async function srsGet(id) {
+  return get(STORE.srs, id);
+}
+
+export async function srsPut(item) {
+  return put(STORE.srs, item);
+}
+
+export async function srsAll() {
+  return getAll(STORE.srs);
+}
+
+/** Items whose due time is at or before `now`, in due order (the index sorts them). */
+export async function srsDue(now) {
+  return getAllByIndex(STORE.srs, 'due', IDBKeyRange.upperBound(now));
+}
+
 /* ------------------------------------------------------------------ admin */
 
 /** Wipes practice history but keeps the question bank. */
 export async function resetProgress() {
   await clear(STORE.attempts);
   await clear(STORE.sessions);
+  await clear(STORE.srs);
+  // The daily hour's plan and finished days (js/hour.js) go with the history.
+  await del(STORE.meta, 'hourPlan');
+  await del(STORE.meta, 'hourDays');
+  forgetLearnedLessons();
 }
 
 /** Wipes everything, including the bank. Next load re-seeds. */
@@ -273,6 +305,13 @@ export async function resetAll() {
   await clear(STORE.sessions);
   await clear(STORE.questions);
   await clear(STORE.meta);
+  await clear(STORE.srs);
+  forgetLearnedLessons();
+}
+
+/** Which lessons you have learned lives in localStorage (js/views/learn.js). */
+function forgetLearnedLessons() {
+  try { globalThis.localStorage?.removeItem('sat-prep-lessons-solved'); } catch { /* private mode */ }
 }
 
 export async function estimateUsage() {

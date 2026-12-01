@@ -23,6 +23,14 @@ const page = await browser.newPage({ viewport: { width: 1400, height: 950 } });
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
 page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
 
+// Desmos loads from desmos.com. Tests stay offline: answer for it with a stub
+// page and record what the app asked for.
+const desmosRequests = [];
+await page.route(/^https:\/\/([a-z0-9-]+\.)*(desmos\.com|bugsnag\.com)\//, (route) => {
+  desmosRequests.push(route.request().url());
+  route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Desmos stub</title><p id="desmos-stub">Desmos stub</p>' });
+});
+
 const step = async (name, fn) => {
   try { await fn(); console.log('  ok   ' + name); }
   catch (e) { console.log('  FAIL ' + name + ' :: ' + e.message.split('\n')[0]); errors.push(name + ': ' + e.message.split('\n')[0]); }
@@ -69,15 +77,81 @@ await step('no unrendered LaTeX commands visible', async () => {
   if (leak) throw new Error('unrendered LaTeX: ' + leak[0]);
 });
 
+await step('a long inline formula wraps after = or +, not inside brackets or after a negative sign', async () => {
+  const r = await page.evaluate(async () => {
+    const { renderRich } = await import('/js/mathtext.js');
+    const box = document.createElement('div');
+    box.style.cssText = 'position:absolute;left:0;top:0;width:150px;font-size:17px';
+    box.appendChild(renderRich('Check $2(-2)^2 + (-2) - 6 = 8 - 2 - 6 = 0$, then $y = -2x + 5 = -2(3) + 5 = -1$, '
+      + 'then $x = -3$, then $L = [1, 2, 3, 4, 5, 6, 7, 8]$.'));
+    document.body.appendChild(box);
+    const wraps = [...box.querySelectorAll('.mathwrap')];
+    const out = {
+      tex: wraps.map((w) => w.getAttribute('data-tex')),
+      pieces: wraps.map((w) => [...w.children].filter((c) => c.tagName !== 'WBR').map((c) => c.textContent.replace(/\s/g, ''))),
+      whole: [...box.children].filter((c) => !c.matches('.mathwrap') && c.hasAttribute('data-tex')).map((c) => c.getAttribute('data-tex')),
+      lines: new Set([...box.querySelectorAll('.mathwrap > :not(wbr)')].map((c) => Math.round(c.getBoundingClientRect().top))).size,
+      fits: box.scrollWidth <= 150,
+    };
+    box.remove();
+    return out;
+  });
+  const want = [
+    ['2(−2)2+', '(−2)−', '6=', '8−', '2−', '6=', '0'],
+    ['y=', '−2x+', '5=', '−2(3)+', '5=', '−1'],
+    ['L=', '[1,', '2,', '3,', '4,', '5,', '6,', '7,', '8]'],
+  ];
+  if (JSON.stringify(r.pieces) !== JSON.stringify(want)) throw new Error('pieces = ' + JSON.stringify(r.pieces));
+  if (r.tex[1] !== 'y = -2x + 5 = -2(3) + 5 = -1') throw new Error('the tutor would not read the whole formula: ' + r.tex[1]);
+  if (r.whole.join() !== 'x = -3') throw new Error('a short formula was split: ' + r.whole);
+  if (r.lines < 4 || !r.fits) throw new Error(`does not wrap in a narrow box: ${r.lines} lines, fits ${r.fits}`);
+});
+
 console.log('\n== calculator ==');
 await step('calculator button present on math questions', async () => {
   await page.waitForSelector('button:has-text("Calculator")', { timeout: 5000 });
 });
 
-await step('calculator opens', async () => {
+await step('calculator opens on Desmos by default', async () => {
   await page.click('button:has-text("Calculator")');
   await page.waitForSelector('#calcHost:not([hidden])', { timeout: 5000 });
-  await page.waitForSelector('.calc__keys', { timeout: 5000 });
+  const frame = page.locator('#calcHost iframe.calc__frame');
+  await frame.waitFor({ state: 'visible', timeout: 5000 });
+  const src = await frame.getAttribute('src');
+  if (src !== 'https://www.desmos.com/testing/collegeboard/graphing') throw new Error('frame src ' + src);
+  if ((await frame.getAttribute('referrerpolicy')) !== 'no-referrer') throw new Error('frame sends a referrer');
+  await page.frameLocator('#calcHost iframe.calc__frame').locator('#desmos-stub').waitFor({ timeout: 5000 });
+  if (await page.locator('.calc__keys:visible').count()) throw new Error('built-in keypad visible under Desmos');
+  const pressed = await page.getAttribute('.calc__engine:has-text("Desmos")', 'aria-pressed');
+  if (pressed !== 'true') throw new Error('Desmos toggle not pressed');
+});
+
+await step('Desmos frame survives closing and reopening', async () => {
+  await page.evaluate(() => { document.querySelector('#calcHost iframe').dataset.mark = 'kept'; });
+  await page.click('.calc__bar .iconbtn');
+  await page.click('button:has-text("Calculator")');
+  await page.waitForSelector('#calcHost:not([hidden])');
+  if (await page.locator('#calcHost iframe[data-mark="kept"]').count() !== 1) throw new Error('frame was rebuilt');
+});
+
+await step('Desmos switches to scientific and back, keeping both', async () => {
+  await page.click('.calc__mode:has-text("Scientific")');
+  const sci = page.locator('#calcHost iframe[src="https://www.desmos.com/testing/collegeboard/scientific"]');
+  await sci.waitFor({ state: 'visible', timeout: 5000 });
+  if (await page.locator('#calcHost iframe[data-mark="kept"]:visible').count()) throw new Error('graphing frame still visible');
+  if (await page.evaluate(() => localStorage.getItem('sat-prep-desmos-mode')) !== 'scientific') throw new Error('mode not stored');
+  await page.click('.calc__mode:has-text("Graphing")');
+  await page.locator('#calcHost iframe[data-mark="kept"]').waitFor({ state: 'visible', timeout: 5000 });
+  if (await sci.isVisible()) throw new Error('scientific frame still visible');
+});
+
+await step('switch to the built-in calculator', async () => {
+  await page.click('.calc__engine:has-text("Built-in")');
+  await page.waitForSelector('.calc__keys', { state: 'visible', timeout: 5000 });
+  if (await page.locator('#calcHost iframe:visible').count()) throw new Error('Desmos still visible');
+  const stored = await page.evaluate(() => localStorage.getItem('sat-prep-calc-engine'));
+  if (stored !== 'builtin') throw new Error('choice not stored: ' + stored);
+  if (!desmosRequests.some((u) => u.startsWith('https://www.desmos.com/testing/collegeboard/graphing'))) throw new Error('Desmos page was never requested');
 });
 
 await step('keypad computes 7x8=56', async () => {

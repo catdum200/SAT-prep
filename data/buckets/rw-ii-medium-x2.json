@@ -1,0 +1,383 @@
+[
+  {
+    "id": "rw-ii-medium-011",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "After weeks of drought, a patch of dry soil seems lifeless, yet it holds vast numbers of dormant microbes. Soil ecologist Lena Okafor has measured what happens when rain finally arrives. Within hours, the microbes revive and begin feeding on the dead plant matter and microbial remains that accumulated during the dry spell. This feeding releases a sudden surge of carbon dioxide, which can be several times larger than the soil's usual output, before tapering off within days. Okafor argues that models of soil carbon that assume a steady release throughout the year therefore miss a large share of the total, which is released in these brief bursts.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Okafor has shown that a long drought permanently kills most of the microbes that live in dry soil.",
+      "Okafor argues that rain after a drought sets off a brief carbon dioxide surge from revived microbes, which steady-release models miss.",
+      "Okafor claims that dry soil releases more carbon dioxide during a long drought than it does at any other time of year, even after rain returns.",
+      "Okafor argues that the carbon dioxide released after rain comes mainly from the roots of living plants."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The text says the microbes are dormant during drought and revive within hours of rain, so they are not permanently killed.",
+      "Correct. This combines the observation (rain revives dormant microbes and produces a short surge of carbon dioxide) with Okafor's conclusion about models that assume steady release.",
+      "Incorrect. The surge happens when rain arrives after the drought, not during it. The text says soil seems lifeless while dry.",
+      "Incorrect. The text says the microbes feed on dead plant matter and microbial remains. Living roots are never mentioned as the source."
+    ],
+    "explanation": "The passage moves from an observation to a conclusion. Dry soil holds dormant microbes, rain revives them within hours, they feed on accumulated dead matter, and the result is a short surge of carbon dioxide. Okafor then concludes that models assuming steady yearly release miss much of the total. Choice B includes both the finding and the conclusion. Choice A says the microbes die, but the text says they revive. Choice C places the surge during drought instead of after rain. Choice D names living roots as the source, although the text names dead plant matter and microbial remains."
+  },
+  {
+    "id": "rw-ii-medium-012",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "In the medieval trading city of Orsolo, merchants often recorded a loan by writing two identical copies of the agreement on a single sheet of parchment. The scribe then cut the sheet in two along a jagged, wavy line, and the lender and borrower each kept one half. If a dispute arose, a judge could ask both parties to bring their halves and press the torn edges together. Because no two cuts followed exactly the same path, only the true halves of the same sheet would fit together without a gap, which made it very difficult for either party to alter or forge a copy.",
+    "prompt": "According to the text, why did scribes cut the parchment along a wavy line?",
+    "choices": [
+      "It made sure that each party's half held a different part of the agreement.",
+      "It showed that the loan had been recorded by an official scribe and not by one of the merchants involved.",
+      "It made the two halves easier to store together in one chest.",
+      "The irregular edge let a judge confirm that two halves came from the same original sheet."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The text says two identical copies were written on the sheet, so each half carried the same agreement.",
+      "Incorrect. The text says nothing about officials or about who was permitted to write loans. The wavy edge was a way to check halves against each other.",
+      "Incorrect. Storage is never mentioned. Each party kept its own half, and the halves were brought together only in a dispute.",
+      "Correct. The text says that because no two wavy cuts follow the same path, only the real halves would fit together, which made forgery very difficult."
+    ],
+    "explanation": "The question asks for the reason the text gives for the wavy cut. The last sentence states it: no two cuts follow the same path, so only the true halves of one sheet fit together without a gap, which made altering or forging a copy very difficult. In a dispute a judge could press the edges together and see whether they matched. Choice D restates this. Choice A contradicts the text, which says the copies were identical. Choice B brings in official scribes, who are not mentioned. Choice C invents a storage purpose."
+  },
+  {
+    "id": "rw-ii-medium-013",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "When a planet passes in front of its star, the star's light dims slightly, and astronomers use this dip to detect planets that are too faint to see directly. But stars have dark patches called starspots, and a spot rotating into view can dim the star by a similar amount. To tell the two apart, astronomer Ravi Subramanian compares the dimming at several colors of light. A planet blocks nearly the same fraction of light at every color, whereas a cool starspot dims blue light more than red light. If the dip changes with color, Subramanian concludes, a starspot is the more likely cause.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "A planet dims starlight about equally at all colors while a starspot does not, so astronomers can tell the two apart.",
+      "Starspots cause so much dimming that astronomers now rarely detect planets by watching for small dips in the light of stars.",
+      "Planets block blue light more than red light, which is how astronomers tell planets from starspots.",
+      "Subramanian has shown that most dips once credited to planets were actually caused by starspots."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The problem is that planets and starspots can both dim a star. The solution is to compare the dimming across colors, which stays nearly constant for a planet and varies for a starspot.",
+      "Incorrect. The text says spots can mimic planets, but it does not say they make planet detection rare or ineffective.",
+      "Incorrect. This reverses the text. A planet blocks about the same fraction at every color, while a cool starspot dims blue light more.",
+      "Incorrect. The text describes a method for telling the two causes apart, not a finding about how often each one occurred."
+    ],
+    "explanation": "The passage presents a problem and a solution. Planet transits and starspots can both dim a star by similar amounts. Subramanian's solution is to compare dimming at several colors: a planet dims all colors about equally, while a cool starspot dims blue light more than red. Choice A states this. Choice B exaggerates the problem into a claim that planet detection is rare. Choice C swaps the behaviors of planets and spots. Choice D turns a method into a statistical finding that the text never reports."
+  },
+  {
+    "id": "rw-ii-medium-014",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Many young skinks have brilliant blue tails. Evolutionary biologist Sofia Brandt hypothesizes that the color works as a decoy: it draws a predator's strike toward the tail, which the skink can shed, and away from the vital body. A competing hypothesis holds that the color is a warning that tells predators the skink tastes bad. Brandt plans to place model skinks in the field and record where predators attack them.",
+    "prompt": "Which finding, if true, would most strongly support Brandt's hypothesis over the competing hypothesis?",
+    "choices": [
+      "Predators attacked blue-tailed models less often overall than brown-tailed models, and they seldom struck the blue tails.",
+      "Blue-tailed skinks are found mostly in areas where predators are plentiful and where shelter is scarce.",
+      "Predators struck blue-tailed models mostly on the tail but struck brown-tailed models mostly on the body.",
+      "Skinks with blue tails are, on average, slightly smaller in body length than skinks with brown tails."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Fewer attacks on blue models, with few strikes on the tails, fits a warning signal that scares predators away, so this supports the competing hypothesis.",
+      "Incorrect. Where the skinks live does not show whether the color works as a decoy or as a warning.",
+      "Correct. If blue tails attract strikes to the tail, the decoy idea is supported. A warning color would be expected to discourage attacks, not direct them to one spot. The brown-tailed models serve as a comparison.",
+      "Incorrect. Body size has no clear link to where predators aim when they attack a skink, so this does not favor either hypothesis."
+    ],
+    "explanation": "Brandt's decoy hypothesis predicts that predators will aim at the tail. The competing warning hypothesis predicts that predators will avoid blue skinks. A finding supports Brandt only if it fits the first prediction and not the second. Choice C shows strikes concentrated on blue tails, with brown-tailed models attacked mostly on the body, which fits the decoy idea. Choice A shows fewer attacks on blue models, which supports the warning idea. Choice B and choice D give background about habitat and body size, and neither tells us where predators aim."
+  },
+  {
+    "id": "rw-ii-medium-015",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "In the novel The Salt Ledger, narrator Emeric Vasko recounts the collapse of his family's salt-trading business. Literary critic Hannah Duffield argues that Vasko consistently understates his own responsibility for the collapse, presenting his decisions as inevitable responses to forces beyond his control.",
+    "prompt": "Which quotation from The Salt Ledger would most directly support Duffield's argument?",
+    "choices": [
+      "\"I signed the contracts that spring, though any man in my place would have signed them, for the season left no other course.\"",
+      "\"I sold the eastern warehouse against my brother's advice, and when the price fell that winter, I knew well whose hand had done it.\"",
+      "\"The salt arrived late that autumn, and the buyers, who had waited all summer, took their custom elsewhere.\"",
+      "\"Of all the years in the ledger, that one I remember most clearly, for it was the year my sister left the city.\""
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Vasko admits he signed the contracts but presents the choice as one any man would have made, with no alternative. That downplays his own responsibility and treats the decision as unavoidable.",
+      "Incorrect. Here Vasko openly accepts blame for the sale and names himself as the cause, which works against Duffield's argument.",
+      "Incorrect. This describes events without saying anything about Vasko's own choices or how he assigns responsibility for them.",
+      "Incorrect. This is a personal memory unrelated to the business's collapse or to Vasko's responsibility."
+    ],
+    "explanation": "Duffield claims that Vasko minimizes his own responsibility by presenting his decisions as inevitable. The best supporting quotation shows him doing exactly that. In choice A he admits to signing the contracts but says anyone would have, because the season offered no other course, which frames his decision as inevitable. Choice B does the opposite by owning the mistake. Choice C reports events without discussing his decisions. Choice D mentions a personal memory that has no bearing on responsibility."
+  },
+  {
+    "id": "rw-ii-medium-016",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Linguists have noticed that a distinctive way of pronouncing the vowel in words such as \"bath\" is common in the port city of Kellmouth and in villages along the roads leading inland from it, but is rare in similarly sized villages elsewhere in the region. Linguist Odile Marchand hypothesizes that the pronunciation spread outward from Kellmouth through everyday contact between villagers and the traders who traveled those roads, rather than because people from Kellmouth moved to the villages and brought the pronunciation with them.",
+    "prompt": "Which finding, if true, would most strongly support Marchand's hypothesis?",
+    "choices": [
+      "Records show that many Kellmouth families moved to the inland villages during the decades when the pronunciation spread.",
+      "The same pronunciation is also found in a few small villages in a distant region of the country that has no trade links to Kellmouth.",
+      "Residents of Kellmouth itself use the pronunciation more often than residents of the inland villages do.",
+      "In the villages, the pronunciation is used mostly by long-settled families who regularly traded with Kellmouth merchants."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This supports the rival explanation, that migrants carried the pronunciation to the villages.",
+      "Incorrect. A similar pronunciation elsewhere says nothing about how it reached the villages near Kellmouth.",
+      "Incorrect. This fits both explanations equally. Contact with traders and migration from Kellmouth would each leave Kellmouth residents using the feature the most.",
+      "Correct. Long-term village residents did not come from Kellmouth, so their use of the pronunciation suggests it spread through contact with traders. This matches Marchand's hypothesis and counts against migration."
+    ],
+    "explanation": "Marchand's hypothesis is about how the pronunciation spread: by contact, not by migration. Evidence must therefore favor contact over migration. Choice D does so, since the speakers who use it are long-term villagers who traded with Kellmouth merchants, so they are not migrants but had everyday contact. Choice A favors migration. Choice B reports a similar feature in a distant region, which has no clear connection to Kellmouth's roads. Choice C is neutral because both explanations predict it."
+  },
+  {
+    "id": "rw-ii-medium-017",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Biochemist Tamsin Reyes compared how two enzymes, A and B, perform at different temperatures. For each enzyme she set the highest activity she measured to 100 and expressed every other measurement as a percentage of that peak. Reyes claims that enzyme B is better suited than enzyme A to high-temperature conditions.",
+    "table": {
+      "caption": "Relative Activity (Percent of Peak) of Enzymes A and B at Four Temperatures",
+      "headers": [
+        "Temperature (°C)",
+        "Enzyme A",
+        "Enzyme B"
+      ],
+      "rows": [
+        [
+          "30",
+          "95",
+          "60"
+        ],
+        [
+          "45",
+          "100",
+          "80"
+        ],
+        [
+          "60",
+          "40",
+          "100"
+        ],
+        [
+          "75",
+          "2",
+          "72"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Reyes's claim?",
+    "choices": [
+      "At 60 and 75 degrees Celsius, enzyme B kept 100 and 72 percent of its peak activity, while enzyme A kept only 40 and 2 percent.",
+      "At 30 degrees Celsius, enzyme A was more active than enzyme B, at 95 percent of its peak compared with 60 percent.",
+      "At 75 degrees Celsius, the highest temperature tested, enzyme A retained 72 percent of its peak activity while enzyme B retained only 2 percent.",
+      "Both enzymes were at their peak activity at 60 degrees Celsius."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. At both of the highest temperatures, B stays far more active than A. This directly compares how the two enzymes handle heat.",
+      "Incorrect. This is accurate but concerns a low temperature, where A does better. It does not show how the enzymes compare in heat.",
+      "Incorrect. The values are swapped. At 75 degrees, B retained 72 percent and A retained 2 percent.",
+      "Incorrect. Only B peaked at 60 degrees. Enzyme A peaked at 45 degrees and had fallen to 40 percent by 60 degrees."
+    ],
+    "explanation": "Reyes claims that B is better suited to high temperatures, so the evidence must compare the enzymes at high temperatures. At 60 and 75 degrees Celsius, B retains 100 and 72 percent of its peak activity, while A retains 40 and 2 percent. That is choice A. Choice B is correct about 30 degrees but that is a cool condition where A has the advantage, so it does not support the claim. Choice C swaps the two enzymes' values at 75 degrees. Choice D is false, because A's peak is at 45 degrees."
+  },
+  {
+    "id": "rw-ii-medium-018",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "A community college tracked 800 students enrolled in an introductory statistics course to see whether using the campus tutoring center was related to passing the course. Students were grouped by how many tutoring sessions they attended during the term. Dean Marguerite Oyelowo claims that the more sessions students attended, the more likely they were to pass.",
+    "table": {
+      "caption": "Pass Rates in Introductory Statistics by Tutoring Attendance",
+      "headers": [
+        "Sessions attended",
+        "Students",
+        "Students who passed"
+      ],
+      "rows": [
+        [
+          "0",
+          "400",
+          "240"
+        ],
+        [
+          "1 to 3",
+          "250",
+          "175"
+        ],
+        [
+          "4 or more",
+          "150",
+          "123"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Oyelowo's claim?",
+    "choices": [
+      "The largest number of students who passed was in the group that attended no sessions, 240, compared with 175 and 123 in the other groups.",
+      "Students who attended 1 to 3 sessions had a pass rate of 82 percent, higher than the rate for students who attended 4 or more.",
+      "Fewer than half of the students in each of the three attendance groups passed the introductory statistics course.",
+      "Pass rates rose with each higher attendance group: 60 percent with no sessions, 70 percent with 1 to 3, and 82 percent with 4 or more."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. These counts are accurate, but the groups differ in size. The no-session group is much larger, so its count of passers is larger even though its pass rate is lowest.",
+      "Incorrect. The 82 percent figure belongs to the group that attended 4 or more sessions. The 1 to 3 session group's rate is 70 percent.",
+      "Incorrect. Even the group with no sessions had a pass rate of 60 percent, so this is false for every group.",
+      "Correct. Because the groups have different sizes, the pass rates are the right measure: 240 of 400 is 60 percent, 175 of 250 is 70 percent, and 123 of 150 is 82 percent. The rate rises with attendance."
+    ],
+    "explanation": "Oyelowo claims that more tutoring goes with a higher chance of passing, so the useful measure is the pass rate in each group, not the raw count. The groups have different sizes, so each rate must be calculated: 240 out of 400 is 60 percent, 175 out of 250 is 70 percent, and 123 out of 150 is 82 percent. The rate increases at each step, which is choice D. Choice A relies on raw counts, which are misleading because the no-session group is largest. Choice B gives the highest rate to the wrong group. Choice C is false because every group's pass rate is above 50 percent."
+  },
+  {
+    "id": "rw-ii-medium-019",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Hydrologist Gwen Atkinson sampled a stream at three sites: upstream of a wastewater treatment plant, 100 meters downstream of its outflow, and 2 kilometers downstream. At each site she measured dissolved oxygen and counted all the small invertebrates in a standard sample, including a group of pollution-sensitive taxa. Atkinson claims that the plant's discharge lowered the variety of pollution-sensitive taxa near the outflow without reducing the overall abundance of invertebrates.",
+    "table": {
+      "caption": "Stream Sampling Results near a Wastewater Treatment Plant",
+      "headers": [
+        "Site",
+        "Dissolved oxygen (mg/L)",
+        "Total invertebrates per sample",
+        "Pollution-sensitive taxa per sample"
+      ],
+      "rows": [
+        [
+          "Upstream",
+          "8.4",
+          "212",
+          "14"
+        ],
+        [
+          "100 m downstream",
+          "6.1",
+          "238",
+          "6"
+        ],
+        [
+          "2 km downstream",
+          "7.9",
+          "220",
+          "12"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Atkinson's claim?",
+    "choices": [
+      "Dissolved oxygen was lowest at 100 meters downstream, at 6.1 milligrams per liter, and highest upstream, at 8.4.",
+      "Total invertebrates per sample were higher at 100 meters downstream, 238, than at 2 kilometers downstream, 220.",
+      "Pollution-sensitive taxa fell from 14 upstream to 6 at 100 meters downstream, while total invertebrates rose from 212 to 238.",
+      "Pollution-sensitive taxa fell from 14 upstream to 6 at 100 meters downstream, and total invertebrates also fell, from 212 upstream to 138."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is accurate, but the claim is about pollution-sensitive taxa and total invertebrates. Oxygen levels do not address either one.",
+      "Incorrect. This is accurate but covers only abundance and leaves out the claim about pollution-sensitive taxa. It also says nothing about the upstream site.",
+      "Correct. The sensitive taxa dropped sharply near the outflow, but the total count did not fall; it was actually higher. Both parts of the claim are supported.",
+      "Incorrect. The total number of invertebrates at 100 meters downstream was 238, not 138, so this contradicts the second part of the claim."
+    ],
+    "explanation": "Atkinson's claim has two parts: sensitive taxa decreased near the outflow, and overall abundance did not. The right choice has to show both. At the site 100 meters downstream, sensitive taxa fell from 14 to 6, while total invertebrates rose from 212 to 238. That is choice C. Choice A is about oxygen, which is not part of the claim. Choice B covers abundance alone and compares the two downstream sites. Choice D gets the sensitive-taxa part right but uses a total of 138, which is not in the table."
+  },
+  {
+    "id": "rw-ii-medium-020",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Tadpoles from high-altitude ponds, where the season for development is short, complete their development in fewer days than tadpoles from lowland ponds. Some researchers assumed the difference was caused by the ponds themselves, such as their water temperature and food supply. Biologist Nia Calloway collected eggs from both kinds of ponds and raised all the tadpoles together in identical tanks with the same temperature and food. The tadpoles from high-altitude eggs still developed faster than those from lowland eggs. This result suggests that the difference in development speed is ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "caused entirely by differences in food supply between the two kinds of ponds.",
+      "at least partly inherited and does not depend only on conditions in the ponds.",
+      "likely to disappear when the tadpoles are moved to warmer water.",
+      "reversed when tadpoles from the two kinds of ponds are raised together."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Food was identical in the tanks, and the difference remained. Food supply cannot be the whole explanation.",
+      "Correct. In identical tanks the conditions were the same for all tadpoles, yet the difference remained. So the difference must come at least partly from the tadpoles themselves, not just from their ponds.",
+      "Incorrect. The text reports no experiment with warmer water, so nothing supports a prediction about it.",
+      "Incorrect. The tadpoles were raised together and the high-altitude tadpoles still developed faster, so the difference was not reversed."
+    ],
+    "explanation": "Calloway removed the differences between ponds by raising all the tadpoles in identical tanks. If conditions in the ponds were the whole cause, the difference should have vanished. It did not, since the high-altitude tadpoles still developed faster. The best conclusion is that the difference is at least partly inherited, which is choice B. Choice A blames food, but food was held constant. Choice C makes a prediction about warmer water that was never tested. Choice D contradicts the result."
+  },
+  {
+    "id": "rw-ii-medium-021",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "In 2022 the city of Dunmere raised parking meter rates on its busiest downtown blocks, hoping to leave a few spaces open on each block at all times. Occupancy on those blocks fell from 96 percent to 82 percent, as intended. But occupancy on unmetered side streets one block away climbed from 58 percent to 79 percent, and the number of visitors counted entering downtown shops did not change. These figures suggest that the higher rates ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "kept many drivers from visiting downtown shops that they would otherwise have visited.",
+      "moved many drivers to nearby free spaces rather than keeping them from coming downtown.",
+      "failed to change where most drivers chose to park when they came downtown.",
+      "made the unmetered side streets less popular with drivers than they had been before."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The number of visitors entering shops did not change, so drivers were not being kept away.",
+      "Correct. Parking on the metered blocks fell and parking on the free side streets rose sharply, while shop visitors stayed the same. Drivers kept coming but parked elsewhere.",
+      "Incorrect. Occupancy changed noticeably on both the metered blocks and the side streets, so parking locations did shift.",
+      "Incorrect. Occupancy on the side streets climbed from 58 to 79 percent, so they became more popular."
+    ],
+    "explanation": "Three results need to fit together. Occupancy on the metered blocks dropped, occupancy on the unmetered side streets rose, and the count of shop visitors stayed the same. The simplest explanation is that drivers who used to park on the metered blocks still came downtown but parked on the free streets, which is choice B. Choice A is contradicted by the unchanged visitor count. Choice C ignores the shifts in occupancy. Choice D reverses the side-street result."
+  },
+  {
+    "id": "rw-ii-medium-022",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Every letter that the nineteenth-century merchant Josiah Pell sent to his wife during a three-year voyage describes calm seas, clear skies, and a well-fed crew. The ship's official log, however, records four severe storms and a week in which the crew was put on half rations. Pell's wife was known to be anxious about his journeys, and in one letter he thanks her for \"not worrying on my account.\" Historians therefore regard Pell's letters as a better guide to ______ than to the actual conditions of the voyage.",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "how often the ship's log was updated",
+      "the opinions the crew held of the ship's captain",
+      "what Pell hoped his wife would believe about his safety",
+      "the route the ship followed between ports"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The letters never mention the log's upkeep. The log is only the source that contradicts the letters.",
+      "Incorrect. The crew's opinions are never discussed. The letters describe the crew as well fed, not as holding any view of the captain.",
+      "Correct. The letters contradict the log, and Pell knew his wife worried. The likely explanation is that he painted a calm picture to reassure her, which makes the letters a guide to what he wanted her to believe.",
+      "Incorrect. The passage reports weather and food, not the ship's route, so nothing here shows what the letters reveal about it."
+    ],
+    "explanation": "The passage sets two sources against each other. The letters describe calm seas and plenty of food, while the official log records storms and half rations. The passage then adds that Pell's wife was anxious and that he thanks her for not worrying. Together these details suggest that Pell wrote reassuringly on purpose, so the letters reveal what he hoped she would believe, as choice C says. Choice A, choice B, and choice D name subjects (log updates, crew opinions of the captain, the ship's route) that the letters and the passage do not address."
+  }
+]

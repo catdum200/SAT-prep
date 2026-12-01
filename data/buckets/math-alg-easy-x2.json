@@ -1,0 +1,239 @@
+[
+  {
+    "id": "math-alg-easy-011",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 1 variable",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A chemist heats a liquid on a hot plate. The liquid starts at 18 degrees Celsius, and its temperature rises at a constant rate of 4 degrees Celsius per minute. After how many minutes will the liquid's temperature reach 62 degrees Celsius?",
+    "choices": [
+      "$11$",
+      "$15.5$",
+      "$20$",
+      "$44$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The temperature after $m$ minutes is $18 + 4m$. Setting $18 + 4m = 62$ gives $4m = 44$, so $m = 11$.",
+      "Incorrect. This is $62 \\div 4$, which ignores the 18 degree starting temperature. The liquid only needs to rise $62 - 18 = 44$ degrees.",
+      "Incorrect. This adds the starting temperature instead of subtracting it: $(62 + 18) \\div 4 = 20$. The liquid already has 18 degrees, so the rise still needed is $62 - 18$.",
+      "Incorrect. This is the total rise needed, $62 - 18 = 44$ degrees, but the question asks for minutes. Divide by the rate of 4 degrees per minute."
+    ],
+    "explanation": "Let $m$ be the number of minutes. The liquid starts at 18 degrees and gains 4 degrees each minute, so its temperature is $18 + 4m$. Set this equal to 62:\n\n$18 + 4m = 62$\n\nSubtract 18 from both sides: $4m = 44$. Divide by 4: $m = 11$.\n\nCheck: $18 + 4(11) = 18 + 44 = 62$. In Desmos you can graph $y = 18 + 4x$ and $y = 62$ and read the $x$-coordinate of the intersection.",
+    "verify": {
+      "code": "m = symbols('m')\nresult = solve(Eq(18 + 4*m, 62), m)[0]",
+      "expect": "11",
+      "choiceValues": [
+        "11",
+        "31/2",
+        "20",
+        "44"
+      ]
+    },
+    "context": "science"
+  },
+  {
+    "id": "math-alg-easy-012",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 2 variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A trail-running club orders water bottles at 4 dollars each and towels at 9 dollars each. The club spends exactly 150 dollars and orders 6 towels. How many water bottles does the club order?",
+    "choices": [
+      "$6$",
+      "$24$",
+      "$37.5$",
+      "$96$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is the number of towels, which the problem already gives. The question asks for the number of water bottles.",
+      "Correct. With $b$ bottles, $4b + 9(6) = 150$, so $4b = 96$ and $b = 24$.",
+      "Incorrect. This is $150 \\div 4$, which pretends all 150 dollars went to bottles. The towels cost $9(6) = 54$ dollars and must be subtracted first.",
+      "Incorrect. This is the amount spent on bottles, $150 - 54 = 96$ dollars. It still needs to be divided by the 4 dollar price to get a count."
+    ],
+    "explanation": "Let $b$ be the number of water bottles. The bottles cost $4b$ dollars and the 6 towels cost $9(6) = 54$ dollars, so\n\n$4b + 54 = 150$\n\n$4b = 96$\n\n$b = 24$.\n\nCheck: $4(24) + 54 = 96 + 54 = 150$. The 96 is dollars spent on bottles, not the number of bottles, so divide by the price per bottle.",
+    "verify": {
+      "code": "b = symbols('b')\nresult = solve(Eq(4*b + 9*6, 150), b)[0]",
+      "expect": "24",
+      "choiceValues": [
+        "6",
+        "24",
+        "75/2",
+        "96"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-013",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 2 variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "At a zoo snack stand, small cups of lemonade cost 3 dollars each and large cups cost 5 dollars each. On Saturday the stand collected exactly 190 dollars from selling 30 small cups and some number of large cups. How many large cups did the stand sell?",
+    "choices": [
+      "$12.5$",
+      "$20$",
+      "$38$",
+      "$100$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This divides the remaining 100 dollars by $3 + 5 = 8$. Each large cup sold adds 5 dollars, so the remaining money should be divided by 5 alone.",
+      "Correct. Small cups brought in $3(30) = 90$ dollars, so $5L = 190 - 90 = 100$ and $L = 20$.",
+      "Incorrect. This is $190 \\div 5$, which treats all 190 dollars as coming from large cups. The 30 small cups account for 90 dollars.",
+      "Incorrect. This is the dollars earned from large cups, $190 - 90 = 100$, not the number of cups. Divide by 5 dollars per cup."
+    ],
+    "explanation": "The 30 small cups brought in $3(30) = 90$ dollars. Let $L$ be the number of large cups, each worth 5 dollars:\n\n$90 + 5L = 190$\n\n$5L = 100$\n\n$L = 20$.\n\nCheck: $90 + 5(20) = 190$. The 100 in the middle step is a dollar amount, so one more division by 5 is needed.",
+    "verify": {
+      "code": "L = symbols('L')\nresult = solve(Eq(3*30 + 5*L, 190), L)[0]",
+      "expect": "20",
+      "choiceValues": [
+        "25/2",
+        "20",
+        "38",
+        "100"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-014",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear functions",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A kayak rental shop charges a 3 dollar launch fee plus 4 dollars for each hour of rental. The total cost, in dollars, of renting a kayak for $t$ hours is given by the linear function $C(t) = 4t + 3$. What is the total cost, in dollars, of a 5 hour rental?",
+    "choices": [
+      "$12$",
+      "$20$",
+      "$23$",
+      "$35$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This adds the three numbers $4 + 3 + 5$ instead of evaluating $4t + 3$ at $t = 5$.",
+      "Incorrect. This is $4(5)$, the hourly charges only. The 3 dollar launch fee is charged once and must be added.",
+      "Correct. $C(5) = 4(5) + 3 = 23$.",
+      "Incorrect. This computes $(4 + 3)(5)$, multiplying the launch fee by the number of hours. The fee is charged once, not per hour."
+    ],
+    "explanation": "The input $t = 5$ is the number of hours, so substitute it into the function:\n\n$C(5) = 4(5) + 3 = 20 + 3 = 23$.\n\nThe slope 4 multiplies $t$, while the 3 is a one-time fee that is not multiplied. In Desmos, type $f(x) = 4x + 3$ and then $f(5)$.",
+    "verify": {
+      "code": "t = symbols('t')\nC = 4*t + 3\nresult = C.subs(t, 5)",
+      "expect": "23",
+      "choiceValues": [
+        "12",
+        "20",
+        "23",
+        "35"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-015",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Systems of two linear equations in two variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "Two temperature sensors in a greenhouse record the temperature, in degrees Celsius, $x$ minutes after a heater is switched on. Sensor 1 follows $y = 2x + 1$ and sensor 2 follows $y = 3x - 4$. At the moment the two sensors give the same reading, what is that reading, in degrees Celsius?",
+    "choices": [
+      "$5$",
+      "$7$",
+      "$10$",
+      "$11$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is the number of minutes, $x$, at which the readings match. The question asks for the reading itself.",
+      "Incorrect. This comes from a sign slip, $2x - 3x = -4 + 1$ giving $x = 3$, and then $y = 2(3) + 1 = 7$. Moving terms correctly gives $-x = -5$, so $x = 5$.",
+      "Incorrect. This finds $x = 5$ and then computes $2x = 10$, leaving out the $+1$ in $y = 2x + 1$.",
+      "Correct. Setting $2x + 1 = 3x - 4$ gives $x = 5$, and then $y = 2(5) + 1 = 11$."
+    ],
+    "explanation": "The readings are equal when the two expressions for $y$ are equal:\n\n$2x + 1 = 3x - 4$\n\nSubtract $2x$ from both sides and add 4: $5 = x$. So the readings match at 5 minutes.\n\nThe question asks for the reading, so substitute $x = 5$ into either equation: $y = 2(5) + 1 = 11$. The other gives $3(5) - 4 = 11$ as well.\n\nIn Desmos, graph both lines and click the intersection point to see $(5, 11)$.",
+    "verify": {
+      "code": "x, y = symbols('x y')\nsol = solve([Eq(y, 2*x + 1), Eq(y, 3*x - 4)], [x, y])\nresult = sol[y]",
+      "expect": "11",
+      "choiceValues": [
+        "5",
+        "7",
+        "10",
+        "11"
+      ]
+    },
+    "context": "science"
+  },
+  {
+    "id": "math-alg-easy-016",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear inequalities in 1 or 2 variables",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "Dana has 60 dollars to spend at a bakery. She buys one cake for 11 dollars and some muffins that cost 7 dollars each. What is the greatest number of muffins she can buy?",
+    "choices": [
+      "$7$",
+      "$8$",
+      "$10$",
+      "$49$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The inequality $7m + 11 \\le 60$ gives $7m \\le 49$, so $m \\le 7$.",
+      "Incorrect. This is $60 \\div 7 \\approx 8.6$ rounded down, which ignores the 11 dollar cake. The muffins only get the remaining 49 dollars.",
+      "Incorrect. This adds the cake price instead of subtracting it: $(60 + 11) \\div 7 \\approx 10.1$. The cake uses up part of the 60 dollars.",
+      "Incorrect. This is the amount of money left after the cake, in dollars. It still has to be divided by 7 to get a number of muffins."
+    ],
+    "explanation": "Let $m$ be the number of muffins. The total cost must be at most 60 dollars:\n\n$7m + 11 \\le 60$\n\n$7m \\le 49$\n\n$m \\le 7$.\n\nSince $m$ must be a whole number, the greatest value is 7. Check: $7(7) + 11 = 60$, which is exactly Dana's budget.",
+    "verify": {
+      "code": "m = symbols('m')\nbound = solve(Eq(7*m + 11, 60), m)[0]\nresult = floor(bound)",
+      "expect": "7",
+      "choiceValues": [
+        "7",
+        "8",
+        "10",
+        "49"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-easy-017",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 2 variables",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "A biologist feeds laboratory mice a mixture of two supplements. Each scoop of supplement A has 3 grams of protein and each scoop of supplement B has 5 grams of protein. The equation $3a + 5b = 90$ gives the total protein, in grams, in a daily diet that uses $a$ scoops of A and $b$ scoops of B. If a daily diet uses 10 scoops of supplement A, how many scoops of supplement B does it use?",
+    "answerValue": 12,
+    "acceptedAnswers": [
+      "12"
+    ],
+    "explanation": "Substitute $a = 10$ into $3a + 5b = 90$:\n\n$3(10) + 5b = 90$\n\n$30 + 5b = 90$\n\n$5b = 60$\n\n$b = 12$.\n\nCheck: $3(10) + 5(12) = 30 + 60 = 90$ grams of protein.",
+    "verify": {
+      "code": "a, b = symbols('a b')\nresult = solve(Eq(3*10 + 5*b, 90), b)[0]",
+      "expect": "12"
+    },
+    "context": "science"
+  },
+  {
+    "id": "math-alg-easy-018",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear inequalities in 1 or 2 variables",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "Gym A charges a 30 dollar joining fee plus 18 dollars per month. Gym B has no joining fee and charges 24 dollars per month. What is the least whole number of months for which the total cost at Gym A is less than the total cost at Gym B?",
+    "answerValue": 6,
+    "acceptedAnswers": [
+      "6"
+    ],
+    "explanation": "After $m$ months, Gym A costs $30 + 18m$ dollars and Gym B costs $24m$ dollars. Gym A is cheaper when\n\n$30 + 18m < 24m$\n\n$30 < 6m$\n\n$m > 5$.\n\nThe inequality is strict, so $m = 5$ does not work: at 5 months both gyms cost 120 dollars. The least whole number greater than 5 is 6. Check at 6 months: Gym A costs $30 + 108 = 138$ and Gym B costs $144$.",
+    "verify": {
+      "code": "m = symbols('m')\nbound = solve(Eq(30 + 18*m, 24*m), m)[0]\nresult = floor(bound) + 1",
+      "expect": "6"
+    }
+  }
+]

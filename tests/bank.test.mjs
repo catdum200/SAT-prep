@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DOMAINS, SECTIONS, SPR_TARGET_SHARE } from '../js/framework.js';
+import { validateFigure, figureLabels } from '../js/figure.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const bank = JSON.parse(readFileSync(path.join(ROOT, 'data', 'questions.json'), 'utf8'));
@@ -138,6 +139,95 @@ for (const section of ['rw', 'math']) {
     }
   });
 }
+
+console.log('\n== answer-length tells ==');
+
+check('rw key is not reliably the longest or shortest choice', () => {
+  // Writers tend to pack the most detail into the right answer. If "pick the
+  // longest" works, students learn the trick instead of the skill. Conventions
+  // keys run short more often (no punctuation is often right), hence 40%.
+  const groups = new Map();
+  for (const q of questions) {
+    if (q.section !== 'rw' || q.format !== 'mc') continue;
+    const name = `${q.domain}, ${q.difficulty}`;
+    const g = groups.get(name) || { n: 0, longest: 0, shortest: 0 };
+    const lens = q.choices.map((c) => String(c).length);
+    const others = lens.filter((_, i) => i !== q.answer);
+    g.n += 1;
+    if (others.every((l) => lens[q.answer] > l)) g.longest += 1;
+    if (others.every((l) => lens[q.answer] < l)) g.shortest += 1;
+    groups.set(name, g);
+  }
+  const bad = [];
+  for (const [name, g] of groups) {
+    if (g.longest / g.n > 1 / 3) bad.push(`${name}: longest ${g.longest}/${g.n}`);
+    if (g.shortest / g.n > 0.4) bad.push(`${name}: shortest ${g.shortest}/${g.n}`);
+  }
+  if (bad.length) throw new Error(bad.join('; '));
+});
+
+console.log('\n== figures ==');
+
+const figured = questions.filter((q) => q.figure !== undefined);
+
+/** Text as it reads on screen: no math delimiters, degree marks or {,} braces. */
+const plain = (s) => String(s)
+  .replace(/\$/g, '').replace(/\^\\circ|\\circ|°/g, '').replace(/\{,\}/g, '')
+  .replace(/−/g, '-').replace(/\s+/g, ' ').trim();
+/** A plain number, a/b or \frac{a}{b} as a number; NaN for anything else. */
+const asNumber = (s) => {
+  const t = plain(s).replace(/,/g, '');
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return Number(t);
+  const m = t.match(/^(-?)(?:(\d+)\/(\d+)|\\[dt]?frac\{(\d+)\}\{(\d+)\})$/);
+  if (!m) return NaN;
+  const [num, den] = m[2] ? [m[2], m[3]] : [m[4], m[5]];
+  return (m[1] ? -1 : 1) * Number(num) / Number(den);
+};
+
+check(`figures survive the build (${figured.length} items)`, () => {
+  if (!figured.length) throw new Error('no item carries a figure');
+});
+
+check('every figure is a plain object with a type and alt text', () => {
+  // The bank is parsed JSON, so the values are already plain data; what can
+  // go wrong is the shape.
+  const bad = figured.filter((q) => {
+    const fig = q.figure;
+    return !fig || typeof fig !== 'object' || Array.isArray(fig)
+      || typeof fig.type !== 'string' || typeof fig.alt !== 'string';
+  });
+  if (bad.length) throw new Error(bad.map((q) => q.id).join(', '));
+});
+
+check('every figure draws with no problems', () => {
+  // The real builder: bad numbers, unknown points, labels off the canvas or
+  // on top of each other.
+  const bad = [];
+  for (const q of figured) {
+    const problems = validateFigure(q.figure);
+    if (problems.length) bad.push(`${q.id} (${problems.slice(0, 2).join('; ')})`);
+  }
+  if (bad.length) throw new Error(bad.slice(0, 4).join(', '));
+});
+
+check('no figure prints the answer', () => {
+  const bad = [];
+  for (const q of figured) {
+    const texts = q.format === 'mc' ? [q.choices[q.answer]] : (q.acceptedAnswers || []);
+    const values = texts.map(asNumber);
+    if (q.format === 'mc') values.push(asNumber(q.verify?.choiceValues?.[q.answer] ?? ''), asNumber(q.verify?.expect ?? ''));
+    else values.push(Number(q.answerValue));
+    const keyTexts = new Set(texts.map(plain));
+    const keyValues = values.filter(Number.isFinite);
+    for (const label of figureLabels(q.figure)) {
+      const v = asNumber(label);
+      if (keyTexts.has(plain(label)) || (Number.isFinite(v) && keyValues.some((k) => Math.abs(k - v) < 1e-9))) {
+        bad.push(`${q.id} labels "${label}"`);
+      }
+    }
+  }
+  if (bad.length) throw new Error(bad.slice(0, 4).join(', '));
+});
 
 console.log(`\nbank: ${pass} passed, ${failures.length} failed  (${questions.length} questions, version ${bank.version})`);
 process.exit(failures.length ? 1 : 0);

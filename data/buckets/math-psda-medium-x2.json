@@ -1,0 +1,294 @@
+[
+  {
+    "id": "math-psda-medium-011",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Ratios, rates, proportional relationships, and units",
+    "difficulty": "medium",
+    "format": "spr",
+    "context": "science",
+    "prompt": "A spacecraft instrument transmits data to Earth at a constant rate of $2.4$ megabits per second. How many minutes does it take to transmit $1.8$ gigabytes of data? (Use $1$ gigabyte $= 1000$ megabytes and $1$ byte $= 8$ bits, so that $1$ megabyte $= 8$ megabits.)",
+    "answerValue": 100,
+    "acceptedAnswers": [
+      "100"
+    ],
+    "explanation": "Convert the amount of data to megabits so that it matches the units of the transmission rate. First, $1.8$ gigabytes $= 1.8 \\times 1000 = 1800$ megabytes. Each megabyte is $8$ megabits, so the data total $1800 \\times 8 = 14{,}400$ megabits. At $2.4$ megabits per second, the transmission time is $\\frac{14{,}400}{2.4} = 6000$ seconds. Dividing by $60$ seconds per minute gives $\\frac{6000}{60} = 100$ minutes.",
+    "verify": {
+      "code": "rate_mbit_per_s = Rational('2.4')\ndata_megabytes = Rational('1.8') * 1000\ndata_megabits = data_megabytes * 8\nseconds = data_megabits / rate_mbit_per_s\nresult = seconds / 60\n",
+      "expect": "100"
+    }
+  },
+  {
+    "id": "math-psda-medium-012",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Percentages",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A research lab spent $30\\%$ of its annual budget on equipment. It then spent $40\\%$ of the money that remained after the equipment purchases on salaries. After both expenses, $4{,}200$ dollars remained. What was the lab's annual budget, in dollars?",
+    "choices": [
+      "$6{,}000$",
+      "$7{,}000$",
+      "$10{,}000$",
+      "$14{,}000$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This treats the $4{,}200$ dollars as the $70\\%$ left after the equipment purchases, $\\frac{4{,}200}{0.70}$, ignoring the salary spending that came afterward.",
+      "Incorrect. This treats the $4{,}200$ dollars as $60\\%$ of the whole budget, $\\frac{4{,}200}{0.60}$, applying the salary percent to the original budget and ignoring the equipment spending.",
+      "Correct. After equipment, $70\\%$ of the budget remained; after salaries, $60\\%$ of that remained, so $0.70 \\times 0.60 = 0.42$ of the budget is $4{,}200$ dollars, and $\\frac{4{,}200}{0.42} = 10{,}000$.",
+      "Incorrect. This adds the two percents, $30\\% + 40\\% = 70\\%$, concluding that $30\\%$ remained and dividing $4{,}200$ by $0.30$. The $40\\%$ was taken from the remainder, not from the original budget."
+    ],
+    "explanation": "Let $B$ be the annual budget. After the equipment purchases, $B - 0.30B = 0.70B$ remained. The salaries took $40\\%$ of that amount, so $60\\%$ of it was left: $0.60 \\times 0.70B = 0.42B$. The problem says this equals $4{,}200$ dollars, so $0.42B = 4{,}200$ and $B = \\frac{4{,}200}{0.42} = 10{,}000$ dollars. Check: equipment cost $3{,}000$, leaving $7{,}000$; salaries cost $0.40 \\times 7{,}000 = 2{,}800$, leaving $4{,}200$. The two percents cannot simply be added because the second percent is of a different (smaller) amount than the first.",
+    "verify": {
+      "code": "B = symbols('B', positive=True)\nafter_equipment = B * (1 - Rational(30, 100))\nafter_salaries = after_equipment * (1 - Rational(40, 100))\nresult = solve(Eq(after_salaries, 4200), B)[0]\n",
+      "expect": "10000",
+      "choiceValues": [
+        "6000",
+        "7000",
+        "10000",
+        "14000"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-013",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "One-variable data: distributions and measures of center and spread",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A geologist measured the masses of $9$ rock samples. The mean mass of the $9$ samples is $14$ grams. One sample is removed, and the mean mass of the remaining $8$ samples is $12.5$ grams. What is the mass, in grams, of the sample that was removed?",
+    "choices": [
+      "$15.5$",
+      "$26$",
+      "$27.5$",
+      "$100$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This adds the difference of the two means, $14 - 12.5 = 1.5$, to the original mean. The removed value differs from the mean by far more than $1.5$ because its effect is shared across the remaining $8$ samples.",
+      "Correct. The original total is $9 \\times 14 = 126$ grams and the remaining total is $8 \\times 12.5 = 100$ grams, so the removed sample had mass $126 - 100 = 26$ grams.",
+      "Incorrect. This adds $9 \\times 1.5 = 13.5$ to the mean of $14$. The change in the mean is shared among the $8$ remaining samples, so the multiplier is $8$, not $9$.",
+      "Incorrect. This is the total mass of the $8$ remaining samples, $8 \\times 12.5$, not the mass of the one removed sample."
+    ],
+    "explanation": "A mean times the number of values gives the total. The $9$ samples had total mass $9 \\times 14 = 126$ grams. The remaining $8$ samples have total mass $8 \\times 12.5 = 100$ grams. The removed sample accounts for the difference: $126 - 100 = 26$ grams. Check: the removed value is $26 - 14 = 12$ grams above the original mean, and removing it lowers the mean by $\\frac{12}{8} = 1.5$ grams, from $14$ to $12.5$.",
+    "verify": {
+      "code": "total_before = 9 * 14\ntotal_after = 8 * Rational('12.5')\nresult = total_before - total_after\n",
+      "expect": "26",
+      "choiceValues": [
+        "31/2",
+        "26",
+        "55/2",
+        "100"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-014",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Two-variable data: models and scatterplots",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "table": {
+      "caption": "Bacteria Count by Hour",
+      "headers": [
+        "Hours since start",
+        "Bacteria count"
+      ],
+      "rows": [
+        [
+          "0",
+          "500"
+        ],
+        [
+          "1",
+          "600"
+        ],
+        [
+          "2",
+          "720"
+        ],
+        [
+          "3",
+          "864"
+        ]
+      ]
+    },
+    "prompt": "A microbiologist counted the bacteria in a culture at the start of an experiment and at the end of each of the next three hours. The counts are shown in the table. The count increases by the same percent each hour, so an exponential model fits these data exactly. According to this model, about how many bacteria are in the culture $5$ hours after the start?",
+    "choices": [
+      "$1{,}107$",
+      "$1{,}152$",
+      "$1{,}244$",
+      "$1{,}493$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This extends a straight line using the average increase per hour, $\\frac{864 - 500}{3} \\approx 121.3$. The counts are not growing by a constant amount ($100$, then $120$, then $144$), so a linear model does not fit.",
+      "Incorrect. This adds the most recent increase, $144$, twice to $864$. But the increase itself keeps growing by $20\\%$ each hour, so this underestimates the count.",
+      "Correct. Each count is $1.2$ times the one before, so the model is $500(1.2)^t$, and $500(1.2)^5 \\approx 1{,}244$.",
+      "Incorrect. This is $500(1.2)^6$, the predicted count at $6$ hours. The exponent should equal the number of hours since the start, which is $5$."
+    ],
+    "explanation": "Check how the counts change from hour to hour. The ratios are $\\frac{600}{500} = 1.2$, $\\frac{720}{600} = 1.2$, and $\\frac{864}{720} = 1.2$, so the count is multiplied by $1.2$ each hour (the differences $100$, $120$, $144$ are not constant). The model is therefore $N(t) = 500(1.2)^t$ where $t$ is the number of hours since the start. At $t = 5$, $N(5) = 500(1.2)^5 = 500 \\times 2.48832 = 1{,}244.16$, which is about $1{,}244$ bacteria.",
+    "verify": {
+      "code": "counts = [500, 600, 720, 864]\nratios = [Rational(counts[i + 1], counts[i]) for i in range(3)]\nassert len(set(ratios)) == 1          # constant ratio, so exponential\ngrowth = ratios[0]\npredicted = counts[0] * growth**5\nresult = Integer(floor(predicted + Rational(1, 2)))\n",
+      "expect": "1244",
+      "choiceValues": [
+        "1107",
+        "1152",
+        "1244",
+        "1493"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-015",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Two-variable data: models and scatterplots",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "A coffee shop owner recorded, for many days, the daily high temperature $x$, in degrees Fahrenheit, and the number of iced drinks $y$ sold that day. The mean of the $x$-values is $70$, and the mean of the $y$-values is $130$. The line of best fit for the data is the least-squares regression line, and it has a slope of $3.2$. According to the line of best fit, how many iced drinks are predicted to be sold on a day with a high temperature of $85$ degrees Fahrenheit?",
+    "answerValue": 178,
+    "acceptedAnswers": [
+      "178"
+    ],
+    "explanation": "A least-squares regression line always passes through the point $(\\bar{x}, \\bar{y})$, the means of the two variables. Here that point is $(70, 130)$, and the slope is $3.2$, so the line is $y - 130 = 3.2(x - 70)$. At $x = 85$, $y = 130 + 3.2(85 - 70) = 130 + 3.2(15) = 130 + 48 = 178$. The owner should expect about $178$ iced drinks.",
+    "verify": {
+      "code": "x_mean = 70\ny_mean = 130\nslope = Rational('3.2')\nx_new = 85\n# the least-squares line passes through (x_mean, y_mean)\nresult = y_mean + slope * (x_new - x_mean)\n",
+      "expect": "178"
+    }
+  },
+  {
+    "id": "math-psda-medium-016",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "table": {
+      "caption": "Seedling Germination by Light Color",
+      "headers": [
+        "Light color",
+        "Germinated",
+        "Did not germinate",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Blue light",
+          "126",
+          "24",
+          "150"
+        ],
+        [
+          "Red light",
+          "63",
+          "27",
+          "90"
+        ],
+        [
+          "Total",
+          "189",
+          "51",
+          "240"
+        ]
+      ]
+    },
+    "prompt": "A botanist grew $240$ seedlings, some under blue light and some under red light. The table shows how many seedlings germinated under each condition. If one of the $240$ seedlings is selected at random, what is the probability that the seedling was grown under blue light or germinated (or both)?",
+    "choices": [
+      "$\\frac{21}{40}$",
+      "$\\frac{5}{8}$",
+      "$\\frac{63}{80}$",
+      "$\\frac{71}{80}$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is $\\frac{126}{240}$, the probability of blue light and germination together. 'Or' includes every seedling that satisfies at least one of the two conditions.",
+      "Incorrect. This is $\\frac{150}{240}$, the probability of blue light only. It leaves out the red-light seedlings that germinated.",
+      "Incorrect. This is $\\frac{189}{240}$, the probability of germination only. It leaves out the blue-light seedlings that did not germinate.",
+      "Correct. $150 + 189 - 126 = 213$ seedlings are in at least one group, so the probability is $\\frac{213}{240} = \\frac{71}{80}$."
+    ],
+    "explanation": "Count the seedlings that were grown under blue light, or germinated, or both. There are $150$ blue-light seedlings and $189$ seedlings that germinated, but the $126$ seedlings that are both blue-light and germinated were counted in each total, so subtract them once: $150 + 189 - 126 = 213$. (Directly: the blue-light row has $150$ seedlings, plus the $63$ red-light seedlings that germinated, gives $213$.) The probability is $\\frac{213}{240} = \\frac{71}{80}$.",
+    "verify": {
+      "code": "blue_germ, blue_no = 126, 24\nred_germ, red_no = 63, 27\ntotal = blue_germ + blue_no + red_germ + red_no\nblue = blue_germ + blue_no\ngerminated = blue_germ + red_germ\np_union = Rational(blue, total) + Rational(germinated, total) - Rational(blue_germ, total)\n# cross-check by counting the cells directly\nassert p_union == Rational(blue_germ + blue_no + red_germ, total)\nresult = p_union\n",
+      "expect": "71/80",
+      "choiceValues": [
+        "21/40",
+        "5/8",
+        "63/80",
+        "71/80"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-017",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Inference from sample statistics and margin of error",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A polling organization selected a random sample of $400$ residents of a city and reported a margin of error of $5$ percentage points for its estimate of the percent of residents who support a new transit plan. The organization then selects a new random sample of $1{,}600$ residents from the same city, using the same method and confidence level. Assuming that the margin of error is inversely proportional to the square root of the sample size, what is the margin of error, in percentage points, for the new sample?",
+    "choices": [
+      "$1.25$",
+      "$2.5$",
+      "$3.75$",
+      "$5$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This treats the margin of error as inversely proportional to the sample size itself: quadrupling the sample would divide $5$ by $4$. The problem says it is inversely proportional to the square root of the sample size.",
+      "Correct. The sample size is $4$ times as large, so the margin of error is divided by $\\sqrt{4} = 2$: $\\frac{5}{2} = 2.5$.",
+      "Incorrect. This reduces $5$ by one quarter, $5(1 - 0.25)$, as if quadrupling the sample took away $25\\%$ of the margin. The relationship is a division by $\\sqrt{4}$, not a subtraction.",
+      "Incorrect. This keeps the margin of error unchanged, but a larger sample from the same population gives a more precise estimate and a smaller margin of error."
+    ],
+    "explanation": "If the margin of error $m$ is inversely proportional to $\\sqrt{n}$, then $m \\sqrt{n}$ is constant. For the first sample, $m\\sqrt{n} = 5\\sqrt{400} = 5 \\times 20 = 100$. For the new sample, $m \\sqrt{1600} = m \\times 40 = 100$, so $m = 2.5$ percentage points. Quadrupling the sample size divides the margin of error by $\\sqrt{4} = 2$, so it is cut in half, not in fourths.",
+    "verify": {
+      "code": "m1 = 5\nn1 = 400\nn2 = 1600\nk = m1 * sqrt(n1)        # constant of inverse proportionality to sqrt(n)\nresult = simplify(k / sqrt(n2))\n",
+      "expect": "5/2",
+      "choiceValues": [
+        "5/4",
+        "5/2",
+        "15/4",
+        "5"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-medium-018",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Evaluating statistical claims: observational studies and experiments",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A researcher wants to test whether a new tutoring program raises the math scores of students in a school district of $12{,}000$ students. The researcher wants to be able to conclude that the program causes higher scores among the students in the district. Which of the following study designs best supports such a conclusion?",
+    "choices": [
+      "Select $400$ students at random from the district, randomly assign half of them to the program and the other half to no program, and compare the mean scores of the two groups.",
+      "Select $400$ students at random from the district, let each selected student decide whether to join the program, and compare the mean scores of those who joined with those who did not.",
+      "Select $400$ volunteers from the district, randomly assign half of them to the program and the other half to no program, and compare the mean scores of the two groups.",
+      "Select $400$ students at random from the district, give all of them the program, and compare each student's score after the program with that student's score from the previous year."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Random selection from the district allows the result to be generalized to the district, and random assignment to program or no program makes the two groups comparable, which supports a cause-and-effect conclusion.",
+      "Incorrect. Students who choose the program may differ from those who do not (for example, in motivation), so a score difference could be due to those differences rather than the program. Random selection alone does not support a causal conclusion.",
+      "Incorrect. Random assignment supports a causal conclusion for the volunteers, but volunteers may differ from the district's students, so the conclusion cannot be extended to the whole district.",
+      "Incorrect. With no comparison group, any change in scores could be due to the students maturing, an easier test, or other changes during the year. Without random assignment to a control group, causation cannot be concluded."
+    ],
+    "explanation": "Two design features matter. Random selection of participants from the district makes the sample representative, which allows the findings to be extended to the district. Random assignment of participants to the program or a control group makes the two groups similar in every way except the program, which is what allows a cause-and-effect conclusion. Only the first design has both features. Letting students choose the program removes random assignment; using volunteers removes random selection; and giving everyone the program removes the control group entirely.",
+    "verify": {
+      "code": "# Each design: (random selection from district, random assignment, has comparison group)\ndesigns = [\n    (True, True, True),\n    (True, False, True),\n    (False, True, True),\n    (True, False, False),\n]\n# Cause-and-effect for the whole district needs all three features.\nmatches = [i + 1 for i, d in enumerate(designs) if all(d)]\nassert len(matches) == 1\nresult = Integer(matches[0])\n",
+      "expect": "1",
+      "choiceValues": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  }
+]

@@ -1,0 +1,311 @@
+[
+  {
+    "id": "rw-cs-medium-011",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 report on materials science.",
+    "stimulus": "Most alloys grow brittle as they are chilled, so metallurgists anticipated that a new nickel-based alloy would shatter in tests at temperatures near absolute zero. Instead it grew tougher, absorbing more energy before breaking. The finding was ______ enough that the team repeated the measurements on three separate batches before reporting it.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "unremarkable",
+      "startling",
+      "gradual",
+      "obvious"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. An unremarkable result would match expectations and would not require repeating the tests on separate batches. The passage stresses that the outcome ran against what was anticipated.",
+      "Correct. The alloy did the opposite of what metallurgists expected, and the team's response was to repeat the measurements on three batches before reporting. A result that overturns expectations strongly enough to prompt that much double-checking is startling.",
+      "Incorrect. Gradual describes a slow change over time, but the passage describes a surprising outcome of a single kind of test, not a slow trend.",
+      "Incorrect. If the result were obvious, metallurgists would have predicted it. Instead they anticipated the opposite, so the finding cannot have been obvious."
+    ],
+    "explanation": "Two details determine the word. First, metallurgists expected the alloy to shatter in the cold, and it became tougher instead, so the result contradicted expectations. Second, the team repeated the measurements on three separate batches before reporting, which is what researchers do when a result is surprising enough to need extra confirmation. 'Startling' fits both. 'Unremarkable' and 'obvious' would suggest the outcome was expected, and 'gradual' describes a pace of change that the passage never discusses.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-medium-012",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 profile of an architect.",
+    "stimulus": "The early drawings of the architect Lucia Marchetti are strikingly ______: every wall is a plain straight line, every window an unframed rectangle, and not one surface carries a molding, a pattern, or a flourish. Only after she began traveling in the 1990s did curves and ornament enter her work, first as small details and eventually as the governing logic of her buildings.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "ornate",
+      "tentative",
+      "cluttered",
+      "austere"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Ornate means heavily decorated. The passage says her early drawings had no moldings, patterns, or flourishes, and that ornament appeared only later.",
+      "Incorrect. Tentative suggests hesitation or uncertainty. The drawings are described by their plain, definite lines, and nothing suggests she was unsure.",
+      "Incorrect. Cluttered implies too many elements crowded together. The drawings are bare, with every surface left free of decoration.",
+      "Correct. The passage describes drawings with only plain lines and unframed rectangles, and no moldings, patterns, or flourishes. Severely plain, without decoration, is what 'austere' means."
+    ],
+    "explanation": "The colon introduces specific details that define the blank: plain straight walls, unframed windows, and no moldings, patterns, or flourishes. The next sentence confirms the contrast by saying that curves and ornament appeared only later. The word that names this severe plainness is 'austere.' 'Ornate' and 'cluttered' describe the opposite, since both involve an excess of features, and 'tentative' describes a manner of working that the details do not suggest."
+  },
+  {
+    "id": "rw-cs-medium-013",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 article about social science research.",
+    "stimulus": "The survey's authors presented their finding, that residents prefer shorter commutes to higher pay, as a general fact about workers. But every respondent lived in the same mid-sized city, where commutes are already short and congestion is rare. Critics have therefore called the claim ______: it may be true of that city without being true of workers everywhere.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "overstated",
+      "unfounded",
+      "trivial",
+      "ambiguous"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The authors treated a result from one city as a fact about all workers. Critics say the claim may hold in that city but cannot be assumed everywhere, which means it goes further than the evidence allows: it is overstated.",
+      "Incorrect. Unfounded would mean the claim has no basis at all, but the passage grants that it may be true of the city surveyed. The problem is its reach, not its basis.",
+      "Incorrect. Trivial means unimportant. The critics' complaint is about the claim being too broad, not about its significance.",
+      "Incorrect. Ambiguous means open to more than one meaning. The claim is stated clearly; what is questioned is how widely it applies."
+    ],
+    "explanation": "After the colon, the critics' objection is spelled out: the claim could be true of one city without being true elsewhere. This means the authors have asserted more than their sample supports, which is what 'overstated' conveys. 'Unfounded' is tempting but too strong, because the objection concedes that the finding may hold for that city. 'Trivial' and 'ambiguous' refer to a claim's importance and clarity, neither of which is at issue."
+  },
+  {
+    "id": "rw-cs-medium-014",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 article about plant ecology.",
+    "stimulus": "Ecologists often describe knotweed as an unstoppable invader, but a ten-year field study complicates that picture. In sunlit plots the plant overwhelmed native species; in shaded plots it grew no faster than they did. Its dominance, the researchers conclude, is ______ rather than inherent, appearing only under particular conditions of light.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "intrinsic",
+      "universal",
+      "contingent",
+      "gradual"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Intrinsic means inherent, which is exactly what the sentence says the dominance is not ('rather than inherent').",
+      "Incorrect. Universal would mean the dominance occurs everywhere, but the study found it absent in shaded plots.",
+      "Correct. The knotweed dominates only in sunlit plots and not in shade, so its dominance depends on conditions. Something that depends on circumstances, as opposed to being inherent, is contingent.",
+      "Incorrect. Gradual describes how slowly something develops. The passage describes dependence on light, not the speed of any change."
+    ],
+    "explanation": "The blank is contrasted with 'inherent' by the phrase 'rather than,' so the word must mean roughly the opposite of inherent. The preceding sentences supply the evidence: knotweed overwhelmed native species in sun but grew no faster than they did in shade. Its dominance therefore depends on conditions, which is what 'contingent' means. 'Intrinsic' repeats the idea the sentence rejects, 'universal' contradicts the shaded-plot result, and 'gradual' concerns speed, which is not in question.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-medium-015",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 article about seismology.",
+    "stimulus": "Seismologists locate an earthquake by comparing when two kinds of waves reach a recording station. Primary waves travel faster than secondary waves, so the lag between their arrivals grows with the distance from the source. One station can therefore reveal how far away a quake occurred, but not in which direction. With records from three stations, however, each distance defines a circle around that station, and the quake's origin lies where the three circles meet.",
+    "prompt": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      "It describes a debate about two kinds of waves and sides with one camp.",
+      "It lists the instruments used to detect waves and ranks them by accuracy.",
+      "It presents a hypothesis about how earthquake waves travel and then reports an experiment designed to test that hypothesis.",
+      "It explains a method, notes a limitation of using it at a single site, and describes how more data resolve the limitation."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. No disagreement among scientists is described. Both kinds of waves are used together in a single method.",
+      "Incorrect. Instruments are not listed or ranked; stations are mentioned only as places where waves are recorded.",
+      "Incorrect. The text describes an established technique and does not present a hypothesis or an experiment.",
+      "Correct. The text explains how wave lag gives distance, says one station cannot reveal direction (the limitation), and then shows that three stations' circles intersect at the origin (the resolution)."
+    ],
+    "explanation": "Trace what each sentence does. The first two explain a method: compare arrival times of two wave types, and the lag reveals distance. The third sentence states a limitation, since one station gives distance but not direction. The last sentence, introduced by 'however,' describes how three stations overcome this by intersecting circles. That progression is method, limitation, resolution. The remaining options describe structures (a debate, a ranked list of instruments, a hypothesis followed by an experiment) that never appear in the text.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-medium-016",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2018 essay about maritime history.",
+    "stimulus": "For two centuries the lighthouse at Cape Varden has been credited with saving ships from the reef below. Port records, however, complicate that story. Wrecks near the cape rose rather than fell in the decade after the light was first lit. Captains, the records suggest, grew bolder once they trusted the beam, and began taking routes they had previously avoided.",
+    "prompt": "Which choice best describes the function of the sentence “Wrecks near the cape rose rather than fell in the decade after the light was first lit” in the text as a whole?",
+    "choices": [
+      "It presents a fact that appears to contradict the belief described earlier.",
+      "It offers an example of a captain who ignored the lighthouse beam.",
+      "It explains why captains began taking riskier routes.",
+      "It restates the conventional account of the lighthouse's value."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The earlier sentences describe the belief that the lighthouse saved ships. This sentence reports that wrecks increased after the light was lit, which seems to contradict that belief and is why the passage says the story is 'complicated.'",
+      "Incorrect. The sentence reports a rise in wrecks overall and describes no individual captain. The next sentence suggests captains trusted the beam, not that they ignored it.",
+      "Incorrect. This is the work of the following sentence, which says captains grew bolder. The quoted sentence reports an outcome, not a reason.",
+      "Incorrect. The conventional account is given in the first sentence. The quoted sentence challenges it rather than repeating it."
+    ],
+    "explanation": "The first sentence states a long-standing belief: the lighthouse saved ships. The second sentence signals trouble with 'however,' and the quoted sentence then supplies the troubling fact, an increase in wrecks after the light was lit. The final sentence offers a possible explanation for it. The quoted sentence therefore functions as a piece of evidence that runs against the earlier belief. Choices that call it an explanation, a restatement, or a description of one captain's behavior assign it roles that belong to other sentences or to nothing in the text."
+  },
+  {
+    "id": "rw-cs-medium-017",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 short story.",
+    "stimulus": "When the ferry horn sounded, Wen did not look up from the net she was mending. The other passengers pressed to the rail to watch the city rise out of the haze; she had crossed on this boat every working day for thirty years and regarded the skyline the way she regarded the tide tables, as information. Only when a child beside her gasped did her hands pause, briefly, before resuming.",
+    "prompt": "Which choice best describes the function of the final sentence in the text as a whole?",
+    "choices": [
+      "It shows that Wen is irritated by the child's reaction.",
+      "It suggests that Wen's apparent indifference to the view is not total.",
+      "It reveals that Wen is about to leave her job on the ferry.",
+      "It demonstrates that Wen's long experience has made her skilled at mending nets."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Nothing in the sentence indicates annoyance. The pause is brief, and she resumes work without comment.",
+      "Correct. Up to that point Wen seems untouched by the skyline. The final sentence shows her hands pausing when the child gasps, a small sign that the view still registers with her.",
+      "Incorrect. The text gives no hint that she is leaving; it emphasizes the long routine of her daily crossing.",
+      "Incorrect. Her skill is never the subject of the passage, and the pause interrupts the work rather than displaying expertise."
+    ],
+    "explanation": "The passage builds a picture of Wen as unmoved: she keeps mending while others rush to the rail, and she thinks of the skyline as mere information. The last sentence adds a small qualification. The word 'Only' marks how rarely she reacts, but her hands do pause when the child gasps. That pause hints that she is not entirely indifferent. The wrong answers read in annoyance, a plan to quit, or a display of skill, none of which the sentence supports."
+  },
+  {
+    "id": "rw-cs-medium-018",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 article about workplace research.",
+    "stimulus": "Sociologists once worried that remote work would erode workplace friendships. Early surveys seemed to confirm the worry: employees who worked from home reported fewer close colleagues than employees who worked in offices. But the office workers in those surveys had mostly been with their employers for years, while many remote workers had just been hired. When a later study compared only employees hired within the same six months, the gap in reported friendships all but disappeared.",
+    "prompt": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      "It compares two research methods and recommends the more reliable one.",
+      "It describes a trend in workplace friendships and predicts its eventual reversal.",
+      "It outlines a concern, identifies a flaw in the evidence for it, and reports a finding that undermines it.",
+      "It presents a theory about workplace friendships and then reports a later study that fully confirms the theory."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The text does not compare methods or issue a recommendation. It compares groups of employees.",
+      "Incorrect. No prediction about the future is made, and the later study is a report of past findings rather than a forecast.",
+      "Correct. The text begins with a worry and the surveys supporting it, points out that the groups compared differed in time with their employers (the flaw), and ends with a later study that makes the gap nearly disappear.",
+      "Incorrect. The later study works against the early worry rather than confirming it."
+    ],
+    "explanation": "The first two sentences give the original concern and the surveys that seemed to support it. The sentence beginning 'But' reveals the problem: remote workers were mostly new hires, and office workers had long-standing relationships, so the comparison was unfair. The last sentence reports a fairer comparison in which the gap 'all but disappeared,' weakening the original worry. That makes the structure concern, flaw in the evidence, undermining result. The other choices describe a comparison of research methods, a forecast, or a confirmation, none of which the text contains."
+  },
+  {
+    "id": "rw-cs-medium-019",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent discussions of an oxygen-depleted coastal region.",
+    "stimulus": "Text 1\nEach summer a region of coastal water along the Marlowe Shelf loses nearly all its dissolved oxygen, and fish either flee or die. Oceanographer Reza Falk attributes the dead zone to fertilizer washed down the river: nutrients feed algal blooms, and when the algae decay, bacteria consume the oxygen.\n\nText 2\nFertilizer runoff surely feeds the blooms. But the Marlowe dead zone grew in 2015 and 2016, years when river nutrient loads were the lowest on record. In those years the surface water was unusually warm and calm, so oxygen-rich surface layers did not mix downward. Runoff supplies the fuel; stratification may decide how much of it matters.",
+    "prompt": "Which choice best describes the relationship between Text 1 and Text 2?",
+    "choices": [
+      "Text 2 provides data that confirms the explanation offered in Text 1.",
+      "Text 2 rejects the explanation offered in Text 1 and proposes that warm, calm water, not fertilizer, is the whole cause.",
+      "Text 2 accepts Text 1's cause as a contributing factor but cites evidence that a second factor also matters.",
+      "Text 2 questions whether the dead zone described in Text 1 occurs every summer."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The data in Text 2 (growth during low-nutrient years) cut against fertilizer as the whole explanation, so they do not confirm Text 1.",
+      "Incorrect. Text 2 does not reject fertilizer; it says runoff 'surely' feeds the blooms and 'supplies the fuel.'",
+      "Correct. Text 2 grants that runoff feeds the blooms, so it accepts Falk's cause as a contributor. It then notes that the zone grew in years with the lowest nutrient loads, pointing to warm, calm water that prevents mixing as another factor.",
+      "Incorrect. Text 2 does not challenge the regularity of the dead zone and itself reports its growth in particular years."
+    ],
+    "explanation": "To describe how the texts relate, compare their positions. Text 1 attributes the dead zone to fertilizer runoff. Text 2 begins by agreeing that runoff feeds the blooms and calls it the 'fuel.' But it adds that the zone grew in years when nutrient loads were at record lows, and that warm, calm water prevented oxygen from mixing down. Text 2 therefore accepts the first cause as one contributor while adding a second factor. It neither confirms Text 1 as a full explanation nor rejects it outright, and it does not question that the dead zone recurs.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-medium-020",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent discussions of urban health research.",
+    "stimulus": "Text 1\nResidents who live within a few blocks of a public park have blood pressure that averages four points lower than that of residents elsewhere in the city, according to a health survey. Epidemiologist Anika Rao attributes the difference to the parks themselves: they invite walking and offer relief from noise and stress.\n\nText 2\nThe association is real, but its direction is not settled. People in good health are more likely to want to live beside a park, and those who can choose where to live are also those who can afford regular medical care. The parks may be a symptom of who lives nearby rather than a cause of their health.",
+    "prompt": "Which finding, if true, would most directly weaken the concern raised in Text 2?",
+    "choices": [
+      "Blood pressure in the survey was lower among residents who visited a park at least once a week than among residents who rarely or never visited one.",
+      "Residents near parks reported being more satisfied with their neighborhoods than other residents.",
+      "Housing near parks costs more on average than housing elsewhere in the city.",
+      "Residents randomly assigned to housing near parks had lower blood pressure two years later than those randomly assigned to housing farther away."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Residents choose how often to visit parks, so healthier people may simply visit more often. This does nothing to address the selection concern.",
+      "Incorrect. Satisfaction is unrelated to whether healthier people select where to live, so the concern in Text 2 is left untouched.",
+      "Incorrect. This supports Text 2's point that wealthier residents are the ones who can choose to live near parks, so it would strengthen rather than weaken the concern.",
+      "Correct. Text 2's concern is that healthier or wealthier people choose to live near parks. If housing is assigned randomly, the residents' choices cannot explain the difference, so lower blood pressure among those placed near parks directly weakens the concern."
+    ],
+    "explanation": "Text 2 argues that people who live near parks may differ from others in ways that affect blood pressure, because healthy or well-off people can choose to live there. To weaken that concern, a finding must show lower blood pressure even when residents did not choose where to live, which is what random assignment does. Weekly park visits are still self-selected, neighborhood satisfaction is irrelevant to health selection, and higher housing costs would actually back up Text 2's suspicion about who lives near parks.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-medium-021",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent essays about medieval trade guilds.",
+    "stimulus": "Text 1\nThe merchant guilds of the Ostrane League prescribed in detail how goods were to be made: the width of a bolt of cloth, the alloy of a candlestick. Such rules, argues historian Peter Valk, fixed existing methods in place. A craftsman who tried a new dye or a faster loom risked a fine, and so innovation drifted to towns where guild authority was weak.\n\nText 2\nThe same rules had another effect. Because a guild standard had to be identical in every member town, masters taught apprentices the standard method, and apprentices carried it, along with any improvement the master had absorbed, to the next town when they traveled as journeymen. Historian Sana Okafor holds that guild regulation, far from freezing technique, gave it routes along which to travel.",
+    "prompt": "Based on the texts, the authors would most likely disagree about whether guild regulations",
+    "choices": [
+      "restrained technical improvement or helped it spread among towns.",
+      "were applied uniformly in every town of the League.",
+      "carried fines for craftsmen who departed from them.",
+      "first arose in the towns where guild authority was weakest."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Text 1 argues the rules froze existing methods and drove innovation away; Text 2 argues the same rules created routes along which improvements traveled. They disagree on whether regulation held technique back or helped it spread.",
+      "Incorrect. Text 2 says standards were identical across member towns, and Text 1 does not dispute this; the authors disagree about effects, not uniformity.",
+      "Incorrect. Only Text 1 mentions fines, and Text 2 does not contradict it, so this is not a point of disagreement.",
+      "Incorrect. Neither text discusses where the regulations originated; Text 1 says innovation moved to towns with weak guilds, which is a different claim."
+    ],
+    "explanation": "Identify what each author claims about the effects of guild rules. Valk says they fixed existing methods in place and pushed innovation toward towns with weaker guilds. Okafor says they did not freeze technique but gave it routes for travel, as apprentices carried improvements between towns. The disagreement is about whether regulation restrained technical change or helped it spread. Uniform standards and fines are details one text mentions and the other leaves undisputed, and neither text addresses where the rules first arose."
+  },
+  {
+    "id": "rw-cs-medium-022",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent essays about film adaptations.",
+    "stimulus": "Text 1\nA film adapted from a novel owes the book a debt, and the debt should be paid in fidelity. When a director drops characters, rewrites the ending, or moves the story to another century, audiences who love the book are cheated of the thing they came for. The adaptation that keeps faith with its source respects both the author and the readers.\n\nText 2\nTo adapt is to translate, and no translator carries a text over word for word. A novel can spend forty pages inside a character's thoughts; a film must show them in a glance. A film that preserves every incident of the book may lose its spirit, while one that rearranges the incidents can keep that spirit alive. Fidelity matters, but it must be fidelity to what the book does, not merely to what it says.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the standard of fidelity set out in Text 1?",
+    "choices": [
+      "By claiming that audiences who love a novel should not expect to enjoy its film adaptation.",
+      "By arguing that being true to a novel may require changing its particular details.",
+      "By insisting that directors should write original screenplays instead of adapting novels.",
+      "By agreeing that retaining every character and incident is the surest way to respect a novel."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Text 2 does not say audiences will be disappointed; it says a rearranged adaptation can keep the spirit alive.",
+      "Correct. Text 2 says a film that keeps every incident may lose the novel's spirit while one that rearranges incidents may preserve it. It therefore holds that fidelity can require changes to details.",
+      "Incorrect. Text 2 accepts adaptation as legitimate, comparing it to translation, and does not suggest abandoning it.",
+      "Incorrect. Text 2 warns that preserving every incident 'may lose its spirit,' so it would not call this the surest way."
+    ],
+    "explanation": "Text 1 sets a standard: an adaptation should stay faithful, which it illustrates with dropping characters or changing endings. Text 2 does not reject fidelity ('Fidelity matters') but redefines it as faithfulness to what the book does rather than what it says. Because a film cannot reproduce a novel's inner thoughts in the same way, remaining true to the novel's spirit may require rearranging or changing details. The other options claim Text 2 dismisses adaptation or endorses the exact standard it questions."
+  }
+]

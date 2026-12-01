@@ -1,0 +1,301 @@
+[
+  {
+    "id": "rw-eoi-hard-023",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Pteropods are tiny marine snails whose shells are made of aragonite, a mineral that dissolves faster in more acidic seawater.\n- Marine chemist Imelda Kaur collected pteropods at 24 sites along the Verana coast and measured the seawater’s acidity at each one.\n- Shells from the 6 most acidic sites were thin and pitted.\n- Shells from the other 18 sites were mostly smooth and intact.\n- The 24 sites were similar in temperature and salinity.",
+    "prompt": "The student wants to explain why the condition of the shells from the most acidic sites matches what the properties of aragonite would predict. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Kaur found thin, pitted pteropod shells at the 6 most acidic of her 24 sites and mostly smooth, intact shells at the other 18 sites, all 24 of which were similar in temperature and salinity.",
+      "Pteropod shells are made of aragonite, a mineral that dissolves faster in more acidic seawater, and Kaur measured the acidity at each of 24 sites along the Verana coast.",
+      "Because the 24 sites were similar in temperature and salinity, acidity must be the cause of the thin, pitted shells that Kaur found at the 6 most acidic sites.",
+      "Aragonite dissolves faster in more acidic seawater, so thin, pitted shells at Kaur’s 6 most acidic sites, unlike the mostly smooth shells at the other 18, are what the mineral predicts."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. It reports what Kaur found, but it never mentions aragonite or how acidity affects it, so it explains nothing.",
+      "Incorrect. It supplies the chemical property, but it never reports the condition of the shells from the most acidic sites, so it does not show the match.",
+      "Incorrect. It claims acidity is the cause without mentioning aragonite’s property, which is the basis for the prediction the goal asks about.",
+      "Correct. It combines the property of aragonite (dissolves faster in more acidic water) with the observation (thin, pitted shells at the 6 most acidic sites), showing that the observation is what the property predicts."
+    ],
+    "explanation": "The goal requires two pieces of information joined together: the prediction (aragonite dissolves faster in more acidic seawater) and the observation that matches it (thin, pitted shells at the most acidic sites, in contrast to the other sites). Each distractor does half the job. One reports only the observations, one gives only the chemistry and the sampling, and one claims a cause from the site similarity without invoking the property of aragonite that makes the prediction.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-024",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Archivists at the Corvane Institute scanned all 40,000 pages of the town’s council minutes and corrected by hand the passages that the software flagged as uncertain. ______ a search for the name of the 1840s mayor, Teague, returned no results, because the software had confidently misread the unusual spelling as “Tengue” on nearly every page.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Therefore,",
+      "Even so,",
+      "In other words,",
+      "Similarly,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Therefore” would make the failed search a result of the archivists’ careful work, which is illogical.",
+      "Correct. The archivists’ effort would lead a reader to expect a successful search, but it failed anyway. “Even so” signals that unexpected outcome in spite of the effort.",
+      "Incorrect. The failed search does not restate the archivists’ work; it reports a different outcome.",
+      "Incorrect. “Similarly” would suggest that the failed search resembles the careful scanning, but they are opposed in effect."
+    ],
+    "explanation": "The first sentence describes extensive, careful work that should make the minutes searchable. The second sentence reports that a search for an important name nevertheless failed. The relationship is a surprising result despite the preceding effort, which “Even so” signals. “Therefore” would present the failure as a consequence of the careful work, “In other words” would treat it as a restatement, and “Similarly” would claim a parallel that does not exist."
+  },
+  {
+    "id": "rw-eoi-hard-025",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- In 2018, the Orrin County school district moved from a five-day to a four-day school week.\n- Each school day was lengthened by 50 minutes, but total instructional time still fell by about 4 percent.\n- Over the next three years, reading scores in grades 3 through 5 did not change significantly.\n- Over the same period, math scores in grades 3 through 5 fell by about 3 points.\n- The district estimated that the change saved money on transportation and utilities.",
+    "prompt": "The student wants to show that the effect of the schedule change on test scores differed by subject. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Orrin County’s four-day week lengthened each school day by 50 minutes yet still reduced total instructional time by about 4 percent, while saving money on transportation and utilities, according to the district’s own estimate.",
+      "Reading scores in grades 3 through 5 did not change significantly during the three years after Orrin County moved to a four-day school week in 2018.",
+      "Over three years, math scores in grades 3 through 5 in Orrin County fell by about 3 points after the move to a four-day week, but reading scores in those grades did not change significantly.",
+      "Math scores in grades 3 through 5 fell by about 3 points in the three years after Orrin County adopted a four-day week, a change that also cut instructional time by about 4 percent."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. It discusses instructional time and savings, not test scores in either subject.",
+      "Incorrect. It reports the result for reading only, so it cannot show a difference between subjects.",
+      "Correct. It sets the decline in math scores against the lack of change in reading scores, showing that the effect differed by subject.",
+      "Incorrect. It reports the math decline and the reduction in instructional time but says nothing about reading, so no difference between subjects is shown."
+    ],
+    "explanation": "To show that the effect differed by subject, a sentence must report outcomes for both subjects and set them against each other. Only the correct choice reports a decline in math and no significant change in reading. Two distractors report a single subject, which cannot establish a difference, and the other discusses time and costs rather than scores."
+  },
+  {
+    "id": "rw-eoi-hard-026",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "The two sets of flood measurements agreed on nearly everything about the river’s 2019 crest except its timing. ______ the older gauges recorded the peak about six hours later than the newer radar sensors did.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Specifically,",
+      "In contrast,",
+      "Previously,",
+      "Consequently,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The first sentence says only that the measurements disagreed about timing, and the second supplies the exact disagreement. “Specifically” introduces that precise detail.",
+      "Incorrect. “In contrast” would introduce a new opposing point, but the second sentence spells out the disagreement already announced.",
+      "Incorrect. “Previously” would place the gauge readings earlier in time than the disagreement, which confuses the logic.",
+      "Incorrect. “Consequently” would make the gauge readings a result of the disagreement, but they are its content."
+    ],
+    "explanation": "The first sentence names the one point of disagreement, the timing of the crest. The second sentence states exactly how the two sets of measurements differed on that point. The relationship is a general claim followed by the precise detail that fills it in, which “Specifically” signals. “In contrast” would suggest a new opposition, “Previously” a time shift, and “Consequently” a cause-and-effect link, none of which exists.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-027",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Wind turbines can kill bats, which are most active on warm nights with light wind.\n- At the Marrow Hills wind farm, operators kept the turbines still whenever wind speeds fell below 5 meters per second during one summer.\n- Bat deaths at the farm that summer were 62 percent lower than in the previous summer.\n- The wind farm’s annual electricity output fell by less than 1 percent.\n- The researchers noted that the results came from a single site over a single summer.",
+    "prompt": "The student wants to present the outcome of the Marrow Hills change as a large benefit achieved at a small cost. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Keeping turbines still at wind speeds below 5 meters per second at the Marrow Hills wind farm lowered bat deaths by 62 percent compared with the previous summer, although the results came from a single site.",
+      "At the Marrow Hills wind farm, keeping turbines still in light winds during one summer cut bat deaths by 62 percent while reducing annual electricity output by less than 1 percent.",
+      "Wind turbines can kill bats, which are most active on warm nights with light wind, so the operators of the Marrow Hills wind farm kept the turbines still below 5 meters per second.",
+      "The Marrow Hills wind farm’s annual electricity output fell by less than 1 percent in a summer when operators kept the turbines still at wind speeds below 5 meters per second, a result from a single site."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. It reports the large drop in bat deaths and a caveat, but it never states the cost to electricity output.",
+      "Correct. It pairs the benefit (62 percent fewer bat deaths) with the cost (less than 1 percent less electricity), which is the large-benefit, small-cost outcome the goal asks for.",
+      "Incorrect. It gives the reason for and the nature of the change but reports neither the benefit nor the cost.",
+      "Incorrect. It reports the small cost and a caveat, but not the benefit of fewer bat deaths."
+    ],
+    "explanation": "The goal combines two quantities: a large benefit (a 62 percent drop in bat deaths) and a small cost (less than a 1 percent drop in output). Only the correct choice reports both. Each distractor does part of the job: one gives the benefit and a caveat, one the cost and a caveat, and one only the background and the nature of the change.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-028",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Under its charter, the Halvorsen Fund may not allow its position in the shares of any one company to exceed a tenth of the fund’s total assets. ______ no single company, however promising, can account for more than ten percent of what the fund owns.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Likewise,",
+      "Even so,",
+      "On the other hand,",
+      "In other words,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Likewise” would introduce a second, parallel case, but the second sentence describes the same rule, not a similar one.",
+      "Incorrect. “Even so” would introduce something that holds in spite of the charter, but the second sentence simply restates the charter’s limit; “however promising” stresses that the rule has no exceptions rather than opposing it.",
+      "Incorrect. “On the other hand” would introduce a contrasting point, but the second sentence expresses the same rule in plainer words.",
+      "Correct. A position in one company that may not “exceed a tenth of the fund’s total assets” is the same as a company that cannot “account for more than ten percent of what the fund owns.” “In other words” introduces that restatement."
+    ],
+    "explanation": "The first sentence states the charter’s limit in technical terms (a “position” that may not “exceed a tenth of the fund’s total assets”); the second says the same thing in plain language, from the company’s side, and adds no new information. That is restatement, which “In other words” signals. The phrase “however promising” can lure readers toward “Even so” or “On the other hand,” but it only stresses that the rule allows no exceptions; nothing in the second sentence works against the first. “Likewise” would introduce a separate, parallel case."
+  },
+  {
+    "id": "rw-eoi-hard-029",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Lantern Weights is a 2014 collection of 41 poems by Renata Oyelaran.\n- Every poem in the collection has exactly 14 lines, but none of them rhymes.\n- The poems describe the work of lamplighters in a coastal town during the 1800s.\n- Oyelaran based the poems on shipping records and on diaries kept by lamplighters’ families.\n- Most reviewers praised the collection, though one critic found its uniform line count monotonous.",
+    "prompt": "The student wants to introduce Lantern Weights to an audience unfamiliar with it, identifying both its form and its subject. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Lantern Weights, a 2014 collection by Renata Oyelaran, consists of 41 unrhymed fourteen-line poems about the work of lamplighters in a coastal town during the 1800s.",
+      "Lantern Weights, a 2014 collection of 41 poems by Renata Oyelaran, is made up of poems that each have exactly 14 lines but do not rhyme.",
+      "The poems in Renata Oyelaran’s Lantern Weights describe the work of lamplighters in a coastal town in the 1800s and draw on shipping records and diaries kept by lamplighters’ families.",
+      "Most reviewers praised Lantern Weights, Renata Oyelaran’s 2014 collection, though one critic found the uniform line count of its 41 poems monotonous."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It identifies the collection, its author and date, its form (41 unrhymed 14-line poems), and its subject (lamplighters’ work in a coastal town).",
+      "Incorrect. It describes the form accurately but says nothing about the subject of the poems.",
+      "Incorrect. It gives the subject and the sources but does not describe the poems’ form, and it does not give the year of publication.",
+      "Incorrect. It reports critical reception and mentions the line count, but it does not identify the subject and gives a thinner picture of the form."
+    ],
+    "explanation": "The goal asks for two specific things, form and subject, delivered to readers who have never heard of the book. The correct choice names the collection and gives its form (41 poems of 14 unrhymed lines) and its subject (lamplighters in a coastal town in the 1800s). One distractor covers form only, one covers subject and sources only, and the last reports reviews."
+  },
+  {
+    "id": "rw-eoi-hard-030",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "The valley floor’s clay-rich soil holds water long after rain has stopped, while the sandy soil of the surrounding slopes drains within hours. ______ vineyards on the slopes usually need irrigation by midsummer, but those on the valley floor rarely do.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Moreover,",
+      "Nevertheless,",
+      "Consequently,",
+      "Likewise,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Moreover” adds another point of the same kind, but the second sentence reports a result of the soil difference.",
+      "Incorrect. “Nevertheless” would signal that the vineyards’ needs are surprising given the soils, but they are exactly what the soils predict.",
+      "Correct. Sandy slopes drain quickly and clay holds water, so slope vineyards need irrigation sooner. “Consequently” signals that result.",
+      "Incorrect. “Likewise” would suggest that the slopes and valley floor behave alike, but the passage contrasts them."
+    ],
+    "explanation": "The first sentence explains how the two soils handle water, and the second reports the practical effect on vineyards. The second sentence is not an extra fact about the soils; it follows from them. That is a cause-and-effect relationship, so “Consequently” is correct. “Moreover” tempts because new information follows, but it would treat the irrigation need as an independent addition.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-031",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Plant physiologist Dara Lindqvist tested whether a seaweed extract helps wheat plants recover from drought.\n- She grew 120 wheat plants in a greenhouse and sprayed half of them with the extract and half with plain water.\n- All of the plants then received no water for ten days.\n- After rewatering, 71 percent of the sprayed plants recovered, compared with 43 percent of the unsprayed plants.\n- No field trials of the extract have been conducted.",
+    "prompt": "The student wants to report the result of the experiment while cautioning about the limits of the evidence. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "After ten days without water, 71 percent of the wheat plants sprayed with a seaweed extract recovered once they were rewatered, compared with 43 percent of the plants sprayed with plain water.",
+      "Lindqvist sprayed half of 120 greenhouse wheat plants with a seaweed extract and half with plain water before withholding water for ten days, and no field trials of the extract have been conducted.",
+      "In a greenhouse experiment, 71 percent of sprayed wheat plants recovered from ten days without water, compared with 43 percent of unsprayed plants, but no field trials have been conducted.",
+      "Dara Lindqvist tested whether a seaweed extract helps wheat plants recover from drought, though no field trials of the extract have been conducted."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. It reports the result but offers no caution about the limits of the evidence.",
+      "Incorrect. It describes the method and gives the caution, but it reports no result.",
+      "Correct. It reports the result (71 percent versus 43 percent recovery) and cautions that only a greenhouse experiment has been done and no field trials exist.",
+      "Incorrect. It states the aim and gives the caution, but it reports no result."
+    ],
+    "explanation": "The goal has two parts: the result and a caution about the evidence. The result is 71 percent recovery versus 43 percent, and the limit is that the work was done in a greenhouse with no field trials. Only the correct choice includes both. One distractor reports only the result, and the other two give the caution with an aim or method but without a result.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-hard-032",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "The reviewers agreed that the study’s sample was too small to support firm conclusions, and they asked the authors to soften their claims. ______ they recommended publication, arguing that the study’s design was careful enough to guide future, larger trials.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Nevertheless,",
+      "Accordingly,",
+      "Likewise,",
+      "In other words,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The reviewers listed serious concerns but still recommended publication. “Nevertheless” signals that concession.",
+      "Incorrect. “Accordingly” would make the recommendation a consequence of the concerns, but the concerns argue against firm conclusions, not for publication.",
+      "Incorrect. “Likewise” would suggest the recommendation parallels the concerns, but it moves in a different direction.",
+      "Incorrect. The recommendation does not restate the concerns; it introduces a different judgment."
+    ],
+    "explanation": "The first sentence describes the reviewers’ criticisms. The second reports a favorable decision, justified by the study’s careful design. The decision goes against what the criticisms might lead a reader to expect, so the relationship is concession followed by a countervailing judgment, which “Nevertheless” signals. “Accordingly” would incorrectly present publication as following from the concerns."
+  },
+  {
+    "id": "rw-eoi-hard-033",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Composer Edric Hollin based two operas on folktales: The Drowned Bell (1931) and The Salt King (1947).\n- In The Drowned Bell, the proud bell-founder is punished and dies in the final act.\n- In The Salt King, the king is humbled in the second act but is forgiven and restored to his throne in the finale.\n- Both operas use a small chorus that comments on the action.\n- The Salt King was Hollin’s last completed opera.",
+    "prompt": "The student wants to contrast how the two operas end for their central characters. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Both The Drowned Bell (1931) and The Salt King (1947) are operas by Edric Hollin that are based on folktales and use a small chorus to comment on the action in each.",
+      "In The Salt King, Hollin’s last completed opera, the king is humbled in the second act but is then forgiven and restored to his throne in the finale.",
+      "Unlike The Drowned Bell, which dates from 1931, The Salt King, from 1947, was Hollin’s last completed opera and is based on a folktale.",
+      "In The Drowned Bell the proud bell-founder is punished and dies in the final act, but in The Salt King the humbled king is forgiven and restored in the finale."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. It describes what the two operas share, not how they end.",
+      "Incorrect. It describes how The Salt King ends, but it says nothing about The Drowned Bell, so no contrast is made.",
+      "Incorrect. It sets the two operas against each other, but on date and position in Hollin’s career, not on how they end.",
+      "Correct. It contrasts the endings: the bell-founder dies in the final act, while the king is forgiven and restored in the finale."
+    ],
+    "explanation": "The goal is a contrast between how the operas end for their central characters. The correct choice sets the bell-founder’s death in the final act against the king’s forgiveness and restoration in the finale. One distractor describes what the operas share, one covers a single opera’s ending, and one makes a contrast on a different point, the dates and Hollin’s career."
+  },
+  {
+    "id": "rw-eoi-hard-034",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulus": "Poets of the 1700s often addressed their verses to an imagined reader, as though continuing a conversation already under way. ______ painters of the period often placed a figure in the foreground who looks directly out of the frame, drawing the viewer into the scene.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Even so,",
+      "Likewise,",
+      "Therefore,",
+      "Specifically,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Even so” signals that something holds despite the preceding statement, but the painters’ practice agrees with the poets’.",
+      "Correct. Poets addressed an imagined reader, and painters likewise addressed the viewer. “Likewise” signals that the second practice parallels the first.",
+      "Incorrect. “Therefore” would make the painters’ practice a consequence of the poets’, but the passage does not claim a cause.",
+      "Incorrect. “Specifically” would narrow the poets’ practice to a detail, but the second sentence is about a different art form."
+    ],
+    "explanation": "The first sentence describes how poets drew in their readers, and the second describes a comparable technique used by painters. The relationship is similarity across two art forms, which “Likewise” expresses. “Even so” would suggest a contrast or concession, “Therefore” a cause, and “Specifically” a narrowing within the same subject, none of which fits."
+  }
+]

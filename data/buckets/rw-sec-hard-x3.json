@@ -1,0 +1,319 @@
+[
+  {
+    "id": "rw-sec-hard-023",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "After the audit of the foundry’s winter shipment, the clerk reported that three things were still missing from the ______ the brass hinges for the north door, the oak pegs for the frame, and the copper nails for the roof.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "crates; the",
+      "crates the",
+      "crates, and the",
+      "crates: the"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A semicolon must be followed by an independent clause, but the list that follows consists of noun phrases.",
+      "Incorrect. With no punctuation the list runs directly into the clause, leaving the sentence structure unclear.",
+      "Incorrect. “Crates, and the brass hinges …” makes the list read as a second item joined to “crates,” which garbles the meaning.",
+      "Correct. “The clerk reported that three things were still missing from the crates” is a complete independent clause, so a colon can introduce the list that names the missing items."
+    ],
+    "explanation": "A colon follows a complete independent clause and introduces a list, explanation, or example. The clause before the colon here is long, with an embedded “that” clause, but it is still complete. A semicolon, in contrast, needs an independent clause on both sides, and the list of noun phrases after the blank is not one. Strip the sentence down to its core to see whether the part before the punctuation can stand alone."
+  },
+  {
+    "id": "rw-sec-hard-024",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Along the northern coast of Chile, fog oases—strips of vegetation that survive on mist rolling in from the Pacific, a source of water that almost never falls as ______ shelter lizards, beetles, and several plants found nowhere else on Earth.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "rain, shelter",
+      "rain; shelter",
+      "rain—shelter",
+      "rain shelter"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. A comma cannot close a supplement that was opened with a dash, and it leaves the dash unmatched.",
+      "Incorrect. A semicolon separates independent clauses and cannot close a dash-opened supplement or separate a subject from its verb.",
+      "Correct. The dash after “fog oases” opens a long supplement that contains its own comma-set appositive; the supplement must be closed with a matching dash before the main verb “shelter.”",
+      "Incorrect. With no punctuation, the supplement is never closed and “rain” runs into “shelter.”"
+    ],
+    "explanation": "A supplement opened with a dash must be closed with a dash, even when the supplement is long and contains commas of its own. Read the sentence from the start: “fog oases—[supplement]—shelter lizards, beetles…” The inner comma only sets off the appositive “a source of water that almost never falls as rain”; it does not close the dash. Remove everything between the dashes and check that the remaining sentence works: “Fog oases shelter lizards, beetles, and several plants.”"
+  },
+  {
+    "id": "rw-sec-hard-025",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Although the council voted in March to repair the old footbridge, an iron span from 1887 that locals call the ______ the work was postponed after an engineer’s survey found corrosion in nearly every support.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "Skeleton; the",
+      "Skeleton, the",
+      "Skeleton the",
+      "Skeleton, and the"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A semicolon cannot join an introductory dependent clause to the main clause it introduces.",
+      "Correct. One comma does double duty here: it closes the appositive “an iron span from 1887 that locals call the Skeleton” and ends the introductory clause that begins with “Although.”",
+      "Incorrect. Without a comma the appositive is left unclosed and the introductory clause runs into the main clause.",
+      "Incorrect. “And” cannot follow an introductory “Although” clause; the main clause begins directly after the comma."
+    ],
+    "explanation": "Sometimes one punctuation mark must mark two boundaries at once. Here the comma after “footbridge” opens an appositive, and the comma after “Skeleton” both closes that appositive and ends the introductory “Although…” clause. An introductory dependent clause is followed by a comma and then the main clause, with no coordinating conjunction and no semicolon. Trace the structure: Although [clause], [appositive], [main clause]."
+  },
+  {
+    "id": "rw-sec-hard-026",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Marta Silva sketched the hull in pencil, cut the patterns from old sailcloth, and stitched the panels together by ______ brother painted the finished sails with tar and linseed oil.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "hand, and her",
+      "hand, her",
+      "hand her",
+      "hand: and her"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. “Marta Silva sketched … by hand” is an independent clause, and “her brother painted the finished sails…” is a second one with a new subject, so they are joined by a comma and “and.”",
+      "Incorrect. A comma alone between two independent clauses creates a comma splice.",
+      "Incorrect. With no punctuation, the two independent clauses run together, creating a fused sentence.",
+      "Incorrect. A colon introduces an explanation or list, and it should not be followed by “and.”"
+    ],
+    "explanation": "The earlier commas in this sentence separate items in a series of three verbs sharing the subject “Marta Silva.” That series ends at “by hand.” The words “her brother” introduce a new subject with its own verb, so a second independent clause begins, and the two clauses need a comma plus a coordinating conjunction (or a semicolon alone). Watch for a change of subject after a list of actions, because that signals a new clause."
+  },
+  {
+    "id": "rw-sec-hard-027",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "In deep-sea research, the depth at which sunlight fades into darkness in the open ocean, a boundary oceanographers call the twilight ______ varies with water clarity and latitude.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "zone, varies",
+      "zone varies",
+      "zone; varies",
+      "zone: varies"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The comma after “ocean” opens the appositive “a boundary oceanographers call the twilight zone,” so a matching comma is needed to close it before the verb “varies.”",
+      "Incorrect. Without a closing comma the appositive is left unfinished, and “varies” runs onto the appositive.",
+      "Incorrect. A semicolon cannot separate a subject from its verb, even a long subject.",
+      "Incorrect. A colon must follow an independent clause, but “The depth at which … twilight zone” is only a subject."
+    ],
+    "explanation": "An appositive that interrupts a sentence between a subject and its verb is set off by a pair of commas. If the opening comma is present, the closing comma is required. Remove the appositive to find the core: “The depth at which sunlight fades into darkness in the open ocean varies with water clarity and latitude.” A semicolon or a colon can never separate a subject from its verb."
+  },
+  {
+    "id": "rw-sec-hard-028",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Duarte published five novels between 1930 and 1946, but only one of them has stayed in print. Her ______ established her reputation in Lisbon and has now been translated into six languages.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "novel, Salt Weather,",
+      "novel Salt Weather",
+      "novel, Salt Weather",
+      "novel Salt Weather,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Two commas treat the title as removable, but with five novels the title is needed to identify which one.",
+      "Correct. Duarte wrote five novels, so the title is needed to say which novel is meant; an essential appositive takes no commas.",
+      "Incorrect. A single comma before the title sets it apart as extra information and leaves the sentence unbalanced.",
+      "Incorrect. A single comma after the title leaves an unmatched comma between the subject and its verb."
+    ],
+    "explanation": "An appositive that is essential to identify its noun takes no commas; a nonessential appositive is set off in a pair of commas. Decide by testing: if “Her novel” alone would leave the reader unsure which novel is meant, the title is essential. Because Duarte wrote five novels, the name is required. A single comma before or after an appositive is never correct when the appositive sits in the middle of a clause."
+  },
+  {
+    "id": "rw-sec-hard-029",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Beneath the layers of ash that cover the valley floor, preserved in a thin band of mud laid down during a single flood, ______ the fossilized footprints of a dozen animals that crossed the plain together.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "lies",
+      "is lying",
+      "lie",
+      "has lain"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Lies” is singular and agrees with the nearby singular nouns (“mud,” “flood”) rather than with the plural subject “footprints.”",
+      "Incorrect. “Is lying” is singular and does not agree with “footprints.”",
+      "Correct. The sentence is inverted: the subject “footprints” comes after the verb, and plural “footprints” takes the plural verb “lie.”",
+      "Incorrect. “Has lain” is singular and does not agree with “footprints.”"
+    ],
+    "explanation": "When a sentence begins with a long prepositional or participial phrase, the subject may come after the verb. To find it, ask who or what performs the action or is described: here it is “the fossilized footprints.” Ignore the singular nouns in the introductory phrase (“ash,” “mud,” “flood”) and match the verb to the real subject. A plural subject takes the plural verb “lie.”"
+  },
+  {
+    "id": "rw-sec-hard-030",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The foundry’s owner hired Iris Calloway, a designer ______ she had met only once, at a trade fair in Rotterdam, to create the memorial to the town’s drowned fishermen.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "who",
+      "whose",
+      "whoever",
+      "whom"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Who” is a subject pronoun, but the pronoun here is the object of “had met.”",
+      "Incorrect. “Whose” shows possession, which makes no sense before “she had met only once.”",
+      "Incorrect. “Whoever” is a subject pronoun used without a specific antecedent and does not fit after “a designer.”",
+      "Correct. “Whom” is the object of “had met” (she had met whom), so the object pronoun is required."
+    ],
+    "explanation": "Use “who” for the subject of a clause and “whom” for the object. Rearrange the clause in your head: “she had met [her/him]” takes an object, so “whom” is correct (compare “she had met her”). If you can substitute “he/she,” use “who”; if you can substitute “him/her,” use “whom.” The commas and the long phrase “at a trade fair in Rotterdam” are only interruptions."
+  },
+  {
+    "id": "rw-sec-hard-031",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Had the research vessel reached the ice edge a week earlier, the team ______ the first spring bloom of phytoplankton in the newly open water, but a storm delayed the ship until the bloom had already peaked.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "would record",
+      "would have recorded",
+      "will have recorded",
+      "had recorded"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Would record” describes a present or future hypothetical and does not match a past condition.",
+      "Correct. “Had the research vessel reached…” is a past hypothetical (a condition that did not happen), which takes “would have” + past participle in the result clause.",
+      "Incorrect. “Will have recorded” expresses a certain future event, not an unreal past one.",
+      "Incorrect. “Had recorded” cannot be used in the result clause of a past hypothetical; the past perfect belongs in the condition clause."
+    ],
+    "explanation": "A past hypothetical pairs a past perfect condition (“had reached,” or the inverted “Had the vessel reached”) with “would have” + past participle in the result. The second half of the sentence confirms that the event did not happen, because a storm delayed the ship. “Would” alone, “will have,” and “had” + participle in the result clause break the pattern."
+  },
+  {
+    "id": "rw-sec-hard-032",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Last August, a marine heat wave lasting nine weeks bleached the reef’s coral white along the entire northern slope, and a monitoring team spent two days assessing the loss. Surveying the damage from the research boat, ______",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "the team noted that the loss was worst below ten meters.",
+      "the loss was worst below ten meters, as the team noted.",
+      "it was clear that the loss was worst below ten meters.",
+      "the worst of the loss lay below ten meters, the team noted."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. “Surveying the damage” needs a subject that can survey: “the team.”",
+      "Incorrect. The subject right after the comma is “the loss,” which cannot survey anything.",
+      "Incorrect. The subject right after the comma is “it,” a placeholder that cannot survey anything.",
+      "Incorrect. The subject right after the comma is “the worst of the loss,” which cannot survey anything; “the team” appears only later and is not the subject that the modifier describes."
+    ],
+    "explanation": "An introductory phrase built on an -ing verb (“Surveying the damage…”) must be followed directly by the noun that does the surveying. In the incorrect choices the team appears only later in the sentence, as a parenthetical or at the end, and the actual subject right after the comma is a thing or a placeholder. Always check the first noun after the comma against the opening phrase."
+  },
+  {
+    "id": "rw-sec-hard-033",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The oldest of the three bridges that cross the canal in the old quarter, a narrow stone arch with iron railings, is closed to cars because ______ surface can no longer bear the weight of delivery trucks.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "their",
+      "it’s",
+      "there",
+      "its"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Their” is plural and agrees with the nearby plural “bridges” or “railings” instead of the true singular antecedent.",
+      "Incorrect. “It’s” is a contraction of “it is” or “it has,” and it does not show possession.",
+      "Incorrect. “There” is an adverb of place and cannot show possession.",
+      "Correct. The subject is “The oldest,” which is singular (it takes “is closed”), so the singular possessive “its” is needed."
+    ],
+    "explanation": "A pronoun must agree with its true antecedent, which may be far from the pronoun. The verb “is closed” tells you that the subject is singular, “the oldest” bridge, not the plural “bridges” in the interrupting phrase. Use the singular possessive “its” (no apostrophe). Remember that “it’s” always means “it is” or “it has.”"
+  },
+  {
+    "id": "rw-sec-hard-034",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Colleagues describe the museum’s new director as a woman known for her patience with donors, her skill at managing budgets, and ______ the museum’s oldest manuscripts.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "she is devoted to",
+      "being devoted to",
+      "her devotion to",
+      "devoted to"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “She is devoted to” introduces a full clause, which breaks the series of noun phrases.",
+      "Incorrect. “Being devoted to” is a gerund phrase and is not parallel with “her patience” and “her skill.”",
+      "Correct. The series is “her patience…, her skill…, and her devotion…,” three noun phrases that each begin with “her” and follow the preposition “for.”",
+      "Incorrect. “Devoted to” is a participial phrase and also breaks the pattern of “her + noun.”"
+    ],
+    "explanation": "Elements in a series must be in the same grammatical form. After “known for,” the first two items are noun phrases beginning with “her” (“her patience with donors,” “her skill at managing budgets”), so the third must be one too (“her devotion to …”). Clauses, gerunds, and participles are different structures and do not match. Compare the form of each item in the series before choosing."
+  }
+]

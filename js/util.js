@@ -269,6 +269,8 @@ export function makeDraggable(panel, handle) {
     startX = event.clientX;
     startY = event.clientY;
     dragging = true;
+    // A frame inside the panel (Desmos) would otherwise swallow the pointer.
+    panel.classList.add('is-dragging');
     panel.style.right = 'auto';
     panel.style.bottom = 'auto';
     handle.setPointerCapture?.(event.pointerId);
@@ -287,6 +289,7 @@ export function makeDraggable(panel, handle) {
 
   const onUp = (event) => {
     dragging = false;
+    panel.classList.remove('is-dragging');
     handle.releasePointerCapture?.(event.pointerId);
   };
 

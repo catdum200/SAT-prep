@@ -13,10 +13,12 @@
 
 import * as db from './db.js';
 import * as bank from './bank.js';
-import { SECTIONS, BREAK_MINUTES, MODULE1_MIX, PRACTICE_MODES } from './framework.js';
+import * as srs from './srs.js';
+import { SECTIONS, BREAK_MINUTES, MODULE1_MIX, PRACTICE_MODES, SCORED_MODES } from './framework.js';
 import { routeFromModule1 } from './adaptive.js';
 import { buildScoreReport } from './scoring.js';
-import { makeId, makeRng, randomSeed } from './util.js';
+import { makeId, makeRng, randomSeed, shuffle } from './util.js';
+import { difficultyMix } from './mastery.js';
 
 export const STAGE = {
   module: 'module',
@@ -110,10 +112,13 @@ export function gradeQuestion(question, response) {
  * Builds a new session.
  *
  * @param {object} config
- *   `mode` — 'topic' | 'module' | 'full' | 'adaptive'
+ *   `mode` — any key of PRACTICE_MODES
  *   `section` — for single-module mode
  *   `filters` — for topic mode
- *   `limit` — question cap for topic mode
+ *   `skills` — skill names for skill / mixed / drill modes
+ *   `difficulty` — optional single difficulty for skill quizzes and drills
+ *   `questionIds`, `genSkills` — what is due, for review mode
+ *   `limit` — question cap for untimed modes
  *   `immediateFeedback` — show the explanation after each answer
  *   `withBreak` — include the 10-minute break in a full-length run
  */
@@ -129,7 +134,10 @@ export async function createSession(config) {
       section: config.section || null,
       filters: config.filters || null,
       limit: config.limit || null,
-      immediateFeedback: config.immediateFeedback ?? (config.mode === 'topic'),
+      skills: config.skills || null,
+      difficulty: config.difficulty || null,
+      level: Number.isInteger(config.level) ? config.level : null,
+      immediateFeedback: config.immediateFeedback ?? !PRACTICE_MODES[config.mode]?.timed,
       withBreak: config.withBreak ?? true,
       toolsEnabled: config.toolsEnabled ?? true,
     },
@@ -160,12 +168,12 @@ export async function createSession(config) {
     return stage;
   };
 
-  if (config.mode === PRACTICE_MODES.topic.id) {
-    const questions = await bank.selectByFilter(config.filters || {}, {
-      limit: config.limit || 20,
-      seed,
-    });
-    if (!questions.length) throw new Error('No questions match those filters.');
+  if (PRACTICE_MODES[config.mode] && !PRACTICE_MODES[config.mode].timed) {
+    const { questions, generated } = await buildUntimedSet(config, seed, rng);
+    if (!questions.length) throw new Error('No questions match those settings.');
+    if (generated.length) {
+      session.generated = Object.fromEntries(generated.map((q) => [q.id, q]));
+    }
     session.stages.push({
       id: 'practice',
       kind: STAGE.module,
@@ -173,7 +181,7 @@ export async function createSession(config) {
       moduleNumber: null,
       questionIds: questions.map((q) => q.id),
       durationMs: null,
-      label: 'Untimed practice',
+      label: PRACTICE_MODES[config.mode].name,
       mixedSections: new Set(questions.map((q) => q.section)).size > 1,
     });
   } else if (config.mode === PRACTICE_MODES.module.id) {
@@ -228,6 +236,198 @@ export async function createSession(config) {
   return session;
 }
 
+/* ------------------------------------------------------- untimed sets */
+
+const DEFAULT_LIMIT = { topic: 20, skill: 5, mixed: 10, science: 10, drill: 10, review: 20 };
+const DIFFICULTY_ORDER = ['easy', 'medium', 'hard'];
+
+/**
+ * Picks the questions for an untimed mode. Returns bank questions plus any
+ * generated ones (which the caller stores on the session).
+ */
+async function buildUntimedSet(config, seed, rng) {
+  const mode = config.mode;
+  const limit = config.limit || DEFAULT_LIMIT[mode] || 20;
+
+  if (mode === 'review') {
+    const fromBank = await bank.getQuestions(config.questionIds || []);
+    const byId = new Map(fromBank.map((q) => [q.id, q]));
+    const due = (config.questionIds || []).map((id) => byId.get(id)).filter(Boolean);
+    const generated = [];
+    for (const [i, skill] of (config.genSkills || []).entries()) {
+      generated.push(...await generateQuestions({ skill, count: 1, seed: seed + i }));
+    }
+    // Mix the two kinds so review is interleaved rather than blocked.
+    const questions = shuffle([...due, ...generated], rng).slice(0, limit);
+    const kept = new Set(questions.map((q) => q.id));
+    return { questions, generated: generated.filter((q) => kept.has(q.id)) };
+  }
+
+  if (mode === 'drill') {
+    const generated = await generateQuestions({
+      skills: config.skills || [],
+      difficulty: config.difficulty || null,
+      count: limit,
+      seed,
+    });
+    return { questions: generated, generated };
+  }
+
+  const filters = { ...(config.filters || {}) };
+  if (config.skills?.length) filters.skills = config.skills;
+  if (mode === 'science') filters.contexts = ['science'];
+  if (config.difficulty) filters.difficulties = [config.difficulty];
+
+  // With skill levels ({ skill: level }), questions that suit each skill's level come first.
+  const levels = config.levels || null;
+  const fit = levels
+    ? (q) => Math.abs(DIFFICULTY_ORDER.indexOf(q.difficulty) - levelTarget(levels[q.skill] ?? 0))
+    : null;
+  const pool = await preferUnseen(await bank.selectByFilter(filters, { seed }), fit);
+
+  if (mode === 'skill' && Number.isInteger(config.level) && !config.difficulty) {
+    // Matched to your level: mostly easy on a new skill, mostly hard near Mastered.
+    const { picked, generated } = await levelMatched(pool, difficultyMix(config.level, limit), config.skills, seed);
+    const questions = [...picked, ...generated]
+      .sort((a, b) => DIFFICULTY_ORDER.indexOf(a.difficulty) - DIFFICULTY_ORDER.indexOf(b.difficulty));
+    return { questions, generated };
+  }
+
+  if (mode === 'skill') {
+    // A short ramp: spread across difficulties, then easiest first.
+    const picked = roundRobin(pool, (q) => q.difficulty, ['medium', 'hard', 'easy'], limit);
+    let generated = [];
+    if (picked.length < limit && config.skills?.length === 1) {
+      generated = await generateQuestions({
+        skill: config.skills[0],
+        difficulty: config.difficulty || null,
+        count: limit - picked.length,
+        seed,
+      });
+    }
+    const questions = [...picked, ...generated]
+      .sort((a, b) => DIFFICULTY_ORDER.indexOf(a.difficulty) - DIFFICULTY_ORDER.indexOf(b.difficulty));
+    return { questions, generated };
+  }
+
+  if (mode === 'mixed' || mode === 'science') {
+    // Even coverage across skills, then shuffled so the order is not predictable.
+    const picked = roundRobin(pool, (q) => q.skill, null, limit);
+    return { questions: shuffle(picked, rng), generated: [] };
+  }
+
+  return { questions: pool.slice(0, limit), generated: [] };
+}
+
+/** The difficulty (0 easy, 1 medium, 2 hard) that suits a skill level. */
+function levelTarget(level) {
+  if (level <= 1) return 0;
+  return level === 2 ? 1 : 2;
+}
+
+/** Where to look when a difficulty runs out: the nearest one, easier first. */
+const NEAREST = { easy: ['medium', 'hard'], medium: ['easy', 'hard'], hard: ['medium', 'easy'] };
+
+/**
+ * A quiz with `want` = { easy, medium, hard } questions. The bank is used
+ * first; for one Math skill, fresh generated questions fill a difficulty the
+ * bank has run out of; anything still missing comes from the nearest
+ * difficulty left.
+ */
+async function levelMatched(pool, want, skills, seed) {
+  const byDiff = { easy: [], medium: [], hard: [] };
+  for (const q of pool) byDiff[q.difficulty]?.push(q);
+  const picked = [];
+  const short = {};
+  for (const d of DIFFICULTY_ORDER) {
+    const take = byDiff[d].splice(0, want[d] || 0);
+    picked.push(...take);
+    short[d] = (want[d] || 0) - take.length;
+  }
+  const generated = [];
+  if (skills?.length === 1) {
+    for (const [i, d] of DIFFICULTY_ORDER.entries()) {
+      if (short[d] <= 0) continue;
+      const made = await generateQuestions({ skill: skills[0], difficulty: d, count: short[d], seed: seed + i });
+      generated.push(...made);
+      short[d] -= made.length;
+    }
+  }
+  for (const d of DIFFICULTY_ORDER) {
+    for (; short[d] > 0; short[d] -= 1) {
+      const near = NEAREST[d].find((x) => byDiff[x].length);
+      if (!near) break;
+      picked.push(byDiff[near].shift());
+    }
+  }
+  return { picked, generated };
+}
+
+/** Takes one item from each group in turn until `limit` is reached. */
+function roundRobin(pool, keyOf, order, limit) {
+  const groups = new Map();
+  for (const q of pool) {
+    const key = keyOf(q);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(q);
+  }
+  const keys = order
+    ? [...order.filter((k) => groups.has(k)), ...[...groups.keys()].filter((k) => !order.includes(k))]
+    : [...groups.keys()];
+  const out = [];
+  while (out.length < limit && keys.some((k) => groups.get(k).length)) {
+    for (const key of keys) {
+      if (out.length >= limit) break;
+      const group = groups.get(key);
+      if (group.length) out.push(group.shift());
+    }
+  }
+  return out;
+}
+
+/**
+ * Reorders a shuffled pool so questions you have never answered come first,
+ * then ones you missed, then ones you got right. The sort is stable, so the
+ * shuffle still decides the order within each tier. With `fit` (how far a
+ * question's difficulty is from what suits you, 0 to 2), a question one step
+ * off counts like one you have already got right.
+ */
+async function preferUnseen(pool, fit = null) {
+  let attempts = [];
+  try {
+    attempts = await db.allAttempts();
+  } catch {
+    return pool;
+  }
+  const last = new Map();
+  for (const a of attempts) {
+    const prev = last.get(a.questionId);
+    if (!prev || a.ts > prev.ts) last.set(a.questionId, a);
+  }
+  const tier = (q) => {
+    const a = last.get(q.id);
+    if (!a) return 0;
+    return a.correct ? 2 : 1;
+  };
+  const key = fit ? (q) => 2 * fit(q) + tier(q) : tier;
+  return [...pool].sort((a, b) => key(a) - key(b));
+}
+
+/**
+ * Fresh Math questions from the template generators. Loaded on demand so a
+ * missing or broken generator only affects the modes that use it.
+ */
+async function generateQuestions({ skill = null, skills = [], difficulty = null, count = 10, seed }) {
+  try {
+    const gen = await import('./gen/index.js');
+    const list = gen.generateSet({ skill, skills, difficulty, count, seed });
+    return (list || []).filter(Boolean).map((q) => ({ ...q, generated: true }));
+  } catch (error) {
+    console.warn('Question generators unavailable:', error);
+    return [];
+  }
+}
+
 /* ------------------------------------------------------------ persistence */
 
 function serialize(session) {
@@ -246,9 +446,12 @@ export async function loadSession(id) {
   return row || null;
 }
 
+/** The most recently started session still in progress, if any. */
 export async function findActiveSession() {
   const sessions = await db.allSessions();
-  return sessions.find((s) => s.status === 'active') || null;
+  return sessions
+    .filter((s) => s.status === 'active')
+    .sort((a, b) => b.startedAt - a.startedAt)[0] || null;
 }
 
 export async function abandonSession(session) {
@@ -272,10 +475,18 @@ export function stageState(session, stage) {
 
 export async function stageQuestions(session, stage) {
   if (!stage || !stage.questionIds) return [];
-  const questions = await bank.getQuestions(stage.questionIds);
-  // Preserve the stored order; getAll-style lookups do not guarantee it.
-  const byId = new Map(questions.map((q) => [q.id, q]));
-  return stage.questionIds.map((id) => byId.get(id)).filter(Boolean);
+  return resolveQuestions(session, stage.questionIds);
+}
+
+/**
+ * Looks up questions by id, in the order given. Generated questions live on
+ * the session itself (they are made fresh each time); the rest come from the bank.
+ */
+export async function resolveQuestions(session, ids) {
+  const generated = session.generated || {};
+  const fromBank = await bank.getQuestions(ids.filter((id) => !generated[id]));
+  const byId = new Map(fromBank.map((q) => [q.id, q]));
+  return ids.map((id) => generated[id] || byId.get(id)).filter(Boolean);
 }
 
 export function getResponse(session, questionId) {
@@ -312,6 +523,7 @@ export async function recordResponse(session, question, value, { timeMs = 0 } = 
     struck: previous?.struck || [],
     answeredAt: Date.now(),
     revealed: previous?.revealed || false,
+    srsNoted: previous?.srsNoted || false,
   };
 
   await save(session);
@@ -357,7 +569,53 @@ export async function markRevealed(session, questionId) {
   const previous = session.responses[questionId];
   if (!previous) return;
   previous.revealed = true;
+  // The first answer is the honest attempt; changing it after seeing the
+  // explanation must not count as remembering it.
+  if (!previous.srsNoted) {
+    previous.srsNoted = true;
+    const [question] = await resolveQuestions(session, [questionId]);
+    await noteOutcome(question, previous);
+  }
   await save(session);
+}
+
+/** Feeds an answer to the review scheduler. Never lets a scheduler error stop practice. */
+async function noteOutcome(question, response) {
+  try {
+    await srs.noteQuestionOutcome(question, response);
+  } catch (error) {
+    console.warn('Could not schedule review:', error);
+  }
+}
+
+/**
+ * Saves an answer given on a Reading and Writing lesson page (bank questions,
+ * outside any session). It is kept as an attempt so quizzes serve the
+ * question after ones you have not seen, and a miss is scheduled for review
+ * like any other. Skill levels leave these out (mastery.skillStats): the
+ * method was on screen.
+ */
+export async function recordLessonAnswer(question, value) {
+  const { correct } = gradeQuestion(question, value);
+  await noteOutcome(question, { value, correct, timeMs: 0, flagged: false });
+  await db.recordAttempt({
+    sessionId: null,
+    questionId: question.id,
+    section: question.section,
+    domain: question.domain,
+    skill: question.skill,
+    difficulty: question.difficulty,
+    format: question.format,
+    mode: 'lesson',
+    correct,
+    answered: true,
+    timeMs: 0,
+    flagged: false,
+    context: question.context || null,
+    generated: false,
+    ts: Date.now(),
+  });
+  return correct;
 }
 
 /* ------------------------------------------------------------ progression */
@@ -446,13 +704,17 @@ export async function finishSession(session) {
   const attempts = [];
   for (const stage of session.stages) {
     if (stage.kind !== STAGE.module || !stage.questionIds) continue;
-    const questions = await bank.getQuestions(stage.questionIds);
+    const questions = await resolveQuestions(session, stage.questionIds);
     const byId = new Map(questions.map((q) => [q.id, q]));
 
     for (const id of stage.questionIds) {
       const question = byId.get(id);
       if (!question) continue;
       const response = session.responses[id];
+      if (response && !response.srsNoted) {
+        response.srsNoted = true;
+        await noteOutcome(question, response);
+      }
       attempts.push({
         sessionId: session.id,
         questionId: id,
@@ -466,6 +728,8 @@ export async function finishSession(session) {
         answered: Boolean(response && response.value !== null && response.value !== undefined && response.value !== ''),
         timeMs: response?.timeMs || 0,
         flagged: Boolean(response?.flagged),
+        context: question.context || null,
+        generated: Boolean(question.generated),
         ts: session.finishedAt,
       });
     }
@@ -491,7 +755,9 @@ export function buildResults(session) {
     };
   }
 
-  const scoreReport = Object.keys(sections).length ? buildScoreReport(sections) : null;
+  const scoreReport = SCORED_MODES.has(session.mode) && Object.keys(sections).length
+    ? buildScoreReport(sections)
+    : null;
 
   const answered = Object.values(session.responses).filter(
     (r) => r.value !== null && r.value !== undefined && r.value !== '',

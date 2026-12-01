@@ -1,0 +1,319 @@
+[
+  {
+    "id": "rw-sec-easy-023",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Tardigrades are animals less than a millimeter long that live in damp moss. When the moss dries out, a tardigrade can curl into a tiny, shriveled ______ revive within minutes once water returns.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "ball, and revive",
+      "ball; and revive",
+      "ball and revive",
+      "ball: and revive"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. A comma should not separate the two verbs of a compound predicate; there is no second subject after “and.”",
+      "Incorrect. A semicolon must join two independent clauses, but “revive within minutes…” has no subject of its own.",
+      "Correct. “Curl into a tiny, shriveled ball and revive” is one subject (a tardigrade) with two verbs joined by “and,” so no punctuation is needed.",
+      "Incorrect. A colon must follow an independent clause and introduce an explanation or list, which “and revive” is not."
+    ],
+    "explanation": "When one subject performs two actions, the sentence has a compound predicate: subject + verb 1 + and + verb 2. Do not put a comma, semicolon, or colon between the two verbs. Use a comma before “and” only when what follows is a full independent clause with its own subject. Here “revive” has no new subject, so the sentence needs no punctuation at the blank."
+  },
+  {
+    "id": "rw-sec-easy-024",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The food co-op on Marsh Street depends on its volunteers. The volunteers who unload the delivery truck every Saturday ______ the co-op’s most dependable team, and several of them have worked there for ten years.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "morning are",
+      "morning, are",
+      "morning; are",
+      "morning: are"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The subject (“The volunteers who unload the delivery truck every Saturday morning”) and its verb “are” should not be separated by punctuation.",
+      "Incorrect. A single comma splits the subject from its verb; only a pair of commas around an interrupter could do that.",
+      "Incorrect. A semicolon needs a complete independent clause before it, but “The volunteers who unload the delivery truck every Saturday morning” has no main verb of its own.",
+      "Incorrect. A colon must follow a complete independent clause, and this subject phrase is not one."
+    ],
+    "explanation": "Never place a single comma, semicolon, or colon between a subject and its verb, even when the subject is long. Here “who unload the delivery truck every Saturday morning” is a clause that describes “volunteers,” so the whole phrase is the subject and “are” completes it. To test, cross out the describing clause: “The volunteers are the co-op’s most dependable team.” No punctuation fits between them."
+  },
+  {
+    "id": "rw-sec-easy-025",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Organizers of the Riverside Marathon made one important change to this year’s ______ the course now finishes inside the stadium instead of outside its gates so that runners can be cheered by the whole crowd.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "route, the",
+      "route the",
+      "route; and the",
+      "route: the"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A comma alone cannot join two independent clauses; this creates a comma splice.",
+      "Incorrect. With no punctuation the two independent clauses run together (a fused sentence).",
+      "Incorrect. A semicolon should not be followed by a coordinating conjunction such as “and”; a semicolon already joins the two clauses.",
+      "Correct. “Organizers of the Riverside Marathon made one important change to this year’s route” is a complete sentence, and the colon introduces the explanation of that change."
+    ],
+    "explanation": "A colon can follow a complete independent clause to introduce an explanation, an example, or a list. The first clause here, “Organizers … made one important change to this year’s route,” is complete and raises the question “what change?” The second clause answers it. A comma by itself cannot join two independent clauses, running them together with no mark is also an error, and a semicolon should not be paired with “and.”"
+  },
+  {
+    "id": "rw-sec-easy-026",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Only the ______ completed the safety course were allowed onto the glacier trail, so several tourists waited at the visitor center while the guide checked everyone’s name against the list.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "hikers, who",
+      "hikers who",
+      "hikers who,",
+      "hikers, who,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A comma before “who” treats the clause as extra information, but the clause is needed to identify which hikers were allowed.",
+      "Correct. The clause “who completed the safety course” is essential: without it, “Only the hikers” would not say which hikers were allowed, so it takes no commas.",
+      "Incorrect. A lone comma after “who” interrupts the clause in the wrong place and separates the relative pronoun from its verb.",
+      "Incorrect. The comma before “who” wrongly marks the essential clause as extra information, and the comma after “who” cuts the pronoun off from its verb, “completed.”"
+    ],
+    "explanation": "A clause that is essential to identifying its noun is not set off with commas. A clause that merely adds extra information is set off with a pair of commas. Test by deleting the clause: “Only the hikers were allowed onto the glacier trail” no longer says which hikers, so the clause is essential and gets no commas. The word “only” is a strong signal that the identifying clause is required."
+  },
+  {
+    "id": "rw-sec-easy-027",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The botany teacher opened the lesson with a puzzle: How can a plant that cannot move find enough ______ Students suggested leaning toward windows, growing taller than neighbors, and spreading wide leaves.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "light.",
+      "light?",
+      "light;",
+      "light,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A period is used for statements and indirect questions, but this sentence asks the question directly.",
+      "Correct. “How can a plant that cannot move find enough light” is a direct question, so it ends with a question mark.",
+      "Incorrect. A semicolon cannot end a direct question, and “Students suggested…” begins a new sentence, so the question needs its own end mark.",
+      "Incorrect. A comma would fuse the question to the next sentence, creating a comma splice."
+    ],
+    "explanation": "A sentence that asks a question directly, with the question word first and the verb before the subject (“How can a plant…”), ends in a question mark. A sentence that only reports a question (“She asked how a plant could find light”) is a statement and ends in a period. Look at the word order to tell them apart. Because the next sentence begins with a capital letter, the question also needs a full stop of its own, which is the question mark."
+  },
+  {
+    "id": "rw-sec-easy-028",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The harbor lighthouse—a white tower built in 1872 ______ still guides ships past the sandbar at the mouth of the bay, and a small museum at its base opens every summer.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "1872, still",
+      "1872; still",
+      "1872: still",
+      "1872—still"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A comma cannot close a supplement that was opened with a dash; the punctuation must match.",
+      "Incorrect. A semicolon joins independent clauses, but “still guides ships…” cannot stand alone as a clause here and the opening dash is left unclosed.",
+      "Incorrect. A colon must follow a complete independent clause, and it cannot close a dash-opened supplement.",
+      "Correct. The dash before “a white tower” opens an interrupting phrase, so a matching dash must close it before the main verb “guides.”"
+    ],
+    "explanation": "When a supplement is opened with a dash, it must be closed with a dash; mixing a dash with a comma or other mark leaves the interrupter unbalanced. Read the sentence without the supplement to check: “The harbor lighthouse still guides ships past the sandbar…” works, so the supplement “—a white tower built in 1872—” is an interrupter that needs matching dashes (or matching commas, or parentheses) on both sides."
+  },
+  {
+    "id": "rw-sec-easy-029",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Weather balloons carry small sensors high into the atmosphere. Each of the six sensors on the balloon launched from the university roof ______ air temperature every ten seconds.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "records",
+      "record",
+      "are recording",
+      "have recorded"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The subject is “Each,” which is singular, so the singular verb “records” is needed; “of the six sensors” and the phrase after it are only modifiers.",
+      "Incorrect. “Record” is a plural form; it was likely chosen because “sensors” is plural and closest to the verb.",
+      "Incorrect. “Are recording” is plural and also agrees with the nearby noun “sensors” instead of the true subject “Each.”",
+      "Incorrect. “Have recorded” is plural and changes the time frame from the habitual present."
+    ],
+    "explanation": "The word “each” is singular, no matter what plural noun follows it in an “of” phrase. To find the subject, remove the prepositional phrase: “Each ___ records air temperature.” Then match the verb to that singular subject. The same applies to “neither of,” “one of,” and “every one of”: the verb agrees with the first pronoun, not with the plural noun inside the phrase."
+  },
+  {
+    "id": "rw-sec-easy-030",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "At the awards dinner, the town honored Coach Reyes, ______ junior soccer team won the regional title for the first time in the club’s history, and the mayor presented her with a plaque.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "who’s",
+      "who",
+      "whose",
+      "whom"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Who’s” is a contraction of “who is” or “who has,” which makes no sense before “junior soccer team.”",
+      "Incorrect. “Who” is a subject pronoun and cannot show ownership of “team.”",
+      "Correct. “Whose” is the possessive form: it shows that the junior soccer team belongs to Coach Reyes.",
+      "Incorrect. “Whom” is an object pronoun and cannot show ownership of “team.”"
+    ],
+    "explanation": "“Whose” shows possession, like “her” or “their.” “Who’s” is only a contraction of “who is” or “who has.” To test, expand the contraction: “Coach Reyes, who is junior soccer team won…” is nonsense, so the possessive “whose” is required. The same trick works for “its/it’s” and “their/they’re.”"
+  },
+  {
+    "id": "rw-sec-easy-031",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "A university observatory has watched the same star cluster for many years. Since 2010, the observatory ______ images of the cluster every autumn, and the archive now holds more than a thousand photographs.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "photographs",
+      "photographed",
+      "will have photographed",
+      "has photographed"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The simple present “photographs” does not express that the action has been going on since a past starting point.",
+      "Incorrect. The simple past “photographed” suggests the activity is finished, but the archive is still growing and the observatory is still active.",
+      "Incorrect. The future perfect “will have photographed” points to a future time, which conflicts with “Since 2010.”",
+      "Correct. “Since 2010” marks an action that began in the past and continues to the present, which calls for the present perfect “has photographed.”"
+    ],
+    "explanation": "A phrase beginning with “since” (or “for” with a span up to now) signals the present perfect: “has/have + past participle.” It describes something that started in the past and continues into the present. The simple past is used only for actions that are completed and over, and the simple present does not connect the past to now. Match the verb tense to the time marker in the sentence."
+  },
+  {
+    "id": "rw-sec-easy-032",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Sea stars cannot swim, yet they travel slowly across rocky shores on hundreds of tiny tube feet. When waves crash against the rocks, ______ able to cling on tightly with these feet and avoid being swept away.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "their",
+      "they’re",
+      "there",
+      "theirs"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Their” is a possessive and gives the clause no verb.",
+      "Correct. “They’re” means “they are,” giving the clause a subject and a verb: “they are able to cling.”",
+      "Incorrect. “There” is an adverb of place and cannot serve as the subject here.",
+      "Incorrect. “Theirs” is a possessive pronoun and also leaves the clause without a verb."
+    ],
+    "explanation": "“They’re” is a contraction of “they are.” “Their” shows possession (“their feet”), and “there” points to a place. Substitute “they are” in the blank: “When waves crash against the rocks, they are able to cling on…” works, so the contraction is correct. If the substitution fails, one of the other spellings is needed."
+  },
+  {
+    "id": "rw-sec-easy-033",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "After a long morning on the Cedar Ridge trail, the group reached the final stretch of the climb, where the path narrows and the air turns cold. Climbing the last switchback, ______",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "the hikers saw the summit rise above the clouds ahead of them.",
+      "the summit rose above the clouds ahead of the hikers.",
+      "a view of the summit rose above the clouds ahead of the hikers.",
+      "the trail led the hikers toward the summit above the clouds."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The introductory phrase “Climbing the last switchback” must be followed by the person doing the climbing, “the hikers.”",
+      "Incorrect. The summit does not climb, so the opening phrase wrongly describes “the summit.”",
+      "Incorrect. A view of the summit does not climb, so the opening phrase dangles.",
+      "Incorrect. The trail does not climb the switchback; the opening phrase wrongly describes “the trail.”"
+    ],
+    "explanation": "An introductory phrase that begins with an -ing verb must be followed by the noun that performs that action. Ask “Who or what is climbing?” The only choice that names a climber right after the comma is “the hikers.” In the other choices the subject is a summit, a view, or a trail, none of which can climb, so the modifier dangles."
+  },
+  {
+    "id": "rw-sec-easy-034",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Each autumn, the woodworking apprentice program at the Dunmore trade school accepts eight new students. In their first year, the apprentices are taught measuring, cutting, and ______ every joint by hand, a skill that takes most students months to master.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "sand",
+      "to sand",
+      "sanding",
+      "sanded"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The base form “sand” is not parallel with “measuring” and “cutting.”",
+      "Incorrect. The infinitive “to sand” breaks the pattern of -ing forms in the list.",
+      "Correct. “Measuring” and “cutting” are -ing forms, so the third item must also be an -ing form: “sanding.”",
+      "Incorrect. The past form “sanded” breaks the pattern and does not fit what the program teaches."
+    ],
+    "explanation": "Items in a series must share the same grammatical form. When the first two items in a list are -ing forms (“measuring, cutting”), the last must be too. Check each list item against the others: gerund, gerund, gerund. Choices that switch to a base verb, an infinitive, or a past form are not parallel."
+  }
+]

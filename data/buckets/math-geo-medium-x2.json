@@ -1,0 +1,264 @@
+[
+  {
+    "id": "math-geo-medium-011",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A materials lab makes two geometrically similar glass beakers, a small one and a large one. The total surface area of the large beaker is $4$ times the total surface area of the small beaker. The small beaker holds $30$ milliliters when full. How many milliliters does the large beaker hold when full?",
+    "choices": [
+      "$60$",
+      "$120$",
+      "$240$",
+      "$1{,}920$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This multiplies by the scale factor of lengths, $2$. Volume scales by the cube of the scale factor, not the scale factor itself.",
+      "Incorrect. This multiplies by $4$, the ratio of the surface areas. Volume scales with the cube of the length ratio, and the area ratio is the square.",
+      "Correct. Surface areas scale by the square of the length ratio, so $k^2 = 4$ and $k = 2$. Volumes scale by $k^3 = 8$, so the large beaker holds $30 \\times 8 = 240$ milliliters.",
+      "Incorrect. This takes the area ratio $4$ as the length ratio and cubes it, $30 \\times 4^3 = 1{,}920$."
+    ],
+    "explanation": "For similar solids with a length ratio of $k$, surface areas are in the ratio $k^2$ and volumes are in the ratio $k^3$. The surface area ratio is $4$, so $k^2 = 4$ and $k = 2$. The volume ratio is then $k^3 = 8$, so the large beaker holds $30 \\times 8 = 240$ milliliters. The area ratio of $4$ is not the length ratio, and it is not the volume ratio.",
+    "verify": {
+      "code": "area_ratio = 4\nsmall_volume = 30\nk = sqrt(area_ratio)            # length ratio\nresult = small_volume * k**3    # volume scales with the cube of the length ratio\n",
+      "expect": "240",
+      "choiceValues": [
+        "60",
+        "120",
+        "240",
+        "1920"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-medium-012",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Area and volume",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "A display case is shaped like a right square pyramid. The square base has side length $12$ inches, and each triangular face has a slant height of $10$ inches, measured from the midpoint of a base edge to the apex. What is the volume, in cubic inches, of the pyramid?",
+    "answerValue": 384,
+    "acceptedAnswers": [
+      "384"
+    ],
+    "explanation": "The volume of a pyramid is $\\frac{1}{3} \\times (\\text{base area}) \\times (\\text{height})$, so the height is needed. The segment from the center of the base to the midpoint of a base edge is half the side length, $6$ inches, and it is perpendicular to the pyramid's height. These form a right triangle with legs $6$ and $h$ and hypotenuse equal to the slant height, $10$. So $h = \\sqrt{10^2 - 6^2} = \\sqrt{64} = 8$ inches. The base area is $12^2 = 144$ square inches, so $V = \\frac{1}{3}(144)(8) = 384$ cubic inches.",
+    "verify": {
+      "code": "side = 12\nslant = 10\nheight = sqrt(slant**2 - (Rational(side, 2))**2)\nresult = Rational(1, 3) * side**2 * height\n",
+      "expect": "384"
+    }
+  },
+  {
+    "id": "math-geo-medium-013",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "In triangle $PQR$, $PQ = PR$. Point $S$ lies on line $QR$ beyond $R$, so that $R$ is between $Q$ and $S$. The measure of angle $PRS$ is $112^\\circ$. What is the measure, in degrees, of angle $QPR$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Triangle PQR with sides PQ and PR marked equal. Side QR is extended past R to point S, and angle PRS is 112°.",
+      "points": {"P": [3, 7.425], "Q": [0, 0], "R": [6, 0], "S": [9.5, 0]},
+      "segments": [
+        {"from": "P", "to": "Q", "ticks": 1},
+        {"from": "P", "to": "R", "ticks": 1},
+        ["Q", "R"],
+        ["R", "S"]
+      ],
+      "angles": [
+        {"at": "R", "from": "S", "to": "P", "label": "112°"}
+      ]
+    },
+    "choices": [
+      "$44$",
+      "$56$",
+      "$68$",
+      "$112$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Angle $PRQ = 180 - 112 = 68^\\circ$, and the base angles are equal, so angle $PQR = 68^\\circ$. Then angle $QPR = 180 - 68 - 68 = 44^\\circ$.",
+      "Incorrect. This is half of the exterior angle, $\\frac{112}{2}$. Nothing in the triangle is half of the exterior angle: the exterior angle equals the sum of the two remote interior angles ($44 + 68$), not twice either one.",
+      "Incorrect. This is the base angle ($PRQ = PQR = 68^\\circ$), not the vertex angle $QPR$ that the question asks for.",
+      "Incorrect. This is the measure of the exterior angle $PRS$ itself, not an interior angle of the triangle."
+    ],
+    "explanation": "Angle $PRS$ is an exterior angle at $R$, and it forms a straight line with interior angle $PRQ$, so $\\angle PRQ = 180^\\circ - 112^\\circ = 68^\\circ$. Since $PQ = PR$, the triangle is isosceles with base $QR$, and the base angles are equal: $\\angle PQR = \\angle PRQ = 68^\\circ$. The angle sum of the triangle is $180^\\circ$, so $\\angle QPR = 180^\\circ - 68^\\circ - 68^\\circ = 44^\\circ$. Check with the exterior angle theorem: the exterior angle at $R$ equals the sum of the remote interior angles, $\\angle QPR + \\angle PQR = 44 + 68 = 112$.",
+    "verify": {
+      "code": "exterior_R = 112\nangle_R = 180 - exterior_R          # interior angle PRQ\nangle_Q = angle_R                    # PQ = PR, so base angles are equal\nresult = 180 - angle_Q - angle_R\nassert result + angle_Q == exterior_R    # exterior angle theorem\n",
+      "expect": "44",
+      "choiceValues": [
+        "44",
+        "56",
+        "68",
+        "112"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-medium-014",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Lines, angles, and triangles",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "Triangle $ABC$ is similar to triangle $DEF$, with $A$ corresponding to $D$, $B$ to $E$, and $C$ to $F$. The length of $\\overline{AB}$ is $6$, and the length of $\\overline{DE}$ is $9$. The area of triangle $DEF$ is $45$ square units. What is the area, in square units, of triangle $ABC$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Similar triangles ABC and DEF, with AB = 6 and DE = 9.",
+      "points": {"A": [0, 0], "B": [6, 0], "C": [2, 6.667], "D": [10.5, 0], "E": [19.5, 0], "F": [13.5, 10]},
+      "width": 340,
+      "polygons": [["A", "B", "C"], ["D", "E", "F"]],
+      "segments": [
+        {"from": "A", "to": "B", "label": "6"},
+        {"from": "D", "to": "E", "label": "9"}
+      ]
+    },
+    "choices": [
+      "$\\frac{40}{3}$",
+      "$20$",
+      "$30$",
+      "$67.5$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This multiplies $45$ by the cube of the ratio, $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$, which is the scale factor for volumes. Areas scale with the square of the length ratio.",
+      "Correct. The length ratio from $DEF$ to $ABC$ is $\\frac{6}{9} = \\frac{2}{3}$, so the area ratio is $\\frac{4}{9}$, and $45 \\times \\frac{4}{9} = 20$.",
+      "Incorrect. This multiplies $45$ by the length ratio $\\frac{2}{3}$ without squaring it. Areas scale with the square of the length ratio.",
+      "Incorrect. This multiplies $45$ by $\\frac{3}{2}$, scaling up instead of down. Triangle $ABC$ has the shorter sides, so its area is smaller than $45$."
+    ],
+    "explanation": "The ratio of corresponding side lengths from triangle $ABC$ to triangle $DEF$ is $\\frac{AB}{DE} = \\frac{6}{9} = \\frac{2}{3}$. The areas of similar figures are in the ratio of the squares of corresponding lengths, so $\\frac{\\text{area}(ABC)}{\\text{area}(DEF)} = \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$. Therefore the area of triangle $ABC$ is $45 \\times \\frac{4}{9} = 20$ square units. The smaller triangle must have the smaller area, which rules out $67.5$.",
+    "verify": {
+      "code": "AB, DE = 6, 9\narea_DEF = 45\nlength_ratio = Rational(AB, DE)\nresult = area_DEF * length_ratio**2\n",
+      "expect": "20",
+      "choiceValues": [
+        "40/3",
+        "20",
+        "30",
+        "135/2"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-medium-015",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A geologist stands on level ground $80$ meters from the base of a vertical cliff and measures the angle of elevation from her eye level to the top of the cliff as $55^\\circ$. Ignoring the geologist's height, which of the following is closest to the height of the cliff, in meters?",
+    "choices": [
+      "$45.9$",
+      "$56.0$",
+      "$65.5$",
+      "$114.3$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is $80\\cos 55^\\circ$. The cosine relates the adjacent side to the hypotenuse, but here the $80$ meters is the adjacent side and the height is the opposite side.",
+      "Incorrect. This is $\\frac{80}{\\tan 55^\\circ}$, which divides by the tangent instead of multiplying. The height is the opposite side, $80 \\tan 55^\\circ$.",
+      "Incorrect. This is $80\\sin 55^\\circ$, which would be the height only if $80$ meters were the distance along the line of sight (the hypotenuse), not the horizontal distance.",
+      "Correct. The $80$ meters is the side adjacent to the $55^\\circ$ angle and the height is the opposite side, so height $= 80\\tan 55^\\circ \\approx 114.3$ meters."
+    ],
+    "explanation": "The horizontal distance, $80$ meters, and the cliff's height form the legs of a right triangle, and the $55^\\circ$ angle of elevation is between the horizontal leg and the line of sight. Relative to this angle, the $80$ meters is the adjacent side and the cliff's height is the opposite side, so $\\tan 55^\\circ = \\frac{\\text{height}}{80}$. Then height $= 80 \\tan 55^\\circ \\approx 80 \\times 1.4281 \\approx 114.3$ meters (with the calculator in degree mode).",
+    "verify": {
+      "code": "distance = 80\nangle = 55 * pi / 180\nheight = distance * tan(angle)\nresult = Float(round(float(N(height)), 1))\n",
+      "expect": "114.3",
+      "choiceValues": [
+        "45.9",
+        "56.0",
+        "65.5",
+        "114.3"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-medium-016",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Right triangles and trigonometry",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "In right triangle $ABC$, angle $C$ is the right angle. If $\\sin A = 2x - 0.2$ and $\\cos B = x + 0.2$, what is the value of $\\tan A$?",
+    "choices": [
+      "$\\frac{3}{5}$",
+      "$\\frac{3}{4}$",
+      "$\\frac{4}{5}$",
+      "$\\frac{4}{3}$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is $\\sin A$, which equals $0.6$. The question asks for $\\tan A$.",
+      "Correct. Since $\\sin A = \\cos B$, $x = 0.4$ and $\\sin A = 0.6$. Then $\\cos A = 0.8$ and $\\tan A = \\frac{0.6}{0.8} = \\frac{3}{4}$.",
+      "Incorrect. This is $\\cos A$, which equals $0.8$. The question asks for $\\tan A$.",
+      "Incorrect. This is $\\frac{\\cos A}{\\sin A}$, the reciprocal of $\\tan A$."
+    ],
+    "explanation": "In a right triangle, the two acute angles are complementary, so the sine of one equals the cosine of the other: $\\sin A = \\cos B$. Therefore $2x - 0.2 = x + 0.2$, which gives $x = 0.4$, and $\\sin A = 2(0.4) - 0.2 = 0.6$. Since $\\sin^2 A + \\cos^2 A = 1$ and angle $A$ is acute, $\\cos A = \\sqrt{1 - 0.36} = 0.8$. Then $\\tan A = \\frac{\\sin A}{\\cos A} = \\frac{0.6}{0.8} = \\frac{3}{4}$. This matches a $3$-$4$-$5$ right triangle with $A$ opposite the side of length $3$.",
+    "verify": {
+      "code": "x = symbols('x')\nsin_A = 2*x - Rational(1, 5)\ncos_B = x + Rational(1, 5)\nx_val = solve(Eq(sin_A, cos_B), x)[0]   # complementary angles: sin A = cos B\ns = sin_A.subs(x, x_val)\nc = sqrt(1 - s**2)                       # A is acute\nresult = simplify(s / c)\n",
+      "expect": "3/4",
+      "choiceValues": [
+        "3/5",
+        "3/4",
+        "4/5",
+        "4/3"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-medium-017",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "prompt": "The rim of a circular crater, viewed from above, is modeled in the $xy$-plane, where each unit represents one kilometer, by the equation $x^2 + y^2 - 8x + 2y = 19$. The rim has center $(a, b)$ and radius $r$. What is the value of $a + b + r$?",
+    "choices": [
+      "$3$",
+      "$9$",
+      "$11$",
+      "$39$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is $a + b = 4 + (-1)$, leaving out the radius.",
+      "Correct. Completing the square gives $(x - 4)^2 + (y + 1)^2 = 36$, so $a = 4$, $b = -1$, $r = 6$, and $a + b + r = 9$.",
+      "Incorrect. This uses $b = +1$, forgetting that $(y + 1)^2$ means the center's $y$-coordinate is $-1$: $4 + 1 + 6 = 11$.",
+      "Incorrect. This uses $r^2 = 36$ instead of $r = 6$: $4 + (-1) + 36 = 39$."
+    ],
+    "explanation": "Complete the square in $x$ and in $y$. Group the terms: $(x^2 - 8x) + (y^2 + 2y) = 19$. Add $\\left(\\frac{-8}{2}\\right)^2 = 16$ and $\\left(\\frac{2}{2}\\right)^2 = 1$ to both sides: $(x - 4)^2 + (y + 1)^2 = 19 + 16 + 1 = 36$. Compare with $(x - a)^2 + (y - b)^2 = r^2$: the center is $(4, -1)$, so $a = 4$ and $b = -1$, and $r^2 = 36$ gives $r = 6$. Then $a + b + r = 4 + (-1) + 6 = 9$.",
+    "verify": {
+      "code": "x, y = symbols('x y')\neq = x**2 + y**2 - 8*x + 2*y - 19\ncompleted = expand((x - 4)**2 + (y + 1)**2 - 36)\n# find center and radius by completing the square programmatically\na = -Rational(-8, 2)\nb = -Rational(2, 2)\nr_squared = 19 + a**2 + b**2\nassert expand(eq - completed) == 0\nresult = a + b + sqrt(r_squared)\n",
+      "expect": "9",
+      "choiceValues": [
+        "3",
+        "9",
+        "11",
+        "39"
+      ]
+    }
+  },
+  {
+    "id": "math-geo-medium-018",
+    "section": "math",
+    "domain": "Geometry and Trigonometry",
+    "skill": "Circles",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "A lawn sprinkler waters a sector of a circle. The sector has a radius of $12$ meters, and the curved boundary of the watered region has a length of $15$ meters. What is the area, in square meters, of the watered region?",
+    "answerValue": 90,
+    "acceptedAnswers": [
+      "90"
+    ],
+    "explanation": "The central angle in radians is $\\theta = \\frac{\\text{arc length}}{\\text{radius}} = \\frac{15}{12} = 1.25$. The area of a sector is $\\frac{1}{2}r^2\\theta = \\frac{1}{2}(12)^2(1.25) = \\frac{1}{2}(144)(1.25) = 90$ square meters. As a shortcut, the area of a sector is also $\\frac{1}{2} \\times \\text{radius} \\times \\text{arc length} = \\frac{1}{2}(12)(15) = 90$.",
+    "verify": {
+      "code": "r = 12\narc = 15\ntheta = Rational(arc, r)              # central angle in radians\nresult = Rational(1, 2) * r**2 * theta\n",
+      "expect": "90"
+    }
+  }
+]

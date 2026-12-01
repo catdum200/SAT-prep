@@ -1,0 +1,301 @@
+[
+  {
+    "id": "rw-eoi-medium-023",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- A peat bog is a wetland where waterlogged conditions keep dead plant material from fully decaying.\n- Over thousands of years, the partly decayed plants build up into a dense, brown layer called peat.\n- Peat bogs cover about three percent of Earth’s land surface.\n- Peat bogs hold large amounts of carbon that would otherwise enter the atmosphere.\n- The acidic water in some peat bogs has preserved ancient wooden tools and human remains.",
+    "prompt": "The student wants to introduce peat bogs to readers who are unfamiliar with them. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Covering about three percent of Earth’s land surface, peat bogs hold large amounts of carbon that would otherwise enter the atmosphere.",
+      "A peat bog is a wetland where waterlogged conditions keep dead plants from fully decaying, so the plant material builds up over thousands of years into a dense layer called peat.",
+      "The acidic water in some peat bogs has preserved ancient wooden tools and human remains, and the bogs also hold large amounts of carbon that would otherwise enter the atmosphere.",
+      "Peat bogs cover about three percent of Earth’s land surface, and the acidic water in some of them has preserved ancient wooden tools and human remains."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. It tells how much of Earth peat bogs cover and what they store, but it never says what a peat bog is.",
+      "Correct. It tells an unfamiliar reader what a peat bog is (a wetland where waterlogged conditions slow decay) and what builds up there (peat).",
+      "Incorrect. It describes what bogs preserve and store but does not explain what a peat bog is.",
+      "Incorrect. It gives the area covered and what some bogs have preserved, but it does not define a peat bog."
+    ],
+    "explanation": "To introduce peat bogs to unfamiliar readers, the sentence has to say what a peat bog is. Only the correct choice does so, using the first two notes: waterlogged conditions keep dead plants from fully decaying, and the material accumulates as peat. The other choices report accurate facts about the bogs’ extent, carbon storage, and preservation of objects, but they take for granted that readers already know what a peat bog is.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-024",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "The rainfall in the region has shifted in an unusual way over the past century. ______ summers have become drier by about 15 percent, while winters have become wetter by nearly the same amount, leaving the yearly total almost unchanged.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Nevertheless,",
+      "Meanwhile,",
+      "Instead,",
+      "Specifically,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Nevertheless” signals a concession, but the second sentence does not concede or oppose anything in the first.",
+      "Incorrect. “Meanwhile” signals simultaneous events in separate settings, but both sentences concern one pattern of rainfall.",
+      "Incorrect. “Instead” would signal that one thing replaced another, which is not how the sentences relate.",
+      "Correct. The first sentence describes the shift in general terms, and the second spells out exactly what it is. “Specifically” introduces that detail."
+    ],
+    "explanation": "The first sentence says only that rainfall has shifted “in an unusual way.” The second sentence supplies the exact content of that shift: drier summers and wetter winters. The relationship is general statement followed by precise detail, which “Specifically” signals. The other choices indicate concession, simultaneity, or replacement, none of which fits.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-025",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- The Glass Orchard (1962) and Salt Harvest (1975) are novels by Ingrid Valtonen.\n- The Glass Orchard is narrated by a single character, a retired schoolteacher, over one autumn.\n- Salt Harvest is narrated by four members of one family, in alternating chapters, across forty years.\n- Both novels are set in the same fishing village.\n- Critics have called The Glass Orchard Valtonen’s quietest book.",
+    "prompt": "The student wants to contrast the narration of the two novels. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "The Glass Orchard is narrated by a single character over one autumn, whereas Salt Harvest is narrated by four members of one family across forty years.",
+      "Both The Glass Orchard (1962) and Salt Harvest (1975) are set in the same fishing village, though critics have called the earlier novel Valtonen’s quietest book.",
+      "Salt Harvest, published in 1975, is narrated in alternating chapters by four members of one family and is set in the same fishing village as The Glass Orchard.",
+      "In The Glass Orchard, a retired schoolteacher narrates the events of a single autumn, and critics have called the novel Ingrid Valtonen’s quietest book."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It sets one narrator over a single autumn against four narrators over forty years, directly contrasting how the two novels are narrated.",
+      "Incorrect. It describes a shared setting and a critical reaction to one novel, not a contrast in narration.",
+      "Incorrect. It describes the narration of Salt Harvest only and then notes that the two share a setting, so it contrasts nothing.",
+      "Incorrect. It describes the narration of The Glass Orchard but says nothing about how Salt Harvest is narrated, so no contrast is made."
+    ],
+    "explanation": "The goal is a contrast in narration, so the sentence must describe how each novel is narrated and set the two descriptions against each other. Only the correct choice does that: one narrator, one autumn, versus four narrators, forty years. The distractors describe a shared feature (the setting), a critical comment, or only one of the two novels."
+  },
+  {
+    "id": "rw-eoi-medium-026",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "A vinyl record scratches easily, takes up far more shelf space than a digital file, and costs more to produce. ______ sales of vinyl albums have grown steadily for a decade, as many listeners enjoy the ritual of choosing a record and lowering the needle onto it.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Therefore,",
+      "Likewise,",
+      "Still,",
+      "For example,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Therefore” would make growing sales a result of the drawbacks, but the drawbacks would be expected to reduce sales.",
+      "Incorrect. “Likewise” signals that growing sales are similar to the drawbacks, but the two points work against each other.",
+      "Correct. The first sentence lists drawbacks, and the second says that sales have grown anyway. “Still” signals that concession.",
+      "Incorrect. Growing sales are not an example of the drawbacks listed in the first sentence."
+    ],
+    "explanation": "The first sentence lists three disadvantages of vinyl records, which would lead a reader to expect weak demand. The second sentence reports the opposite: sales have grown steadily. That is a concession-and-reversal relationship, and “Still” expresses it. “Therefore” and “Likewise” would mean the drawbacks caused or resembled the growth, and “For example” would present growth as one of the drawbacks."
+  },
+  {
+    "id": "rw-eoi-medium-027",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Hummingbirds have long, narrow bills suited to reaching nectar deep in tubular flowers.\n- Finches that eat hard seeds have short, thick bills that can crack shells.\n- Herons have long, pointed bills that spear fish in shallow water.\n- Spoonbills sweep flat, wide bills sideways through shallow water to catch small prey.",
+    "prompt": "The student wants to make a generalization about how the shape of a bird’s bill relates to the food it eats. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Hummingbirds have long, narrow bills suited to reaching nectar deep in tubular flowers, and finches that eat hard seeds have short, thick bills that can crack shells.",
+      "Herons have long, pointed bills that spear fish in shallow water, while spoonbills sweep flat, wide bills sideways through shallow water to catch small prey.",
+      "Hummingbirds use long, narrow bills to reach nectar deep in tubular flowers, and herons use long, pointed bills to spear fish in shallow water.",
+      "Bird bills are shaped to suit the foods the birds eat: long, narrow bills reach nectar, short, thick bills crack seeds, and long, pointed bills spear fish."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. It gives two specific examples but never states a general relationship between bill shape and food.",
+      "Incorrect. It describes two specific water birds and their bills, without stating a general relationship.",
+      "Incorrect. It gives two specific examples of bills matched to food, but it does not generalize from them.",
+      "Correct. It states the general relationship (bill shape suits the food eaten) and supports it with examples drawn from the notes."
+    ],
+    "explanation": "A generalization states a pattern that holds across cases. The notes give four cases in which a bird’s bill shape suits its food. Only the correct choice names the pattern itself, that bills are shaped to suit the foods the birds eat, and backs it with examples. The distractors list specific birds and bills without drawing any general conclusion.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-028",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Under the neighborhood association’s bylaws, no resident may serve as president for more than two consecutive terms, and each term lasts two years. ______ every president must step aside, at least for a time, after serving four years in a row.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Instead,",
+      "In other words,",
+      "On the other hand,",
+      "Still,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Instead” would signal that the second sentence replaces the first, but it follows directly from the rule.",
+      "Correct. The second sentence restates the bylaw in terms of years served. “In other words” introduces that restatement.",
+      "Incorrect. “On the other hand” introduces a contrasting point, but the second sentence expresses the same rule.",
+      "Incorrect. “Still” signals a concession, but nothing in the second sentence works against the first."
+    ],
+    "explanation": "Two terms of two years each equals four consecutive years, so the second sentence says the same thing as the bylaw, expressed in years rather than terms. The relationship is restatement, which “In other words” signals. The other choices indicate replacement, contrast, or concession, none of which describes a sentence that merely rewords the first."
+  },
+  {
+    "id": "rw-eoi-medium-029",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Many countries use satellite images to track the loss of forest.\n- A single satellite can photograph an entire country within a few days.\n- Each pixel in the images covers a square 30 meters on a side.\n- A clearing smaller than about one pixel may not appear in the images.\n- Ecologists often confirm the satellite data with surveys made from airplanes.",
+    "prompt": "The student wants to explain a limitation of using satellite images to track the loss of forest. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Many countries use satellite images to track the loss of forest, and a single satellite can photograph an entire country within a few days.",
+      "Each pixel in satellite images of forests covers a square 30 meters on a side, and ecologists often confirm the satellite data with surveys made from airplanes.",
+      "Because each pixel in the images covers a square 30 meters on a side, a forest clearing smaller than about one pixel may not appear in satellite data.",
+      "A single satellite can photograph an entire country within a few days, and ecologists often confirm the data with surveys made from airplanes."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This describes how widely and quickly the images are used, which are strengths of the method, not a limitation.",
+      "Incorrect. It mentions the pixel size, but it does not say what that size means for small clearings, and the second half describes confirmation by airplane surveys.",
+      "Correct. It links the 30-meter pixel size to the limitation that clearings smaller than about one pixel may not be recorded.",
+      "Incorrect. This describes the speed of coverage and the use of airplane surveys to confirm data, neither of which is a limitation."
+    ],
+    "explanation": "The goal is to explain a limitation. The notes identify one: because each pixel covers a 30-meter square, clearings smaller than about a pixel may go unrecorded. The correct choice states that limitation and its cause. One distractor mentions the pixel size but stops before the consequence, and the other two describe strengths or verification practices.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-030",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Today the village’s apple orchard is run by a group of twelve families who share the harvest equally. ______ the orchard belonged to a single landowner, and the families who picked the fruit received only a daily wage.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Previously,",
+      "Consequently,",
+      "Similarly,",
+      "Likewise,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The first sentence describes the orchard now, and the second describes how it was in the past. “Previously” signals that shift in time.",
+      "Incorrect. “Consequently” would make the earlier arrangement a result of the present one, reversing the order of events.",
+      "Incorrect. “Similarly” would suggest the past arrangement resembled the present one, but the two differ sharply.",
+      "Incorrect. “Likewise” also signals similarity, which contradicts the difference between the two arrangements."
+    ],
+    "explanation": "The first sentence describes the orchard today; the second describes who owned it and how pickers were paid in the past. The relationship is a shift back in time, so “Previously” fits. “Consequently” reverses cause and effect, while “Similarly” and “Likewise” wrongly imply that the past arrangement resembled the present one."
+  },
+  {
+    "id": "rw-eoi-medium-031",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Chemist Abena Mireles wanted to learn whether salt makes ice melt faster.\n- She placed 20 identical blocks of ice on trays at room temperature.\n- She sprinkled salt on 10 of the blocks and left the other 10 bare.\n- She timed how long each block took to melt completely.\n- The salted blocks melted in about 40 percent less time than the bare blocks.",
+    "prompt": "The student wants to present the aim and method of Mireles’s experiment. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "To learn whether salt makes ice melt faster, Mireles timed how long 20 identical blocks of ice, 10 sprinkled with salt and 10 left bare, took to melt at room temperature.",
+      "Mireles found that the 10 salted blocks of ice melted in about 40 percent less time than the 10 bare blocks did.",
+      "Chemist Abena Mireles wanted to learn whether salt makes ice melt faster, and she found that blocks sprinkled with salt melted in about 40 percent less time.",
+      "Mireles placed 20 identical blocks of ice on trays at room temperature, sprinkled salt on 10 of them, and timed how long each block took to melt, finding that the salted blocks melted faster."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It gives the aim (to learn whether salt speeds melting) and the method (20 identical blocks, 10 salted and 10 bare, timed at room temperature).",
+      "Incorrect. It reports the result of the experiment, not the aim or the method.",
+      "Incorrect. It states the aim and the result but does not describe how the experiment was carried out.",
+      "Incorrect. It describes the method and adds the result, but it never states what Mireles wanted to learn."
+    ],
+    "explanation": "The goal is the aim and the method, not the outcome. The correct choice says what Mireles wanted to find out and how she tested it: identical blocks, half salted and half bare, timed at room temperature. One distractor reports only the result, another pairs the aim with the result, and the last gives the method and result without the aim.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-032",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "On the night of the launch, engineers in the control room watched the fuel gauges as the countdown reached its final seconds. ______ at the observation field several kilometers away, thousands of spectators fell silent and looked up.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Consequently,",
+      "Instead,",
+      "Meanwhile,",
+      "Nevertheless,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Consequently” would make the spectators’ silence a result of the engineers’ watching, which is not stated.",
+      "Incorrect. “Instead” suggests that the spectators replaced the engineers, but the passage describes two groups at once.",
+      "Correct. Both events happen at the same moment in different places. “Meanwhile” signals that simultaneity.",
+      "Incorrect. “Nevertheless” signals a concession, but the spectators’ silence does not conflict with the engineers’ watching."
+    ],
+    "explanation": "The passage describes what two groups were doing at the same moment, the engineers in the control room and the spectators at the field. The relationship is simultaneous action in separate places, which “Meanwhile” signals. The other choices suggest a result, a replacement, or a concession, none of which connects the two scenes."
+  },
+  {
+    "id": "rw-eoi-medium-033",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- The Westgate Middle School chess club was founded in 2020 with 12 members.\n- In 2022, the club began offering a free beginners’ lesson before school each Tuesday.\n- By 2024, the club had 47 members.\n- Eight club members won ribbons at a regional tournament in 2024.\n- The club meets in Room 114 on Thursday afternoons.",
+    "prompt": "The student wants to specify how much the chess club’s membership grew from its founding to 2024. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Founded in 2020 with 12 members, the Westgate chess club began offering a free beginners’ lesson before school each Tuesday in 2022.",
+      "The Westgate Middle School chess club grew from 12 members in 2020 to 47 members in 2024, after it began offering a free beginners’ lesson in 2022.",
+      "Eight members of the Westgate chess club won ribbons at a regional tournament in 2024, when the club had 47 members.",
+      "The Westgate Middle School chess club, which meets in Room 114 on Thursday afternoons, was founded in 2020 and offers a free beginners’ lesson on Tuesdays."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. It gives the starting membership of 12 but never says how many members the club had in 2024, so it does not specify the growth.",
+      "Correct. It gives both figures, 12 members in 2020 and 47 in 2024, which specifies the growth.",
+      "Incorrect. It gives the 2024 membership but not the starting figure, so the growth cannot be determined.",
+      "Incorrect. It gives the meeting time, the founding year, and the lessons, but no membership figures at all."
+    ],
+    "explanation": "To specify the growth in membership, a sentence needs both the starting number (12 in 2020) and the later number (47 in 2024). Only the correct choice supplies both. One distractor gives only the starting number, one gives only the 2024 number alongside ribbons, and the last gives no membership figures."
+  },
+  {
+    "id": "rw-eoi-medium-034",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Mr. Okafor expected the new scheduling software to shorten the clinic’s waiting times. ______ the average wait grew by ten minutes during the first month, because the staff were still learning the system.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Likewise,",
+      "Previously,",
+      "For instance,",
+      "Instead,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Likewise” signals similarity, but the actual result was the opposite of what Mr. Okafor expected.",
+      "Incorrect. “Previously” would place the longer wait before the expectation, but the wait grew after the software was installed.",
+      "Incorrect. A longer wait is not an example of an expectation that waits would shorten.",
+      "Correct. What happened (waits grew) took the place of what was expected (waits shrinking). “Instead” signals that replacement."
+    ],
+    "explanation": "Mr. Okafor expected shorter waits, and the next sentence reports that waits grew longer. The actual outcome took the place of the expected one, so the relationship is replacement or reversal, which “Instead” expresses. “Likewise” wrongly signals similarity, “Previously” misorders the events, and “For instance” treats the result as an example of the expectation."
+  }
+]

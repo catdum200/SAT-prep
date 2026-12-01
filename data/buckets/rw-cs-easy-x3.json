@@ -1,0 +1,309 @@
+[
+ {
+  "id": "rw-cs-easy-023",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a short article about reptiles.",
+  "stimulus": "A desert lizard cannot warm its body from the inside the way a mammal can. Each morning it climbs onto a sunny rock and lies still until its muscles are warm enough for it to chase insects. When the rock grows too hot at midday, the lizard retreats into the shade. By moving back and forth between sun and shade, the lizard ______ its body temperature.",
+  "blankToken": "______",
+  "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+  "choices": [
+   "raises",
+   "controls",
+   "measures",
+   "hides"
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. “Raises” matches the morning scene, when the lizard warms itself on the rock. But the lizard also retreats into the shade at midday, which lowers its temperature, so moving between sun and shade does more than raise it.",
+   "Correct. The lizard warms itself in the sun and cools itself in the shade, so by moving between the two it keeps its body temperature where it needs to be. “Controls” fits this back-and-forth.",
+   "Incorrect. Nothing in the text says the lizard measures its temperature. The text describes where the lizard goes, not any kind of measuring.",
+   "Incorrect. “Hides” echoes the lizard retreating into the shade, but the lizard hides itself, not its body temperature. The sentence is about the effect of moving between sun and shade."
+  ],
+  "explanation": "The last sentence sums up the passage: the lizard moves between sun and shade, and the result is something it does to its body temperature. In the morning it climbs onto a warm rock to heat up, and at midday it goes into the shade to avoid overheating. Together these moves keep its temperature in a useful range, which is what “controls” means here. “Raises” covers only the morning, “measures” describes an action the passage never mentions, and “hides” confuses the lizard hiding in the shade with hiding a temperature.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-easy-024",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a short memoir.",
+  "stimulus": "Through every move, every job change, and one long illness in the family, Dana’s grandmother was a steady presence. She answered the phone on the second ring, remembered each birthday, and never once missed a school recital.",
+  "prompt": "As used in the text, what does the word “steady” most nearly mean?",
+  "choices": [
+   "motionless",
+   "gradual",
+   "quiet",
+   "dependable"
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. “Motionless” fits a steady hand or a steady ladder, but the grandmother is active in the passage: she answers calls, remembers birthdays, and attends recitals.",
+   "Incorrect. “Gradual” fits a steady rise or a steady decline, where “steady” means happening bit by bit. Nothing in the passage describes slow change.",
+   "Incorrect. The passage never says the grandmother was quiet. Her answering the phone on the second ring and attending recitals say that she is present and responsive, not silent.",
+   "Correct. Through moves, job changes, and illness, the grandmother always answered calls, remembered birthdays, and came to recitals. A person who does this every time can be counted on, so “dependable” is the best meaning."
+  ],
+  "explanation": "To find the meaning of “steady,” look at the examples that follow it. The grandmother answered the phone on the second ring, remembered each birthday, and never missed a recital, and she did so through moves, job changes, and an illness. All of these show someone who can be relied on again and again, so “dependable” is the best choice. “Motionless” and “gradual” are other senses of “steady” that do not describe a person who is busy and attentive, and “quiet” adds a trait the passage does not mention."
+ },
+ {
+  "id": "rw-cs-easy-025",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a newspaper feature about a craft studio.",
+  "stimulus": "The glassblower’s demonstration was so ______ that visitors forgot to check their phones. They stood in a silent ring around the furnace, watching a shapeless glob of molten glass become a delicate vase in only a few minutes.",
+  "blankToken": "______",
+  "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+  "choices": [
+   "absorbing",
+   "bewildering",
+   "monotonous",
+   "unremarkable"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. Visitors forgot their phones and stood in a silent ring, watching closely as the glass changed shape. A demonstration that holds attention this fully is absorbing.",
+   "Incorrect. “Bewildering” means confusing. The visitors watch silently, but nothing in the passage suggests they were confused by what they saw.",
+   "Incorrect. “Monotonous” means dull and repetitive. People bored by a demonstration would have turned to their phones, not forgotten them.",
+   "Incorrect. “Unremarkable” means not worth noticing. The visitors were so interested in the furnace that they stopped checking their phones, so the demonstration was the opposite."
+  ],
+  "explanation": "The blank describes the demonstration, and the next sentences show how visitors reacted: they forgot their phones, stood silently around the furnace, and watched glass turn into a vase. That behavior shows they were completely caught up in what they were watching, so “absorbing” fits. “Monotonous” and “unremarkable” both suggest boredom, which the visitors’ behavior contradicts, and nothing suggests they were confused, which rules out “bewildering.”"
+ },
+ {
+  "id": "rw-cs-easy-026",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a magazine article about river deltas.",
+  "stimulus": "As a river slows near the sea, it drops the fine soil it has carried from far upstream. Over many years, this soil builds up into a broad fan of new land at the river’s mouth. Farmers have long valued such land, because crops grow remarkably well in its rich soil.",
+  "prompt": "As used in the text, what does the word “rich” most nearly mean?",
+  "choices": [
+   "wealthy",
+   "creamy",
+   "fertile",
+   "expensive"
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. “Wealthy” is a common meaning of “rich” when it describes people. Soil is not a person with money, and the passage is about how well crops grow.",
+   "Incorrect. “Creamy” fits a rich sauce or dessert. The passage is about growing crops, not about food texture.",
+   "Correct. Farmers value the land “because crops grow remarkably well” in the soil. Soil that helps crops grow well is full of what plants need, so “fertile” is the meaning of “rich” here.",
+   "Incorrect. “Expensive” is another sense of “rich” (as in a rich gift). The passage says nothing about what the land costs; it explains why farmers value it."
+  ],
+  "explanation": "The sentence gives a reason: farmers value this land “because crops grow remarkably well in its rich soil.” The soil is therefore described by the quality that makes plants grow well, which is fertility. “Fertile” is the only choice that fits that reason. “Wealthy” and “expensive” are meanings of “rich” that relate to money, and “creamy” relates to food, but none of those meanings explains why crops grow well.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-easy-027",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an introductory article about oceans.",
+  "stimulus": "The Moon’s gravity pulls on Earth’s oceans, raising a bulge of water on the side of Earth that faces the Moon. A second bulge forms on the opposite side of Earth. As Earth turns, a coastline passes through both bulges each day, which is why most coasts have two high tides daily.",
+  "prompt": "Which choice best states the main purpose of the text?",
+  "choices": [
+   "To explain why a coastline on Earth usually has two high tides each day",
+   "To argue that Earth’s turning matters more than the Moon’s gravity for tides",
+   "To describe how the Moon’s gravity raises a single bulge of water on Earth",
+   "To show that coasts facing the Moon have higher tides than far-side coasts"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. The passage describes two bulges of water and says a coastline passes through both as Earth turns, which “is why most coasts have two high tides daily.” The whole passage builds toward that explanation.",
+   "Incorrect. The passage mentions Earth’s turning, but only as the reason a coastline passes through the bulges. It never compares the strength of the turning with the Moon’s gravity.",
+   "Incorrect. The first sentence does describe one bulge, but the passage goes on to describe a second bulge on the opposite side. This choice leaves out the part that explains two tides.",
+   "Incorrect. The passage treats the two bulges as parallel and says a coast passes through both. It does not say the bulge facing the Moon is higher than the one on the far side."
+  ],
+  "explanation": "To find the main purpose, ask what question the whole passage answers. It starts with the Moon’s pull creating one bulge, adds a second bulge on the far side, and then says that as Earth turns, a coastline passes through both bulges each day. The last clause states the point: this is “why most coasts have two high tides daily.” The passage therefore explains the number of daily high tides. One wrong choice covers only the first bulge, one invents a comparison between turning and gravity, and one claims the near bulge is higher than the far one, which the passage does not say.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-easy-028",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a short story.",
+  "stimulus": "Every evening Tomás carried a bucket of fish scraps to the stray cat behind the apothecary, and every evening the cat watched him from the far side of the yard. It never let him come closer than a few steps. Tomás liked to say, “Some friendships are measured in distance.” After many weeks, the cat finally curled up on the step beside him.",
+  "prompt": "Which choice best describes the function of the sentence “Tomás liked to say, ‘Some friendships are measured in distance’” in the text?",
+  "choices": [
+   "It hints that Tomás plans to take the cat home with him soon.",
+   "It shows that Tomás is frustrated that the cat stays so far from him.",
+   "It shows that Tomás accepts the cat’s caution and is willing to wait for it.",
+   "It explains why the cat finally curls up on the step beside him."
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. Tomás keeps his distance and brings food; nothing suggests he plans to take the cat home. The sentence is about accepting distance, not ending it.",
+   "Incorrect. The sentence is calm, almost cheerful, and Tomás “liked to say” it. A frustrated person would not repeat a saying like this, and he keeps returning every evening.",
+   "Correct. Tomás says some friendships are “measured in distance,” meaning the cat’s distance is a normal part of their friendship. He keeps bringing food every evening, which shows patience.",
+   "Incorrect. The saying shows Tomás’s attitude; it does not describe anything the cat understands or reacts to. The passage gives no reason for the cat’s change beyond the passing of many weeks."
+  ],
+  "explanation": "The sentence is something Tomás says about the cat’s behavior. The cat will not come closer than a few steps, and instead of being upset, Tomás says that some friendships are measured in distance. That tells us he accepts the cat’s caution as part of the relationship, and his steady evening visits confirm his patience. The last sentence shows that waiting paid off. The other choices read in plans, frustration, or an explanation for the cat’s behavior that the saying does not provide."
+ },
+ {
+  "id": "rw-cs-easy-029",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an article about household history.",
+  "stimulus": "Before the invention of the refrigerator, families kept food cold with blocks of ice. In winter, workers cut ice from frozen lakes and packed it in sheds filled with sawdust, which kept it from melting for months. In summer, wagons carried the ice to homes and shops. When electric refrigerators became affordable in the 1930s, the ice trade faded quickly.",
+  "prompt": "Which choice best describes the overall structure of the text?",
+  "choices": [
+   "It presents a problem with food storage and then rejects each of several proposed solutions.",
+   "It states a theory about keeping food cold and then describes an experiment that tests it.",
+   "It compares two ways of keeping food cold and recommends the one that costs less.",
+   "It describes how a past practice worked and then notes what brought that practice to an end."
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. The passage never describes food storage as a problem to be solved, and it does not propose and reject solutions.",
+   "Incorrect. There is no theory and no experiment. The passage describes how ice was gathered, stored, and delivered.",
+   "Incorrect. The passage mentions refrigerators only at the end, as the reason the ice trade faded. It never compares the two methods or recommends either one.",
+   "Correct. The first three sentences explain how families got ice: it was cut in winter, packed in sawdust, and delivered in summer. The last sentence says what ended the practice: electric refrigerators became affordable."
+  ],
+  "explanation": "Read the passage in order. The first sentence says that families once kept food cold with ice. The next two sentences describe the steps of the practice: cutting ice, storing it in sawdust, and delivering it by wagon. The final sentence says that the arrival of affordable electric refrigerators caused the trade to fade. So the structure is an explanation of how a past practice worked, followed by what ended it. The other choices describe problem-and-solution, theory-and-experiment, and comparison structures that the passage does not use."
+ },
+ {
+  "id": "rw-cs-easy-030",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a note sent to the residents of a neighborhood.",
+  "stimulus": "Dear neighbors: The annual Maple Street block party will take place on Saturday, June 14, from noon to 5 p.m. We are asking each household to bring one dish to share and one folding chair. The street will be closed to cars all afternoon, and we still need volunteers to help set up tables at 10 a.m. If you can lend a hand, please reply to this note by June 7.",
+  "prompt": "Which choice best states the main purpose of the text?",
+  "choices": [
+   "To warn residents that Maple Street will be closed to cars all afternoon",
+   "To invite residents to the block party and ask volunteers to help set up tables",
+   "To tell residents what food and furniture they should bring to the party",
+   "To thank the neighbors who helped set up tables at last year’s party"
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. The street closing is mentioned, but only as one detail about the day. The note’s larger goal is to invite people to the party and get help.",
+   "Correct. The note gives the date and time of the party, asks each household to join in, and ends by asking for volunteers to help set up and to reply by June 7.",
+   "Incorrect. The request for a dish and a chair is one detail. The note also gives the date and asks for volunteers, so this choice is too narrow.",
+   "Incorrect. The note refers to a “still need” for volunteers this year. It does not thank anyone or mention last year’s party."
+  ],
+  "explanation": "A note like this has one overall job. It gives the date and time of the party, tells households what to bring, mentions the street closing, and then asks for volunteers and a reply by June 7. Taken together, these details show that the writer is inviting neighbors and asking for help. The wrong choices each pick up a single detail, such as the street closing or what to bring, or invent a purpose, such as thanking last year’s volunteers, that the note does not have."
+ },
+ {
+  "id": "rw-cs-easy-031",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two letters to a town newspaper.",
+  "stimulus": "Text 1\nStreetlights that burn all night do more harm than good. Migrating birds are drawn off course by bright lights and often circle them until they are exhausted, and the glow washes out the stars that stargazers want to see. Our town should switch off every streetlight between midnight and dawn.\n\nText 2\nFew people doubt that bright lights confuse birds and hide the stars. But a town with dark streets after midnight may be harder and less safe to walk through. Lights that are dimmer and aimed downward reduce the glow in the sky while still lighting the road, so the town should keep its streetlights and change how they shine.",
+  "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?",
+  "choices": [
+   "By arguing that birds and stargazers are not really affected by the glow of streetlights at night",
+   "By asking the town to add more streetlights so that streets feel safer to walk through after midnight",
+   "By suggesting that the lights be switched off just on the nights when flocks of birds are migrating",
+   "By agreeing that the glow is a problem but proposing to dim and redirect the lights instead of switching them off"
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. Text 2 begins by saying that few people doubt the lights confuse birds and hide the stars, so its author accepts that streetlights have these effects.",
+   "Incorrect. Text 2 worries about safety, but it asks the town to keep its streetlights and change how they shine. It does not ask for additional lights.",
+   "Incorrect. Neither text mentions migration nights as a time for turning the lights off, and Text 2 wants the lights kept on, only changed.",
+   "Correct. Text 2 accepts the harm described in Text 1 but objects to dark streets after midnight, so it proposes lights that are dimmer and aimed downward as a better solution than switching off every streetlight."
+  ],
+  "explanation": "Text 1 proposes switching off all streetlights between midnight and dawn. Text 2 opens by agreeing that bright lights confuse birds and hide the stars, so it does not dispute the problem. It disagrees with the remedy because dark streets may be harder and less safe to walk through. Its alternative is to keep the lights on but make them dimmer and aim them downward. The best summary of Text 2’s response is therefore agreement about the problem with a different solution. The wrong choices deny the problem, call for more lights, or add a plan about migration that neither text mentions.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-easy-032",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two opinion columns in a town newspaper.",
+  "stimulus": "Text 1\nCities that want older residents to walk more should put a bench on every shopping street. A bench gives a tired walker a place to rest, so a trip that once seemed too long becomes possible.\n\nText 2\nBenches are welcome, but a survey in the town of Linwood suggests they may not be the main factor. After the town added benches, walking among older residents barely changed. When it planted shade trees along the same streets, walking rose by a fifth.",
+  "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1 about benches?",
+  "choices": [
+   "By citing evidence that adding benches did little to raise walking among older residents",
+   "By arguing that benches discourage older residents from walking along shopping streets",
+   "By claiming that shade trees cost much less for a town to plant than benches cost to install",
+   "By recommending that towns remove their benches so that there is room for shade trees"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. Text 2 reports that after Linwood added benches, walking “barely changed,” and that walking rose only after shade trees were planted. So benches alone may not increase walking.",
+   "Incorrect. Text 2 says benches are “welcome” and that walking barely changed after they were added. That is no effect, not a discouraging effect.",
+   "Incorrect. Text 2 does not mention what benches or shade trees cost. Its comparison is about how much walking changed.",
+   "Incorrect. Text 2 calls benches welcome and never suggests removing them. It presents shade trees as another factor, not a replacement."
+  ],
+  "explanation": "Text 1 claims that benches make longer walks possible for older residents. Text 2 begins by calling benches “welcome,” then reports a survey: walking barely changed after Linwood added benches, but it rose by a fifth after shade trees were planted. That evidence suggests that benches, by themselves, may not raise the amount of walking. The other choices say the benches harm walking, compare costs, or call for removing benches, none of which Text 2 supports."
+ },
+ {
+  "id": "rw-cs-easy-033",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two essays about clothing.",
+  "stimulus": "Text 1\nI knit myself a sweater every few winters, and the one I finished twenty years ago still keeps me warm. The secret is not the wool. It is that I darn the elbows each autumn, before the holes grow large.\n\nText 2\nA cheap sweater is often worn for one season and then thrown away. A garment lasts when its owner treats a small tear as a task for this week rather than as a reason to buy something new. That habit matters more than whether the sweater was knit by hand or bought in a store.",
+  "prompt": "Which choice best describes a view that both authors would likely share?",
+  "choices": [
+   "Sweaters that are knit by hand are better made than sweaters that are bought in a store.",
+   "Wool is the best material for making sweaters that last for many years.",
+   "Quickly repairing small damage helps clothing last for a long time.",
+   "Most people throw away their sweaters after wearing them for a single season."
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. Text 2 says the habit of repairing matters more than whether a sweater is knit by hand or bought. Text 1 never claims that hand-knit sweaters are better made.",
+   "Incorrect. Text 1 says “the secret is not the wool,” so its author would not agree that wool is what makes sweaters last.",
+   "Correct. Text 1 attributes the sweater’s long life to darning the elbows before the holes grow large. Text 2 says a garment lasts when a small tear is repaired promptly. Both authors credit quick repairs.",
+   "Incorrect. Text 2 says a cheap sweater is “often” thrown away after a season, but Text 1 describes a sweater worn for twenty years and makes no claim about what most people do."
+  ],
+  "explanation": "Look for the idea that appears in both texts. Text 1’s author says her twenty-year-old sweater lasts because she darns the elbows each autumn before the holes grow large. Text 2’s author says clothes last when owners fix small tears right away. Both therefore credit prompt repairs for the long life of clothing. The other choices each rely on a claim made by only one text, or on a claim that one text contradicts, such as the idea that wool or hand knitting is what matters."
+ },
+ {
+  "id": "rw-cs-easy-034",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "easy",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two articles about gardening.",
+  "stimulus": "Text 1\nA backyard compost bin turns kitchen scraps into rich fertilizer at almost no cost. Microbes in the bin break the scraps down, so a household that composts sends less waste to the landfill and gets free fertilizer in return.\n\nText 2\nThose microbes work well only under certain conditions. A bin that is too cold, too dry, or never turned breaks scraps down very slowly, and it can smell. Many beginners give up after a month, not because composting fails but because the bin has not been set up for the microbes.",
+  "prompt": "Which choice best describes the relationship between Text 1 and Text 2?",
+  "choices": [
+   "Text 2 argues that the process described in Text 1 cannot work in a backyard bin.",
+   "Text 2 explains conditions that determine whether the process in Text 1 succeeds.",
+   "Text 2 offers a cheaper way to reach the benefits that Text 1 attributes to composting.",
+   "Text 2 reports why many households send more waste to the landfill than Text 1 claims."
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. Text 2 says composting does not fail; beginners give up because the bin has not been set up for the microbes. It does not say backyard composting cannot work.",
+   "Correct. Text 1 says microbes break down the scraps. Text 2 builds on this by naming conditions (warmth, moisture, turning) under which the microbes work well, and which therefore decide whether composting succeeds.",
+   "Incorrect. Text 2 does not propose an alternative to composting. It stays with the same bin and the same microbes.",
+   "Incorrect. Text 2 does not discuss landfill waste or dispute any figure in Text 1. It is about why beginners’ bins sometimes work poorly."
+  ],
+  "explanation": "Text 1 describes what composting does: microbes break down scraps and produce fertilizer. Text 2 starts from that same process and adds that the microbes need the right conditions, since a bin that is cold, dry, or never turned works slowly. Text 2 also says that beginners who quit usually fail to set up the bin properly and that composting itself does not fail. So Text 2 supplies the conditions that decide whether Text 1’s process works. It does not argue that composting is impossible, offer an alternative, or discuss landfills.",
+  "context": "science"
+ }
+]

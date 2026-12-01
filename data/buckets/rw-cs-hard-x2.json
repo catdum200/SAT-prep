@@ -1,0 +1,311 @@
+[
+  {
+    "id": "rw-cs-hard-011",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 article about molecular biology.",
+    "stimulus": "Early models of gene regulation treated a gene as a switch that was either on or off, producing protein at a steady rate while on. Single-cell measurements have since shown that many genes fire in irregular bursts separated by long silences, so that two genetically identical cells in one dish can contain very different amounts of the same protein. Biologists increasingly attribute this variation to the small numbers of molecules involved: when only a handful of copies of a regulatory protein are present, chance alone determines when a gene fires. The variation is thus ______ to the system rather than an artifact of how it is measured.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "incidental",
+      "external",
+      "peripheral",
+      "intrinsic"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Incidental suggests a side effect of little consequence. The passage treats the variation as a direct consequence of molecule counts, and it describes chance as the actual mechanism of firing, not a stray extra.",
+      "Incorrect. External would place the source outside the system, which is close to what 'an artifact of how it is measured' suggests, and that is the explanation the sentence rejects.",
+      "Incorrect. Peripheral means minor or on the edge. The passage presents the variation as a significant, central feature that changes protein amounts between identical cells.",
+      "Correct. The passage traces the variation to the small number of regulatory molecules, which is a property of the cell itself, and contrasts it with an artifact of measurement. A feature that belongs to the system by its very nature is intrinsic to it."
+    ],
+    "explanation": "The final sentence sets up a contrast: the variation is ______ to the system 'rather than an artifact of how it is measured.' So the blank must say that the variation belongs to the system itself. The preceding sentence explains why: with only a few copies of a regulatory protein, chance alone decides when a gene fires, which is a property of the cell's own molecular makeup. That is what 'intrinsic' means. 'External' is the very idea the sentence rejects. 'Incidental' and 'peripheral' both treat the variation as minor or secondary, whereas the passage shows it producing large differences between genetically identical cells.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-hard-012",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 essay about contemporary fiction.",
+    "stimulus": "Reviewers of Halima Reyes's stories routinely praise their apparent ease, as though each had arrived on the page whole. Reyes finds the praise faintly ironic. The ease, she has said, is the most ______ element of the work: sentences that read as spontaneous went through dozens of drafts, and the offhand tone that seems to belong to the narrator was assembled, word by word, to produce exactly that impression.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "instinctive",
+      "calculated",
+      "incidental",
+      "vestigial"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Instinctive would suit the reviewers' impression of the stories, but it is the impression Reyes calls ironic. Her point is that the ease came from drafting, not from instinct.",
+      "Correct. Reyes says the sentences that seem spontaneous went through dozens of drafts and that the offhand tone was assembled word by word to create an impression. The ease is therefore the product of careful planning, which is what 'calculated' means.",
+      "Incorrect. Incidental means happening by chance or as a side effect. The passage says the tone was assembled deliberately, 'to produce exactly that impression.'",
+      "Incorrect. Vestigial would mean a leftover from an earlier form. The ease is not a remnant but something built on purpose."
+    ],
+    "explanation": "The irony Reyes sees depends on a gap between how the stories seem and how they were made. They seem effortless, but sentences went through 'dozens of drafts' and the narrator's offhand tone was 'assembled, word by word, to produce exactly that impression.' The ease is thus intentional and engineered, making it the most 'calculated' element. 'Instinctive' is the reviewers' mistaken impression, and 'incidental' and 'vestigial' both suggest accident or leftover, the opposite of deliberate construction."
+  },
+  {
+    "id": "rw-cs-hard-013",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2019 review of research on labor mobility.",
+    "stimulus": "Urban economists have long observed that workers in dense cities earn more than workers in the same occupations elsewhere. One explanation is selection: unusually productive workers move to cities. Another holds that cities themselves make workers more productive, through daily exposure to the skills and ideas of others. Studies that follow individuals as they relocate find that a mover's pay rises gradually over several years, a pattern that fits the second explanation better, because selection implies that the mover's productivity was fully ______ before the move and should therefore be reflected in pay almost at once.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "established",
+      "latent",
+      "undervalued",
+      "diminished"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Selection means the workers were already unusually productive before they moved. For their productivity to appear in pay almost at once, it must have been fully in place, or established, before the move.",
+      "Incorrect. Latent means present but hidden. Productivity that was hidden would not be reflected in pay at once, which contradicts the clause that follows.",
+      "Incorrect. Selection says only that productive workers are the ones who move; it makes no claim that employers undervalued them beforehand. The sentence needs a word saying the productivity already existed in full before the move, and 'fully undervalued' does not say that.",
+      "Incorrect. A diminished productivity would not make selection a source of high wages, and nothing in the sentence describes productivity as reduced."
+    ],
+    "explanation": "The sentence argues that gradual pay increases fit the second explanation better, and the blank explains what selection would predict instead: pay reflecting the mover's productivity almost at once. For that to follow, the productivity must have been fully developed and in place before the move. 'Established' fits. 'Latent' describes productivity that is not yet visible, which would produce gradual rather than immediate pay gains, supporting the wrong explanation. 'Undervalued' adds a claim about how employers judged the worker that selection does not make. 'Diminished' has no basis in the passage."
+  },
+  {
+    "id": "rw-cs-hard-014",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Words in Context",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 article about enzyme chemistry.",
+    "stimulus": "An enzyme that appeared to prefer one sugar over its chemical relatives made a striking subject for a research group: in their assays it processed the favored sugar nearly four times faster than any other. But when the group replaced the assay buffer with one containing a different salt, the preference vanished. The group now describes the original result as ______, a product of the conditions under which the enzyme was tested rather than a property of the enzyme itself.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      "robust",
+      "adaptive",
+      "spurious",
+      "selective"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. A robust result would survive changes in conditions, but this one vanished when the buffer was changed.",
+      "Incorrect. Adaptive would imply the preference serves a useful function for the enzyme, which would make it a property of the enzyme, the very thing the passage denies.",
+      "Correct. The preference disappeared when the buffer changed, so it came from the test conditions and not from the enzyme. A result that appears real but arises from something else is spurious.",
+      "Incorrect. Selective is tempting because the enzyme appeared to select one sugar, but the group concludes the selectivity belonged to the assay and not to the enzyme."
+    ],
+    "explanation": "The clue is the end of the sentence: the result was 'a product of the conditions under which the enzyme was tested rather than a property of the enzyme itself.' The preference vanished when a different salt was used, which shows it was not a real feature of the enzyme. A finding that looks genuine but is produced by something else is 'spurious.' 'Robust' would mean the result held up under varied conditions, the reverse of what happened. 'Adaptive' and 'selective' both attribute the preference to the enzyme, which the group no longer does.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-hard-015",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2021 article about astrophysics.",
+    "stimulus": "Observations of a distant galaxy cluster show that the hot gas between its galaxies is several times more massive than all of its stars combined. The gas cannot, however, account for the strength of the cluster's gravity. Even adding the gas to the stars leaves the cluster with only about a fifth of the mass required to hold its fast-moving galaxies together. Astronomers therefore infer an unseen component, which they call dark matter, whose existence is demanded by the accounting rather than assumed in advance.",
+    "prompt": "Which choice best describes the function of the sentence “Even adding the gas to the stars leaves the cluster with only about a fifth of the mass required to hold its fast-moving galaxies together” in the text as a whole?",
+    "choices": [
+      "It undermines the measurement of the gas's mass reported in the first sentence.",
+      "It quantifies the shortfall that leads to the inference stated in the next sentence.",
+      "It introduces an alternative to the inference that astronomers go on to draw.",
+      "It offers evidence that dark matter is made of the same material as the gas."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The sentence accepts the gas's mass, adding it to the stars before stating the shortfall; it does not question the measurement.",
+      "Correct. The sentence gives a specific figure for how much mass is missing even after the gas and stars are counted, and the next sentence begins with 'therefore' to draw the inference about unseen matter from that shortfall.",
+      "Incorrect. The sentence supports the inference by showing a gap. It does not propose any competing explanation.",
+      "Incorrect. Nothing in the sentence concerns what dark matter is made of; it states only that visible matter falls short."
+    ],
+    "explanation": "The first sentence reports the mass of the gas relative to the stars. The second says that the gas cannot account for the cluster's gravity, and the quoted sentence makes that claim precise: even gas plus stars is only about a fifth of the needed mass. The word 'therefore' in the final sentence shows that the inference of dark matter follows from this gap. The quoted sentence thus provides the quantitative basis for the inference. It does not challenge the gas measurement, offer a rival explanation, or say anything about the composition of dark matter.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-hard-016",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2018 essay about cartography.",
+    "stimulus": "It is a commonplace that every map distorts, and the remark is usually offered as a warning. But distortion is not a defect that better cartography will someday remove; it is the condition of a map's usefulness. A map faithful to every feature of the terrain would be as large and as hard to read as the terrain itself. The diagram of a subway system, which straightens curving tracks and spaces stations evenly, misrepresents nearly every distance and yet delivers exactly what a rider needs, because what it discards is precisely what the rider can do without.",
+    "prompt": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      "It traces the history of a mapmaking technique from early charts to modern diagrams and shows how each stage improved on the last.",
+      "It states a problem in map design and proposes a technical solution to it.",
+      "It compares two types of maps and argues that one is more accurate.",
+      "It acknowledges a familiar observation, argues that the usual attitude toward it is mistaken, and gives an example."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The text gives no history and does not describe any improvement over time.",
+      "Incorrect. The text denies that distortion is a problem to be solved, so it proposes no solution.",
+      "Incorrect. The subway diagram is a single example, and it is praised for usefulness, not accuracy; no comparison of accuracy is made.",
+      "Correct. The text begins with a familiar remark (maps distort), argues that this should not be seen as a defect but as what makes maps useful, and illustrates the point with the subway diagram."
+    ],
+    "explanation": "Start with how the text opens: 'It is a commonplace that every map distorts,' which acknowledges a familiar view, usually taken as a warning. The next sentences push back, claiming that distortion is the condition of a map's usefulness and not a defect that will be removed. The last sentence brings in the subway diagram as a concrete example of distortion that serves the user. The overall structure is thus an accepted observation, a challenge to the attitude usually taken toward it, and an illustration. Each wrong answer describes a different structure, such as a historical account, a problem and a technical fix, or a comparison of accuracy."
+  },
+  {
+    "id": "rw-cs-hard-017",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2022 short story.",
+    "stimulus": "After the funeral the house filled with casseroles and with the small, competitive generosity of neighbors. Odile accepted each dish at the door, thanked each giver by name, and by evening had arranged the dishes in the order of their arrival, a ledger of kindnesses she would eventually be obliged to repay. Her brother called this heartless. She thought it the only way she knew to avoid counting something else: the afternoons that might have been spent in that house, had she arranged her life differently.",
+    "prompt": "Which choice best describes the function of the final sentence in the text as a whole?",
+    "choices": [
+      "It reveals a motive for Odile's behavior that her brother's judgment overlooks.",
+      "It confirms the brother's view that Odile is indifferent to the loss.",
+      "It shifts the focus from Odile to the competitive generosity of the neighbors.",
+      "It explains why Odile feels obliged to repay the neighbors' kindnesses."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Her brother calls her behavior heartless; the final sentence gives her own view, that the orderly ledger keeps her from counting lost afternoons. This is an emotional motive he does not see.",
+      "Incorrect. The sentence suggests the opposite: she is avoiding counting something painful, which means she is affected by the loss.",
+      "Incorrect. The sentence returns to Odile's inner thoughts and does not mention the neighbors.",
+      "Incorrect. The obligation is introduced in the previous sentence, and the final sentence is about another thing she avoids counting."
+    ],
+    "explanation": "The passage first describes Odile's methodical handling of the neighbors' dishes, then reports her brother's verdict that this is heartless. The final sentence supplies her side: the ordering is 'the only way she knew to avoid counting something else,' namely the afternoons she might have spent in the house. That reveals regret beneath her composure, a motive the brother's judgment overlooks. It does not support his claim of indifference, since avoiding a painful count implies feeling. It does not turn attention to the neighbors or explain the repayment obligation, which the earlier sentence already introduced."
+  },
+  {
+    "id": "rw-cs-hard-018",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following text is adapted from a 2020 article about forest ecology.",
+    "stimulus": "A widely used rule of thumb holds that a forest's carbon storage can be estimated from the diameter of its trees alone. The rule works well in temperate stands, where wood density varies little among species. In tropical forests, though, wood density ranges from that of balsa to that of ironwood, and a trunk of a given width may hold twice as much carbon as another. Ecologists working there therefore take a core sample from each tree, accepting the added cost as the price of an estimate that means something.",
+    "prompt": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      "It describes a flawed rule and then recommends abandoning the measurement of tree diameter.",
+      "It compares temperate and tropical forests in order to argue that tropical stands store more carbon than temperate ones do.",
+      "It presents a convenient rule, explains why it fails under certain conditions, and describes how researchers adapt.",
+      "It introduces a hypothesis about wood density and reports a study that confirmed it."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The text does not recommend abandoning diameter measurements; researchers add core samples to them.",
+      "Incorrect. The comparison is about whether the diameter rule works, not about which forests store more carbon.",
+      "Correct. The first sentence gives the rule, the next two show it works in temperate stands but fails in tropical forests because wood density varies, and the last describes the core-sample adaptation.",
+      "Incorrect. No study is reported, and wood density is presented as an established difference rather than a hypothesis."
+    ],
+    "explanation": "The text unfolds in three stages. The first sentence presents a rule of thumb that is convenient because it needs only trunk diameter. The second and third sentences qualify it, saying it works in temperate stands but breaks down in tropical forests, where wood density varies so widely that equally wide trunks can hold different amounts of carbon. The final sentence tells how ecologists respond by taking core samples. The structure is therefore rule, limits, adaptation. The incorrect choices claim abandonment of diameter measurement, a comparison of carbon totals, or a confirmed hypothesis, none of which the text offers.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-hard-019",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent articles about soil ecology.",
+    "stimulus": "Text 1\nIn forest plots across the Calder uplands, soil carbon is lower where earthworms are abundant. Ecologist Ruth Halvorsen concludes that worms speed decomposition, converting stored carbon into carbon dioxide, and that their spread into new regions therefore threatens to release carbon that soils had held for centuries.\n\nText 2\nThe Calder samples were taken from the top ten centimeters of soil. Worms, however, pull fallen leaves down into deeper layers, where cool, oxygen-poor conditions slow decomposition, and a sample taken only at the surface would register that move as a loss. The quantity that matters for the atmosphere is carbon in the whole soil column, and it has not been measured.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely characterize Halvorsen's conclusion?",
+    "choices": [
+      "As incorrect because earthworms have no effect on how quickly leaf litter decomposes.",
+      "As correct in its direction but exaggerated in the amount of carbon that it expects earthworms to release into the air.",
+      "As supported by the Calder data but contradicted by studies of other regions.",
+      "As resting on a measurement that may reflect where carbon is located rather than how much carbon the soil holds."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Text 2 does not say worms leave decomposition unchanged; it says they move leaves to deeper layers where decomposition is slower.",
+      "Incorrect. Text 2 questions whether any carbon is lost at all, not how much; it says the needed measurement has not been made.",
+      "Incorrect. Text 2 mentions no studies of other regions and objects to how the Calder data were collected.",
+      "Correct. Text 2 says surface samples would show lower carbon even if worms had only moved carbon into deeper layers, and that the whole soil column has not been measured. The conclusion thus rests on a measurement that may reflect location, not total storage."
+    ],
+    "explanation": "Halvorsen finds lower soil carbon where worms are abundant and concludes that worms release stored carbon. Text 2 accepts that the Calder samples show less carbon at the surface but argues that this pattern could result from worms relocating leaf material deeper, where it decays slowly. Because only the top ten centimeters were sampled, the evidence may reflect where the carbon sits rather than how much remains. The other choices have Text 2 deny that worms affect decomposition, grant the conclusion while quibbling over quantity, or cite other regional studies, none of which it does.",
+    "context": "science"
+  },
+  {
+    "id": "rw-cs-hard-020",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent essays about eighteenth-century publishing.",
+    "stimulus": "Text 1\nSubscription lists printed in the front matter of eighteenth-century novels are unusually direct evidence of who bought them, and in the Aldersgate series more than half of the names are women's. Literary historian Clare Dunmore concludes that a growing female readership drove the novel's rise.\n\nText 2\nSubscription lists record who paid in advance, not who read. A name in a list may belong to the person who paid, or to a patron, or to the head of a household buying for everyone in it. The lists show whose names were printed, which is a different matter from whose eyes were on the page.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to Dunmore's use of subscription lists as evidence?",
+    "choices": [
+      "By observing that the lists establish who paid for a book, which need not coincide with who read it.",
+      "By arguing that women made up a smaller share of the Aldersgate subscribers than Dunmore's count of names suggests.",
+      "By denying that the novel's rise had any connection to changes in who was reading.",
+      "By showing that most subscribers were men acting on behalf of female relatives."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Text 2 says the lists record who paid in advance and that a name may belong to a patron or to a household head buying for others. Paying and reading are different things, so the lists are weak evidence about readership.",
+      "Incorrect. Text 2 does not dispute the count of names; its objection concerns what a name shows.",
+      "Incorrect. Text 2 makes no claim about the causes of the novel's rise; it questions only the evidence offered.",
+      "Incorrect. Text 2 mentions heads of households only as one possibility and offers no evidence about the genders or intentions of subscribers."
+    ],
+    "explanation": "Dunmore reads the high proportion of women's names on subscription lists as proof that women were driving the novel's popularity. Text 2 attacks the inference rather than the numbers: the lists show who paid in advance, which might be a patron or a household head buying for many readers. Payment is not readership. So Text 2 would respond that the lists do not settle who read the books. It never disputes Dunmore's count, never denies a link between readers and the novel's rise, and offers no data about male subscribers acting for female relatives."
+  },
+  {
+    "id": "rw-cs-hard-021",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent articles about language and perception.",
+    "stimulus": "Text 1\nSpeakers of Tarvic, which has a single word for the range of hues that English divides into blue and green, are slower to tell a blue chip from a green one than are English speakers. Psycholinguist Wen Liu takes the delay as evidence that a language's vocabulary reshapes how its speakers perceive color.\n\nText 2\nThe delay is real, but when Tarvic speakers were asked to recite a string of digits while sorting the chips, it disappeared. A difference in perception itself should survive a distraction of that kind; a difference in how readily a speaker can lean on a name should not. The vocabulary seems to matter as an aid to the sorting, not as a lens through which color is first seen.",
+    "prompt": "Which choice best describes a difference between how the texts interpret the slower responses of Tarvic speakers?",
+    "choices": [
+      "Text 1 attributes them to differences in vision, while Text 2 attributes them to inattention.",
+      "Text 1 takes them to show that language alters perception, while Text 2 takes language to be a tool used in making the judgment.",
+      "Text 1 treats them as an artifact of the testing conditions, while Text 2 treats them as evidence of a real difference in perception.",
+      "Text 1 doubts that they exist, while Text 2 confirms them through a larger sample."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Text 2 does not blame inattention; it explains the disappearance of the delay under a verbal distraction by the role of naming in sorting.",
+      "Correct. Text 1 reads the delay as evidence that vocabulary changes perception. Text 2 notes that reciting digits removes the delay and concludes that vocabulary acts as an aid when sorting, not as a lens on perception itself.",
+      "Incorrect. This reverses the texts: Text 1 treats the delay as an effect on perception, and Text 2 argues it does not reflect a perceptual difference.",
+      "Incorrect. Text 1 takes the delay as established, and Text 2 says it is 'real' without citing a larger sample."
+    ],
+    "explanation": "Both authors accept that Tarvic speakers respond more slowly; Text 2 says outright 'The delay is real.' They differ over what it means. Liu reads it as proof that vocabulary reshapes perception. Text 2 points out that the delay vanishes when speakers are busy reciting digits, which suggests the delay depends on using a color name to help with the task. A genuine perceptual difference should persist under distraction. Text 2 therefore treats language as a tool for judgment rather than a lens on perception. The other choices invent disagreements about vision, inattention, testing artifacts, or sample size."
+  },
+  {
+    "id": "rw-cs-hard-022",
+    "section": "rw",
+    "domain": "Craft and Structure",
+    "skill": "Cross-Text Connections",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "The following texts are adapted from two recent essays about literary translation.",
+    "stimulus": "Text 1\nTranslators of poetry are often told to prize sense over sound, as though a poem were a message with ornaments attached. This gets the art backward. In a good poem the sound is part of the meaning: the stress that falls on a word, the vowel that echoes across a line. A translation that keeps the sense and abandons the meter keeps a paraphrase and calls it a poem.\n\nText 2\nThat sound and sense are inseparable is exactly why sound cannot be carried over. The music of a line arises from the stresses and vowels of its own language; impose the same pattern on English words and it yields a different music, bound to a different sense. The translator who copies a meter has changed the poem as surely as one who paraphrases it, and has done so while pretending not to.",
+    "prompt": "Based on the texts, how would the author of Text 2 most likely respond to Text 1's recommendation that translators preserve a poem's sound?",
+    "choices": [
+      "By rejecting the idea that sound contributes to a poem's meaning.",
+      "By arguing that translators should preserve a poem's sense and ignore its sound.",
+      "By accepting Text 1's premise about sound and sense but arguing that it makes the recommendation unworkable.",
+      "By conceding that a translation preserving meter is more faithful than one preserving sense."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. Text 2 begins by affirming that sound and sense are inseparable, so it does not reject the idea.",
+      "Incorrect. Text 2 says copying meter changes a poem 'as surely as' a paraphrase does, which criticizes paraphrase as well; it does not endorse keeping sense alone.",
+      "Correct. Text 2 opens by agreeing that sound and sense are inseparable, then argues that this is why sound cannot be transferred: copying a meter in another language produces a different music and sense.",
+      "Incorrect. Text 2 says a translator who copies a meter has changed the poem, so it does not call such a translation more faithful."
+    ],
+    "explanation": "The question asks how Text 2 responds to Text 1's call to preserve sound. Many readers expect Text 2 to oppose Text 1's premise, but its first sentence concedes that 'sound and sense are inseparable.' It then turns that premise against the recommendation: because the music of a line comes from the stresses and vowels of its own language, imposing the same meter on English words produces a different music and sense, so the original sound cannot truly be carried over. The wrong choices claim Text 2 denies the role of sound, recommends sense alone, or ranks metrical translation as the more faithful."
+  }
+]

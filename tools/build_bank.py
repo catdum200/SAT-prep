@@ -54,6 +54,10 @@ DOMAINS = {
 MIN_STIMULUS_WORDS = 15
 MAX_STIMULUS_WORDS = 220
 
+# Figure types js/figure.js can draw (its FIGURE_TYPES). The drawing itself is
+# checked by tests/bank.test.mjs, which runs the real builder in Node.
+FIGURE_TYPES = {"geom", "graph", "solid", "bars", "dotplot", "numberline"}
+
 
 def validate_structure(q: dict) -> list[str]:
     """Schema and content checks that apply to every question."""
@@ -131,6 +135,17 @@ def validate_structure(q: dict) -> list[str]:
                 problems.append(f"stimulus is only {words} words")
             elif words > MAX_STIMULUS_WORDS:
                 problems.append(f"stimulus is {words} words, over {MAX_STIMULUS_WORDS}")
+
+    if "figure" in q:
+        figure = q["figure"]
+        if not isinstance(figure, dict):
+            problems.append("figure must be an object")
+        else:
+            if not isinstance(figure.get("type"), str) or figure["type"] not in FIGURE_TYPES:
+                problems.append(f"figure type {figure.get('type')!r} is not one of {sorted(FIGURE_TYPES)}")
+            alt = figure.get("alt")
+            if not isinstance(alt, str) or len(alt.strip()) < 12:
+                problems.append("figure needs alt text (a sentence describing it)")
 
     # Unbalanced math delimiters render as literal dollar signs in the UI.
     # Every field below is passed through the math renderer, so all of them

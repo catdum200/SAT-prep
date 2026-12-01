@@ -116,6 +116,16 @@ const RELATIONS = new Set(['=', '<', '>', '≤', '≥', '≠', '≈', '≡', '�
 const BINARIES = new Set(['+', '-', '−', '×', '÷', '·', '±', '∓', '*', '/']);
 const OPENERS = { '(': '(', '[': '[', '\\{': '{', 'lbrace': '{', 'langle': '⟨', 'lvert': '|', 'lVert': '‖' };
 const CLOSERS = { ')': ')', ']': ']', '\\}': '}', 'rbrace': '}', 'rangle': '⟩', 'rvert': '|', 'rVert': '‖' };
+const STRUCTURAL = new Set([
+  'frac', 'dfrac', 'tfrac', 'sqrt', 'text', 'mathrm', 'mbox', 'operatorname',
+  'overline', 'bar', 'left', 'right', 'abs', 'quad', 'qquad',
+]);
+
+/** Whether `\name` is a command this renderer draws; anything else shows up literally. */
+export function isKnownCommand(name) {
+  return STRUCTURAL.has(name) || FUNCTIONS.has(name) || name in SYMBOLS || name in OPERATORS
+    || name in OPENERS || name in CLOSERS;
+}
 
 function parse(tokens) {
   let pos = 0;
@@ -527,21 +537,99 @@ function supportsMathML() {
   return mathmlSupported;
 }
 
+const OPEN_FENCES = new Set(['(', '[', '{', '⟨']);
+const CLOSE_FENCES = new Set([')', ']', '}', '⟩']);
+/**
+ * An inline formula this many characters long or shorter always stays on one
+ * line: at about 19px a character, it fits the 288px of text on a 320px phone.
+ */
+const UNBROKEN_CHARS = 12;
+
+/**
+ * Where a long inline formula may wrap onto the next line, as TeX and KaTeX
+ * allow: after a relation (=, <, ≤ ...) or a binary operator (+, −, × ...)
+ * outside any brackets, but not after a minus that makes a number negative;
+ * and after each comma of a bracketed list of four or more items. Brackets
+ * are flat tokens in this parser, so depth is tracked here. Returns the
+ * indexes of the top-level items a break may follow.
+ */
+function breakPoints(items) {
+  const points = [];
+  const open = []; // one { v, commas } per bracket still open
+  // In (x - 1)^2 the exponent belongs to the closing bracket, so look through scripts.
+  const opOf = (node) => (node.t === 'op' ? node : node.base?.t === 'op' ? node.base : null);
+  // Spaces typed in the source are items too: look past them, and keep them before the break.
+  const solid = (node) => node.t !== 'space';
+  const after = (k) => { while (items[k + 1]?.t === 'space') k += 1; return k; };
+  items.forEach((item, i) => {
+    const node = opOf(item);
+    if (!node) return;
+    if (node.fence) {
+      const closes = CLOSE_FENCES.has(node.v) || (node.v === '|' && open.at(-1)?.v === '|');
+      if (!closes && (OPEN_FENCES.has(node.v) || node.v === '|')) {
+        open.push({ v: node.v, commas: [] });
+        return;
+      }
+      if (closes) {
+        const group = open.pop();
+        if (group && !open.length && group.commas.length >= 3) points.push(...group.commas.map(after));
+        return;
+      }
+    }
+    if (node.sep && open.length) { open.at(-1).commas.push(i); return; }
+    if (open.length || !items.slice(i + 1).some(solid)) return;
+    if (node.rel) { points.push(after(i)); return; }
+    const before = items.slice(0, i).reverse().find(solid);
+    const prev = before && opOf(before);
+    const unary = !before || (prev && (prev.rel || prev.bin || prev.sep || OPEN_FENCES.has(prev.v)));
+    if (node.bin && !unary) points.push(after(i));
+  });
+  return points.sort((a, b) => a - b);
+}
+
 /** Renders one LaTeX fragment (no `$` delimiters) to a DOM node. */
 export function renderMath(latex, { display = false } = {}) {
   const ast = parse(tokenize(latex));
+  const mathml = supportsMathML();
+  const build = (node) => {
+    if (mathml) {
+      const math = document.createElementNS(MATHML_NS, 'math');
+      if (display) math.setAttribute('display', 'block');
+      math.appendChild(toMathML(node));
+      return math;
+    }
+    const span = document.createElement('span');
+    span.className = display ? 'mathfallback mathfallback--block' : 'mathfallback';
+    span.appendChild(toHTML(node));
+    return span;
+  };
 
-  if (supportsMathML()) {
-    const math = document.createElementNS(MATHML_NS, 'math');
-    if (display) math.setAttribute('display', 'block');
-    math.appendChild(toMathML(ast));
-    return math;
+  // data-tex lets the tutor read the maths back as the LaTeX it came from.
+  const whole = build(ast);
+  const points = display ? [] : breakPoints(ast.items);
+  if (!points.length || whole.textContent.replace(/\s/g, '').length <= UNBROKEN_CHARS) {
+    whole.setAttribute('data-tex', latex);
+    return whole;
   }
 
-  const span = document.createElement('span');
-  span.className = display ? 'mathfallback mathfallback--block' : 'mathfallback';
-  span.appendChild(toHTML(ast));
-  return span;
+  // A long inline formula cannot wrap inside one <math>, so it becomes one
+  // <math> per piece, with a line-break chance between pieces.
+  const wrap = document.createElement('span');
+  wrap.className = 'mathwrap';
+  wrap.setAttribute('data-tex', latex);
+  let from = 0;
+  for (const end of [...points, ast.items.length - 1]) {
+    const piece = build({ t: 'row', items: ast.items.slice(from, end + 1) });
+    if (end !== ast.items.length - 1) {
+      // Keep the trailing operator's spacing: as the last child it would otherwise count as postfix.
+      if (mathml) [...piece.firstElementChild.children].reverse().find((c) => c.localName === 'mo')?.setAttribute('form', 'infix');
+      wrap.append(piece, document.createElement('wbr'));
+    } else {
+      wrap.append(piece);
+    }
+    from = end + 1;
+  }
+  return wrap;
 }
 
 /**

@@ -1,0 +1,319 @@
+[
+  {
+    "id": "rw-sec-medium-011",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "In a materials lab, two batches of the same biodegradable polymer were poured into molds and left to cool. The first batch cracked as it cooled ______ the second batch, which cooled more slowly in an insulated mold, stayed intact.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      ", however, the",
+      "; however, the",
+      "however, the",
+      ": however, the"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A comma before a conjunctive adverb such as “however” does not join two independent clauses. The result is a comma splice.",
+      "Correct. The text before the blank and the text after it are both independent clauses, so a semicolon can join them. The conjunctive adverb “however” is then followed by a comma.",
+      "Incorrect. With no punctuation before “however,” the two independent clauses simply run together.",
+      "Incorrect. A colon introduces an explanation, list, or example of what came before. “However” signals a contrast, which a colon cannot express."
+    ],
+    "explanation": "Conjunctive adverbs and transitional phrases (however, therefore, moreover, for example) are not conjunctions, so they cannot join two independent clauses by themselves. When one appears between two complete clauses, the clauses must be separated by a period or a semicolon, and the adverb is followed by a comma: “...; however, ...” Commas alone create a splice, and nothing at all creates a run-on.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-medium-012",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "At the bakery on Pell Street, the loaves sell out by nine every morning. The recipe—handed down through four generations of the Aldana ______ a sourdough starter that is more than a century old.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "family, calls for",
+      "family; calls for",
+      "family: calls for",
+      "family—calls for"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A comma cannot close an interruption that a dash opened; paired punctuation marks must match.",
+      "Incorrect. A semicolon needs independent clauses on both sides, and the words after it have no subject. It also does not match the opening dash.",
+      "Incorrect. A colon must follow a complete clause, and “The recipe handed down through four generations of the Aldana family” has no main verb. It also does not match the opening dash.",
+      "Correct. The dash after “recipe” opens a supplementary phrase, so a matching dash must close it after “family.” Removing the pair leaves the clean sentence “The recipe calls for a sourdough starter ...”"
+    ],
+    "explanation": "A supplement that interrupts a sentence is enclosed by a pair of matching marks: two commas, two dashes, or two parentheses. Whatever mark opens the interruption must also close it. A good test is to delete everything between the pair and check that the remaining sentence still works: here “The recipe calls for a sourdough starter” does."
+  },
+  {
+    "id": "rw-sec-medium-013",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Founded in 1951, the regional orchestra spends most of its year on the road. The orchestra’s spring tour stopped at Lyon, France; Turin, ______ Austria; and Ghent, Belgium, with two concerts in each city.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "Italy; Graz,",
+      "Italy, Graz,",
+      "Italy: Graz,",
+      "Italy—Graz,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Each item in the list contains its own comma (city, country), so the items must be separated by semicolons. The semicolon after “Italy” matches the other separators.",
+      "Incorrect. A comma here is inconsistent with the semicolons that separate the other items, and it blurs the grouping, so “Turin, Italy, Graz, Austria” could be read as a run of four items.",
+      "Incorrect. A colon introduces an explanation or list after a complete clause, not a new item in a series.",
+      "Incorrect. A dash is not used to separate items in a series, and it would break the consistent semicolon pattern."
+    ],
+    "explanation": "When items in a series already contain commas, use semicolons between the items so the reader can see where one item ends and the next begins. Keep the separator consistent through the whole list, including before the final “and.” Using a comma in just one position makes the grouping ambiguous."
+  },
+  {
+    "id": "rw-sec-medium-014",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The 1911 survey party left no map of its last camp, only a handful of diaries. Whether the expedition’s final camp lay east or west of the ______ a question that the surviving diaries do not settle.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "ridge, is",
+      "ridge; is",
+      "ridge is",
+      "ridge: is"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. A single comma separates the subject clause from its verb. No opening comma exists for it to pair with.",
+      "Incorrect. A semicolon needs an independent clause on each side. Neither side stands alone: the first has no verb, and the second has no subject.",
+      "Correct. The whole clause “Whether the expedition’s final camp lay east or west of the ridge” is the subject of “is.” A subject and its verb should not be separated by punctuation.",
+      "Incorrect. A colon needs a complete independent clause before it, and the whole opening clause is only a subject."
+    ],
+    "explanation": "A subject can be an entire clause (a whether-clause or a that-clause), and it can be long. No matter how long it grows, it should not be separated from its verb by one comma, semicolon, or colon. To check, find the verb (“is”) and ask what the subject is; if everything before the verb is the subject, no punctuation belongs between them."
+  },
+  {
+    "id": "rw-sec-medium-015",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The Pell Marsh preserve sits wedged between a highway and a rail line. Although the wetland covers only forty ______ shelters more than ninety species of breeding birds each year.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "acres, it",
+      "acres; it",
+      "acres it",
+      "acres: it"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. “Although the wetland covers only forty acres” is a dependent clause that introduces the main clause, so a comma follows it before the main clause “it shelters ...”",
+      "Incorrect. A semicolon needs an independent clause before it, and “Although the wetland covers only forty acres” is a dependent clause.",
+      "Incorrect. An introductory dependent clause must be followed by a comma before the main clause begins.",
+      "Incorrect. A colon must follow a complete independent clause, and a clause beginning with “although” cannot stand alone."
+    ],
+    "explanation": "When a sentence opens with a dependent clause (one that starts with although, because, if, when, while, and so on), put a comma after it before the main clause. A semicolon or colon requires a complete independent clause on the left side, so neither can follow a dependent clause.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-medium-016",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Volcanologists at the regional observatory rank the northern range among the best-monitored in the country. Mount ______ last erupted in 1840, is monitored by seven seismometers that record even the faintest tremors beneath the summit.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "Kerrin which",
+      "Kerrin; which",
+      "Kerrin, which",
+      "Kerrin: which"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The closing comma after “1840” appears with no opening comma before “which,” so the nonessential clause is only half set off.",
+      "Incorrect. A semicolon needs independent clauses on both sides. “Which last erupted in 1840” is a dependent clause.",
+      "Correct. “Which last erupted in 1840” is nonessential information about a mountain already identified by name, so it is set off by a pair of commas. The opening comma goes after “Kerrin.”",
+      "Incorrect. A colon must follow a complete independent clause, and “Mount Kerrin” is only a noun phrase."
+    ],
+    "explanation": "A nonessential clause or phrase must be set off on both sides, so if the closing comma is already printed, look for the missing opening comma. A proper name already identifies its referent, so a clause that adds extra information about it is nonessential. Which-clauses that add extra detail are normally set off by commas, while essential clauses take none.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-medium-017",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The thickness of the sediment layers exposed along the canyon walls, which geologists measured at forty separate sites over two field seasons, ______ considerably from north to south.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "vary",
+      "are varying",
+      "have varied",
+      "varies"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Vary” is plural and would agree with “layers” or “sites,” which sit inside modifying phrases rather than serving as the subject.",
+      "Incorrect. “Are” is a plural helping verb that does not agree with the singular subject “thickness.”",
+      "Incorrect. “Have” is plural and does not agree with the singular subject “thickness.”",
+      "Correct. The subject is the singular noun “thickness,” so the present-tense verb takes the singular form “varies.”"
+    ],
+    "explanation": "Find the real subject by stripping away prepositional phrases (“of the sediment layers,” “along the canyon walls”) and the nonessential clause set off by commas (“which geologists measured ...”). What remains is “The thickness ... varies.” A verb agrees with that subject, not with the plural nouns that happen to sit nearby.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-medium-018",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Every spring the Northern Archives Society honors one scholar for outstanding research. The award went to Ilse Dorn, ______ the committee praised for her patient fieldwork in the northern archives.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "who",
+      "whom",
+      "whose",
+      "who’s"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Who” is a subject-case pronoun. Here “the committee” is the subject of “praised,” so the missing word must be the object.",
+      "Correct. The pronoun is the object of the verb “praised” (the committee praised her), so it takes the object case: “whom.”",
+      "Incorrect. “Whose” is possessive and would need a noun to modify, as in “whose fieldwork.”",
+      "Incorrect. “Who’s” is a contraction of “who is” or “who has,” which makes no sense before “the committee praised.”"
+    ],
+    "explanation": "Use who for subjects and whom for objects. A reliable test is to replace the word with he or him: “the committee praised him” works, so the object form whom is needed. When the clause already has its own subject (“the committee”), the relative pronoun is usually serving as the object."
+  },
+  {
+    "id": "rw-sec-medium-019",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "A hard freeze had settled over the harbor overnight. By the time the first ferry left the dock at dawn, the crew ______ the ice from every loading ramp.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "has cleared",
+      "clear",
+      "had cleared",
+      "will clear"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The present perfect connects an action to the present, but the sentence sets everything in the past (“left the dock at dawn”).",
+      "Incorrect. The present tense is inconsistent with the past-tense frame established by “had settled” and “left.”",
+      "Correct. The crew’s clearing happened before the ferry left, which itself is in the past. The past perfect “had cleared” shows an action completed before another past action.",
+      "Incorrect. The future tense contradicts an action that must have been completed before the ferry left."
+    ],
+    "explanation": "Use the past perfect (had + past participle) for an action that was completed before another past action or time. The phrase “by the time” followed by a simple past verb (“left”) is a signal that the earlier action takes the past perfect. Present and future forms break the past-time frame."
+  },
+  {
+    "id": "rw-sec-medium-020",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Three researchers at the Kestrel Institute spent a decade tracking the same population of alpine marmots. The three ______ shared dataset now lets other biologists compare survival rates across thirty winters.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "researchers’",
+      "researcher’s",
+      "researchers",
+      "researchers’s"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The dataset belongs to three researchers, so the plural noun “researchers” takes an apostrophe after the s to show plural possession.",
+      "Incorrect. This singular possessive suggests the dataset belongs to one researcher, which contradicts “three.”",
+      "Incorrect. This is a plain plural with no apostrophe, so it cannot show that the dataset belongs to them; “researchers shared dataset” is not grammatical.",
+      "Incorrect. A plural noun ending in s takes only an apostrophe to form its possessive; adding another s is nonstandard."
+    ],
+    "explanation": "To show possession by a plural noun that ends in s, add only an apostrophe after the s (the three researchers’ dataset). For a singular noun, add apostrophe plus s (the researcher’s dataset). A number such as three signals that the noun is plural, so the possessive must be plural too.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-medium-021",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The portrait had hung in a provincial museum since 1890, and visitors assumed its dull brown tones were original. Having spent decades under a yellowed layer of varnish, ______",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "conservators were finally able to restore the painting’s true colors.",
+      "the painting regained its true colors only after conservators removed the coating.",
+      "restoring the painting’s true colors was a task that took conservators two years.",
+      "a team of conservators spent two years restoring the painting."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The conservators did not spend decades under varnish, so the opening phrase dangles.",
+      "Correct. The phrase “Having spent decades under a yellowed layer of varnish” describes the painting, and “the painting” is the subject placed right after the comma.",
+      "Incorrect. “Restoring” is the subject, but a task cannot have spent decades under varnish; the modifier dangles.",
+      "Incorrect. The team did not sit under varnish for decades; the opening phrase is attached to the wrong subject."
+    ],
+    "explanation": "A modifier at the start of a sentence must be followed immediately by the noun it modifies. Ask who or what did the action in the opening phrase (spent decades under varnish) and make sure that noun is the subject right after the comma. When another noun follows, the phrase dangles and the sentence becomes illogical."
+  },
+  {
+    "id": "rw-sec-medium-022",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Rural preservation groups have struggled to keep pace with the number of barns falling into disrepair. The Marlow Trust, a nonprofit that restores historic barns across the county, announced Tuesday that ______ would fund six new projects next year.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "they",
+      "them",
+      "those",
+      "it"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “They” is plural, but the antecedent “the Marlow Trust” is a single organization, so the pronoun must be singular.",
+      "Incorrect. “Them” is plural and also an object-case pronoun, but the pronoun here is the subject of “would fund.”",
+      "Incorrect. “Those” is plural, so it cannot refer to the singular “Marlow Trust,” and nothing else in the sentence supplies a plural antecedent.",
+      "Correct. “The Marlow Trust” is a single organization, so the pronoun referring to it is singular. “It” is also the correct subject case for the clause."
+    ],
+    "explanation": "A pronoun must agree in number with its antecedent. Organizations, committees, and companies are singular entities and are referred to with it and its. Also check the pronoun’s case: a pronoun that is the subject of a verb needs the subject form (it, they), not the object form (them)."
+  }
+]

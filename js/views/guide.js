@@ -20,6 +20,7 @@ function m(latex) {
 }
 
 const SECTIONS_LIST = [
+  { id: 'whats-new', title: 'New for 2026–27' },
   { id: 'pacing', title: 'Pacing' },
   { id: 'elimination', title: 'Process of elimination' },
   { id: 'guessing', title: 'Guessing vs. skipping' },
@@ -31,7 +32,7 @@ const SECTIONS_LIST = [
 ];
 
 export async function renderGuide(ctx) {
-  ctx.setTopbarCtx('Strategy guide');
+  ctx.setTopbarCtx('');
   ctx.setBottombar(null);
 
   const nav = el('nav', { class: 'guide-nav', 'aria-label': 'Guide sections' },
@@ -46,6 +47,7 @@ export async function renderGuide(ctx) {
 
   const prose = el('article', { class: 'prose' });
   prose.append(
+    ...whatsNew(),
     ...pacing(),
     ...elimination(),
     ...guessing(),
@@ -57,12 +59,6 @@ export async function renderGuide(ctx) {
   );
 
   const page = el('div', { class: 'page page--wide' },
-    el('button', {
-      class: 'btn btn--ghost btn--sm',
-      type: 'button',
-      style: 'margin-bottom:14px;margin-left:-11px',
-      onclick: () => ctx.navigate('#/'),
-    }, '← Home'),
     el('h1', { text: 'Strategy guide' }),
     el('p', { class: 'lede', text: 'What actually moves a digital SAT score: where the clock goes, how to eliminate, when a blank is worse than a guess, and the traps each question type is built around.' }),
     el('div', { class: 'guide-layout' }, nav, prose));
@@ -87,6 +83,25 @@ export async function renderGuide(ctx) {
 }
 
 /* --------------------------------------------------------------- content */
+
+function whatsNew() {
+  return [
+    el('h2', { id: 'whats-new', text: 'New for 2026–27' }),
+    el('p', { class: 'muted small', text: 'Checked against College Board’s own pages and its Assessment Framework (version 4, September 2026) on 30 November 2026.' }),
+    el('p', {}, 'The format has not changed: two Reading and Writing modules of 27 questions in 32 minutes, a 10-minute break, then two Math modules of 22 questions in 35 minutes. 98 questions in 2 hours 14 minutes.'),
+    el('div', { class: 'callout callout--new' },
+      el('strong', { text: 'Spring 2027: a Science Practices and Foundations score. ' }),
+      'Score reports will add a separate score for science-related skills shown on the test you already take. It does not change your total or section scores and is not sent to colleges. College Board has not said exactly which questions count; the likeliest are the ones set in science, such as passages about experiments and studies and Math in scientific situations. This app tags those questions; the Science set drills them and Progress shows your accuracy on them.'),
+    el('h3', { text: 'In Bluebook from fall 2026' }),
+    el('ul', {},
+      el('li', {}, 'The built-in Desmos calculator can be resized, so you can make the graph bigger for intersections and tables.'),
+      el('li', {}, 'The reference sheet has a compressed layout, and you can zoom and pan.'),
+      el('li', {}, 'Bluebook needs Windows 11 (version 24H2 or later) on Windows laptops, and Chromebooks must run in verified mode. Check your device well before test day.'),
+      el('li', {}, 'Students approved for the embedded text-to-speech accommodation can take the weekend SAT at any test center. They bring wired headphones (not Bluetooth).')),
+    el('h3', { text: 'Pretest questions' }),
+    el('p', {}, 'Each section includes four unscored questions College Board is trying out: four of the 54 in Reading and Writing and four of the 44 in Math. They look exactly like the others and you cannot tell which they are, so treat every question as if it counts.'),
+  ];
+}
 
 function pacing() {
   return [
@@ -115,14 +130,14 @@ function pacing() {
       el('strong', { text: 'Checkpoint pacing beats per-question pacing. ' }),
       `Reading and Writing: you want to be at question 14 with about 16 minutes left. Math: question 11 with about 17 minutes left. Check twice per module — at the halfway point and around three-quarters through. Checking the clock after every question costs you more time than it saves.`),
 
-    el('h3', { text: 'Reading and Writing runs easiest to hardest inside each domain group' }),
-    el('p', {}, 'Questions appear in domain order — Craft and Structure, then Information and Ideas, then Standard English Conventions, then Expression of Ideas — and within each group they run easiest to hardest. Two consequences:'),
+    el('h3', { text: 'Reading and Writing runs easiest to hardest inside each group' }),
+    el('p', {}, 'College Board says questions that test similar skills are grouped together and each group runs from easiest to hardest. It does not publish the order of the groups; students and tutors usually report Craft and Structure first, then Information and Ideas, Standard English Conventions, and Expression of Ideas last. Two consequences:'),
     el('ul', {},
       el('li', {}, 'A sudden jump in difficulty usually means you have crossed into a new group, not that you are falling apart.'),
       el('li', {}, 'The last question or two of each group is where the hard items live. If you are behind schedule, those are the ones to move past, not the early items of the next group.')),
 
-    el('h3', { text: 'Math is roughly ordered by difficulty across the module' }),
-    el('p', {}, 'Math is not domain-grouped, so it just gets harder as you go. The early questions are worth the same as the late ones and take a third of the time. Never leave an early question unfinished because you rushed to reach the end of the module.'),
+    el('h3', { text: 'Math runs easiest to hardest across the module' }),
+    el('p', {}, 'In College Board’s words, across each Math module questions are arranged from easiest to hardest. The topics are mixed, so it just gets harder as you go. The early questions are worth the same as the late ones and take a third of the time. Never leave an early question unfinished because you rushed to reach the end of the module.'),
 
     el('div', { class: 'callout callout--warn' },
       el('strong', { text: 'The two-pass method. ' }),
@@ -196,20 +211,20 @@ function adaptive() {
   return [
     el('h2', { id: 'adaptive', text: 'How adaptivity affects strategy' }),
 
-    el('p', {}, 'The digital SAT is ', el('strong', { text: 'multistage adaptive' }), ': it adapts between modules, not between questions. Everyone gets the same mixed-difficulty Module 1. Your performance across that whole module — not any single answer — routes you to a harder or an easier Module 2.'),
+    el('p', {}, 'The digital SAT is ', el('strong', { text: 'multistage adaptive' }), ': it adapts between modules, not between questions. Module 1 of each section has a broad mix of easy, medium and hard questions. Your performance across that whole module — not any single answer — routes you to a harder or an easier Module 2.'),
 
     el('div', { class: 'callout' },
       el('strong', { text: 'What this means in practice: ' }),
-      'Module 1 carries outsized weight. It decides which second-stage form you get, and the second-stage form bounds the score you can reach. Treat Module 1 as the most important 32 (or 35) minutes of the test.'),
+      'Module 1 carries outsized weight. It decides which Module 2 you get, and the easier Module 2 is widely reported to cap the score you can reach. Treat Module 1 as the most important 32 (or 35) minutes of the test.'),
 
     el('h3', { text: 'Things students wrongly believe about the adaptivity' }),
     el('ul', {},
       el('li', {}, el('strong', { text: '"Getting one wrong makes the next question easier." ' }), 'No. Nothing changes inside a module. Question 12 is the same whether you got question 11 right or wrong.'),
-      el('li', {}, el('strong', { text: '"I should deliberately miss questions to get an easier Module 2." ' }), 'This actively lowers your score. The easier second module has a bounded ceiling — you cannot reach the top of the scale through it no matter how perfectly you do.'),
+      el('li', {}, el('strong', { text: '"I should deliberately miss questions to get an easier Module 2." ' }), 'This lowers your score. You lose the points you threw away, and the easier Module 2 is built from easier questions, which count for less.'),
       el('li', {}, el('strong', { text: '"The hard Module 2 means I am doing badly." ' }), 'The opposite. A noticeably harder second module is the signal that Module 1 went well.'),
       el('li', {}, el('strong', { text: '"The two sections interact." ' }), 'They do not. Reading and Writing routing has no effect on Math routing; each section routes on its own Module 1.')),
 
-    el('p', {}, `This app routes at ${Math.round(ROUTING_THRESHOLD * 100)}% correct on Module 1. College Board has never published its actual threshold — that figure is a reasonable proxy within the 60–70% range commonly inferred, not an official value.`),
+    el('p', {}, `This app routes at ${Math.round(ROUTING_THRESHOLD * 100)}% correct on Module 1. College Board has never published how it routes students — that figure is this app’s own stand-in, not an official value.`),
   ];
 }
 
@@ -217,11 +232,15 @@ function calculator() {
   return [
     el('h2', { id: 'calculator', text: 'Calculator strategy' }),
 
-    el('p', {}, 'A calculator is permitted for the ', el('strong', { text: 'entire' }), ' Math section — there is no no-calculator module. The real test embeds Desmos and also lets you bring your own approved calculator.'),
+    el('p', {}, 'A calculator is permitted for the ', el('strong', { text: 'entire' }), ' Math section — there is no no-calculator module. Bluebook embeds Desmos, with a graphing and a scientific version you can switch between at any point, and you may also bring your own approved calculator.'),
 
     el('div', { class: 'callout' },
-      el('strong', { text: 'The calculator in this app is real and usable. ' }),
-      'Open it with the Calculator button during any math question, or press Alt+C. It has a scientific keypad and a graphing panel with pan, zoom, and trace. Because Desmos’s API terms do not allow redistributing their bundle as a local asset, and this app makes no network calls, it is an original implementation rather than an embedded Desmos.'),
+      el('strong', { text: 'This app has Desmos built in, like the real test. ' }),
+      'Open it with the Calculator button during any math question, or press Alt+C. It is Desmos’s own College Board version, the same calculator you get on test day, with the same Graphing and Scientific choice, so practise with it until it feels routine. It loads from desmos.com, so it needs an internet connection. Offline, or if you would rather not use Desmos, switch the panel to Built-in: a scientific keypad and a graphing panel with pan, zoom and trace that works with no connection.'),
+
+    el('p', {}, 'Every kind of Math question is taught step by step in ',
+      el('a', { href: '#/learn', text: 'Lessons' }),
+      ', by hand first and then with Desmos. If you want to learn without Desmos, switch off “Show Desmos methods” there and only the by-hand method is shown, in the lessons and after every answer.'),
 
     el('h3', { text: 'When the calculator earns its time' }),
     el('ul', {},
@@ -239,7 +258,7 @@ function calculator() {
 
     el('div', { class: 'callout callout--warn' },
       el('strong', { text: 'Degrees vs. radians. ' }),
-      'The single most common calculator error on this test. SAT trigonometry mixes both. Check the DEG/RAD toggle before any trig computation — ', m('\\sin(30)'), ' is 0.5 in degree mode and about ', m('-0.988'), ' in radian mode, and both look like plausible answers.'),
+      'The single most common calculator error on this test. SAT trigonometry mixes both. Check the angle mode before any trig computation (in Desmos it is in the wrench menu; in the built-in calculator it is the DEG/RAD toggle) — ', m('\\sin(30)'), ' is 0.5 in degree mode and about ', m('-0.988'), ' in radian mode, and both look like plausible answers.'),
   ];
 }
 

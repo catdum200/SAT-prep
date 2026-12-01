@@ -78,17 +78,56 @@ Any question failing these is quarantined out of the shipped bank.
 
 ## Figures
 
-Geometry items that need a picture use a declarative `figure` block rendered to
-inline SVG by `js/figure.js` — no image files, no external assets.
+A Math item that the real test would show with a diagram carries a `figure`
+object. `js/figure.js` draws it as inline SVG: no image files, works offline,
+follows the light and dark themes. The question view shows it in the left pane.
 
 ```json
 "figure": {
-  "type": "triangle" | "circle" | "rect" | "coordplot" | "lines",
-  ...type-specific fields
+  "type": "geom",
+  "alt": "Right triangle PQR with the right angle at R; hypotenuse PQ is labeled 14 and angle P is labeled 30 degrees.",
+  "points": { "R": [0, 0], "P": [12.124, 0], "Q": [0, 7] },
+  "polygons": [["P", "Q", "R"]],
+  "segments": [{ "from": "P", "to": "Q", "label": "14" }],
+  "angles": [{ "at": "R", "from": "P", "to": "Q", "right": true },
+             { "at": "P", "from": "Q", "to": "R", "label": "30°" }]
 }
 ```
 
-If an item can be stated unambiguously in words, prefer words over a figure.
+Every figure needs a string `type` and a string `alt`. Any type also takes
+`width`, `maxHeight`, `caption` and `notToScale`. The full field list for each
+type is in the comment above its builder in `js/figure.js`.
+
+| `type` | Draws | Main fields |
+| --- | --- | --- |
+| `geom` | Plane geometry: named points in math units (y up), auto-fitted to the canvas | `points`, `polygons`, `segments`, `lines`, `rays`, `circles`, `arcs`, `angles`, `dots`, `texts` |
+| `graph` | A coordinate plane | `x`/`y` (`min`, `max`, `step`, `title`), `curves`, `lines`, `shade`, `points`, `scatter` |
+| `solid` | Cylinder, cone, sphere, box or pyramid | `shape`, `dims`, `labels` |
+| `bars` | Bar chart or histogram | `categories`, `values`, `x`, `y` |
+| `dotplot` | Dot plot | `min`, `max`, `step`, `values` |
+| `numberline` | Number line | `min`, `max`, `step`, `marks`, `segments`, `rays` |
+
+Rules:
+
+1. **Only where the test would show one.** Use figures for named-point geometry,
+   scatterplots and graphs the text says are shown. Don't add them to word
+   problems or to "the graph of y = ..." items that never show the graph.
+2. **Drawn to scale.** Compute the coordinates from the item's numbers so lengths
+   and angles agree with the text. Use `notToScale: true` (it prints the SAT's
+   note) only when a to-scale drawing can't be made, or when it would give the
+   answer away. If neither works, leave the figure out.
+3. **Never print the answer.** Labels show the givens and point names, never the
+   keyed value.
+4. **Match the text exactly.** Use the same point names and the same given numbers.
+   The prompt still states every given; the figure shows them but doesn't replace
+   them, so the item still works from the words alone.
+5. **`alt` is one sentence.** It says what is drawn and never gives the answer.
+
+`tools/build_bank.py` rejects a figure that isn't an object, has an unknown
+`type`, or has no `alt`. `tests/bank.test.mjs` runs every figure through
+`validateFigure`, which uses the real builder. That catches bad numbers, unknown
+point names, labels off the canvas and overlapping labels. The test also checks
+that the figure is plain JSON and that no printed label equals the keyed answer.
 
 ## Hard rules
 

@@ -1,0 +1,319 @@
+[
+  {
+    "id": "rw-sec-hard-011",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The Okonkwo Pier, which the harbor authority first proposed in the 1990s, finally opened last spring. Three factors explain the delay in completing the project, a ferry terminal originally scheduled to open in ______ disputes with the harbor authority, a nationwide shortage of structural steel, and a storm that closed the port for nine days.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "2019; permit",
+      "2019, permit",
+      "2019 permit",
+      "2019: permit"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A semicolon must be followed by an independent clause, but “permit disputes ..., a nationwide shortage ..., and a storm ...” is a list of noun phrases with no verb.",
+      "Incorrect. A comma after the appositive does not introduce a list after a complete clause. The sentence would read as a pile of noun phrases strung on to an appositive.",
+      "Incorrect. With no punctuation, “2019 permit disputes” reads as a single noun phrase, and the list is fused to the clause that should introduce it.",
+      "Correct. Everything before the colon, “Three factors explain the delay in completing the project, a ferry terminal originally scheduled to open in 2019,” is a complete independent clause with an appositive inside it. The colon introduces the list that names the three factors."
+    ],
+    "explanation": "A colon follows a complete independent clause and introduces a list, explanation, or example. The trap in sentences like this is a long clause that contains commas of its own (here an appositive), which pulls you toward a comma. Judge the boundary by what is on each side: a full clause to the left and a list of noun phrases to the right calls for a colon, while a semicolon requires clauses on both sides."
+  },
+  {
+    "id": "rw-sec-hard-012",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The festival’s planning committee will include Marisol Ferreira, a caterer who has served the festival for fifteen ______ Quill, the county’s parks director, who manages the venue; and Ruth Okello, a retired high school band teacher.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "years, Tobias",
+      "years; Tobias",
+      "years: Tobias",
+      "years—Tobias"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A comma here would clash with the semicolon later in the list and would make it unclear where the first item ends, since “Marisol Ferreira, a caterer ..., Tobias Quill, the county’s parks director” could be read as appositives of each other.",
+      "Correct. The items in this series already contain commas (a name, a description, and in one case a relative clause), so the items must be separated by semicolons. The semicolon after “years” matches the one before “and Ruth Okello.”",
+      "Incorrect. A colon introduces an explanation or list after a complete clause; it is not a separator between items in a series.",
+      "Incorrect. A dash is not used to separate items in a series, and one dash with no mate would also break the consistent semicolon pattern."
+    ],
+    "explanation": "When the items in a series contain internal commas, separate the items with semicolons so each item stays intact, and use the same separator all the way through, including before the final “and.” If one separator in the list is a semicolon, the others must match; mixing commas and semicolons leaves readers unsure which commas separate items and which belong inside them."
+  },
+  {
+    "id": "rw-sec-hard-013",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Monitoring at the Hollis Ridge station began in 1962 and has never been interrupted. The glacier’s retreat, which accelerated after 1998, when the three warmest summers in the station’s record ______ exposed a valley that no living person had seen.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "occurred, has",
+      "occurred has",
+      "occurred; has",
+      "occurred: has"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The clause “which accelerated after 1998, when the three warmest summers in the station’s record occurred” interrupts the subject “retreat” and its verb “has exposed.” It is opened by the comma after “retreat,” so it must be closed by a comma after “occurred.” The comma after “1998” is a separate, inner comma.",
+      "Incorrect. The interrupting clause opened by the comma after “retreat” is never closed, so the subject “retreat” appears to be followed by a verb inside the clause.",
+      "Incorrect. A semicolon needs independent clauses on both sides. Here “has exposed a valley ...” has no subject, and the semicolon does not close a comma-opened clause.",
+      "Incorrect. A colon must follow a complete independent clause, but “The glacier’s retreat, which accelerated after 1998, when ... occurred” has no main verb."
+    ],
+    "explanation": "A nonessential clause between a subject and its verb needs a comma on each side. Longer sentences can nest a second modifier inside the first (“when the three warmest summers ... occurred” sits inside the which-clause), which makes it easy to lose track of the opening comma. Find the subject (“retreat”), find its verb (“has exposed”), and mark the whole interruption between them; the closing comma goes right before the verb.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-hard-014",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The assumption that cave systems this deep must be sterile has been disproved by cultures taken from nine hundred meters below the ______ the samples held more microbial species per gram than the topsoil outside the cave entrance.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "surface, in fact,",
+      "surface in fact,",
+      "surface; in fact,",
+      "surface; and in fact,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. A comma and a transitional phrase cannot join two independent clauses. The result is a comma splice.",
+      "Incorrect. With no punctuation before the transitional phrase, the two independent clauses run together.",
+      "Correct. “The assumption ... has been disproved by cultures taken from nine hundred meters below the surface” and “the samples held more microbial species per gram than the topsoil outside the cave entrance” are both independent clauses. A semicolon joins them, and the transitional phrase “in fact” is followed by a comma.",
+      "Incorrect. A semicolon should not be combined with a coordinating conjunction such as “and”; use a semicolon alone or a comma with the conjunction."
+    ],
+    "explanation": "Transitional phrases such as in fact, for example, and in other words do not join clauses on their own. When one begins a second independent clause, the boundary before it must be strong enough to separate sentences: a period or a semicolon. After the phrase, a comma sets it off. A comma before it creates a splice, and omitting punctuation creates a run-on.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-hard-015",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The archivist’s report ended not with a conclusion but with a question: could the ledger entries, which describe a flood the writer cannot have witnessed, have been composed decades after the ______ Her supervisor never answered.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "events.",
+      "events?",
+      "events;",
+      "events,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A period ends a statement. The inverted word order “could the ledger entries ... have been composed” makes this a direct question.",
+      "Correct. The word order (“could the ledger entries ... have been composed”) shows that this is a direct question, so the sentence ends with a question mark, even though it contains a long relative clause.",
+      "Incorrect. A semicolon would join this clause to the next, but the next sentence begins with a capital letter, and a semicolon does not end a sentence.",
+      "Incorrect. A comma between two independent sentences creates a comma splice."
+    ],
+    "explanation": "Use a question mark when the sentence itself asks a question, which is signaled by inverted word order (could the entries have been composed) or by a direct question word. Long interrupting clauses do not change that, so ignore them when deciding. A period is for statements and indirect questions, and a comma or semicolon cannot stand in for end punctuation."
+  },
+  {
+    "id": "rw-sec-hard-016",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The sediment cores, drilled from the deepest basin of Lake Orrin over three field seasons and analyzed at a university laboratory in 2019, revealed ______ the lake’s oxygen levels had begun falling centuries before the first farms appeared in the watershed.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "; that",
+      ": that",
+      ", that",
+      "that"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A semicolon needs an independent clause on each side, but “The sediment cores ... revealed” is not a complete thought without its object.",
+      "Incorrect. A colon must follow a complete independent clause. “Revealed” requires an object, so the clause is not yet complete.",
+      "Incorrect. A comma cannot separate a verb from the that-clause that completes it.",
+      "Correct. The long, comma-bounded interruption has already been closed after “2019,” and “that the lake’s oxygen levels had begun falling ...” is the object clause of “revealed.” No punctuation should separate a verb from its object."
+    ],
+    "explanation": "No punctuation separates a verb from its direct object or complement, even when the object is a long clause starting with that. A long opening noun phrase with its own pair of commas can make you think another comma is due, but once the interrupting phrase is closed, the verb follows directly and the clause it governs follows after it. Locate subject, verb, and object before adding any punctuation.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-hard-017",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The stack of unsorted letters that the postmaster’s heirs donated to the county historical society after clearing out three attic rooms and a barn ______ yet to be catalogued, though volunteers hope to start in the fall.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "have",
+      "are",
+      "has",
+      "were"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Have” is plural. It would agree with “letters” or “heirs,” but those nouns sit inside modifying phrases and are not the subject.",
+      "Incorrect. “Are” is plural and does not agree with the singular subject “stack.”",
+      "Correct. The subject is the singular noun “stack.” The long modifier “of unsorted letters that the postmaster’s heirs donated ...” does not change that, so the singular “has” is needed.",
+      "Incorrect. “Were” is plural and past tense, and “were yet to be catalogued” conflicts with “volunteers hope to start.”"
+    ],
+    "explanation": "The subject of a sentence is often separated from its verb by a long modifier containing other nouns, some of them plural. Locate the head noun (“stack”), mentally delete the intervening phrases (“of unsorted letters that the postmaster’s heirs donated ... a barn”), and match the verb to the head noun. A stack, group, or collection is singular."
+  },
+  {
+    "id": "rw-sec-hard-018",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Questions about the northern station’s temperature record had circulated for months. Ilona Rask, ______ the director believed had falsified the readings, was cleared of misconduct after an independent review of the original logbooks.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "who",
+      "whom",
+      "whoever",
+      "whomever"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. In “the director believed ___ had falsified the readings,” “the director believed” is an interrupting phrase, and the missing word is the subject of “had falsified.” A subject takes the subject case: “who.”",
+      "Incorrect. “Whom” would be correct if it were the object of “believed,” but the missing word is actually the subject of “had falsified.” The phrase “the director believed” only interrupts.",
+      "Incorrect. “Whoever” is an indefinite pronoun that includes its own antecedent (“anyone who”), and there is no need for one when Ilona Rask is already named.",
+      "Incorrect. “Whomever” is an object-case indefinite pronoun, and it has the same flaw as “whoever” and is the wrong case besides."
+    ],
+    "explanation": "To choose between who and whom when a phrase such as “he believed” or “she said” interrupts, remove that phrase: “Ilona Rask, who had falsified the readings, was cleared.” The pronoun is the subject of “had falsified,” so who is correct. Whom is only for objects of verbs or prepositions, and the interrupting phrase does not change the pronoun’s role in its own clause."
+  },
+  {
+    "id": "rw-sec-hard-019",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "By the time the railway closed in 1983, its engineers ______ the trestle bridge forty times since the first major repair in 1921, usually after spring floods had loosened the footings.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "rebuilt",
+      "have rebuilt",
+      "will have rebuilt",
+      "had rebuilt"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The simple past does not work with a span introduced by “since” and a reference point set by “By the time ... closed.” The sequence needs the perfect aspect.",
+      "Incorrect. The present perfect links the action to the present time, but the sentence sets its reference point in the past (1983).",
+      "Incorrect. The future perfect refers to an action that will be complete at a future time, but 1983 is already past.",
+      "Correct. The rebuilding was completed before the railway closed in 1983, and “since the first major repair in 1921” marks a span of time leading up to that past point. The past perfect “had rebuilt” expresses that sequence."
+    ],
+    "explanation": "When a sentence says that something had happened by a past reference point (by the time the railway closed in 1983), the earlier action takes the past perfect (had + past participle). A phrase such as “since 1921” signals an action stretched over a period up to that point and also requires a perfect form. The present perfect belongs only when the reference point is the present."
+  },
+  {
+    "id": "rw-sec-hard-020",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Of all the wetlands surveyed along the coast, Penhallow Marsh is the one that most puzzles hydrologists, in part because ______ water chemistry has barely changed since the 1950s even as the surrounding land was drained and farmed.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "it’s",
+      "its",
+      "their",
+      "there"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “It’s” means “it is” or “it has.” “It is water chemistry” is not grammatical.",
+      "Correct. The word is a possessive determiner showing that the water chemistry belongs to Penhallow Marsh, which is singular, so “its” (no apostrophe) is correct.",
+      "Incorrect. “Their” is plural, but the marsh is a single wetland. The plural “wetlands” earlier in the sentence is not the antecedent.",
+      "Incorrect. “There” is an adverb of place or an expletive and cannot modify the noun “water chemistry.”"
+    ],
+    "explanation": "Pick pronouns by identifying the antecedent that the pronoun actually refers to, not the nearest noun. Here the pronoun refers to “Penhallow Marsh,” a single wetland, even though the plural noun “wetlands” appears earlier. Its (no apostrophe) is the possessive; it’s is only a contraction of it is or it has; their is plural; there refers to a place.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-hard-021",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The 1998 measurement of the lake’s salinity had stood unchallenged for two decades. Unable to reproduce the original result even after three attempts with upgraded equipment, ______",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "the team concluded that the 1998 measurement must have been in error.",
+      "the 1998 measurement was concluded to have been in error.",
+      "an error in the 1998 measurement seemed likely to the team.",
+      "the conclusion was that the 1998 measurement had been in error."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. “Unable to reproduce the original result” describes the people who tried to reproduce it, and “the team” is the subject placed right after the comma.",
+      "Incorrect. The measurement was not the thing unable to reproduce itself; the opening phrase dangles from “the 1998 measurement.”",
+      "Incorrect. The subject after the comma is “an error,” which cannot have been unable to reproduce a result; the modifier dangles.",
+      "Incorrect. A conclusion cannot try and fail to reproduce a result. The opening phrase is attached to the wrong subject."
+    ],
+    "explanation": "An introductory modifier without its own subject (“Unable to reproduce ...”) must describe the noun that comes right after the comma. Ask who or what was unable to reproduce the result: the team. If the first noun after the comma is anything else (a measurement, a conclusion, an error), the modifier dangles, even if the sentence feels natural. Passive constructions are a common way to hide the true actor."
+  },
+  {
+    "id": "rw-sec-hard-022",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "hard",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The Hadley Rift, a fracture in the ocean floor that geologists first mapped in the 1960s and have since revisited with ever more detailed sonar surveys, ______ one of the least understood features of the Atlantic basin.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "remaining",
+      "to remain",
+      "remains",
+      "having remained"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Remaining” is a participle, a nonfinite form that cannot be the main verb of the sentence. Without a main verb, the sentence is a fragment.",
+      "Incorrect. “To remain” is an infinitive, which is nonfinite and cannot act as the main verb.",
+      "Correct. The subject “The Hadley Rift” needs a finite main verb, and “remains” is a singular present-tense verb that agrees with it.",
+      "Incorrect. “Having remained” is a participial phrase, also nonfinite. The subject would still lack a main verb."
+    ],
+    "explanation": "Every sentence needs a finite verb: one that shows tense and agrees with its subject. A long appositive (“a fracture in the ocean floor that geologists first mapped ...”) can make a fragment look like a sentence because it supplies a lot of verbs, but those verbs belong to the modifier. After the appositive closes, the main subject still needs a finite verb. Participles and infinitives cannot fill that role.",
+    "context": "science"
+  }
+]

@@ -1,0 +1,3510 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "fc-bnd-001",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "When can a semicolon join two parts of a sentence?",
+      "back": "When the words on both sides could each stand alone as a complete sentence (two independent clauses). Anything less is a fragment.",
+      "example": "The experiment failed; the team tried a new method."
+    },
+    {
+      "id": "fc-bnd-002",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Besides joining independent clauses, what other job does a semicolon do?",
+      "back": "It separates items in a list when the items already contain commas, so the reader can see where one item ends.",
+      "example": "The tour stops at Lima, Peru; Quito, Ecuador; and Bogota, Colombia."
+    },
+    {
+      "id": "fc-bnd-003",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What must come before a colon?",
+      "back": "A complete independent clause. The colon then introduces an explanation, example, or list that completes the idea.",
+      "example": "She packed only one thing: her camera."
+    },
+    {
+      "id": "fc-bnd-004",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Can a colon come right after a verb like 'is' or a preposition like 'of'?",
+      "back": "No. If the words before the colon would not form a complete sentence, drop the colon (or rebuild the sentence).",
+      "example": "Wrong: The ingredients are: flour and eggs. Right: The ingredients are flour and eggs."
+    },
+    {
+      "id": "fc-bnd-005",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "How do a pair of dashes differ from a pair of commas around an interruption?",
+      "back": "Both can set off extra information, but you must use the same mark on both sides. Never open with a dash and close with a comma.",
+      "example": "The panel — three retired judges — reached a verdict."
+    },
+    {
+      "id": "fc-bnd-006",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What can follow a single dash at the end of a complete sentence?",
+      "back": "An explanation, list, or afterthought that the sentence has already set up. It works much like a colon, and the part before the dash must be a full sentence.",
+      "example": "The archive held a surprise — a sealed letter from 1887."
+    },
+    {
+      "id": "fc-bnd-007",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What is a comma splice and how do you fix it?",
+      "back": "Two independent clauses joined by only a comma. Fix it with a period, a semicolon, or a comma plus a FANBOYS conjunction.",
+      "example": "Splice: The bridge opened, traffic improved. Fixed: The bridge opened, and traffic improved."
+    },
+    {
+      "id": "fc-bnd-008",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What are the FANBOYS conjunctions?",
+      "back": "For, and, nor, but, or, yet, so. A comma plus one of these can join two independent clauses."
+    },
+    {
+      "id": "fc-bnd-009",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Do you put a comma before 'and' when it joins two verbs that share one subject?",
+      "back": "No. A single subject with two verbs is one clause, so no comma. Use a comma only when 'and' joins two full clauses, each with its own subject.",
+      "example": "Right: The chef tasted the soup and added salt. Right: The chef tasted the soup, and the guests waited."
+    },
+    {
+      "id": "fc-bnd-010",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Can a comma alone join two clauses when the second begins with 'however' or 'therefore'?",
+      "back": "No. These are conjunctive adverbs, not FANBOYS. Use a semicolon before and a comma after, or start a new sentence.",
+      "example": "The data were limited; however, the trend was clear."
+    },
+    {
+      "id": "fc-bnd-011",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What are the four correct ways to fix a run-on (fused sentence)?",
+      "back": "Period, semicolon, comma plus FANBOYS, or make one clause dependent with a subordinating word like 'because' or 'although'.",
+      "example": "Run-on: The river flooded the town evacuated. Fixed: When the river flooded, the town evacuated."
+    },
+    {
+      "id": "fc-bnd-012",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "When a phrase interrupts a sentence and is not essential, what punctuation is needed?",
+      "back": "A comma (or dash) on both sides. Test: if you can remove the phrase and the sentence still works and means the same, it is nonessential.",
+      "example": "Her second novel, published in 2019, won an award."
+    },
+    {
+      "id": "fc-bnd-013",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "How do you tell a restrictive modifier from a nonrestrictive one?",
+      "back": "Restrictive modifiers identify which one you mean and take no commas. Nonrestrictive modifiers only add extra detail and take commas.",
+      "example": "The author who wrote it (restrictive) vs. Dr. Lee, who wrote it, (nonrestrictive)."
+    },
+    {
+      "id": "fc-bnd-014",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Is it ever correct to put a single comma between a subject and its verb?",
+      "back": "No. A lone comma must not separate a subject from its verb. A comma is acceptable only as one of a pair around an interrupter.",
+      "example": "Wrong: Researchers who study coral, found a pattern. Right: Researchers who study coral found a pattern."
+    },
+    {
+      "id": "fc-bnd-015",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "If a phrase sits between the subject and the verb, how many commas does it need?",
+      "back": "Either two (one before and one after, if nonessential) or none (if essential). Exactly one is always wrong.",
+      "example": "The mayor, a former teacher, opened the school."
+    },
+    {
+      "id": "fc-bnd-016",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Do you use a comma after an introductory phrase or clause?",
+      "back": "Yes. A comma follows an introductory phrase or dependent clause before the main clause begins.",
+      "example": "After the storm passed, the crew resumed work."
+    },
+    {
+      "id": "fc-bnd-017",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Does a dependent clause that comes after the main clause usually need a comma?",
+      "back": "Usually not. A dependent clause at the end typically flows without a comma unless it adds only extra, contrasting detail.",
+      "example": "She left early because the road was icy."
+    },
+    {
+      "id": "fc-bnd-018",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "How are items in a series of three or more punctuated?",
+      "back": "Separate them with commas, with a conjunction before the last item. Keep the items grammatically parallel.",
+      "example": "The lab studies soil, water, and air."
+    },
+    {
+      "id": "fc-bnd-019",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "How do you decide whether two adjectives need a comma between them?",
+      "back": "If you can swap them or put 'and' between them, use a comma. If not, no comma.",
+      "example": "A bright, spacious room (comma). A small wooden box (no comma)."
+    },
+    {
+      "id": "fc-bnd-020",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "How do you form the possessive of a singular noun?",
+      "back": "Add an apostrophe plus s, including to most nouns that already end in s.",
+      "example": "the scientist's data; the boss's office"
+    },
+    {
+      "id": "fc-bnd-021",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "How do you form the possessive of a regular plural noun, and of an irregular plural?",
+      "back": "Regular plural (ends in s): add only an apostrophe. Irregular plural: add 's.",
+      "example": "the scientists' data; the children's library"
+    },
+    {
+      "id": "fc-bnd-022",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "Do plural nouns or decades take apostrophes?",
+      "back": "No. A plain plural needs no apostrophe; an apostrophe signals possession or a contraction.",
+      "example": "two studies; the 1990s"
+    },
+    {
+      "id": "fc-bnd-023",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What punctuation ends a direct question versus an indirect question?",
+      "back": "A direct question ends with a question mark. An indirect question, reported inside a statement, ends with a period.",
+      "example": "Why did the colony fail? She asked why the colony failed."
+    },
+    {
+      "id": "fc-bnd-024",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "How is an appositive (a noun phrase renaming another noun) punctuated?",
+      "back": "If it is extra information, set it off with commas or dashes. If it is needed to identify the noun, use no commas.",
+      "example": "Marie Curie, a physicist, won two Nobel Prizes. The poet Maya Angelou read at the event."
+    },
+    {
+      "id": "fc-bnd-025",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "How do you choose between a colon and a semicolon?",
+      "back": "Colon: the second part explains or lists what the first part set up. Semicolon: two separate, closely related ideas of equal weight, each a full sentence."
+    },
+    {
+      "id": "fc-bnd-026",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Can a semicolon go after a dependent clause or a fragment?",
+      "back": "No. Both sides of a semicolon must be independent clauses.",
+      "example": "Wrong: Although it rained; we went. Right: Although it rained, we went."
+    },
+    {
+      "id": "fc-bnd-027",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What is the first step on a Boundaries question?",
+      "back": "Check whether each side of the punctuation can stand alone as a sentence. That one test tells you whether a period, semicolon, comma plus FANBOYS, or only a comma is allowed."
+    },
+    {
+      "id": "fc-bnd-028",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "Should 'which' and 'that' clauses be punctuated the same way?",
+      "back": "No. A 'which' clause is usually nonessential and gets a comma. A 'that' clause is essential and gets none.",
+      "example": "The report, which was long, impressed them. The report that she wrote impressed them."
+    },
+    {
+      "id": "fc-bnd-029",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What punctuation follows a sentence-opening transition such as 'However' or 'For example'?",
+      "back": "A comma. If the transition appears mid-sentence between two clauses, use a semicolon before it and a comma after it.",
+      "example": "However, the results did not hold."
+    },
+    {
+      "id": "fc-bnd-030",
+      "deck": "Punctuation and boundaries",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "When does a name or title after a noun need commas?",
+      "back": "When it is extra information, use commas. When it is needed to say which person or thing is meant, do not.",
+      "example": "My sister, Ana, lives abroad (one sister). My sister Ana lives abroad (one of several)."
+    },
+    {
+      "id": "fc-fss-001",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "A phrase like 'of the students' or 'in the lab' sits between a subject and its verb. What does the verb agree with?",
+      "back": "The subject, not the noun in the phrase. Cross out the prepositional phrase to find the real subject.",
+      "example": "The box of chocolates is on the table."
+    },
+    {
+      "id": "fc-fss-002",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "In a sentence starting with 'There is' or 'There are', what controls the verb?",
+      "back": "The noun after the verb is the real subject. 'There' is only a placeholder.",
+      "example": "There are three exceptions to the rule."
+    },
+    {
+      "id": "fc-fss-003",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "Do subjects joined by 'and' take a singular or plural verb? What about subjects joined by 'or'?",
+      "back": "'And' makes a plural subject. With 'or' or 'nor', the verb agrees with the subject closest to it.",
+      "example": "The pilot and the copilot were ready. Either the pilot or the passengers were late."
+    },
+    {
+      "id": "fc-fss-004",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "With 'neither...nor' and 'either...or', which subject does the verb agree with?",
+      "back": "The one nearer the verb.",
+      "example": "Neither the teacher nor the students were told."
+    },
+    {
+      "id": "fc-fss-005",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "Are 'each', 'every', 'everyone', and 'one of' singular or plural?",
+      "back": "Singular. They take singular verbs and singular pronouns.",
+      "example": "Each of the runners has a number."
+    },
+    {
+      "id": "fc-fss-006",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "Do collective nouns like 'committee' or 'team' take singular or plural verbs on the SAT?",
+      "back": "Singular when the group acts as a single unit, which is how the SAT treats them. The matching pronoun is 'it' or 'its'.",
+      "example": "The committee has reached its decision."
+    },
+    {
+      "id": "fc-fss-007",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "A pronoun must agree with its antecedent in what?",
+      "back": "Number (singular or plural) and, where relevant, person. A company, a team, or a nation is singular, so use 'it' and 'its', not 'they' and 'their'.",
+      "example": "The museum expanded its collection."
+    },
+    {
+      "id": "fc-fss-008",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What is wrong with a pronoun that could refer to two different nouns?",
+      "back": "It is ambiguous. The fix is to name the intended noun or reword so only one noun fits.",
+      "example": "Vague: Ana told Beth that she had won. Clear: Ana told Beth that Beth had won."
+    },
+    {
+      "id": "fc-fss-009",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "When do you use 'I', 'he', 'they' versus 'me', 'him', 'them'?",
+      "back": "Subject-case pronouns (I, he, they) do the action; object-case pronouns (me, him, them) receive it or follow a preposition.",
+      "example": "Between you and me, the plan is sound."
+    },
+    {
+      "id": "fc-fss-010",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "How do you choose between 'who' and 'whom'?",
+      "back": "Substitute he/him: if 'he' fits, use 'who'; if 'him' fits, use 'whom'. 'Whom' is also the form after a preposition.",
+      "example": "The editor to whom I wrote replied."
+    },
+    {
+      "id": "fc-fss-011",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What is the difference between 'its' and 'it's'?",
+      "back": "'It's' means 'it is' or 'it has'. 'Its' shows possession. Expand it to 'it is': if that works, use the apostrophe.",
+      "example": "It's clear that the bird lost its way."
+    },
+    {
+      "id": "fc-fss-012",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "How do 'their', 'there', and 'they're' differ?",
+      "back": "'Their' is possessive, 'there' points to a place or starts 'there is', and 'they're' means 'they are'."
+    },
+    {
+      "id": "fc-fss-013",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "How do 'whose' and 'who's' differ?",
+      "back": "'Whose' shows possession; 'who's' means 'who is' or 'who has'.",
+      "example": "The scientist whose results held up knows who's responsible."
+    },
+    {
+      "id": "fc-fss-014",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What is the rule for verb tense consistency within a passage?",
+      "back": "Keep the same tense unless the time actually changes. Check the surrounding sentences for the time frame before choosing.",
+      "example": "She opened the file and found the error (both past)."
+    },
+    {
+      "id": "fc-fss-015",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "When do you use the past perfect ('had' plus a participle)?",
+      "back": "For an action completed before another past action or time.",
+      "example": "By the time the ship docked, the crew had run out of water."
+    },
+    {
+      "id": "fc-fss-016",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What is a dangling modifier and how do you fix it?",
+      "back": "An opening phrase whose logical doer is missing or wrong. The noun right after the comma must be the one doing the action.",
+      "example": "Wrong: Walking to class, the rain began. Right: Walking to class, she felt the rain begin."
+    },
+    {
+      "id": "fc-fss-017",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "Where should a modifier go in a sentence?",
+      "back": "Right next to the word it describes. A misplaced modifier attaches to the wrong word and changes the meaning.",
+      "example": "She served sandwiches to the guests on paper plates -> She served the guests sandwiches on paper plates."
+    },
+    {
+      "id": "fc-fss-018",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What is a finite verb, and why does it matter for sentence completeness?",
+      "back": "A verb that has a subject and tense (walks, walked, will walk). Forms like 'walking' or 'to walk' alone are not finite, so a group of words built only on them is a fragment.",
+      "example": "Fragment: The storm raging all night. Sentence: The storm raged all night."
+    },
+    {
+      "id": "fc-fss-019",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What does parallelism require in a list or pair?",
+      "back": "Items in a series or joined by a conjunction must share the same grammatical form.",
+      "example": "She likes hiking, swimming, and cycling (not: to cycle)."
+    },
+    {
+      "id": "fc-fss-020",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What parallel structure do 'not only...but also' and 'both...and' demand?",
+      "back": "The words that follow each half must match in form.",
+      "example": "She not only wrote the report but also presented it."
+    },
+    {
+      "id": "fc-fss-021",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What does a comparison have to compare?",
+      "back": "Like with like: the thing after 'than' must be the same kind of thing as the first. Use 'that of' or 'those of' to avoid comparing a quantity to a place or person.",
+      "example": "The population of Oslo is larger than that of Bergen."
+    },
+    {
+      "id": "fc-fss-022",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "When do you use '-er' versus '-est' forms (or 'more' versus 'most')?",
+      "back": "Comparative (-er, more) for two things; superlative (-est, most) for three or more.",
+      "example": "Of the two routes, the shorter one is faster."
+    },
+    {
+      "id": "fc-fss-023",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "In 'She is one of the scientists who ___ the reef', what does the verb agree with?",
+      "back": "The plural 'scientists', the antecedent of 'who'. So: 'who study'."
+    },
+    {
+      "id": "fc-fss-024",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "Which verb form follows 'had' or 'has/have'?",
+      "back": "The past participle. Watch for irregular verbs: had written, has gone, have begun.",
+      "example": "She had written the draft (not 'had wrote')."
+    },
+    {
+      "id": "fc-fss-025",
+      "deck": "Grammar and usage",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "How do you tell a plural noun from a possessive noun in an answer choice?",
+      "back": "Ask whether the noun owns something. If the next word is the thing owned, use a possessive; otherwise use a plain plural with no apostrophe.",
+      "example": "The authors' notes (owned) vs. The authors agreed (plural)."
+    },
+    {
+      "id": "fc-trn-001",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What is the best first move on a Transitions question?",
+      "back": "Name the relationship between the previous idea and the next one (contrast, cause, addition, example, and so on) before you look at the choices."
+    },
+    {
+      "id": "fc-trn-002",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What relationship do 'however', 'nevertheless', and 'nonetheless' signal?",
+      "back": "Contrast or an unexpected turn: the second idea pushes against the first.",
+      "example": "The trail was steep. Nevertheless, the group finished it."
+    },
+    {
+      "id": "fc-trn-003",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What relationship do 'in contrast', 'on the other hand', and 'conversely' signal?",
+      "back": "Direct opposition between two subjects, groups, or options."
+    },
+    {
+      "id": "fc-trn-004",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'therefore', 'thus', 'consequently', 'as a result', and 'hence' signal?",
+      "back": "Cause and effect: the second idea follows from the first.",
+      "example": "Sales fell by half. Consequently, the shop closed."
+    },
+    {
+      "id": "fc-trn-005",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'moreover', 'furthermore', 'additionally', and 'in addition' signal?",
+      "back": "More of the same: a further supporting point is being added."
+    },
+    {
+      "id": "fc-trn-006",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'similarly' and 'likewise' signal?",
+      "back": "Comparison: the second idea parallels the first."
+    },
+    {
+      "id": "fc-trn-007",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'for example' and 'for instance' signal?",
+      "back": "The next sentence gives a specific example of the general claim just made."
+    },
+    {
+      "id": "fc-trn-008",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'specifically' and 'in particular' signal?",
+      "back": "The next sentence narrows a general statement to precise details.",
+      "example": "The program targets small towns. Specifically, it funds clinics in places under 5,000 people."
+    },
+    {
+      "id": "fc-trn-009",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What does 'meanwhile' signal?",
+      "back": "Simultaneous events, or a shift to something happening at the same time elsewhere."
+    },
+    {
+      "id": "fc-trn-010",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'indeed' and 'in fact' signal?",
+      "back": "Reinforcement: the next sentence strengthens or sharpens the previous claim, often with a stronger statement."
+    },
+    {
+      "id": "fc-trn-011",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What does 'instead' signal?",
+      "back": "A replacement: the second idea takes the place of an option the first sentence rejected.",
+      "example": "She didn't take the bus. Instead, she walked."
+    },
+    {
+      "id": "fc-trn-012",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'first', 'next', 'then', and 'finally' signal?",
+      "back": "Sequence or steps in order. 'Finally' marks the last item in a series."
+    },
+    {
+      "id": "fc-trn-013",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What does 'otherwise' signal?",
+      "back": "A consequence if the preceding condition is not met: 'if not that, then this'."
+    },
+    {
+      "id": "fc-trn-014",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "How do you tell a contrast transition from a cause-effect transition?",
+      "back": "Ask whether the second sentence goes against the first (contrast: however) or follows from it (cause: therefore). Substitute 'but' or 'so' to test."
+    },
+    {
+      "id": "fc-trn-015",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What does a sentence-opening 'Still' or 'Even so' signal?",
+      "back": "Concession followed by contrast: despite what was just said, the next point holds."
+    },
+    {
+      "id": "fc-trn-016",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'in other words' and 'that is' signal?",
+      "back": "Restatement: the next sentence says the same thing more simply or precisely."
+    },
+    {
+      "id": "fc-trn-017",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'of course' and 'admittedly' signal?",
+      "back": "A concession to the other side, usually just before a contrast."
+    },
+    {
+      "id": "fc-trn-018",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'previously', 'subsequently', and 'afterward' signal?",
+      "back": "Time order: earlier or later than the point just discussed."
+    },
+    {
+      "id": "fc-trn-019",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What do 'overall', 'in sum', and 'in conclusion' signal?",
+      "back": "A summing up of what came before."
+    },
+    {
+      "id": "fc-trn-020",
+      "deck": "Transitions and logic",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What substitution test can check a transition you are unsure about?",
+      "back": "Replace each candidate with a plain word: 'and' (addition), 'but' (contrast), 'so' (result), 'for example', 'in other words'. Keep only the choice whose plain version fits the two ideas."
+    },
+    {
+      "id": "fc-rqt-001",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "What is the best approach to a Words in Context question?",
+      "back": "Cover the choices and predict a word from the sentence. Then pick the choice closest to your prediction and plug it in to confirm."
+    },
+    {
+      "id": "fc-rqt-002",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "Why are the wrong choices on a Words in Context question tempting?",
+      "back": "They are usually other real meanings of the same word, or words that sound right out of context. Only the meaning the sentence supports is correct."
+    },
+    {
+      "id": "fc-rqt-003",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "front": "How do you answer a question about the function of an underlined sentence?",
+      "back": "Say what the sentence does in the passage (gives an example, offers a counterpoint, introduces a claim), not just what it says."
+    },
+    {
+      "id": "fc-rqt-004",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "front": "What kind of answer fits an 'overall structure' question?",
+      "back": "One that describes the order of moves in the whole passage with accurate verbs (introduces, challenges, illustrates, concludes). Each verb must match what the text really does."
+    },
+    {
+      "id": "fc-rqt-005",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "front": "How do you handle a Cross-Text question?",
+      "back": "Summarize each text's main point in a few words, then decide how Text 2 relates to Text 1 (supports, qualifies, disputes, or extends it)."
+    },
+    {
+      "id": "fc-rqt-006",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "front": "How do you tell the main idea from a supporting detail?",
+      "back": "The main idea covers the whole passage; details support it. A good answer paraphrases the whole point and is neither too narrow nor too broad."
+    },
+    {
+      "id": "fc-rqt-007",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence (Textual)",
+      "front": "What is the strategy for a textual evidence question?",
+      "back": "Identify exactly what the claim says, then pick the choice that directly supports every part of it, not one that merely shares the topic."
+    },
+    {
+      "id": "fc-rqt-008",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence (Quantitative)",
+      "front": "What should you do first on a table or graph question?",
+      "back": "Read the title, labels, and units, then read what the claim asks. Check each part of the claim against the data."
+    },
+    {
+      "id": "fc-rqt-009",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "front": "What makes an Inferences answer correct?",
+      "back": "It must be necessarily true given the text, with the smallest possible leap. If it needs outside assumptions, it is wrong."
+    },
+    {
+      "id": "fc-rqt-010",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "front": "How do you approach a Rhetorical Synthesis question?",
+      "back": "Read the stated goal first (for example, introduce a topic to an audience that knows nothing about it). Choose the sentence that uses the notes accurately to serve exactly that goal."
+    },
+    {
+      "id": "fc-rqt-011",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "front": "What is the strategy on a Transitions question?",
+      "back": "Identify the relationship between the surrounding ideas first, then choose the transition that names it. Do not be swayed by choices that sound formal."
+    },
+    {
+      "id": "fc-rqt-012",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "front": "What is the strategy on a Boundaries question?",
+      "back": "Check whether each side is an independent clause, then pick the punctuation that matches. Semicolons, periods, and comma plus FANBOYS are for full clauses."
+    },
+    {
+      "id": "fc-rqt-013",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "front": "What is the strategy on a Form, Structure, and Sense question?",
+      "back": "Find the subject and the verb, then check agreement, tense, and form. Read the whole sentence, not just the underlined part."
+    },
+    {
+      "id": "fc-rqt-014",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "front": "What is a 'too extreme' distractor?",
+      "back": "A choice with absolute words like 'always', 'never', 'all', or 'only' that goes beyond what the text claims. The passage rarely supports absolutes."
+    },
+    {
+      "id": "fc-rqt-015",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "front": "What is a 'true but irrelevant' distractor?",
+      "back": "A choice that is accurate according to the passage but does not answer the question. Always match the choice to what is asked."
+    },
+    {
+      "id": "fc-rqt-016",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "front": "What is an 'opposite' distractor?",
+      "back": "A choice that reverses the text's relationship or direction. Watch for flipped causes, flipped comparisons, and flipped attitudes."
+    },
+    {
+      "id": "fc-rqt-017",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "front": "What is an 'out of scope' distractor?",
+      "back": "A choice that brings in ideas the passage never mentions. If you cannot point to the text that supports it, drop it."
+    },
+    {
+      "id": "fc-rqt-018",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "front": "What is a 'half right' distractor?",
+      "back": "A choice that starts correct and then adds something unsupported or wrong. Check every part of an answer, not just the first half."
+    },
+    {
+      "id": "fc-rqt-019",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "front": "What do hedge words like 'may', 'often', 'some', and 'suggests' tell you about answer choices?",
+      "back": "Moderate wording tends to match what texts can support, while strong wording is easier to disprove. Do not use this as a rule, but as a tiebreaker."
+    },
+    {
+      "id": "fc-rqt-020",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "front": "What is the first step when a question starts 'Which choice most effectively...'?",
+      "back": "Identify the goal in the question stem. The right answer is the one that best serves that exact goal, not just one that is true."
+    },
+    {
+      "id": "fc-rqt-021",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "front": "How should you use time on the short R&W passages?",
+      "back": "Read once for the main point and tone, then go to the question and verify against the lines it points to. Do not reread the whole passage for every choice."
+    },
+    {
+      "id": "fc-rqt-022",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "front": "Why is elimination more reliable than picking the answer that feels right?",
+      "back": "On this test each wrong choice has a concrete flaw you can name (extreme, unsupported, opposite, off-topic). Finding the flaw is more reliable than trusting a hunch."
+    },
+    {
+      "id": "fc-rqt-023",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "front": "In a literary passage, what should you track?",
+      "back": "Who is speaking, what the character wants, and any shift in tone or attitude. Questions often test these shifts or the purpose of a particular detail."
+    },
+    {
+      "id": "fc-rqt-024",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence (Textual)",
+      "front": "A question asks which finding would support (or weaken) a hypothesis. What do you check?",
+      "back": "Restate the hypothesis. A choice supports it if it matches that prediction; it weakens it if it contradicts it. The strongest choice addresses the hypothesis directly."
+    },
+    {
+      "id": "fc-rqt-025",
+      "deck": "Reading question types",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "How do you handle a Words in Context question when the sentence has a tone clue?",
+      "back": "Use the tone and surrounding contrast words (but, although, because) to pin the meaning. The right word must fit the logic of the whole sentence."
+    },
+    {
+      "id": "fc-wic-001",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The leaked memo threatened to undermine public confidence in the project.\", what does \"undermine\" most nearly mean?",
+      "back": "Weaken gradually, often from beneath; erode. Near-synonym: erode."
+    },
+    {
+      "id": "fc-wic-002",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"A second lab's results corroborated the original finding.\", what does \"corroborate\" most nearly mean?",
+      "back": "Confirm with supporting evidence. Near-synonym: confirm."
+    },
+    {
+      "id": "fc-wic-003",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The link between the two events was too tenuous to prove a cause.\", what does \"tenuous\" most nearly mean?",
+      "back": "Weak, thin, and poorly supported. Near-synonym: flimsy."
+    },
+    {
+      "id": "fc-wic-004",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"She felt ambivalent about leaving the city she loved and the job she wanted.\", what does \"ambivalent\" most nearly mean?",
+      "back": "Having mixed or conflicting feelings. Near-synonym: torn."
+    },
+    {
+      "id": "fc-wic-005",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Planting trees can mitigate the effects of urban heat.\", what does \"mitigate\" most nearly mean?",
+      "back": "Make less severe. Near-synonym: lessen."
+    },
+    {
+      "id": "fc-wic-006",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The author fails to substantiate her claim with any data.\", what does \"substantiate\" most nearly mean?",
+      "back": "Back up with evidence; prove. Near-synonym: verify."
+    },
+    {
+      "id": "fc-wic-007",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The cutoff score seemed arbitrary, with no clear reason behind it.\", what does \"arbitrary\" most nearly mean?",
+      "back": "Based on whim or chance rather than reason. Near-synonym: random."
+    },
+    {
+      "id": "fc-wic-008",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"He chose a conventional career path, as his parents had.\", what does \"conventional\" most nearly mean?",
+      "back": "Following accepted, traditional practice. Near-synonym: traditional."
+    },
+    {
+      "id": "fc-wic-009",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Even experts struggled to discern the difference between the two samples.\", what does \"discern\" most nearly mean?",
+      "back": "Perceive or recognize something that is not obvious. Near-synonym: detect."
+    },
+    {
+      "id": "fc-wic-010",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The narrator of the novel offered a novel perspective on the war,\" what does the second \"novel\" mean?",
+      "back": "New and original (adjective). The first 'novel' is the noun for a book. Near-synonym: fresh."
+    },
+    {
+      "id": "fc-wic-011",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The critics qualify their praise by noting the weak ending,\" what does \"qualify\" mean?",
+      "back": "Limit or moderate a statement by adding conditions. It can also mean 'to meet requirements', so check the sentence. Near-synonym: temper."
+    },
+    {
+      "id": "fc-wic-012",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The council took a pragmatic approach, choosing what worked over what sounded ideal.\", what does \"pragmatic\" most nearly mean?",
+      "back": "Practical and focused on results. Near-synonym: practical."
+    },
+    {
+      "id": "fc-wic-013",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Her idiosyncratic filing system made sense only to her.\", what does \"idiosyncratic\" most nearly mean?",
+      "back": "Peculiar to one person; individual and unusual. Near-synonym: quirky."
+    },
+    {
+      "id": "fc-wic-014",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The prolific composer wrote more than 400 pieces.\", what does \"prolific\" most nearly mean?",
+      "back": "Producing a great amount of work. Near-synonym: productive."
+    },
+    {
+      "id": "fc-wic-015",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Auditors will scrutinize every transaction from the past year.\", what does \"scrutinize\" most nearly mean?",
+      "back": "Examine very closely. Near-synonym: inspect."
+    },
+    {
+      "id": "fc-wic-016",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The trip was ostensibly for research, but most days were spent sightseeing.\", what does \"ostensibly\" most nearly mean?",
+      "back": "Apparently or supposedly, but maybe not in reality. Near-synonym: supposedly."
+    },
+    {
+      "id": "fc-wic-017",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The theory lacks empirical support from real-world experiments.\", what does \"empirical\" most nearly mean?",
+      "back": "Based on observation or experiment rather than theory. Near-synonym: observational."
+    },
+    {
+      "id": "fc-wic-018",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The single warm winter was an anomaly in an otherwise cooling decade.\", what does \"anomaly\" most nearly mean?",
+      "back": "Something that deviates from the normal pattern. Near-synonym: irregularity."
+    },
+    {
+      "id": "fc-wic-019",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The senator conceded that the bill had flaws.\", what does \"concede\" most nearly mean?",
+      "back": "Admit something, often reluctantly. Near-synonym: acknowledge."
+    },
+    {
+      "id": "fc-wic-020",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The sudden shortage precipitated a crisis in the supply chain.\", what does \"precipitate\" most nearly mean?",
+      "back": "Bring about suddenly. Near-synonym: trigger."
+    },
+    {
+      "id": "fc-wic-021",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The inspector will check the supports before the bridge reopens\" and \"The new law will check the spread of fraud,\" what do the two uses of \"check\" mean?",
+      "back": "First: examine or verify. Second: slow or stop (restrain). Context decides. Near-synonyms: inspect; curb."
+    },
+    {
+      "id": "fc-wic-022",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The council voted to sanction the new festival,\" what does \"sanction\" mean? What would it mean in \"sanction the country\"?",
+      "back": "In the first, approve or authorize. In the second, penalize. Unusually, it can mean opposite things, so rely on context. Near-synonym: approve (first use)."
+    },
+    {
+      "id": "fc-wic-023",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The vase will appreciate steadily over the next decade,\" how can \"appreciate\" mean something other than \"be thankful for\"?",
+      "back": "It can mean 'recognize the worth of' or, for property, 'increase in value'. Context decides. Near-synonyms: value; rise."
+    },
+    {
+      "id": "fc-wic-024",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The study offered no concrete evidence of harm,\" what does \"concrete\" mean?",
+      "back": "Specific, real, and definite, not vague. Near-synonym: tangible."
+    },
+    {
+      "id": "fc-wic-025",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Skipping sleep will only exacerbate your stress.\", what does \"exacerbate\" most nearly mean?",
+      "back": "Make worse. Near-synonym: aggravate."
+    },
+    {
+      "id": "fc-wic-026",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The bloom is ephemeral, lasting just a day.\", what does \"ephemeral\" most nearly mean?",
+      "back": "Lasting a very short time. Near-synonym: fleeting."
+    },
+    {
+      "id": "fc-wic-027",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The curator was meticulous, recording every scratch on each artifact.\", what does \"meticulous\" most nearly mean?",
+      "back": "Extremely careful about details. Near-synonym: painstaking."
+    },
+    {
+      "id": "fc-wic-028",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Her nuanced argument weighed several competing factors.\", what does \"nuanced\" most nearly mean?",
+      "back": "Showing fine distinctions and subtle detail. Near-synonym: subtle."
+    },
+    {
+      "id": "fc-wic-029",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Scientists offered a plausible explanation for the dimming.\", what does \"plausible\" most nearly mean?",
+      "back": "Seeming reasonable and believable. Near-synonym: credible."
+    },
+    {
+      "id": "fc-wic-030",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The new data refute the earlier claim.\", what does \"refute\" most nearly mean?",
+      "back": "Prove wrong with evidence. Near-synonym: disprove."
+    },
+    {
+      "id": "fc-wic-031",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Some risk is inherent in any long expedition.\", what does \"inherent\" most nearly mean?",
+      "back": "Existing as a natural, built-in part. Near-synonym: intrinsic."
+    },
+    {
+      "id": "fc-wic-032",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The market was volatile, swinging sharply from day to day.\", what does \"volatile\" most nearly mean?",
+      "back": "Likely to change rapidly and unpredictably. Near-synonym: unstable."
+    },
+    {
+      "id": "fc-wic-033",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Resilient species recovered quickly after the fire.\", what does \"resilient\" most nearly mean?",
+      "back": "Able to recover quickly from difficulty. Near-synonym: hardy."
+    },
+    {
+      "id": "fc-wic-034",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The paper's conclusions are speculative, resting on little data.\", what does \"speculative\" most nearly mean?",
+      "back": "Based on guesswork rather than firm evidence. Near-synonym: conjectural."
+    },
+    {
+      "id": "fc-wic-035",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Smartphones are now ubiquitous in classrooms.\", what does \"ubiquitous\" most nearly mean?",
+      "back": "Found everywhere. Near-synonym: omnipresent."
+    },
+    {
+      "id": "fc-wic-036",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Her cogent argument persuaded even the skeptics.\", what does \"cogent\" most nearly mean?",
+      "back": "Clear, logical, and convincing. Near-synonym: compelling."
+    },
+    {
+      "id": "fc-wic-037",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The two sides reached a tentative agreement pending a vote.\", what does \"tentative\" most nearly mean?",
+      "back": "Not final; subject to change. Near-synonym: provisional."
+    },
+    {
+      "id": "fc-wic-038",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The poet was reserved, never revealing her true feelings,\" what does \"reserved\" mean?",
+      "back": "Quiet, restrained, and not openly expressive. Near-synonym: restrained."
+    },
+    {
+      "id": "fc-wic-039",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"A cool breeze tempered the afternoon heat,\" what does \"tempered\" mean?",
+      "back": "Moderated or softened. Near-synonym: eased."
+    },
+    {
+      "id": "fc-wic-040",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The hypothesis is no longer tenable given the new evidence.\", what does \"tenable\" most nearly mean?",
+      "back": "Able to be defended or held. Near-synonym: defensible."
+    },
+    {
+      "id": "fc-mth-001",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in 2 variables",
+      "front": "What is the slope formula for the line through $(x_1, y_1)$ and $(x_2, y_2)$?",
+      "back": "$m = \\frac{y_2 - y_1}{x_2 - x_1}$, which is rise over run."
+    },
+    {
+      "id": "fc-mth-002",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "front": "What does each part of $y = mx + b$ mean?",
+      "back": "$m$ is the slope (rate of change) and $b$ is the $y$-intercept (the value when $x = 0$). In a word problem, $b$ is often the starting amount.",
+      "example": "A plumber charges a 40 dollar fee plus 65 dollars per hour, so the cost is $y = 65x + 40$."
+    },
+    {
+      "id": "fc-mth-003",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in 2 variables",
+      "front": "What is point-slope form of a line?",
+      "back": "$y - y_1 = m(x - x_1)$, where $m$ is the slope and $(x_1, y_1)$ is a point on the line."
+    },
+    {
+      "id": "fc-mth-004",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in 2 variables",
+      "front": "In standard form $Ax + By = C$, how do you find the slope and the intercepts?",
+      "back": "Slope is $-\\frac{A}{B}$. The $y$-intercept is $\\frac{C}{B}$ and the $x$-intercept is $\\frac{C}{A}$."
+    },
+    {
+      "id": "fc-mth-005",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in 2 variables",
+      "front": "How are the slopes of parallel lines related?",
+      "back": "They are equal. Parallel lines have the same slope and different intercepts."
+    },
+    {
+      "id": "fc-mth-006",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in 2 variables",
+      "front": "How are the slopes of perpendicular lines related?",
+      "back": "They are negative reciprocals: if one slope is $m$, the other is $-\\frac{1}{m}$, so their product is $-1$."
+    },
+    {
+      "id": "fc-mth-007",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "front": "When does a system of two linear equations have no solution?",
+      "back": "When the lines are parallel: same slope, different intercepts. After matching the coefficients, the equations contradict each other."
+    },
+    {
+      "id": "fc-mth-008",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "front": "When does a system of two linear equations have infinitely many solutions?",
+      "back": "When both equations describe the same line: one is a multiple of the other."
+    },
+    {
+      "id": "fc-mth-009",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "front": "When does a system of two linear equations have exactly one solution?",
+      "back": "When the lines have different slopes. They cross at a single point."
+    },
+    {
+      "id": "fc-mth-010",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "front": "What is the quadratic formula?",
+      "back": "For $ax^2 + bx + c = 0$: $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$."
+    },
+    {
+      "id": "fc-mth-011",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "front": "What does the discriminant $b^2 - 4ac$ tell you?",
+      "back": "If it is positive, there are two real solutions; if zero, one real solution (a repeated root); if negative, no real solutions."
+    },
+    {
+      "id": "fc-mth-012",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "front": "What is vertex form of a quadratic and what does it show?",
+      "back": "$y = a(x - h)^2 + k$ has vertex $(h, k)$. If $a > 0$ the parabola opens up (minimum at $k$); if $a < 0$ it opens down (maximum at $k$)."
+    },
+    {
+      "id": "fc-mth-013",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "front": "How do you find the $x$-coordinate of the vertex of $y = ax^2 + bx + c$?",
+      "back": "$x = -\\frac{b}{2a}$. This is also the axis of symmetry."
+    },
+    {
+      "id": "fc-mth-014",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "front": "What does factored form $y = a(x - r)(x - s)$ show?",
+      "back": "The $x$-intercepts (zeros) are $r$ and $s$. The vertex lies halfway between them, at $x = \\frac{r + s}{2}$."
+    },
+    {
+      "id": "fc-mth-015",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "front": "For $ax^2 + bx + c = 0$, what are the sum and product of the roots?",
+      "back": "Sum $= -\\frac{b}{a}$ and product $= \\frac{c}{a}$."
+    },
+    {
+      "id": "fc-mth-016",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "front": "What are the product, quotient, and power rules for exponents?",
+      "back": "$x^a \\cdot x^b = x^{a+b}$; $\\frac{x^a}{x^b} = x^{a-b}$; $(x^a)^b = x^{ab}$."
+    },
+    {
+      "id": "fc-mth-017",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "front": "What do negative, zero, and fractional exponents mean?",
+      "back": "$x^{-n} = \\frac{1}{x^n}$; $x^0 = 1$ for $x \\neq 0$; $x^{1/n} = \\sqrt[n]{x}$ and $x^{m/n} = \\sqrt[n]{x^m}$."
+    },
+    {
+      "id": "fc-mth-018",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "front": "What is the general model for exponential growth and decay?",
+      "back": "$f(t) = a(1 + r)^t$ for growth at rate $r$ per period, and $f(t) = a(1 - r)^t$ for decay. Here $a$ is the starting amount."
+    },
+    {
+      "id": "fc-mth-019",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "front": "How do you compute percent change?",
+      "back": "$\\frac{\\text{new} - \\text{old}}{\\text{old}} \\times 100\\%$. The denominator is always the original value."
+    },
+    {
+      "id": "fc-mth-020",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "front": "What is the compound interest formula?",
+      "back": "$A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$, where $P$ is the principal, $r$ the annual rate as a decimal, $n$ the compounding periods per year, and $t$ the years."
+    },
+    {
+      "id": "fc-mth-021",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "front": "How do you handle 'x percent of y' and 'increase by x percent' in an equation?",
+      "back": "'x percent of y' is $\\frac{x}{100} \\cdot y$. Increasing $y$ by $x$ percent gives $y\\left(1 + \\frac{x}{100}\\right)$; decreasing gives $y\\left(1 - \\frac{x}{100}\\right)$."
+    },
+    {
+      "id": "fc-mth-022",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "front": "How do you find the mean, and how is it linked to the sum?",
+      "back": "Mean $= \\frac{\\text{sum of values}}{\\text{number of values}}$, so sum $=$ mean $\\times$ count. Use this to find a missing value from a given mean."
+    },
+    {
+      "id": "fc-mth-023",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "front": "When is the median a better measure of center than the mean?",
+      "back": "When data are skewed or have outliers. The median barely moves with an outlier; the mean is pulled toward it. For an even count, the median is the average of the two middle values."
+    },
+    {
+      "id": "fc-mth-024",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "front": "How is the range defined, and what does standard deviation measure?",
+      "back": "Range is maximum minus minimum. Standard deviation measures the typical distance of values from the mean: a bigger spread means a bigger standard deviation."
+    },
+    {
+      "id": "fc-mth-025",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "front": "How do adding a constant to every value, or multiplying every value by a constant, affect center and spread?",
+      "back": "Adding a constant shifts the mean and median by that constant but leaves the range and standard deviation unchanged. Multiplying scales center and spread by the multiplier (spread by its absolute value)."
+    },
+    {
+      "id": "fc-mth-026",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "front": "What does a margin of error tell you about an estimate?",
+      "back": "It gives a plausible range for the true population value: the estimate plus or minus the margin. A larger sample gives a smaller margin; higher confidence gives a larger one."
+    },
+    {
+      "id": "fc-mth-027",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "front": "What is the difference between random sampling and random assignment, and what does each allow?",
+      "back": "Random sampling lets you generalize results to the population. Random assignment (in an experiment) lets you conclude cause and effect. Observational studies alone cannot show causation."
+    },
+    {
+      "id": "fc-mth-028",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "front": "How do you compute the probability of an event, its complement, and 'A or B'?",
+      "back": "$P = \\frac{\\text{favorable}}{\\text{total}}$; complement: $P(\\text{not } A) = 1 - P(A)$; union: $P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$."
+    },
+    {
+      "id": "fc-mth-029",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "front": "How do you read a conditional probability from a two-way table?",
+      "back": "For $P(A \\mid B)$, restrict to the row or column for $B$ and divide the count that is also $A$ by the total for $B$. The condition sets the denominator."
+    },
+    {
+      "id": "fc-mth-030",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "front": "What are the side ratios of a 30-60-90 triangle?",
+      "back": "$x : x\\sqrt{3} : 2x$, opposite the $30^\\circ$, $60^\\circ$, and $90^\\circ$ angles. The shortest side is half the hypotenuse."
+    },
+    {
+      "id": "fc-mth-031",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "front": "What are the side ratios of a 45-45-90 triangle?",
+      "back": "$x : x : x\\sqrt{2}$. The legs are equal and the hypotenuse is a leg times $\\sqrt{2}$."
+    },
+    {
+      "id": "fc-mth-032",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "front": "What do sine, cosine, and tangent equal in a right triangle?",
+      "back": "SOH-CAH-TOA: $\\sin = \\frac{\\text{opposite}}{\\text{hypotenuse}}$, $\\cos = \\frac{\\text{adjacent}}{\\text{hypotenuse}}$, $\\tan = \\frac{\\text{opposite}}{\\text{adjacent}}$."
+    },
+    {
+      "id": "fc-mth-033",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "front": "How are the sine and cosine of the two acute angles in a right triangle related?",
+      "back": "$\\sin(x) = \\cos(90^\\circ - x)$. The sine of one acute angle equals the cosine of the other."
+    },
+    {
+      "id": "fc-mth-034",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "front": "How do you convert between degrees and radians?",
+      "back": "$\\pi$ radians $= 180^\\circ$. Multiply degrees by $\\frac{\\pi}{180}$ to get radians, and radians by $\\frac{180}{\\pi}$ to get degrees."
+    },
+    {
+      "id": "fc-mth-035",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "front": "What is the formula for arc length?",
+      "back": "Arc length $= \\frac{\\theta}{360^\\circ} \\cdot 2\\pi r$ (degrees), or $r\\theta$ when $\\theta$ is in radians. It is the fraction of the circumference."
+    },
+    {
+      "id": "fc-mth-036",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "front": "What is the formula for the area of a sector?",
+      "back": "Sector area $= \\frac{\\theta}{360^\\circ} \\cdot \\pi r^2$. It is the same fraction of the full circle's area."
+    },
+    {
+      "id": "fc-mth-037",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "front": "What is the equation of a circle with center $(h, k)$ and radius $r$?",
+      "back": "$(x - h)^2 + (y - k)^2 = r^2$."
+    },
+    {
+      "id": "fc-mth-038",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "front": "How do you use completing the square to find a circle's center and radius?",
+      "back": "Group $x$ terms and $y$ terms, add $\\left(\\frac{b}{2}\\right)^2$ for each variable to both sides, then rewrite as squares. Read off $(h, k)$ and $r^2$.",
+      "example": "$x^2 + y^2 - 6x + 4y = 3$ becomes $(x-3)^2 + (y+2)^2 = 16$: center $(3, -2)$, radius 4."
+    },
+    {
+      "id": "fc-mth-039",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "front": "What is the sum of the angles in a triangle?",
+      "back": "$180^\\circ$. Use it with isosceles ($2$ equal angles) and equilateral ($60^\\circ$ each) facts."
+    },
+    {
+      "id": "fc-mth-040",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "front": "What is the exterior angle theorem?",
+      "back": "An exterior angle of a triangle equals the sum of the two remote (non-adjacent) interior angles."
+    },
+    {
+      "id": "fc-mth-041",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "front": "What stays the same and what changes in similar triangles?",
+      "back": "Corresponding angles are equal, and corresponding sides are proportional by a constant scale factor. Match sides by position, not by length alone."
+    },
+    {
+      "id": "fc-mth-042",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "front": "If two similar figures have scale factor $k$, how do their areas and volumes compare?",
+      "back": "Lengths scale by $k$, areas by $k^2$, and volumes by $k^3$.",
+      "example": "Doubling every side of a cube multiplies its volume by 8."
+    },
+    {
+      "id": "fc-mth-043",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "front": "Which Pythagorean triples are worth memorizing?",
+      "back": "3-4-5, 5-12-13, 8-15-17, 7-24-25, and their multiples (6-8-10, 9-12-15, and so on). They save you from computing square roots."
+    },
+    {
+      "id": "fc-mth-044",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "front": "What is the volume of a cylinder, and is it on the reference sheet?",
+      "back": "$V = \\pi r^2 h$. Yes, it is given on the reference sheet."
+    },
+    {
+      "id": "fc-mth-045",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "front": "What is the volume of a cone, and is it on the reference sheet?",
+      "back": "$V = \\frac{1}{3}\\pi r^2 h$. Yes, it is given on the reference sheet."
+    },
+    {
+      "id": "fc-mth-046",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "front": "What is the volume of a sphere, and is it on the reference sheet?",
+      "back": "$V = \\frac{4}{3}\\pi r^3$. Yes, it is given on the reference sheet."
+    },
+    {
+      "id": "fc-mth-047",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "front": "What is the volume of a pyramid, and is it on the reference sheet?",
+      "back": "$V = \\frac{1}{3}\\ell w h$ for a rectangular base, one third of the base area times the height. Yes, it is given on the reference sheet."
+    },
+    {
+      "id": "fc-mth-048",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "front": "What is the sum of the interior angles of a polygon with $n$ sides?",
+      "back": "$(n - 2) \\cdot 180^\\circ$. Each interior angle of a regular polygon is that sum divided by $n$.",
+      "example": "A hexagon has $(6-2) \\cdot 180^\\circ = 720^\\circ$."
+    },
+    {
+      "id": "fc-mth-049",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "front": "How are inscribed angles and central angles related, and how does a tangent meet a radius?",
+      "back": "An inscribed angle is half the central angle that subtends the same arc. A tangent line is perpendicular to the radius at the point of tangency."
+    },
+    {
+      "id": "fc-mth-050",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "front": "How do the transformations $f(x - h) + k$ and $-f(x)$ change a graph?",
+      "back": "$f(x - h) + k$ shifts the graph right $h$ and up $k$, so $f(x + 3)$ shifts left 3. $-f(x)$ reflects it over the $x$-axis."
+    },
+    {
+      "id": "fc-mth-051",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "front": "What is a residual, and what do the slope and intercept of a line of best fit mean in context?",
+      "back": "A residual is actual minus predicted. The slope is the predicted change in $y$ per unit of $x$; the intercept is the predicted $y$ when $x = 0$, which may not be meaningful."
+    },
+    {
+      "id": "fc-mth-052",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in 1 or 2 variables",
+      "front": "What happens to an inequality sign when you multiply or divide both sides by a negative number?",
+      "back": "It flips. For example, $-2x < 6$ becomes $x > -3$."
+    },
+    {
+      "id": "fc-mth-053",
+      "deck": "Math formulas and facts",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in 1 variable",
+      "front": "How do you solve an absolute value equation $|x - a| = b$ with $b > 0$?",
+      "back": "Split into $x - a = b$ and $x - a = -b$, so $x = a \\pm b$. If $b < 0$ there is no solution."
+    },
+    {
+      "id": "fc-dms-001",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in 1 variable",
+      "front": "How do you solve an equation like $3x + 5 = 2x - 7$ in Desmos?",
+      "back": "Type each side as its own line (as $y_1$ and $y_2$) and click the intersection. The $x$-coordinate is the solution."
+    },
+    {
+      "id": "fc-dms-002",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "front": "How do you find the solutions of a messy nonlinear equation in Desmos?",
+      "back": "Graph the left and right sides as two functions and tap each intersection. Each $x$-coordinate is a solution; the number of crossings is the number of real solutions."
+    },
+    {
+      "id": "fc-dms-003",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "What do you do in Desmos when an equation has an unknown constant such as $k$ or $a$?",
+      "back": "Type the equation with the constant. Desmos offers a slider for it. Move the slider to see how the graph changes and to find the value that meets the condition."
+    },
+    {
+      "id": "fc-dms-004",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "front": "How do you get a line of best fit in Desmos?",
+      "back": "Make a table of the data in $x_1$ and $y_1$, then type $y_1 \\sim mx_1 + b$. Desmos reports the slope and intercept."
+    },
+    {
+      "id": "fc-dms-005",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "front": "How do you fit a quadratic or exponential model to a table in Desmos?",
+      "back": "Use $y_1 \\sim ax_1^2 + bx_1 + c$ for a quadratic or $y_1 \\sim ab^{x_1}$ for an exponential. Desmos returns the parameters."
+    },
+    {
+      "id": "fc-dms-006",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "front": "How do you find a parabola's vertex and zeros in Desmos?",
+      "back": "Graph it and click on the curve. Gray points appear at the vertex and the intercepts; click one to see its coordinates."
+    },
+    {
+      "id": "fc-dms-007",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "front": "How can you check whether two expressions are equivalent using Desmos?",
+      "back": "Graph both. If the curves lie exactly on top of each other for all $x$, they are equivalent. You can also compare values in a table."
+    },
+    {
+      "id": "fc-dms-008",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "front": "How do you solve a system of two linear equations in Desmos?",
+      "back": "Enter both equations and click the point where the lines cross. Parallel lines mean no solution; one line on top of the other means infinitely many."
+    },
+    {
+      "id": "fc-dms-009",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "front": "A system has an unknown constant and you need it to have no solution. How can Desmos help?",
+      "back": "Use a slider for the constant and move it until the lines become parallel. This shows the value that gives no solution."
+    },
+    {
+      "id": "fc-dms-010",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "How can you use the calculator to test answer choices?",
+      "back": "Plug each choice into the equation or define a function like $f(x)$ and evaluate it. It is quick when the algebra is messy."
+    },
+    {
+      "id": "fc-dms-011",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in 1 or 2 variables",
+      "front": "How do you check a linear inequality's solution region in Desmos?",
+      "back": "Type the inequality (for example $y > 2x + 1$) to see the shaded region, then click or plot a test point to see whether it lies inside."
+    },
+    {
+      "id": "fc-dms-012",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "How do you evaluate a function at a value in Desmos?",
+      "back": "Define it on one line, such as $f(x) = 2x^2 - 3$, then type $f(4)$ on another line. The result appears right away."
+    },
+    {
+      "id": "fc-dms-013",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "What do you do if the graph you need is off the screen in Desmos?",
+      "back": "Use the home button, pinch or scroll to zoom, or drag the window. You can also change axis bounds in the wrench menu."
+    },
+    {
+      "id": "fc-dms-014",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "When should you not use Desmos?",
+      "back": "When the algebra is quick (a one-step equation, a simple substitution). If setting up the graph would take longer than solving by hand, solve by hand."
+    },
+    {
+      "id": "fc-dms-015",
+      "deck": "Desmos and calculator tricks",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "What parentheses habit prevents calculator mistakes in Desmos?",
+      "back": "Wrap numerators, denominators, and exponents in parentheses, such as $(3x + 1)/(2x - 5)$ and $2^{(x+1)}$, so the order of operations matches what you intend."
+    },
+    {
+      "id": "fc-tds-001",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "About how much time do you have per question in the Reading and Writing section?",
+      "back": "Roughly 71 seconds. Each module is 32 minutes for 27 questions. Move on if you are stuck and come back if time allows."
+    },
+    {
+      "id": "fc-tds-002",
+      "deck": "Test-day strategy",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "About how much time do you have per question in the Math section?",
+      "back": "Roughly 95 seconds. Each module is 35 minutes for 22 questions. Some will take 30 seconds, others 3 minutes."
+    },
+    {
+      "id": "fc-tds-003",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "Is there a penalty for wrong answers on the digital SAT?",
+      "back": "No. Never leave a question blank; guess if you are unsure."
+    },
+    {
+      "id": "fc-tds-004",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "How should you use 'mark for review'?",
+      "back": "Flag questions you want to revisit, take your best guess first, and come back if time remains. Within a module you can move freely between questions, but you cannot return after the module ends."
+    },
+    {
+      "id": "fc-tds-005",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "How does adaptive testing work on the digital SAT?",
+      "back": "Each section has two modules. Your performance in Module 1 determines whether Module 2 is easier or harder. The harder Module 2 has the higher score ceiling."
+    },
+    {
+      "id": "fc-tds-006",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "Why does Module 1 accuracy matter so much?",
+      "back": "It decides which version of Module 2 you get. Strong Module 1 accuracy opens the harder second module, which is needed for top scores."
+    },
+    {
+      "id": "fc-tds-007",
+      "deck": "Test-day strategy",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "What are the grid-in (student-produced response) entry rules?",
+      "back": "Type your answer using up to 5 characters, or 6 if it has a negative sign. You can enter integers, decimals, and fractions."
+    },
+    {
+      "id": "fc-tds-008",
+      "deck": "Test-day strategy",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "Can you enter a mixed number like 3 1/2 in a grid-in?",
+      "back": "No. It would read as 31/2. Enter it as 7/2 or 3.5."
+    },
+    {
+      "id": "fc-tds-009",
+      "deck": "Test-day strategy",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "How should you enter a decimal or fraction that does not fit in the answer box?",
+      "back": "Enter an equivalent that fits the character limit, such as a reduced fraction or a decimal that fills the box. A correctly rounded or truncated decimal is accepted."
+    },
+    {
+      "id": "fc-tds-010",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "How long is the break in the middle of the digital SAT?",
+      "back": "10 minutes, between the Reading and Writing section and the Math section. Use it to eat, stretch, and reset."
+    },
+    {
+      "id": "fc-tds-011",
+      "deck": "Test-day strategy",
+      "section": "math",
+      "domain": null,
+      "skill": null,
+      "front": "Which calculator is built into the digital SAT?",
+      "back": "Desmos, available for every Math question. You may also bring an approved handheld calculator."
+    },
+    {
+      "id": "fc-tds-012",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "What changed in Bluebook's Math tools in fall 2026?",
+      "back": "You can resize the Desmos calculator, and the reference sheet has a compressed layout with zoom and pan. Practice in the updated Bluebook before test day."
+    },
+    {
+      "id": "fc-tds-013",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "What is the Science Practices and Foundations score and what does it affect?",
+      "back": "A separate score on reports starting in spring 2027, for science-related skills shown on the test. It does not change the total or section scores and is not sent to colleges."
+    },
+    {
+      "id": "fc-tds-014",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "How many questions are unscored, and can you tell which ones?",
+      "back": "Four questions in each section (Reading and Writing, and Math) are unscored pretest items. You cannot tell which, so treat every question as if it counts."
+    },
+    {
+      "id": "fc-tds-015",
+      "deck": "Test-day strategy",
+      "section": "both",
+      "domain": null,
+      "skill": null,
+      "front": "What is the best pacing strategy for a tough question?",
+      "back": "Eliminate what you can, make a best guess, mark it for review, and move on. A hard question is worth the same as an easy one."
+    },
+    {
+      "id": "fc-wic-041",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The contentious proposal divided the committee and prompted weeks of heated debate.\", what does \"contentious\" most nearly mean?",
+      "back": "Causing or involving strong disagreement. Near-synonym: divisive."
+    },
+    {
+      "id": "fc-wic-042",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The placid lake showed not a ripple beneath the windless sky.\", what does \"placid\" most nearly mean?",
+      "back": "Calm and undisturbed. Near-synonym: calm."
+    },
+    {
+      "id": "fc-wic-043",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Quiet, well-lit rooms with few distractions are conducive to deep concentration among students.\", what does \"conducive\" most nearly mean?",
+      "back": "Making a certain result likely or easy. Near-synonym: favorable."
+    },
+    {
+      "id": "fc-wic-044",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The painter rendered the harbor in soft grays, capturing the morning fog.\", what does \"rendered\" most nearly mean?",
+      "back": "Depicted in a work of art (not 'caused to become' or 'gave'). Near-synonym: depicted."
+    },
+    {
+      "id": "fc-wic-045",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Attempts to hold back the flood with sandbags proved futile.\", what does \"futile\" most nearly mean?",
+      "back": "Having no chance of success. Near-synonym: useless."
+    },
+    {
+      "id": "fc-wic-046",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The general's hubris led him to ignore every warning about the approaching storm.\", what does \"hubris\" most nearly mean?",
+      "back": "Excessive pride and self-confidence. Near-synonym: arrogance."
+    },
+    {
+      "id": "fc-wic-047",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The committee refused to entertain the idea of cutting the arts budget.\", what does \"entertain\" most nearly mean?",
+      "back": "Give serious thought to accepting (not 'amuse'). Near-synonym: consider."
+    },
+    {
+      "id": "fc-wic-048",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The surgeon worked at a deliberate pace, never rushing any step.\", what does \"deliberate\" most nearly mean?",
+      "back": "Slow and careful (not 'on purpose'). Near-synonym: unhurried."
+    },
+    {
+      "id": "fc-wic-049",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The study combined disparate sources, from tax records to handwritten diaries, into a single dataset.\", what does \"disparate\" most nearly mean?",
+      "back": "Fundamentally different in kind. Near-synonym: dissimilar."
+    },
+    {
+      "id": "fc-wic-050",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The final report bears little resemblance to the draft that circulated last spring.\", what does \"bears\" most nearly mean?",
+      "back": "Has or shows (not 'carries' or 'endures'). Near-synonym: shows."
+    },
+    {
+      "id": "fc-wic-051",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Her face did not register surprise, though the news had startled her.\", what does \"register\" most nearly mean?",
+      "back": "Show or display (not 'sign up' or 'a list'). Near-synonym: show."
+    },
+    {
+      "id": "fc-wic-052",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The monastery's austere interior held only wooden benches and a single plain cross.\", what does \"austere\" most nearly mean?",
+      "back": "Plain and severe, without decoration or comfort. Near-synonym: spartan."
+    },
+    {
+      "id": "fc-wic-053",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"He wrote poetry about mundane things such as laundry, bus rides, and breakfast.\", what does \"mundane\" most nearly mean?",
+      "back": "Ordinary and lacking excitement. Near-synonym: ordinary."
+    },
+    {
+      "id": "fc-wic-054",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The treaty's ambiguous wording allowed each side to claim victory.\", what does \"ambiguous\" most nearly mean?",
+      "back": "Open to more than one interpretation. Near-synonym: unclear."
+    },
+    {
+      "id": "fc-wic-055",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Budget cuts forced the museum to curtail its weekend hours.\", what does \"curtail\" most nearly mean?",
+      "back": "Cut short or reduce. Near-synonym: reduce."
+    },
+    {
+      "id": "fc-wic-056",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Officials streamlined the application form to expedite approval of emergency aid.\", what does \"expedite\" most nearly mean?",
+      "back": "Speed up the progress of. Near-synonym: accelerate."
+    },
+    {
+      "id": "fc-wic-057",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The apparent link between ice cream sales and drownings is spurious; both simply rise with summer heat.\", what does \"spurious\" most nearly mean?",
+      "back": "Seeming genuine but actually false or not a real connection. Near-synonym: false."
+    },
+    {
+      "id": "fc-wic-058",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The photograph's arresting composition, with its stark shadows, made visitors stop and stare.\", what does \"arresting\" most nearly mean?",
+      "back": "Striking; capturing attention (not 'seizing by police'). Near-synonym: striking."
+    },
+    {
+      "id": "fc-wic-059",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The early map was crude, showing coastlines only as rough outlines.\", what does \"crude\" most nearly mean?",
+      "back": "Rough and lacking refinement (not 'vulgar' or 'unrefined oil'). Near-synonym: rough."
+    },
+    {
+      "id": "fc-wic-060",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Some firms circumvent environmental rules by moving production to countries with weaker regulations.\", what does \"circumvent\" most nearly mean?",
+      "back": "Find a way around, often to avoid a rule. Near-synonym: evade."
+    },
+    {
+      "id": "fc-wic-061",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The belief that more expensive medicine is always more effective is a fallacy.\", what does \"fallacy\" most nearly mean?",
+      "back": "A mistaken belief based on faulty reasoning. Near-synonym: misconception."
+    },
+    {
+      "id": "fc-wic-062",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Relations between the two neighbors grew strained after the boundary dispute.\", what does \"strained\" most nearly mean?",
+      "back": "Tense and uneasy (not 'filtered' or 'overstretched'). Near-synonym: tense."
+    },
+    {
+      "id": "fc-wic-063",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The city's aging transit system, plagued by delays, was ripe for sweeping reform.\", what does \"ripe\" most nearly mean?",
+      "back": "Fully ready or in the right condition (not 'about fruit'). Near-synonym: ready."
+    },
+    {
+      "id": "fc-wic-064",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The journal requires rigorous testing, with every result replicated before publication.\", what does \"rigorous\" most nearly mean?",
+      "back": "Strict, careful, and thorough. Near-synonym: strict."
+    },
+    {
+      "id": "fc-wic-065",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The company issued a flat denial of the allegations and offered no explanation.\", what does \"flat\" most nearly mean?",
+      "back": "Absolute and unqualified (not 'level'). Near-synonym: outright."
+    },
+    {
+      "id": "fc-wic-066",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The report delineates the boundaries between the two ecosystems with unusual precision.\", what does \"delineates\" most nearly mean?",
+      "back": "Describes or outlines precisely. Near-synonym: outlines."
+    },
+    {
+      "id": "fc-wic-067",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Hidden funding from the drug's manufacturer compromised the integrity of the entire study.\", what does \"compromised\" most nearly mean?",
+      "back": "Weakened or damaged (not 'settled by concessions'). Near-synonym: undermined."
+    },
+    {
+      "id": "fc-wic-068",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"A close reading of the poem reveals a pattern hidden in its punctuation.\", what does \"close\" most nearly mean?",
+      "back": "Careful and detailed (not 'near' or 'to shut'). Near-synonym: careful."
+    },
+    {
+      "id": "fc-wic-069",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The report lacked a coherent argument, jumping from topic to topic without any connection.\", what does \"coherent\" most nearly mean?",
+      "back": "Logical and consistent; hanging together. Near-synonym: logical."
+    },
+    {
+      "id": "fc-wic-070",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The later discovery of the fossil seemed to vindicate his long-ridiculed theory.\", what does \"vindicate\" most nearly mean?",
+      "back": "Show to be right or justified. Near-synonym: justify."
+    },
+    {
+      "id": "fc-wic-071",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The villagers were content to farm as their ancestors had, with no wish for change.\", what does \"content\" most nearly mean?",
+      "back": "Willing to accept things as they are (not 'subject matter'). Near-synonym: satisfied."
+    },
+    {
+      "id": "fc-wic-072",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Many of the city's workers are transient, staying only a season before moving on.\", what does \"transient\" most nearly mean?",
+      "back": "Staying or lasting only a short time. Near-synonym: temporary."
+    },
+    {
+      "id": "fc-wic-073",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The proposal carried by a narrow margin after a long debate in the assembly.\", what does \"carried\" most nearly mean?",
+      "back": "Won approval (not 'transported'). Near-synonym: passed."
+    },
+    {
+      "id": "fc-wic-074",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The documentary manages to capture the anxious mood of the city during the blackout.\", what does \"capture\" most nearly mean?",
+      "back": "Convey or represent accurately (not 'seize'). Near-synonym: convey."
+    },
+    {
+      "id": "fc-wic-075",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The stern critic gave the debut novel no credit for its ambition and listed every flaw.\", what does \"stern\" most nearly mean?",
+      "back": "Severe and strict in judgment (not 'the back of a ship'). Near-synonym: severe."
+    },
+    {
+      "id": "fc-wic-076",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The review was shallow, summarizing the plot without analyzing a single theme.\", what does \"shallow\" most nearly mean?",
+      "back": "Superficial; lacking depth of thought (not 'not deep water'). Near-synonym: superficial."
+    },
+    {
+      "id": "fc-wic-077",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Gardeners favor plants indigenous to the dry climate because they need far less watering than imported varieties.\", what does \"indigenous\" most nearly mean?",
+      "back": "Naturally occurring in a particular place. Near-synonym: native."
+    },
+    {
+      "id": "fc-wic-078",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The king reluctantly relinquished control of the army to parliament.\", what does \"relinquished\" most nearly mean?",
+      "back": "Gave up. Near-synonym: surrendered."
+    },
+    {
+      "id": "fc-wic-079",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The prosecution's case was thin, built almost entirely on one unreliable witness.\", what does \"thin\" most nearly mean?",
+      "back": "Weak and insubstantial, as support (not 'slender'). Near-synonym: weak."
+    },
+    {
+      "id": "fc-wic-080",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The orchestra earned sustained applause that lasted several minutes after the final note.\", what does \"sustained\" most nearly mean?",
+      "back": "Continuing without a break (not 'suffered' or 'supported'). Near-synonym: prolonged."
+    },
+    {
+      "id": "fc-wic-081",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Folk songs occupy a central place in the composer's later work.\", what does \"occupy\" most nearly mean?",
+      "back": "Hold or fill a position (not 'live in' or 'seize'). Near-synonym: hold."
+    },
+    {
+      "id": "fc-wic-082",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The economist posed a hypothetical scenario in which interest rates doubled overnight.\", what does \"hypothetical\" most nearly mean?",
+      "back": "Imagined for the sake of argument; not actual. Near-synonym: theoretical."
+    },
+    {
+      "id": "fc-wic-083",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"It would be prudent to test the bridge's supports before allowing heavy trucks across.\", what does \"prudent\" most nearly mean?",
+      "back": "Wise and careful about risk. Near-synonym: sensible."
+    },
+    {
+      "id": "fc-wic-084",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Digital cameras made film processing nearly obsolete within a single decade.\", what does \"obsolete\" most nearly mean?",
+      "back": "No longer used because replaced by something newer. Near-synonym: outdated."
+    },
+    {
+      "id": "fc-wic-085",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The glass tower looked incongruous beside the centuries-old stone market.\", what does \"incongruous\" most nearly mean?",
+      "back": "Out of place or clashing with its surroundings. Near-synonym: mismatched."
+    },
+    {
+      "id": "fc-wic-086",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Streaming services have begun to supplant cable television as the main source of home entertainment.\", what does \"supplant\" most nearly mean?",
+      "back": "Take the place of, often by force or replacement. Near-synonym: replace."
+    },
+    {
+      "id": "fc-wic-087",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"He stared with a fixed gaze at the stage and never once glanced away.\", what does \"fixed\" most nearly mean?",
+      "back": "Steady and unchanging (not 'repaired'). Near-synonym: steady."
+    },
+    {
+      "id": "fc-wic-088",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Scientists voiced grave concerns about the rapid loss of coastal wetlands.\", what does \"grave\" most nearly mean?",
+      "back": "Serious and weighty (not 'a burial place'). Near-synonym: serious."
+    },
+    {
+      "id": "fc-wic-089",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The settlers built a rudimentary shelter from branches and mud.\", what does \"rudimentary\" most nearly mean?",
+      "back": "Basic and undeveloped. Near-synonym: basic."
+    },
+    {
+      "id": "fc-wic-090",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Many economists remained skeptical that the policy would lower prices.\", what does \"skeptical\" most nearly mean?",
+      "back": "Doubtful; not easily convinced. Near-synonym: doubtful."
+    },
+    {
+      "id": "fc-wic-091",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The jury seemed disposed to accept the defense's version of events.\", what does \"disposed\" most nearly mean?",
+      "back": "Inclined or willing (not 'thrown away'). Near-synonym: inclined."
+    },
+    {
+      "id": "fc-wic-092",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The cause of the disease proved elusive, escaping researchers for decades.\", what does \"elusive\" most nearly mean?",
+      "back": "Hard to find, catch, or pin down. Near-synonym: evasive."
+    },
+    {
+      "id": "fc-wic-093",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Poor soil quality continues to hinder agricultural development in the region.\", what does \"hinder\" most nearly mean?",
+      "back": "Hold back or obstruct. Near-synonym: hamper."
+    },
+    {
+      "id": "fc-wic-094",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Her lucid explanation made the difficult theorem accessible to first-year students.\", what does \"lucid\" most nearly mean?",
+      "back": "Clearly expressed and easy to understand. Near-synonym: clear."
+    },
+    {
+      "id": "fc-wic-095",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The recently found letters lend credibility to the old rumor.\", what does \"lend\" most nearly mean?",
+      "back": "Add or give (not 'loan'). Near-synonym: give."
+    },
+    {
+      "id": "fc-wic-096",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The economist's argument was sound, resting on data that no critic could fault.\", what does \"sound\" most nearly mean?",
+      "back": "Valid and well founded (not 'noise' or 'healthy'). Near-synonym: valid."
+    },
+    {
+      "id": "fc-wic-097",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"A consensus emerged among the physicians that the old treatment should be abandoned.\", what does \"consensus\" most nearly mean?",
+      "back": "General agreement among a group. Near-synonym: agreement."
+    },
+    {
+      "id": "fc-wic-098",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Misinformation has become pervasive, appearing in nearly every online community.\", what does \"pervasive\" most nearly mean?",
+      "back": "Spreading through every part of something. Near-synonym: widespread."
+    },
+    {
+      "id": "fc-wic-099",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"New evidence from the dig bolstered the argument that the settlement was older than believed.\", what does \"bolstered\" most nearly mean?",
+      "back": "Strengthened or supported. Near-synonym: reinforced."
+    },
+    {
+      "id": "fc-wic-100",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Coffee shops began to proliferate across the city as the student population grew.\", what does \"proliferate\" most nearly mean?",
+      "back": "Increase rapidly in number. Near-synonym: multiply."
+    },
+    {
+      "id": "fc-wic-101",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Intensive farming can deplete soil nutrients faster than natural processes can restore them.\", what does \"deplete\" most nearly mean?",
+      "back": "Use up or greatly reduce the supply of. Near-synonym: exhaust."
+    },
+    {
+      "id": "fc-wic-102",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The activists continued to press for stricter safety standards after the accident.\", what does \"press\" most nearly mean?",
+      "back": "Push or urge insistently (not 'squeeze' or 'newspapers'). Near-synonym: push."
+    },
+    {
+      "id": "fc-wic-103",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The family struggled through the trying months after the factory closed.\", what does \"trying\" most nearly mean?",
+      "back": "Difficult and stressful (not 'attempting'). Near-synonym: difficult."
+    },
+    {
+      "id": "fc-wic-104",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Farmers survived the drought on meager harvests that barely fed their families.\", what does \"meager\" most nearly mean?",
+      "back": "Small in amount and inadequate. Near-synonym: scanty."
+    },
+    {
+      "id": "fc-wic-105",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Critics dismissed the report as partisan because one of the political parties had funded it.\", what does \"partisan\" most nearly mean?",
+      "back": "Strongly biased toward one side. Near-synonym: biased."
+    },
+    {
+      "id": "fc-wic-106",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The poet's spare style uses few words and almost no decoration.\", what does \"spare\" most nearly mean?",
+      "back": "Minimal and unadorned (not 'extra' or 'to save'). Near-synonym: minimal."
+    },
+    {
+      "id": "fc-wic-107",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Volunteers augment the small paid staff during the busy summer season.\", what does \"augment\" most nearly mean?",
+      "back": "Add to and increase. Near-synonym: supplement."
+    },
+    {
+      "id": "fc-wic-108",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Researchers are testing whether solar-powered desalination is a viable option for coastal towns.\", what does \"viable\" most nearly mean?",
+      "back": "Capable of working successfully. Near-synonym: workable."
+    },
+    {
+      "id": "fc-wic-109",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Missionary presses disseminated pamphlets across the region at remarkable speed.\", what does \"disseminated\" most nearly mean?",
+      "back": "Spread widely. Near-synonym: spread."
+    },
+    {
+      "id": "fc-wic-110",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The plain fact is that no independent laboratory ever repeated the experiment.\", what does \"plain\" most nearly mean?",
+      "back": "Obvious and undeniable (not 'flat land' or 'unadorned'). Near-synonym: obvious."
+    },
+    {
+      "id": "fc-wic-111",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Her original claim still holds even after the larger study re-examined the data.\", what does \"holds\" most nearly mean?",
+      "back": "Remains true or valid (not 'grips' or 'contains'). Near-synonym: stands."
+    },
+    {
+      "id": "fc-wic-112",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The novel draws on diaries kept by women who crossed the prairie.\", what does \"draws on\" most nearly mean?",
+      "back": "Uses as a source (not 'sketches'). Near-synonym: uses."
+    },
+    {
+      "id": "fc-wic-113",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The engineers devised an ingenious system for collecting rainwater from the roof.\", what does \"ingenious\" most nearly mean?",
+      "back": "Clever and inventive. Near-synonym: clever."
+    },
+    {
+      "id": "fc-wic-114",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The magnanimous victor praised her rival and offered to share the prize money.\", what does \"magnanimous\" most nearly mean?",
+      "back": "Generous and forgiving toward a rival or lesser opponent. Near-synonym: generous."
+    },
+    {
+      "id": "fc-wic-115",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Warning sirens sounded across the coastal town as the storm's arrival became imminent.\", what does \"imminent\" most nearly mean?",
+      "back": "About to happen. Near-synonym: impending."
+    },
+    {
+      "id": "fc-wic-116",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The meeting took place in a charged atmosphere, with several delegates shouting.\", what does \"charged\" most nearly mean?",
+      "back": "Tense and full of strong emotion (not 'billed' or 'electrified'). Near-synonym: heated."
+    },
+    {
+      "id": "fc-wic-117",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Higher productivity helped offset the rising cost of raw materials.\", what does \"offset\" most nearly mean?",
+      "back": "Balance out or counteract (not 'a start'). Near-synonym: counterbalance."
+    },
+    {
+      "id": "fc-wic-118",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The satellite's erratic orbit made its position difficult to predict.\", what does \"erratic\" most nearly mean?",
+      "back": "Irregular and unpredictable in movement. Near-synonym: irregular."
+    },
+    {
+      "id": "fc-wic-119",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Because its symptoms appear slowly, the disease is insidious and often diagnosed too late.\", what does \"insidious\" most nearly mean?",
+      "back": "Harmful in a gradual, hidden way. Near-synonym: stealthy."
+    },
+    {
+      "id": "fc-wic-120",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Chronic sleep loss is detrimental to memory and learning, according to several long-term studies.\", what does \"detrimental\" most nearly mean?",
+      "back": "Causing harm. Near-synonym: harmful."
+    },
+    {
+      "id": "fc-wic-121",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Prices at the market are subject to change depending on harvest conditions.\", what does \"subject to\" most nearly mean?",
+      "back": "Likely to be affected by (not 'a topic of study'). Near-synonym: liable."
+    },
+    {
+      "id": "fc-wic-122",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Having won three straight titles, the team grew complacent and stopped training hard.\", what does \"complacent\" most nearly mean?",
+      "back": "Self-satisfied and unaware of possible dangers. Near-synonym: smug."
+    },
+    {
+      "id": "fc-wic-123",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The playwright's dry wit delivered its sharpest lines without a hint of a smile.\", what does \"dry\" most nearly mean?",
+      "back": "Subtle and understated, as humor (not 'free of moisture'). Near-synonym: understated."
+    },
+    {
+      "id": "fc-wic-124",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Over two decades, the librarian compiled a catalog of every pamphlet printed in the colony.\", what does \"compiled\" most nearly mean?",
+      "back": "Gathered and assembled into a collection. Near-synonym: assembled."
+    },
+    {
+      "id": "fc-wic-125",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Young engineers often try to emulate the clear, economical prose of the field's pioneers.\", what does \"emulate\" most nearly mean?",
+      "back": "Imitate in order to equal or match. Near-synonym: imitate."
+    },
+    {
+      "id": "fc-wic-126",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The lawyer drew a fine distinction between negligence and recklessness.\", what does \"fine\" most nearly mean?",
+      "back": "Subtle and delicate (not 'good' or 'a penalty'). Near-synonym: subtle."
+    },
+    {
+      "id": "fc-wic-127",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Years of negotiation culminated in a treaty signed by all twelve nations.\", what does \"culminated\" most nearly mean?",
+      "back": "Reached a final high point or result. Near-synonym: ended."
+    },
+    {
+      "id": "fc-wic-128",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The cathedral's soaring arches and ribbed vaults exemplify the Gothic style of the twelfth century.\", what does \"exemplify\" most nearly mean?",
+      "back": "Serve as a typical example of. Near-synonym: illustrate."
+    },
+    {
+      "id": "fc-wic-129",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Old tensions surfaced again when the committee reopened the land dispute.\", what does \"surfaced\" most nearly mean?",
+      "back": "Emerged into view (not 'rose from underwater'). Near-synonym: emerged."
+    },
+    {
+      "id": "fc-wic-130",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Her optimism was grounded in decades of experience rather than wishful thinking.\", what does \"grounded\" most nearly mean?",
+      "back": "Based or founded (not 'forbidden to go out' or 'on the earth'). Near-synonym: based."
+    },
+    {
+      "id": "fc-wic-131",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The ambassador's measured reply to the accusation avoided both apology and angry denial.\", what does \"measured\" most nearly mean?",
+      "back": "Careful and restrained (not 'weighed on a scale'). Near-synonym: cautious."
+    },
+    {
+      "id": "fc-wic-132",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Oil prices fluctuate with demand and with political events in producing countries.\", what does \"fluctuate\" most nearly mean?",
+      "back": "Rise and fall irregularly. Near-synonym: vary."
+    },
+    {
+      "id": "fc-wic-133",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Her exemplary record as a teacher earned her the district's highest honor.\", what does \"exemplary\" most nearly mean?",
+      "back": "Serving as an excellent model. Near-synonym: admirable."
+    },
+    {
+      "id": "fc-wic-134",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The unusual results warrant further investigation by independent laboratories before any conclusions are drawn.\", what does \"warrant\" most nearly mean?",
+      "back": "Justify or call for (not 'a legal order'). Near-synonym: justify."
+    },
+    {
+      "id": "fc-wic-135",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The usually reticent witness gave only brief answers during questioning.\", what does \"reticent\" most nearly mean?",
+      "back": "Reluctant to speak or share feelings. Near-synonym: uncommunicative."
+    },
+    {
+      "id": "fc-wic-136",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The treaty marks a turning point in the region's history.\", what does \"marks\" most nearly mean?",
+      "back": "Signals or identifies (not 'a grade' or 'a stain'). Near-synonym: signals."
+    },
+    {
+      "id": "fc-wic-137",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Early metalworkers valued copper because it is malleable and can be hammered into shape without breaking.\", what does \"malleable\" most nearly mean?",
+      "back": "Easily shaped or bent without breaking. Near-synonym: pliable."
+    },
+    {
+      "id": "fc-wic-138",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The archive's haphazard organization made finding any single document a matter of luck.\", what does \"haphazard\" most nearly mean?",
+      "back": "Random and lacking order or plan. Near-synonym: disorganized."
+    },
+    {
+      "id": "fc-wic-139",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"She dismissed the error as trivial, since it changed none of the study's conclusions.\", what does \"trivial\" most nearly mean?",
+      "back": "Of very little importance. Near-synonym: minor."
+    },
+    {
+      "id": "fc-wic-140",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The two species diverged about five million years ago and evolved along separate paths.\", what does \"diverged\" most nearly mean?",
+      "back": "Split off and went in different directions. Near-synonym: separated."
+    },
+    {
+      "id": "fc-wic-141",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Wheat was the predominant crop in the valley, covering most of its farmland.\", what does \"predominant\" most nearly mean?",
+      "back": "Most common or most prominent. Near-synonym: main."
+    },
+    {
+      "id": "fc-wic-142",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The council voted to table the proposal until its next meeting.\", what does \"table\" most nearly mean?",
+      "back": "Postpone (in U.S. usage; not 'put forward for discussion'). Near-synonym: postpone."
+    },
+    {
+      "id": "fc-wic-143",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The decade-long excavation of the burial site yielded thousands of well-preserved artifacts.\", what does \"yielded\" most nearly mean?",
+      "back": "Produced (not 'gave way' or 'surrendered'). Near-synonym: produced."
+    },
+    {
+      "id": "fc-wic-144",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The senator framed the bill as a matter of fairness rather than cost.\", what does \"framed\" most nearly mean?",
+      "back": "Presented in a particular way (not 'put in a picture frame'). Near-synonym: presented."
+    },
+    {
+      "id": "fc-wic-145",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The lean years after the crop failures forced many families to sell their land.\", what does \"lean\" most nearly mean?",
+      "back": "Scarce and hard (not 'thin' or 'slanting'). Near-synonym: scarce."
+    },
+    {
+      "id": "fc-wic-146",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The painter's enigmatic smile, with its hint of both joy and sorrow, has puzzled viewers for centuries.\", what does \"enigmatic\" most nearly mean?",
+      "back": "Puzzling and difficult to interpret. Near-synonym: mysterious."
+    },
+    {
+      "id": "fc-wic-147",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The volcano lay dormant for centuries before erupting without warning.\", what does \"dormant\" most nearly mean?",
+      "back": "Temporarily inactive but able to become active. Near-synonym: inactive."
+    },
+    {
+      "id": "fc-wic-148",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Rather than one sweeping reform, the city made incremental changes over many years.\", what does \"incremental\" most nearly mean?",
+      "back": "Happening in small steps. Near-synonym: gradual."
+    },
+    {
+      "id": "fc-wic-149",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The new evidence cast doubt on the official account of the fire.\", what does \"cast\" most nearly mean?",
+      "back": "Gave or produced (not 'threw' or 'chose actors'). Near-synonym: raised."
+    },
+    {
+      "id": "fc-wic-150",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The drought of the 1930s caused an unprecedented wave of migration across the Plains.\", what does \"unprecedented\" most nearly mean?",
+      "back": "Never done or known before. Near-synonym: unparalleled."
+    },
+    {
+      "id": "fc-wic-151",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Historians regard the chronicle as dubious, since its author never visited the places he described.\", what does \"dubious\" most nearly mean?",
+      "back": "Doubtful and not to be relied on. Near-synonym: questionable."
+    },
+    {
+      "id": "fc-wic-152",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The architect's whimsical designs included a library shaped like a giant teapot.\", what does \"whimsical\" most nearly mean?",
+      "back": "Playfully unusual or fanciful. Near-synonym: fanciful."
+    },
+    {
+      "id": "fc-wic-153",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The resistance held clandestine meetings in a cellar beneath the bakery.\", what does \"clandestine\" most nearly mean?",
+      "back": "Kept secret, often because illicit. Near-synonym: secret."
+    },
+    {
+      "id": "fc-wic-154",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Wages remained stagnant for a decade, even as worker productivity grew.\", what does \"stagnant\" most nearly mean?",
+      "back": "Not growing, changing, or developing. Near-synonym: static."
+    },
+    {
+      "id": "fc-wic-155",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The editor cut every superfluous adjective from the draft, leaving only the most necessary words.\", what does \"superfluous\" most nearly mean?",
+      "back": "More than is needed; unnecessary. Near-synonym: unnecessary."
+    },
+    {
+      "id": "fc-wic-156",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The young scientist took a keen interest in how birds navigate at night.\", what does \"keen\" most nearly mean?",
+      "back": "Strong and eager (not 'sharp-edged'). Near-synonym: intense."
+    },
+    {
+      "id": "fc-wic-157",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The senator fielded questions from reporters for nearly an hour.\", what does \"fielded\" most nearly mean?",
+      "back": "Handled or responded to (not 'a sports term' or 'a grassy area'). Near-synonym: handled."
+    },
+    {
+      "id": "fc-wic-158",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"In a candid interview, the architect admitted that her early designs had been deeply flawed.\", what does \"candid\" most nearly mean?",
+      "back": "Frank and honest, even when it is uncomfortable. Near-synonym: frank."
+    },
+    {
+      "id": "fc-wic-159",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The Battle of Saratoga proved pivotal, persuading France to support the American cause.\", what does \"pivotal\" most nearly mean?",
+      "back": "Of crucial importance, as a turning point. Near-synonym: crucial."
+    },
+    {
+      "id": "fc-wic-160",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Historians have long credited the invention to a little-known Venetian glassmaker.\", what does \"credited\" most nearly mean?",
+      "back": "Attributed to (not 'gave money' or 'trusted'). Near-synonym: attributed."
+    },
+    {
+      "id": "fc-wic-161",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Self-doubt figures prominently in the novelist's early letters, which she wrote to her sister.\", what does \"figures\" most nearly mean?",
+      "back": "Appears or has a role (not 'numbers' or 'shapes'). Near-synonym: appears."
+    },
+    {
+      "id": "fc-wic-162",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Spice trading was lucrative, making merchants wealthy within a few voyages.\", what does \"lucrative\" most nearly mean?",
+      "back": "Producing a great deal of profit. Near-synonym: profitable."
+    },
+    {
+      "id": "fc-wic-163",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"It is a paradox that the cheapest products can end up costing consumers the most over time.\", what does \"paradox\" most nearly mean?",
+      "back": "A situation that seems contradictory but may still be true. Near-synonym: contradiction."
+    },
+    {
+      "id": "fc-wic-164",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The review board gave little weight to anonymous complaints that lacked any supporting evidence.\", what does \"weight\" most nearly mean?",
+      "back": "Importance or credit given to something (not 'heaviness'). Near-synonym: credence."
+    },
+    {
+      "id": "fc-wic-165",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Online platforms facilitate collaboration among researchers working on different continents.\", what does \"facilitate\" most nearly mean?",
+      "back": "Make easier or more possible. Near-synonym: ease."
+    },
+    {
+      "id": "fc-wic-166",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Communities facing chronic shortages of clean water have struggled to grow for generations.\", what does \"chronic\" most nearly mean?",
+      "back": "Persisting for a long time or constantly recurring. Near-synonym: persistent."
+    },
+    {
+      "id": "fc-wic-167",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The company's opaque accounting practices made it nearly impossible for investors to assess its debts.\", what does \"opaque\" most nearly mean?",
+      "back": "Hard to understand or see through; not transparent. Near-synonym: murky."
+    },
+    {
+      "id": "fc-wic-168",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Heavy regulation can stifle small businesses before they have a chance to grow.\", what does \"stifle\" most nearly mean?",
+      "back": "Suppress or hold back. Near-synonym: suppress."
+    },
+    {
+      "id": "fc-wic-169",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Unlike her solitary colleagues, the gregarious ecologist thrived at crowded conferences and field stations.\", what does \"gregarious\" most nearly mean?",
+      "back": "Fond of company; sociable. Near-synonym: sociable."
+    },
+    {
+      "id": "fc-wic-170",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The author later repudiated her early essays, calling them naive and mistaken.\", what does \"repudiated\" most nearly mean?",
+      "back": "Firmly rejected as untrue or unacceptable. Near-synonym: rejected."
+    },
+    {
+      "id": "fc-wic-171",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Early settlers faced formidable obstacles, including harsh winters and scarce food.\", what does \"formidable\" most nearly mean?",
+      "back": "Difficult enough to inspire dread or respect. Near-synonym: daunting."
+    },
+    {
+      "id": "fc-wic-172",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The burgeoning middle class created demand for new schools and hospitals.\", what does \"burgeoning\" most nearly mean?",
+      "back": "Growing or developing rapidly. Near-synonym: flourishing."
+    },
+    {
+      "id": "fc-wic-173",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The ruins are the last vestige of a once-powerful trading city.\", what does \"vestige\" most nearly mean?",
+      "back": "A trace of something that no longer exists. Near-synonym: remnant."
+    },
+    {
+      "id": "fc-wic-174",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Reviewers criticized the film's gratuitous violence, which added nothing to the story.\", what does \"gratuitous\" most nearly mean?",
+      "back": "Unnecessary and without good reason. Near-synonym: unwarranted."
+    },
+    {
+      "id": "fc-wic-175",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The senator's eloquent speech moved even her opponents to applaud.\", what does \"eloquent\" most nearly mean?",
+      "back": "Fluent and persuasive in expressing ideas. Near-synonym: articulate."
+    },
+    {
+      "id": "fc-wic-176",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"A faint trace of irony ran through the narrator's otherwise earnest account.\", what does \"trace\" most nearly mean?",
+      "back": "A very small amount (not 'to follow or track'). Near-synonym: hint."
+    },
+    {
+      "id": "fc-wic-177",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"After the first scandal, voters grew wary of the candidate's promises.\", what does \"wary\" most nearly mean?",
+      "back": "Cautious about possible danger or deception. Near-synonym: cautious."
+    },
+    {
+      "id": "fc-wic-178",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Out of deference to the elders, the younger delegates waited to speak.\", what does \"deference\" most nearly mean?",
+      "back": "Respectful submission to another's wishes or judgment. Near-synonym: respect."
+    },
+    {
+      "id": "fc-wic-179",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The pollster avoided loaded questions that might push respondents toward a particular answer.\", what does \"loaded\" most nearly mean?",
+      "back": "Biased or emotionally charged (not 'carrying a load'). Near-synonym: biased."
+    },
+    {
+      "id": "fc-wic-180",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The benevolent donor funded scholarships for students who could not otherwise afford tuition.\", what does \"benevolent\" most nearly mean?",
+      "back": "Kind and generous, wishing to do good. Near-synonym: charitable."
+    },
+    {
+      "id": "fc-wic-181",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The expedition suffered heavy losses and was forced to turn back before it reached the summit.\", what does \"heavy\" most nearly mean?",
+      "back": "Severe or very large in degree (not 'weighty'). Near-synonym: severe."
+    },
+    {
+      "id": "fc-wic-182",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"A panel of impartial judges reviewed the competing proposals without knowing who had written them.\", what does \"impartial\" most nearly mean?",
+      "back": "Not favoring either side; fair. Near-synonym: unbiased."
+    },
+    {
+      "id": "fc-wic-183",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Residents reported only sporadic gunfire through the night, never in sustained bursts.\", what does \"sporadic\" most nearly mean?",
+      "back": "Occurring at irregular, scattered intervals. Near-synonym: occasional."
+    },
+    {
+      "id": "fc-wic-184",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"What seemed an innocuous remark at the time later proved damaging to her campaign.\", what does \"innocuous\" most nearly mean?",
+      "back": "Not harmful or offensive. Near-synonym: harmless."
+    },
+    {
+      "id": "fc-wic-185",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"By a fortuitous coincidence, the missing letters turned up in a bookseller's attic the week before the exhibit.\", what does \"fortuitous\" most nearly mean?",
+      "back": "Happening by chance, usually with a lucky result. Near-synonym: chance."
+    },
+    {
+      "id": "fc-wic-186",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The reformer's ardent defense of public libraries inspired donations from across the county.\", what does \"ardent\" most nearly mean?",
+      "back": "Passionate and intense in feeling. Near-synonym: passionate."
+    },
+    {
+      "id": "fc-wic-187",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"A discrepancy between the two ledgers suggested that someone had altered the accounts.\", what does \"discrepancy\" most nearly mean?",
+      "back": "A difference between things that should match. Near-synonym: inconsistency."
+    },
+    {
+      "id": "fc-wic-188",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The archive is rich in letters that reveal ordinary people's reactions to the war.\", what does \"rich\" most nearly mean?",
+      "back": "Abundant in (not 'wealthy'). Near-synonym: abundant."
+    },
+    {
+      "id": "fc-wic-189",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The new curriculum aims to accommodate students with a wide range of learning styles.\", what does \"accommodate\" most nearly mean?",
+      "back": "Adapt to meet the needs of (not 'to house or lodge'). Near-synonym: serve."
+    },
+    {
+      "id": "fc-wic-190",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The report noted a sharp decline in bee populations over a single winter.\", what does \"sharp\" most nearly mean?",
+      "back": "Sudden and steep (not 'pointed' or 'clever'). Near-synonym: abrupt."
+    },
+    {
+      "id": "fc-wic-191",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Frustrated by the lack of written records, the historian turned to oral accounts.\", what does \"turned to\" most nearly mean?",
+      "back": "Resorted to for help (not 'rotated toward'). Near-synonym: resorted."
+    },
+    {
+      "id": "fc-wic-192",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The mayor's plan failed to address the shortage of affordable housing.\", what does \"address\" most nearly mean?",
+      "back": "Deal with or take action on (not 'a location' or 'speak to'). Near-synonym: tackle."
+    },
+    {
+      "id": "fc-wic-193",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The painter used subdued colors, mostly grays and soft browns, to suit the somber scene.\", what does \"subdued\" most nearly mean?",
+      "back": "Muted and low in intensity (not 'defeated'). Near-synonym: muted."
+    },
+    {
+      "id": "fc-wic-194",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The proposal received a cool reception from the board, and no member spoke in its favor.\", what does \"cool\" most nearly mean?",
+      "back": "Unenthusiastic and distant (not 'low in temperature' or 'fashionable'). Near-synonym: unenthusiastic."
+    },
+    {
+      "id": "fc-wic-195",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The invention of the printing press acted as a catalyst for widespread literacy.\", what does \"catalyst\" most nearly mean?",
+      "back": "Something that triggers or speeds up change. Near-synonym: spur."
+    },
+    {
+      "id": "fc-wic-196",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The inadvertent release of the data was caused by a misconfigured server, not by any malice.\", what does \"inadvertent\" most nearly mean?",
+      "back": "Done without intending to. Near-synonym: accidental."
+    },
+    {
+      "id": "fc-wic-197",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Hikers should exercise caution near the unstable cliff edge, where several rockfalls have recently occurred.\", what does \"exercise\" most nearly mean?",
+      "back": "Use or apply (not 'physical activity'). Near-synonym: use."
+    },
+    {
+      "id": "fc-wic-198",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"She cultivated a reputation for fairness during her years as a magistrate.\", what does \"cultivated\" most nearly mean?",
+      "back": "Deliberately developed over time (not 'grew crops'). Near-synonym: developed."
+    },
+    {
+      "id": "fc-wic-199",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"Critics found the film derivative, since it borrowed heavily from earlier, better-known works.\", what does \"derivative\" most nearly mean?",
+      "back": "Imitating others rather than original. Near-synonym: unoriginal."
+    },
+    {
+      "id": "fc-wic-200",
+      "deck": "Words in context",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "front": "In \"The exhibit juxtaposes portraits of the wealthy with photographs of the workers who served them.\", what does \"juxtaposes\" most nearly mean?",
+      "back": "Places side by side for contrast. Near-synonym: contrasts."
+    }
+  ]
+}

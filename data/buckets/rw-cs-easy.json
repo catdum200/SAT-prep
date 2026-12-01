@@ -166,14 +166,14 @@
     "choices": [
       "To argue that dance is more powerful when it is performed without any music.",
       "To explain an unusual choice in a choreographer's work and describe its effect on audiences.",
-      "To describe the training that Belfiore's dancers complete before a performance.",
+      "To describe the training that Belfiore's twelve dancers complete before each performance of Ledger.",
       "To compare Ledger with other pieces first staged in 2018."
     ],
     "answer": 1,
     "distractorNotes": [
       "Incorrect. This overstates the passage into a general argument. The text reports Belfiore's reasoning for one body of work and how reviewers experience it; it never claims that silent dance is superior to dance set to music.",
       "Correct. The passage identifies the unusual choice, namely working without a score, gives Belfiore's stated reason for it, and then reports what that choice demands of viewers, who must read weight and timing instead of following music.",
-      "Incorrect. Training is never mentioned. The passage describes what happens during a performance and what audiences experience, not what dancers do to prepare for it.",
+      "Incorrect. Training is never mentioned; the twelve dancers of Ledger appear only on stage. The passage describes what happens during a performance and what audiences experience, not what dancers do to prepare for it.",
       "Incorrect. No other 2018 piece appears in the text. The year is a detail identifying Ledger, not the basis of any comparison the passage draws."
     ],
     "explanation": "Main purpose is the job the whole text performs, not the content of one sentence. This passage opens by naming an unusual practice, since Belfiore rarely uses music, illustrates it with Ledger, gives his stated reason for the choice, and closes with how reviewers experience it, listening for weight and timing rather than a score. Explaining the choice and its effect on audiences covers all four sentences. Arguing that music-free dance is more powerful goes further than the text does, which reports one artist's reasoning rather than defending a general claim. Training and comparisons with other 2018 pieces are subjects the passage never takes up."
@@ -190,15 +190,15 @@
     "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the claim made by the planners in Text 1?",
     "choices": [
       "By denying that trees have any measurable effect on the temperature of a city block.",
-      "By arguing that reflective roof coatings are too expensive for most cities to install.",
-      "By claiming that Halvern's planners have overestimated the number of trees the city can plant.",
+      "By arguing that coating roofs with reflective paint costs too much for most cities to undertake on a large scale.",
+      "By claiming that Halvern's planners have overestimated the number of street trees the city can plant over the next decade.",
       "By agreeing that trees cool cities but pointing out that the benefit arrives too slowly to help residents now."
     ],
     "answer": 3,
     "distractorNotes": [
       "Incorrect. Text 2 opens by granting the cooling effect: 'There is no doubt that a mature street tree cools the air around it.' The author disputes the timing of the benefit, not its existence.",
       "Incorrect. This reverses Text 2's position on cost. The author presents reflective coatings as the cheaper option, saying they cost less than the planting program, so expense is an argument the author makes for them rather than against them.",
-      "Incorrect. Text 2 never questions whether ten thousand trees can be planted. Its objection concerns how long saplings take to grow into a useful canopy, which is a point about time rather than about the feasibility of the number.",
+      "Incorrect. Text 2 never questions whether ten thousand trees can be planted over the decade. Its objection concerns how long saplings take to grow into a useful canopy, which is a point about time rather than about the feasibility of the number.",
       "Correct. Text 2 concedes that mature trees cool the air, then makes the delay its central objection: saplings cast almost no shade, full canopy takes twenty to thirty years, and residents in this summer's heat cannot wait. That is a direct answer to the claim that planting is the most cost-effective way to cool the city."
     ],
     "explanation": "Start with the specific claim in Text 1: because trees cool blocks, need no electricity, and last for generations, planting them is the most cost-effective way to cool a warming city. Then find where Text 2 engages that claim. Its first sentence concedes the cooling effect outright, so any answer that denies cooling misreads the text. Its objection begins at 'But': saplings cast almost no shade, full canopy takes twenty to thirty years, and people in the current heat wave cannot wait, which is why the author prefers reflective roof coatings that work the same season. The response is therefore a partial agreement paired with an objection about timing. The remaining choices either flip Text 2's own cost argument or invent a dispute over how many trees can be planted, which Text 2 never raises."
@@ -241,8 +241,8 @@
     "choices": [
       "By denying that the chickadees at feeders survived the winter at higher rates than those in the woods.",
       "By warning that feeders crowd birds together and spread disease among them.",
-      "By suggesting that the shelter of the yards, rather than the feeders, may account for the survival gap.",
-      "By arguing that too few households feed birds for the practice to affect wildlife at all."
+      "By suggesting that the shelter of the yards, not the feeders, may account for the survival gap.",
+      "By arguing that too few households in Vermont feed birds for the practice to affect local wildlife at all."
     ],
     "answer": 2,
     "distractorNotes": [

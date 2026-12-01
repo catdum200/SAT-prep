@@ -1,0 +1,279 @@
+[
+  {
+    "id": "math-psda-easy-011",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Ratios, rates, proportional relationships, and units",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A bakery's packaging machine seals $45$ muffin boxes every $6$ minutes and runs at that constant rate. How many boxes does the machine seal in $2$ hours?",
+    "choices": [
+      "$15$",
+      "$450$",
+      "$900$",
+      "$5{,}400$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This treats the $2$ hours as $2$ minutes: $\\frac{45}{6}\\times 2 = 15$. The time has to be in the same unit as the rate's denominator.",
+      "Incorrect. This is the number of boxes sealed in $1$ hour ($60$ minutes), not $2$ hours.",
+      "Correct. The rate is $\\frac{45}{6} = 7.5$ boxes per minute, and $2$ hours is $120$ minutes, so $7.5 \\times 120 = 900$.",
+      "Incorrect. This multiplies $45$ by $120$ minutes, treating $45$ as boxes per minute. In fact $45$ boxes take $6$ minutes, so the rate is $\\frac{45}{6}$ boxes per minute."
+    ],
+    "explanation": "The rate is given as $45$ boxes per $6$ minutes, which is $\\frac{45}{6} = 7.5$ boxes per minute. The time is in hours, so convert it to the rate's unit: $2$ hours $= 2 \\times 60 = 120$ minutes. Multiplying rate by time gives $7.5 \\times 120 = 900$ boxes. As a check, $120$ minutes contains $\\frac{120}{6} = 20$ blocks of $6$ minutes, and $20 \\times 45 = 900$.",
+    "verify": {
+      "code": "boxes = 45\nminutes = 6\nhours = 2\nrate_per_minute = Rational(boxes, minutes)\nresult = rate_per_minute * (hours * 60)\n",
+      "expect": "900",
+      "choiceValues": [
+        "15",
+        "450",
+        "900",
+        "5400"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-easy-012",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Percentages",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "prompt": "An ecologist estimates that a lake held $8{,}000$ yellow perch at the start of the year. Over the year, the perch population decreased by $15\\%$. According to this estimate, how many yellow perch were in the lake at the end of the year?",
+    "choices": [
+      "$1{,}200$",
+      "$6{,}800$",
+      "$7{,}985$",
+      "$9{,}200$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is the size of the decrease, $0.15 \\times 8{,}000$, not the population that remained.",
+      "Correct. The decrease is $0.15 \\times 8{,}000 = 1{,}200$, and $8{,}000 - 1{,}200 = 6{,}800$. Equivalently, $85\\%$ of $8{,}000$ remained.",
+      "Incorrect. This subtracts $15$ fish rather than $15\\%$ of the population, treating the percent as a count.",
+      "Incorrect. This adds the $1{,}200$ to the starting population instead of subtracting it, which would be a $15\\%$ increase."
+    ],
+    "explanation": "A decrease of $15\\%$ means that $85\\%$ of the starting population remains. The decrease itself is $0.15 \\times 8{,}000 = 1{,}200$ perch, so the population at the end of the year is $8{,}000 - 1{,}200 = 6{,}800$. Equivalently, $0.85 \\times 8{,}000 = 6{,}800$.",
+    "verify": {
+      "code": "start = 8000\ndecrease_fraction = Rational(15, 100)\nresult = start * (1 - decrease_fraction)\n",
+      "expect": "6800",
+      "choiceValues": [
+        "1200",
+        "6800",
+        "7985",
+        "9200"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-easy-013",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "One-variable data: distributions and measures of center and spread",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "A track coach recorded the times, in seconds, of seven sprint runs: $12.1$, $12.3$, $12.3$, $12.4$, $12.6$, $12.8$, and $13.0$. The coach then finds that the slowest time was recorded incorrectly; it should have been $19.0$ seconds instead of $13.0$ seconds. How do the mean and the median of the seven times change when the corrected value replaces the incorrect one?",
+    "choices": [
+      "Both the mean and the median increase.",
+      "The mean stays the same, and the median increases.",
+      "Both the mean and the median stay the same.",
+      "The mean increases, and the median stays the same."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The median is the middle (fourth) value of the ordered list, and the changed value is the largest one. Changing the largest value to something even larger does not move the middle value.",
+      "Incorrect. This reverses the roles of the two statistics. The mean uses every value, so it changes; the median depends only on the middle position, so it does not.",
+      "Incorrect. The mean is the sum of all values divided by $7$, so replacing $13.0$ with $19.0$ raises the sum by $6.0$ and raises the mean.",
+      "Correct. The sum rises from $87.5$ to $93.5$, so the mean rises from $12.5$ to about $13.36$. The ordered list still has $12.4$ in the middle, so the median is unchanged."
+    ],
+    "explanation": "Compare each statistic before and after the correction. Before: the sum of the times is $12.1 + 12.3 + 12.3 + 12.4 + 12.6 + 12.8 + 13.0 = 87.5$, so the mean is $\\frac{87.5}{7} = 12.5$. The ordered list has seven values, so the median is the fourth value, $12.4$. After the correction the largest value becomes $19.0$: the sum is $93.5$, so the mean is $\\frac{93.5}{7} \\approx 13.36$, which is larger. The fourth value in the ordered list is still $12.4$, so the median is unchanged. The mean is pulled up by the larger value because it uses every value, while the median depends only on the middle position.",
+    "verify": {
+      "code": "old = [Rational(s) for s in ['12.1', '12.3', '12.3', '12.4', '12.6', '12.8', '13.0']]\nnew = list(old)\nnew[new.index(Rational('13.0'))] = Rational('19.0')\n\ndef mean(v):\n    return sum(v) / len(v)\n\ndef median(v):\n    s = sorted(v)\n    return s[len(s) // 2]  # seven values: the fourth\n\nmean_changes = mean(new) != mean(old)\nmedian_changes = median(new) != median(old)\n# choices, in order: (mean changes, median changes)\noptions = [(True, True), (False, True), (False, False), (True, False)]\nresult = Integer(options.index((mean_changes, median_changes)) + 1)\n",
+      "expect": "4",
+      "choiceValues": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-easy-014",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Two-variable data: models and scatterplots",
+    "difficulty": "easy",
+    "format": "spr",
+    "context": "science",
+    "prompt": "A physics student measured the temperature of a cup of cooling water every minute. The line of best fit for the data is $T = 82 - 1.6t$, where $T$ is the predicted temperature, in degrees Celsius, $t$ minutes after the student began recording. At $t = 10$ minutes, the student actually measured a temperature of $69$ degrees Celsius. What is the residual, in degrees Celsius, for this measurement? (The residual is the measured value minus the predicted value.)",
+    "answerValue": 3,
+    "acceptedAnswers": [
+      "3",
+      "3.0"
+    ],
+    "explanation": "The residual is measured minus predicted, so first find the predicted temperature at $t = 10$. Substituting into the line of best fit gives $T = 82 - 1.6(10) = 82 - 16 = 66$ degrees Celsius. The measured temperature was $69$ degrees Celsius, so the residual is $69 - 66 = 3$. A positive residual means the point lies above the line of best fit.",
+    "verify": {
+      "code": "t = 10\nmeasured = 69\npredicted = 82 - Rational(16, 10) * t\nresult = measured - predicted\n",
+      "expect": "3"
+    }
+  },
+  {
+    "id": "math-psda-easy-015",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "easy",
+    "format": "mc",
+    "table": {
+      "caption": "Music Program Students, by Instrument Family and Grade Level",
+      "headers": [
+        "Instrument family",
+        "Grade 9",
+        "Grade 10",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Strings",
+          "30",
+          "20",
+          "50"
+        ],
+        [
+          "Brass",
+          "18",
+          "22",
+          "40"
+        ],
+        [
+          "Percussion",
+          "12",
+          "18",
+          "30"
+        ],
+        [
+          "Total",
+          "60",
+          "60",
+          "120"
+        ]
+      ]
+    },
+    "prompt": "The table summarizes the $120$ students in a school music program, by instrument family and grade level. If one of the students who does not play a string instrument is selected at random, what is the probability that the student selected is in Grade $10$?",
+    "choices": [
+      "$\\frac{1}{3}$",
+      "$\\frac{2}{5}$",
+      "$\\frac{4}{7}$",
+      "$\\frac{2}{3}$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is $\\frac{40}{120}$: the number of non-string Grade $10$ students divided by all $120$ students. It ignores the condition that the student does not play strings.",
+      "Incorrect. This is $\\frac{20}{50}$, the probability that a string player is in Grade $10$. It uses the strings row, which is exactly the group the condition removes.",
+      "Correct. The condition leaves $40 + 30 = 70$ non-string students, of whom $22 + 18 = 40$ are in Grade $10$, giving $\\frac{40}{70} = \\frac{4}{7}$.",
+      "Incorrect. This is $\\frac{40}{60}$, the share of Grade $10$ students who do not play strings. It reverses the condition and the event."
+    ],
+    "explanation": "The condition 'does not play a string instrument' restricts attention to the Brass and Percussion rows, so the denominator is the number of students in those two rows: $40 + 30 = 70$. Of those, the Grade $10$ students number $22 + 18 = 40$. The probability is therefore $\\frac{40}{70} = \\frac{4}{7}$. The denominator comes from the group named by the condition, not from the $120$ students overall and not from the Grade $10$ column.",
+    "verify": {
+      "code": "brass = {'g9': 18, 'g10': 22}\npercussion = {'g9': 12, 'g10': 18}\nnon_string_total = sum(brass.values()) + sum(percussion.values())\nnon_string_grade10 = brass['g10'] + percussion['g10']\nresult = Rational(non_string_grade10, non_string_total)\n",
+      "expect": "4/7",
+      "choiceValues": [
+        "1/3",
+        "2/5",
+        "4/7",
+        "2/3"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-easy-016",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Inference from sample statistics and margin of error",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A soil scientist selected a random sample of $75$ soil cores from a restored prairie and counted the earthworms in each core. Using the sample, the scientist estimated that the mean number of earthworms per core for the entire prairie is between $8.3$ and $11.7$. This interval was found by taking the sample mean plus or minus the margin of error. What is the margin of error of the estimate?",
+    "choices": [
+      "$1.7$",
+      "$3.4$",
+      "$8.3$",
+      "$10$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The sample mean is the midpoint, $\\frac{8.3 + 11.7}{2} = 10$, and the margin of error is the distance from the midpoint to either end: $11.7 - 10 = 1.7$.",
+      "Incorrect. This is the full width of the interval, $11.7 - 8.3$. The margin of error extends in each direction from the mean, so it is half of the width.",
+      "Incorrect. This is the lower endpoint of the interval, not a distance from the sample mean.",
+      "Incorrect. This is the sample mean, the midpoint of the interval, not the margin of error."
+    ],
+    "explanation": "The interval has the form (sample mean) $\\pm$ (margin of error), so the sample mean is the midpoint of the interval and the margin of error is the distance from the midpoint to an endpoint, which is half of the interval's width. The width is $11.7 - 8.3 = 3.4$, so the margin of error is $\\frac{3.4}{2} = 1.7$. As a check, the sample mean is $\\frac{8.3 + 11.7}{2} = 10$, and $10 - 1.7 = 8.3$ and $10 + 1.7 = 11.7$.",
+    "verify": {
+      "code": "low = Rational('8.3')\nhigh = Rational('11.7')\nsample_mean = (low + high) / 2\nresult = high - sample_mean\n",
+      "expect": "1.7",
+      "choiceValues": [
+        "1.7",
+        "3.4",
+        "8.3",
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-easy-017",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Evaluating statistical claims: observational studies and experiments",
+    "difficulty": "easy",
+    "format": "mc",
+    "prompt": "After a home basketball game, a student council member stood at the gym exit and asked the first $40$ people who left which sport they most enjoy watching. Of these $40$ people, $31$ said basketball, so the council member concluded that about $78\\%$ of all students at the school most enjoy watching basketball. Which of the following is the most important reason this conclusion is not well supported?",
+    "choices": [
+      "A sample of $40$ people is always too small to estimate a percentage for a school.",
+      "The $40$ people were not randomly selected from the students at the school, and people leaving a basketball game are more likely than other students to enjoy watching basketball.",
+      "The council member should have reported the number of people who said basketball instead of a percentage.",
+      "Asking people which sport they enjoy watching cannot be used to estimate anything about the students at a school."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. No sample size is 'always too small.' A small random sample can be useful, but its estimate has a larger margin of error. The real problem here is how the people were chosen.",
+      "Correct. A sample can support a conclusion about a population only if it is selected in a way that represents that population, usually by random selection. People leaving a basketball game are a biased group for this question.",
+      "Incorrect. Converting a count to a percent is a legitimate way to report results. The flaw is in who was surveyed, not in how the result was reported.",
+      "Incorrect. A survey question about preferences can estimate a population percent when the sample is representative. The question itself is fine; the sample is not."
+    ],
+    "explanation": "The council member's claim is about all students at the school, so the sample has to represent all students. It does not: the $40$ people were simply the first ones to leave a basketball game, not a random selection of students. People who attend a basketball game are more likely than the typical student to enjoy watching basketball, so the sample is biased toward the answer the council member found, and $31$ out of $40$ ($77.5\\%$, about $78\\%$) cannot be trusted as an estimate for the whole school. The sample size of $40$ would widen the margin of error but is not the main flaw, reporting a percent is acceptable, and a preference question can be used in a proper survey.",
+    "verify": {
+      "code": "n = 40\nsaid_basketball = 31\npercent = Rational(said_basketball, n) * 100   # 77.5, reported as about 78\nassert round(float(percent)) == 78\n\nselected_at_random = False      # first 40 people leaving a basketball game\nsample_represents_students = False  # game attendees favor basketball more than students overall\n\n# Main reason the conclusion fails, as the index of the matching choice:\n# 1 = size alone, 2 = nonrandom/biased sample, 3 = percent vs count, 4 = question unusable\nif not selected_at_random and not sample_represents_students:\n    result = Integer(2)\nelif n < 5:\n    result = Integer(1)\nelse:\n    result = Integer(3)\n",
+      "expect": "2",
+      "choiceValues": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-easy-018",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "easy",
+    "format": "spr",
+    "prompt": "A club has $60$ members: $24$ seniors and $36$ juniors. Of the seniors, $15$ have a part-time job, and of the juniors, $9$ have a part-time job. If one of the members who has a part-time job is selected at random, what is the probability that the member selected is a senior?",
+    "answerValue": 0.625,
+    "acceptedAnswers": [
+      "5/8",
+      "0.625",
+      ".625",
+      "15/24"
+    ],
+    "answerNote": "Any entry equal to 5/8 is credited, including .625 and 0.625.",
+    "explanation": "The condition 'has a part-time job' restricts attention to the members with jobs. There are $15$ seniors and $9$ juniors with a part-time job, so $15 + 9 = 24$ members have one. Of those $24$, $15$ are seniors, so the probability is $\\frac{15}{24} = \\frac{5}{8} = 0.625$. The denominator is the $24$ members with jobs, not the $24$ seniors in the club and not all $60$ members.",
+    "verify": {
+      "code": "seniors_with_job = 15\njuniors_with_job = 9\nresult = Rational(seniors_with_job, seniors_with_job + juniors_with_job)\n",
+      "expect": "5/8"
+    }
+  }
+]

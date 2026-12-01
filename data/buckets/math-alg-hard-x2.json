@@ -1,0 +1,238 @@
+[
+  {
+    "id": "math-alg-hard-011",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 1 variable",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In the equation $ax + 12 = 3(2x + b)$, $a$ and $b$ are constants. If the equation has infinitely many solutions, what is the value of $a + b$?",
+    "choices": [
+      "$2$",
+      "$6$",
+      "$10$",
+      "$24$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is $a - b = 6 - 4$. The question asks for the sum $a + b$.",
+      "Incorrect. This is the value of $a$ alone. The constants must also satisfy $12 = 3b$, so $b = 4$ also has to be included.",
+      "Correct. Expanding gives $ax + 12 = 6x + 3b$. Infinitely many solutions require $a = 6$ and $12 = 3b$, so $b = 4$ and $a + b = 10$.",
+      "Incorrect. This is the product $ab = 6 \\cdot 4$. The question asks for the sum."
+    ],
+    "explanation": "First distribute on the right: $ax + 12 = 6x + 3b$.\n\nA linear equation has infinitely many solutions only when both sides are identical for every $x$. That means the coefficients of $x$ match and the constant terms match:\n\n$a = 6$ and $12 = 3b$, so $b = 4$.\n\nThen $a + b = 6 + 4 = 10$.\n\nIf only one of the two conditions held, the equation would have either exactly one solution (different slopes) or no solution (same slope, different constants).",
+    "verify": {
+      "code": "a, b, x = symbols('a b x')\nexpr = expand(a*x + 12 - 3*(2*x + b))\nsol = solve([expr.coeff(x, 1), expr.coeff(x, 0)], [a, b])\nresult = sol[a] + sol[b]",
+      "expect": "10",
+      "choiceValues": [
+        "2",
+        "6",
+        "10",
+        "24"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-hard-012",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 2 variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In the $xy$-plane, the graph of $4x + ky = 40$, where $k$ is a nonzero constant, is perpendicular to the graph of $3x - 2y = 9$. What is the value of $k$?",
+    "choices": [
+      "$-6$",
+      "$-\\frac{8}{3}$",
+      "$\\frac{8}{3}$",
+      "$6$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This sets the product of the slopes equal to $+1$ instead of $-1$: $\\left(-\\frac{4}{k}\\right)\\left(\\frac{3}{2}\\right) = 1$ gives $k = -6$.",
+      "Incorrect. This makes the slopes equal, $-\\frac{4}{k} = \\frac{3}{2}$, which describes parallel lines. Perpendicular lines have slopes that are negative reciprocals.",
+      "Incorrect. This takes the slope of the first line as $\\frac{4}{k}$, dropping the negative sign, and sets it equal to $\\frac{3}{2}$.",
+      "Correct. The slopes are $-\\frac{4}{k}$ and $\\frac{3}{2}$, and their product must be $-1$: $-\\frac{12}{2k} = -1$ gives $k = 6$."
+    ],
+    "explanation": "Write each line in slope-intercept form.\n\nFor $3x - 2y = 9$: $y = \\frac{3}{2}x - \\frac{9}{2}$, so the slope is $\\frac{3}{2}$.\n\nFor $4x + ky = 40$: $y = -\\frac{4}{k}x + \\frac{40}{k}$, so the slope is $-\\frac{4}{k}$.\n\nPerpendicular lines have slopes whose product is $-1$:\n\n$\\left(-\\frac{4}{k}\\right)\\left(\\frac{3}{2}\\right) = -1$\n\n$-\\frac{6}{k} = -1$\n\n$k = 6$.\n\nCheck: the first line becomes $4x + 6y = 40$ with slope $-\\frac{2}{3}$, and $\\frac{3}{2}\\cdot\\left(-\\frac{2}{3}\\right) = -1$.",
+    "verify": {
+      "code": "k = symbols('k', nonzero=True)\nm1 = -Rational(4)/k\nm2 = Rational(3, 2)\nresult = solve(Eq(m1*m2, -1), k)[0]",
+      "expect": "6",
+      "choiceValues": [
+        "-6",
+        "-8/3",
+        "8/3",
+        "6"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-hard-013",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear functions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The graph of the linear function $f$ in the $xy$-plane is parallel to the graph of $6x + 3y = 11$, and $f(-2) = 7$. What is the value of $f(5)$?",
+    "choices": [
+      "$-35$",
+      "$-7$",
+      "$3.5$",
+      "$21$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This uses $-6$ as the slope, taking the $x$-coefficient of $6x + 3y = 11$ without dividing by 3: $7 - 6(7) = -35$.",
+      "Correct. The slope of $6x + 3y = 11$ is $-2$, so $f(5) = f(-2) + (-2)(5 - (-2)) = 7 - 14 = -7$.",
+      "Incorrect. This uses $-\\frac{1}{2}$ as the slope, which is $-\\frac{3}{6}$, the coefficients in the wrong order: $7 - \\frac{1}{2}(7) = 3.5$. The slope is $-\\frac{A}{B} = -\\frac{6}{3}$.",
+      "Incorrect. This uses a slope of $+2$, dropping the negative sign from $y = -2x + \\frac{11}{3}$: $7 + 2(7) = 21$."
+    ],
+    "explanation": "Parallel lines have equal slopes. Solve $6x + 3y = 11$ for $y$:\n\n$3y = -6x + 11$, so $y = -2x + \\frac{11}{3}$.\n\nThe slope of $f$ is therefore $-2$. Using the point $(-2, 7)$, $f(x) = 7 - 2(x + 2)$, so\n\n$f(5) = 7 - 2(5 + 2) = 7 - 14 = -7$.\n\nEquivalently, moving from $x = -2$ to $x = 5$ is a run of 7, which changes $y$ by $-2 \\cdot 7 = -14$.",
+    "verify": {
+      "code": "x = symbols('x')\ny = symbols('y')\nslope = solve(Eq(6*x + 3*y, 11), y)[0].coeff(x, 1)\nf = 7 + slope*(x + 2)\nresult = f.subs(x, 5)",
+      "expect": "-7",
+      "choiceValues": [
+        "-35",
+        "-7",
+        "7/2",
+        "21"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-hard-014",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Systems of two linear equations in two variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The system of equations $2x + ky = 10$ and $kx + 8y = 20$, where $k$ is a constant, has no solution. What is the value of $k$?",
+    "choices": [
+      "$-4$",
+      "$4$",
+      "$5$",
+      "$16$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The lines are parallel when $2 \\cdot 8 = k \\cdot k$, so $k = \\pm 4$. For $k = 4$ the equations describe the same line, but for $k = -4$ they are distinct parallel lines.",
+      "Incorrect. At $k = 4$ the equations are $2x + 4y = 10$ and $4x + 8y = 20$, the same line, so the system has infinitely many solutions, not none.",
+      "Incorrect. This is $10 \\div 2$, the ratio of the constants to the first coefficients. It has nothing to do with the slopes being equal.",
+      "Incorrect. This solves $k^2 = 16$ but forgets to take the square root."
+    ],
+    "explanation": "A system has no solution when the lines are parallel but not identical. For $Ax + By = C$ and $Dx + Ey = F$, parallel means $AE = BD$:\n\n$2 \\cdot 8 = k \\cdot k$, so $k^2 = 16$ and $k = 4$ or $k = -4$.\n\nNow test each value.\n\n$k = 4$: the system is $2x + 4y = 10$ and $4x + 8y = 20$. The second equation is exactly twice the first, so the lines coincide and there are infinitely many solutions.\n\n$k = -4$: the system is $2x - 4y = 10$ and $-4x + 8y = 20$. Dividing the second by $-2$ gives $2x - 4y = -10$, which contradicts $2x - 4y = 10$. The lines are parallel and distinct, so there is no solution.\n\nThe answer is $k = -4$.",
+    "verify": {
+      "code": "x, y, k = symbols('x y k')\ncands = solve(Eq(2*8 - k*k, 0), k)\nok = [c for c in cands if linsolve([2*x + c*y - 10, c*x + 8*y - 20], x, y) == EmptySet]\nresult = ok[0]",
+      "expect": "-4",
+      "choiceValues": [
+        "-4",
+        "4",
+        "5",
+        "16"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-hard-015",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Systems of two linear equations in two variables",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "A technician finds that two calibration constants $x$ and $y$ for a laboratory sensor satisfy the equations $5x + 3y = 29$ and $3x + 5y = 35$. What is the value of $y^2 - x^2$?",
+    "answerValue": 24,
+    "acceptedAnswers": [
+      "24"
+    ],
+    "explanation": "Add the two equations: $8x + 8y = 64$, so $x + y = 8$.\n\nSubtract the first from the second: $-2x + 2y = 6$, so $y - x = 3$.\n\nSince $y^2 - x^2 = (y - x)(y + x)$, the answer is $3 \\cdot 8 = 24$.\n\nCheck by solving fully: $x = 2.5$ and $y = 5.5$, so $5.5^2 - 2.5^2 = 30.25 - 6.25 = 24$. Recognizing the difference of squares avoids solving for each constant separately.",
+    "verify": {
+      "code": "x, y = symbols('x y')\nsol = solve([Eq(5*x + 3*y, 29), Eq(3*x + 5*y, 35)], [x, y])\nresult = sol[y]**2 - sol[x]**2",
+      "expect": "24"
+    },
+    "context": "science"
+  },
+  {
+    "id": "math-alg-hard-016",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear inequalities in 1 or 2 variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "In the $xy$-plane, a system of inequalities is given by $y < 3x + 12$ and $3y > 9x + 2k$, where $k$ is a constant. What is the least value of $k$ for which the system has no solution?",
+    "choices": [
+      "$6$",
+      "$8$",
+      "$12$",
+      "$18$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This divides the second inequality by 3 incorrectly, writing $y > 3x + 2k$, and then sets $2k = 12$.",
+      "Incorrect. This inverts the fraction when comparing, solving $\\frac{3k}{2} = 12$ instead of $\\frac{2k}{3} = 12$.",
+      "Incorrect. This sets $k = 12$ by matching the constant in the first inequality directly. The second inequality must first be divided by 3.",
+      "Correct. Dividing by 3 gives $y > 3x + \\frac{2k}{3}$. The inequalities have no common solution when $\\frac{2k}{3} \\ge 12$, so the least $k$ is 18."
+    ],
+    "explanation": "Rewrite the second inequality with $y$ alone by dividing by 3:\n\n$y > 3x + \\frac{2k}{3}$.\n\nThe system is $3x + \\frac{2k}{3} < y < 3x + 12$. Both boundary lines have slope 3, so they are parallel, and a solution exists only if the lower boundary is below the upper one: $\\frac{2k}{3} < 12$.\n\nThere is no solution when $\\frac{2k}{3} \\ge 12$. The inequalities are strict, so even equality leaves no points: with $\\frac{2k}{3} = 12$ we would need $y > 3x + 12$ and $y < 3x + 12$ at once.\n\n$\\frac{2k}{3} = 12$ gives $k = 18$, so the least value is 18.",
+    "verify": {
+      "code": "k = symbols('k')\nupper_const = 12\nlower_const = Rational(2, 3)*k\nresult = solve(Eq(lower_const, upper_const), k)[0]",
+      "expect": "18",
+      "choiceValues": [
+        "6",
+        "8",
+        "12",
+        "18"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-hard-017",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear inequalities in 1 or 2 variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A field-research team orders at least 35 trail markers for a nature preserve. Wooden markers cost 2.50 dollars each and steel markers cost 4 dollars each. The team's budget is at most 120 dollars. What is the fewest number of wooden markers the team can order?",
+    "choices": [
+      "$8$",
+      "$13$",
+      "$14$",
+      "$35$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. All-steel markers would cost $35(4) = 140$, which is 20 dollars over budget. Dividing by 2.50 assumes each wooden marker saves 2.50 dollars, but swapping steel for wood saves only $4 - 2.50 = 1.50$.",
+      "Incorrect. This rounds $13.33$ down. With 13 wooden and 22 steel markers the cost is $32.50 + 88 = 120.50$, which exceeds the budget.",
+      "Correct. With 35 markers in total, $2.5w + 4(35 - w) \\le 120$ gives $w \\ge 13.33$, so at least 14 wooden markers are needed.",
+      "Incorrect. This is the minimum total number of markers, not the number of wooden ones."
+    ],
+    "explanation": "To make the budget as easy as possible to meet, order exactly 35 markers, because extra markers only add cost. Let $w$ be the number of wooden markers, so $35 - w$ are steel. The cost is\n\n$2.5w + 4(35 - w) \\le 120$\n\n$2.5w + 140 - 4w \\le 120$\n\n$-1.5w \\le -20$\n\n$w \\ge \\frac{20}{1.5} \\approx 13.33$.\n\nDividing by the negative number reverses the inequality. Since $w$ is a whole number, the fewest is 14.\n\nCheck: $w = 14$ gives $14(2.5) + 21(4) = 35 + 84 = 119 \\le 120$. $w = 13$ gives $32.5 + 88 = 120.5 > 120$.",
+    "verify": {
+      "code": "w = symbols('w')\nbound = solve(Eq(Rational(5, 2)*w + 4*(35 - w), 120), w)[0]\nresult = ceiling(bound)",
+      "expect": "14",
+      "choiceValues": [
+        "8",
+        "13",
+        "14",
+        "35"
+      ]
+    }
+  },
+  {
+    "id": "math-alg-hard-018",
+    "section": "math",
+    "domain": "Algebra",
+    "skill": "Linear equations in 2 variables",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "In a physics lab, a student fits a line $\\ell$ in the $xy$-plane to calibration data. Line $\\ell$ passes through the point $(6, 5)$ and has a positive $y$-intercept, and the $x$-coordinate of its $x$-intercept is twice the $y$-coordinate of its $y$-intercept. What is the $y$-coordinate of the $y$-intercept of $\\ell$?",
+    "answerValue": 8,
+    "acceptedAnswers": [
+      "8"
+    ],
+    "explanation": "Let the $y$-intercept be $(0, b)$, so the $x$-intercept is $(2b, 0)$. The line through these points has the intercept form\n\n$\\frac{x}{2b} + \\frac{y}{b} = 1$.\n\nSubstitute the point $(6, 5)$:\n\n$\\frac{6}{2b} + \\frac{5}{b} = 1$\n\n$\\frac{3}{b} + \\frac{5}{b} = 1$\n\n$\\frac{8}{b} = 1$, so $b = 8$.\n\nCheck: the intercepts $(16, 0)$ and $(0, 8)$ give slope $-\\frac{1}{2}$, so $y = -\\frac{1}{2}x + 8$, and at $x = 6$ this gives $y = 5$.",
+    "verify": {
+      "code": "b = symbols('b', positive=True)\nx0, y0 = 6, 5\nresult = solve(Eq(x0/(2*b) + y0/b, 1), b)[0]",
+      "expect": "8"
+    },
+    "context": "science"
+  }
+]

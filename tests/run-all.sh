@@ -13,6 +13,10 @@ cd "$(dirname "$0")/.."
 PORT="${SAT_PORT:-8123}"
 fail=0
 
+# Windows installs usually only have `python`; elsewhere it may be `python3`.
+PY=python3
+if python -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)" >/dev/null 2>&1; then PY=python; fi
+
 run() {
   local name="$1"; shift
   echo
@@ -29,8 +33,14 @@ run "syntax"          node tests/syntax.test.mjs
 run "expression eval" node tests/expr.test.mjs
 run "grading/scoring" node tests/grading.test.mjs
 run "bank structure"  node tests/bank.test.mjs
-run "math answer keys" python3 tools/verify_math.py
-run "bank validation"  python3 tools/build_bank.py --report --strict
+run "spaced repetition" node tests/srs.test.mjs
+run "daily hour"      node tests/hour.test.mjs
+run "lessons"         node tests/lessons.test.mjs
+run "basics lessons"  node tests/basics.test.mjs
+[ -f tests/gen.test.mjs ] && run "math generators" node tests/gen.test.mjs
+run "math answer keys" "$PY" tools/verify_math.py
+run "bank validation"  "$PY" tools/build_bank.py --report --strict
+run "tutor check + server" "$PY" tests/tutor_server.test.py
 
 if node -e "require.resolve('playwright')" >/dev/null 2>&1; then
   server=""
@@ -38,7 +48,7 @@ if node -e "require.resolve('playwright')" >/dev/null 2>&1; then
     echo
     echo "Reusing the server already listening on port $PORT."
   else
-    python3 serve.py "$PORT" >/dev/null 2>&1 &
+    "$PY" serve.py "$PORT" >/dev/null 2>&1 &
     server=$!
     trap '[ -n "$server" ] && kill $server 2>/dev/null' EXIT
     # Wait for the server rather than sleeping a fixed amount.
@@ -52,6 +62,9 @@ if node -e "require.resolve('playwright')" >/dev/null 2>&1; then
   run "browser: smoke"    node tests/smoke.test.mjs
   run "browser: math"     node tests/math.test.mjs
   run "browser: adaptive" node tests/adaptive.test.mjs
+  run "browser: daily hour" node tests/daily.test.mjs
+  # Starts its own fake-mode server: no key needed, nothing sent to Anthropic.
+  run "browser: tutor"    env SAT_PY="$PY" node tests/tutor.test.mjs
 else
   echo
   echo "── browser suites ───────────────────────────────────"

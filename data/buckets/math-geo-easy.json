@@ -73,6 +73,37 @@
     "difficulty": "easy",
     "format": "mc",
     "prompt": "On a city map, Maple Street and Birch Street are parallel, and Central Avenue crosses both of them. Central Avenue meets Maple Street at point $P$ and meets Birch Street at point $Q$. Point $A$ is on Maple Street and point $B$ is on Birch Street, and $A$ and $B$ lie on the same side of Central Avenue. If the measure of angle $APQ$ is $118^\\circ$, what is the measure of angle $PQB$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Maple Street and Birch Street are parallel and Central Avenue crosses them at P and Q. Point A is on Maple Street and point B is on Birch Street, both on the same side of Central Avenue, and angle APQ is 118°.",
+      "points": {
+        "_m1": [-1, 4],
+        "_m2": [10, 4],
+        "_b1": [-1, 0],
+        "_b2": [10, 0],
+        "P": [4.5, 4],
+        "Q": [6.627, 0],
+        "A": [0.8, 4],
+        "B": [2.6, 0],
+        "_top": [5, 5.7],
+        "_bot": [5, -1.5]
+      },
+      "width": 340,
+      "lines": [
+        {"through": ["_m1", "_m2"]},
+        {"through": ["_b1", "_b2"]},
+        {"through": ["P", "Q"]}
+      ],
+      "texts": [
+        {"at": [9, 4], "text": "Maple Street", "dir": [0, 1]},
+        {"at": [9, 0], "text": "Birch Street", "dir": [0, -1]},
+        {"at": [3.809, 5.3], "text": "Central Avenue", "dir": [1, 0]}
+      ],
+      "angles": [
+        {"at": "P", "from": "A", "to": "Q", "label": "118°"}
+      ],
+      "dots": ["A", "B", "P", "Q"]
+    },
     "choices": [
       "$28^\\circ$",
       "$59^\\circ$",
@@ -106,6 +137,20 @@
     "difficulty": "easy",
     "format": "mc",
     "prompt": "A sailmaker cuts two similar triangular sails, sail $KLM$ and sail $RST$, where vertex $K$ corresponds to vertex $R$, vertex $L$ corresponds to vertex $S$, and vertex $M$ corresponds to vertex $T$. In sail $KLM$, $KL = 8$ feet and $LM = 12$ feet. In sail $RST$, $RS = 10$ feet. What is the length, in feet, of $ST$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Two similar triangles, KLM and RST, with KL = 8 feet, LM = 12 feet, and RS = 10 feet; side ST is not labeled.",
+      "points": {"K": [3.381, 7.25], "L": [0, 0], "M": [12, 0], "R": [21.226, 9.063], "S": [17, 0], "T": [32, 0]},
+      "width": 340,
+      "segments": [
+        {"from": "K", "to": "L", "label": "8"},
+        {"from": "L", "to": "M", "label": "12"},
+        ["M", "K"],
+        {"from": "R", "to": "S", "label": "10", "side": "in"},
+        ["S", "T"],
+        ["T", "R"]
+      ]
+    },
     "choices": [
       "$9.6$",
       "$14$",
@@ -157,6 +202,19 @@
     "difficulty": "easy",
     "format": "mc",
     "prompt": "A jeweler shapes a pendant as right triangle $PQR$, where angle $R$ measures $90^\\circ$ and angle $P$ measures $30^\\circ$. The hypotenuse $\\overline{PQ}$ measures $14$ millimeters. What is the length, in millimeters, of $\\overline{QR}$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Right triangle PQR with the right angle at R, a 30° angle at P, and hypotenuse PQ = 14.",
+      "points": {"P": [12.124, 0], "Q": [0, 7], "R": [0, 0]},
+      "polygons": [["P", "Q", "R"]],
+      "segments": [
+        {"from": "P", "to": "Q", "label": "14"}
+      ],
+      "angles": [
+        {"at": "R", "from": "P", "to": "Q", "right": true},
+        {"at": "P", "from": "Q", "to": "R", "label": "30°"}
+      ]
+    },
     "choices": [
       "$7$",
       "$7\\sqrt{2}$",
@@ -190,6 +248,15 @@
     "difficulty": "easy",
     "format": "mc",
     "prompt": "In right triangle $FGH$, angle $H$ is a right angle. If $\\sin(F) = \\frac{8}{17}$, what is the value of $\\cos(G)$?",
+    "figure": {
+      "type": "geom",
+      "alt": "Right triangle FGH with the right angle at H.",
+      "points": {"F": [15, 0], "G": [0, 8], "H": [0, 0]},
+      "polygons": [["F", "G", "H"]],
+      "angles": [
+        {"at": "H", "from": "F", "to": "G", "right": true}
+      ]
+    },
     "choices": [
       "$\\frac{8}{17}$",
       "$\\frac{8}{15}$",

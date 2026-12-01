@@ -1,0 +1,309 @@
+[
+ {
+  "id": "rw-cs-hard-023",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an article about materials science.",
+  "stimulus": "To make silicon useful in electronics, engineers do something that appears to undo decades of effort at refinement: they add impurities on purpose. A perfectly pure silicon crystal conducts almost no current at room temperature, whereas a crystal containing a few foreign atoms per million supplies the charge carriers that let it act as a switch. Doping is therefore ______: it seems to sabotage the purity so painstakingly achieved, yet it is exactly what gives the material its value.",
+  "blankToken": "______",
+  "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+  "choices": [
+   "arbitrary",
+   "self-defeating",
+   "makeshift",
+   "paradoxical"
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. “Arbitrary” means chosen at random or without reason. The passage gives a clear reason for doping: the added atoms supply the charge carriers that make silicon work as a switch.",
+   "Incorrect. “Self-defeating” is tempting because doping seems to sabotage purity, but a self-defeating practice undermines its own goal. Doping serves the goal of making silicon useful, so the sentence’s “yet” rules this word out.",
+   "Incorrect. “Makeshift” means improvised as a temporary substitute. The passage presents doping as a standard, deliberate step, and says nothing about it being a stopgap.",
+   "Correct. A paradoxical practice seems at first to contradict itself yet proves sound. The sentence sets “seems to sabotage the purity” against “yet it is exactly what gives the material its value,” which is the pattern of a paradox."
+  ],
+  "explanation": "The blank is followed by a colon and a contrast. Doping “seems to sabotage the purity so painstakingly achieved,” “yet it is exactly what gives the material its value.” The word must therefore name something that looks self-contradictory on the surface but turns out to be justified, which is the meaning of “paradoxical.” “Self-defeating” captures only the first half of the contrast and wrongly implies that doping defeats its own purpose, when the passage says it achieves it. “Arbitrary” and “makeshift” both deny that doping is a reasoned and deliberate technique, which the passage contradicts.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-hard-024",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a novel of manners in the style of the nineteenth century.",
+  "stimulus": "Mr. Hargrave’s civility was of that kind which asks nothing and gives nothing. He received every guest with a bow exactly proportioned to the guest’s rank, spoke to each of the weather, and dismissed them all with the same inclination of the head. It was not that he disliked society; he merely regarded it as a duty to be discharged with economy.",
+  "prompt": "As used in the text, what does the word “economy” most nearly mean?",
+  "choices": [
+   "careful management of money in a household",
+   "restraint in the effort and feeling one spends",
+   "an organized system of trade and production",
+   "avoidance of waste in the use of materials"
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. This is the most familiar sense of “economy,” and the word “discharged” (as of a debt) makes it tempting. But the passage is about how Mr. Hargrave treats guests, not about household money.",
+   "Correct. Mr. Hargrave gives each guest a bow fitted to rank, one remark about the weather, and the same nod of dismissal. He spends no more effort or feeling on society than duty requires, which is economy in the sense of restraint.",
+   "Incorrect. This is the sense used by economists, for a system of trade and production. The passage describes one man’s manner, not a system of any kind.",
+   "Incorrect. “Avoidance of waste” is close to the idea of thrift, but the passage does not concern materials. What Mr. Hargrave is sparing with is effort and feeling."
+  ],
+  "explanation": "The sentence says Mr. Hargrave regarded society “as a duty to be discharged with economy,” and the preceding sentences show what he does: a bow “exactly proportioned” to rank, a remark about the weather, and the same nod at parting. Each gesture is measured and spare, giving guests what duty requires and nothing more, which is economy in the sense of restraint in expending effort and feeling. The money-related senses are tempting because “discharged” suggests paying a debt, but nothing in the passage concerns money, trade, or materials."
+ },
+ {
+  "id": "rw-cs-hard-025",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an essay about a nineteenth-century literary critic.",
+  "stimulus": "The critic Hester Vane has been remembered chiefly for her severity, and admirers and detractors alike repeat the anecdote of the novelist who gave up writing after one of her notices. Yet that reputation is ______. Her surviving reviews of new fiction are frequently warm, and the harshness for which she is remembered appears chiefly in a handful of essays on celebrated authors long dead.",
+  "blankToken": "______",
+  "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+  "choices": [
+   "exaggerated",
+   "groundless",
+   "belated",
+   "predictable"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. The evidence shows that Vane was harsh in some essays, so the reputation has a basis, but her reviews of new fiction are often warm. A reputation that stretches a limited tendency into her whole career is exaggerated.",
+   "Incorrect. “Groundless” means without any basis, which goes too far. The passage grants that some essays, a handful on dead authors, were harsh, so the reputation has some basis.",
+   "Incorrect. “Belated” means coming late. The passage is about whether the reputation matches her writing, not about when it arose.",
+   "Incorrect. “Predictable” means expected in advance. The passage does not say that anyone expected her reputation, and it contrasts her reputation with her warm reviews."
+  ],
+  "explanation": "The word “Yet” signals that the reputation for severity is not fully borne out by her work. The sentences that follow explain: her reviews of new fiction are often warm, and the harshness appears “chiefly in a handful of essays.” Because some harshness exists but is far less widespread than the reputation suggests, “exaggerated” is the precise word. “Groundless” overstates the case by denying any basis at all, while “belated” and “predictable” concern timing and expectation, which the passage does not discuss."
+ },
+ {
+  "id": "rw-cs-hard-026",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an essay in the style of the early twentieth century.",
+  "stimulus": "The orator’s celebrated plainness was a cultivated thing. His admirers supposed that he spoke as a farmer speaks, from the heart and without preparation, but the surviving drafts show every apparently artless phrase written, struck out, and written again, until nothing remained that might make the audience suspect a hand behind the words.",
+  "prompt": "As used in the text, what does the word “cultivated” most nearly mean?",
+  "choices": [
+   "naturally acquired",
+   "polished by education",
+   "deliberately fostered",
+   "carefully concealed"
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. “Naturally acquired” is the very impression the orator’s admirers had, that he spoke “without preparation.” The passage corrects that impression, so it cannot be what “cultivated” means.",
+   "Incorrect. A “cultivated” person is often one who is refined by education, which makes this sense tempting. But the passage says the plainness was worked at through drafts, not that it was a mark of schooling.",
+   "Correct. The drafts show the orator writing, striking out, and rewriting each phrase to achieve the plain effect. His plainness was a quality he deliberately developed and maintained, which is what “cultivated” means here.",
+   "Incorrect. The passage does say a hand was kept from view, which makes “concealed” tempting. But “cultivated” describes how the plainness was produced, through deliberate effort, not how its source was hidden."
+  ],
+  "explanation": "The sentence says the orator’s plainness was “a cultivated thing,” and the rest of the passage explains: admirers believed he spoke without preparation, but drafts show each apparently artless phrase written, struck out, and rewritten. The plainness was therefore a quality he worked at, which is the sense of “deliberately fostered,” the way a gardener cultivates a plant. “Naturally acquired” is the belief the passage corrects. “Carefully concealed” describes what he did with his effort rather than what “cultivated” means, and “polished by education” confuses a different sense of the word with the one used here."
+ },
+ {
+  "id": "rw-cs-hard-027",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an article about island ecology.",
+  "stimulus": "The number of species on an island rises with the island’s area, a regularity so consistent that ecologists summarize it in a simple formula. The formula, however, describes a pattern rather than explaining it. Larger islands may hold more species because they support larger populations, which are less likely to die out; or because they contain a wider range of habitats; or simply because a large island is a bigger target for colonists drifting in from the mainland. The curve fits all three accounts equally well. Telling them apart requires experiments that vary habitat diversity while holding area constant.",
+  "prompt": "Which choice best describes the function of the sentence “The curve fits all three accounts equally well” in the text?",
+  "choices": [
+   "It presents a result that favors one of the three explanations over the other two.",
+   "It identifies a flaw in the formula that the author says better measurements could correct.",
+   "It explains why the accurate formula cannot by itself show which explanation is correct.",
+   "It concedes that the formula fails to describe how island area relates to the number of species."
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. The sentence says the curve fits all three accounts “equally well,” so it favors none of them over the others.",
+   "Incorrect. The author calls the formula a description of a pattern, not an incorrect one, and says the way to tell the accounts apart is experiments that vary habitat diversity, not better measurements of the same data.",
+   "Correct. The formula describes a real pattern, but since the curve fits all three explanations equally well, it cannot show which one is correct. That is why the next sentence calls for experiments that vary habitat diversity while holding area constant.",
+   "Incorrect. The first sentence says the regularity is “so consistent” that it is summarized in a formula. The quoted sentence does not retract this; it points out that the formula does not decide between explanations."
+  ],
+  "explanation": "The passage first establishes that species number rises with area, and that the formula is a description, not an explanation. It then lists three possible explanations. The quoted sentence follows them, noting that the curve fits all three accounts equally well. Its function is to show why the formula cannot decide among the explanations, even though it describes the pattern accurately. The next sentence confirms this by calling for experiments that separate the explanations. The wrong choices claim that the sentence favors one explanation, that it exposes a measurement flaw, or that it concedes that the formula fails to describe the pattern, none of which fits the passage.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-hard-028",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an essay in the manner of the early twentieth century.",
+  "stimulus": "It has become the fashion to describe the village school of the last century as a place of unrelieved severity, where children recited in terror beneath the master’s rod. The diaries kept by pupils and teachers of the period, however, tell a more various story. They record, certainly, punishments that would now shock us; but they record also games at the noon hour, a schoolmistress who sewed new pinafores for the poorest girls, and a master who walked six miles through snow to reopen the school after a storm. To read these diaries is not to excuse the rod, but to see the school as the people in it saw it: as a place both hard and humane.",
+  "prompt": "Which choice best states the main purpose of the text?",
+  "choices": [
+   "To complicate a familiar picture of a historical institution by drawing on firsthand records",
+   "To defend the use of physical punishment in schools by showing that teachers also acted kindly",
+   "To argue that diaries are more trustworthy than other records of what village life was like",
+   "To describe in detail the activities that filled an ordinary day at a village school"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. The author begins with a common picture of village schools as places of unrelieved severity, then uses diaries kept by pupils and teachers to show a more varied reality in which hardship and kindness coexisted.",
+   "Incorrect. The author says reading the diaries is “not to excuse the rod.” The kindness described is offered to complicate the picture of the schools, not to justify punishment.",
+   "Incorrect. The passage uses diaries as its evidence but never compares their trustworthiness with that of other records.",
+   "Incorrect. The passage lists some activities, such as games, sewing pinafores, and a master walking through snow, but these are examples serving an argument, not a description of an ordinary day."
+  ],
+  "explanation": "The opening sentence states a common view: village schools were places of unrelieved severity. The word “however” begins the author’s response, which draws on diaries to show a more varied story, with punishments but also games, kindness, and devotion. The final sentence summarizes the point: the diaries show the school as “a place both hard and humane.” The purpose is to complicate a familiar picture by using firsthand records. The author explicitly says this is not an excuse for the rod, which eliminates the choice about defending punishment, and the passage neither ranks diaries against other sources nor describes a typical day."
+ },
+ {
+  "id": "rw-cs-hard-029",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an article about animal physiology.",
+  "stimulus": "A shrew’s heart beats more than six hundred times a minute; a blue whale’s, fewer than ten. Yet when the number of beats in an average lifetime is calculated for mammals of very different sizes, the totals fall within a single order of magnitude of one another, a regularity that seems almost too tidy to be physical. The tidiness is less mysterious than it appears. Small animals burn energy faster per gram of tissue, so they work through their share of heartbeats quickly, while large animals, burning energy slowly, spread a similar share across decades.",
+  "prompt": "Which choice best describes the overall structure of the text?",
+  "choices": [
+   "It poses a hypothesis about body size and heart rate, describes a test of that hypothesis, and then reports that the results were inconclusive.",
+   "It reports two contrasting measurements, notes a surprising regularity in lifetime totals, and explains why it is less surprising.",
+   "It presents a widely held belief about how long mammals live and then offers measurements that refute that belief for most species.",
+   "It compares the heart of a shrew with the heart of a whale and then argues that large animals live longer than small ones."
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. The passage poses no hypothesis and describes no test. It reports measurements and then explains a pattern in them.",
+   "Correct. The first sentence gives two contrasting heart rates. The next sentence notes that lifetime heartbeat totals are nearly the same across sizes. The last two explain that metabolic rate differs with size, which accounts for the regularity.",
+   "Incorrect. The passage mentions no widely held belief about lifespan, and it does not refute anything. The regularity it describes is explained, not overturned.",
+   "Incorrect. The shrew and the whale are used to show contrast in heart rates, but the passage does not claim that large animals live longer. It claims that lifetime heartbeat totals are similar."
+  ],
+  "explanation": "Trace the passage sentence by sentence. The opening reports two contrasting heart rates, a shrew’s and a whale’s. The second sentence combines that information with lifespan to reveal a surprising regularity: lifetime heartbeat totals are similar across sizes. The third announces that this tidiness is “less mysterious than it appears,” and the fourth explains why: small animals burn energy faster per gram, so they use up their heartbeats sooner, while large animals spread theirs over decades. The structure is thus measurements, regularity, explanation. The wrong choices describe a hypothesis test, a refuted belief, or an argument about longevity, none of which occurs.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-hard-030",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a novel in the style of the nineteenth century.",
+  "stimulus": "Miss Aldous, who for three winters had kept the household accounts in a drawer she never opened, received the news of her inheritance as she received all news: she folded the letter in three and set it beneath the teapot. Later, when the household had gone to bed, she was found at the foot of the stairs in her wrapper, reading it again by the light of the moon. “Money,” she said aloud to the empty hall, “is such an unreasonable thing to have been afraid of.”",
+  "prompt": "Which choice best describes the function of the sentence “‘Money,’ she said aloud to the empty hall, ‘is such an unreasonable thing to have been afraid of’” in the text?",
+  "choices": [
+   "It suggests that Miss Aldous intends to spend her inheritance freely now that she has it.",
+   "It shows that Miss Aldous resents the relative who left her an inheritance so late in life.",
+   "It indicates that Miss Aldous doubts the letter is genuine and wishes to confirm its contents.",
+   "It discloses a private relief that her composed behavior earlier in the passage had kept hidden."
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. Nothing in the passage suggests that Miss Aldous plans to spend the money. Her remark concerns her fear of money, not what she will do with it.",
+   "Incorrect. The passage does not mention who left the inheritance, and her remark is a wry reflection on her own fear, not a complaint about anyone else.",
+   "Incorrect. She reads the letter “again,” but her remark treats the inheritance as real and speaks of her own fear, so it does not suggest doubt about the letter.",
+   "Correct. Miss Aldous received the news calmly, folding the letter and setting it under the teapot, but in private she rereads it by moonlight and admits to the empty hall that she had been afraid of money. Her remark reveals feelings her earlier calm hid."
+  ],
+  "explanation": "The first sentence shows Miss Aldous’s public behavior: she had avoided her accounts for three winters, and she met the news of her inheritance by calmly folding the letter and putting it away. The next sentence moves to a private scene, where she rereads the letter at night and speaks aloud to an empty hall. Her remark says that money was an “unreasonable thing to have been afraid of,” which reveals both her earlier fear and her relief. The quoted sentence therefore exposes feeling that her composure had concealed. The wrong choices attribute to her plans, resentment, or doubt that the passage never suggests."
+ },
+ {
+  "id": "rw-cs-hard-031",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two articles about household saving.",
+  "stimulus": "Text 1\nWhen the Marlow Savings Bank began offering accounts that lock deposits for twelve months, depositors who chose the locked accounts saved a third more over the year than depositors who chose ordinary accounts. The conclusion is plain: restricting access to money increases saving.\n\nText 2\nThe comparison tells us little about locks. Depositors were free to choose their account, and those who already wanted to save more are the ones most likely to have chosen to lock their money away. To learn the effect of the lock itself, the bank would have to assign accounts at random, which it did not do.",
+  "prompt": "Which choice best describes the relationship between Text 1 and Text 2?",
+  "choices": [
+   "Text 2 suggests that the savings figures Text 1 reports for the two groups of depositors may be inaccurate.",
+   "Text 2 argues that the difference Text 1 reports may reflect who chose locked accounts, not the effect of the lock.",
+   "Text 2 proposes a different restriction on access to money that it expects would raise saving more than a lock would.",
+   "Text 2 reports the results of a randomized trial that confirms the conclusion Text 1 draws about locked accounts."
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. Text 2 does not question that locked-account depositors saved a third more. Its objection is to what that difference shows.",
+   "Correct. Text 2 notes that depositors chose their own accounts and that people who already wanted to save more would be the ones to choose a lock. The difference in saving may therefore come from who chose the lock, not from the lock.",
+   "Incorrect. Text 2 does not propose any other restriction. It says the bank would have to assign accounts at random to learn the lock’s true effect.",
+   "Incorrect. Text 2 says the bank did not assign accounts at random, so no randomized trial took place. Text 2 does not confirm Text 1’s conclusion."
+  ],
+  "explanation": "Text 1 compares depositors who chose locked accounts with those who chose ordinary ones, finds that the first group saved more, and concludes that restricting access increases saving. Text 2 accepts the comparison but attacks the inference: because depositors chose their accounts, those most eager to save may simply have been the ones who chose locks. The difference could reflect who chose the lock instead of what the lock does. Text 2 then says that random assignment would be needed to learn the lock’s effect. It does not dispute the figures, offer another restriction, or report a trial."
+ },
+ {
+  "id": "rw-cs-hard-032",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two articles about sleep research.",
+  "stimulus": "Text 1\nSlow-wave sleep is where memories are consolidated. In one study, volunteers who learned a list of word pairs and were then roused whenever slow-wave sleep began recalled far fewer pairs the next morning than volunteers who slept undisturbed. The stage, it seems, is where recent learning is stabilized.\n\nText 2\nThe recall gap in that study is real, but it does not isolate slow-wave sleep. Being roused again and again is stressful, and the stress hormones it releases are known to impair retrieval. A fair test would disturb volunteers equally often during other stages of sleep and see whether the same decline appears.",
+  "prompt": "Which choice best describes something that the authors of both texts would accept as true?",
+  "choices": [
+   "Slow-wave sleep is the stage of the night during which recent learning is stabilized in memory.",
+   "Stress hormones released when sleepers were roused were largely responsible for the difference in recall.",
+   "Rousing volunteers during other stages of sleep produces the same decline in recall afterward.",
+   "Volunteers roused during slow-wave sleep recalled fewer word pairs than volunteers who were not."
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. This is the conclusion of Text 1. Text 2 argues that the study does not isolate slow-wave sleep, so its author would not accept the conclusion as established.",
+   "Incorrect. Text 2 says stress hormones may impair retrieval and that the study does not isolate slow-wave sleep, but it does not claim that the hormones caused most of the difference, only that they could have contributed to it.",
+   "Incorrect. Text 2 proposes this as a test that has not yet been run, so neither author claims to know its outcome.",
+   "Correct. Text 1 reports that the roused volunteers recalled far fewer pairs, and Text 2 says that “the recall gap in that study is real.” The authors disagree only about what causes the gap."
+  ],
+  "explanation": "The key to this question is separating the evidence from its interpretation. Text 1 reports that volunteers roused from slow-wave sleep recalled far fewer word pairs, and concludes that slow-wave sleep stabilizes learning. Text 2 begins by granting that “the recall gap in that study is real,” but argues that it does not isolate slow-wave sleep because being roused is itself stressful. What both accept, then, is the result: the roused volunteers recalled less. The wrong choices are Text 1’s interpretation, an overstatement of Text 2’s concern, and the outcome of a test that Text 2 only proposes.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-hard-033",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two essays on poetry in the style of the early twentieth century.",
+  "stimulus": "Text 1\nA poet who writes of the ploughman from a study in town is a counterfeiter. He has never felt the cold in the furrow or the weight of the day, and what he offers as rustic song is only his own sentiment in a smock. If the poetry of country labor is to be true at all, it must be made by those who labor.\n\nText 2\nThat the poet sits in a study is not the question, for the ploughman at his own fireside is no less shaped by borrowed songs and conventions than the scholar at his desk. The test of a poem is whether its maker has attended truthfully to what is before him. A townsman who has watched the furrow closely may pass it; a ploughman who sings only what he was taught to sing may fail.",
+  "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1 that true poetry of country labor must be made by those who labor?",
+  "choices": [
+   "By arguing that a poem’s truth depends on the care with which its subject is observed, not on who writes it",
+   "By conceding that only those who have done farm work can judge whether a poem about farm labor is accurate",
+   "By urging poets who live in town to avoid the subject of rural labor unless they have farmed themselves",
+   "By claiming that the borrowed songs and conventions of laborers make their poems less true than those of scholars"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. Text 2 says the test of a poem is whether its maker has “attended truthfully to what is before him,” and that a townsman who watched closely may pass it while a laborer who repeats what he was taught may fail. So truth depends on observation, not occupation.",
+   "Incorrect. Text 2 says a townsman may pass the test and says nothing that restricts the judging of such poems to those who have done farm work.",
+   "Incorrect. Text 2 allows that a townsman who has watched the furrow closely may write a true poem, so it does not urge town poets to avoid rural subjects.",
+   "Incorrect. Text 2 says laborers are shaped by borrowed songs just as scholars are. It does not say that this makes laborers’ poems less true than scholars’ poems."
+  ],
+  "explanation": "Text 1 argues that only laborers can make true poetry of country labor because only they have felt its hardships. Text 2 rejects the premise that where the poet sits matters: laborers, too, are shaped by borrowed songs and conventions. The real test is whether the poet has “attended truthfully” to the subject, and Text 2 says a townsman who watched closely may pass while a laborer who repeats only what he was taught may fail. The author of Text 2 would therefore say that truth depends on the quality of attention rather than on the writer’s occupation. The other choices turn Text 2’s remarks about convention and observation into restrictions or rankings that the text does not state."
+ },
+ {
+  "id": "rw-cs-hard-034",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "hard",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two articles about conservation planning.",
+  "stimulus": "Text 1\nConservation money is limited, so it should go first to the regions with the most plant species found nowhere else. Surveys show that five such regions hold a third of all the endemic plants recorded worldwide.\n\nText 2\nA region’s tally of endemic species reflects how thoroughly botanists have searched it as much as how rich it is. Remote regions that few collectors have visited appear poor in species only because they have been little surveyed. Rankings built on current tallies may therefore direct money toward the places that are best studied.",
+  "prompt": "Which choice best describes the relationship between Text 1 and Text 2?",
+  "choices": [
+   "Text 2 agrees that conservation money is limited but argues that it should be divided evenly among all regions.",
+   "Text 2 gives a further example of the kind of region that Text 1 says should receive conservation money first.",
+   "Text 2 questions whether the tallies cited in Text 1 reliably measure what its recommendation depends on.",
+   "Text 2 rejects the claim in Text 1 that conservation money is limited and argues that more should be raised."
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. Text 2 does not say how the money should be divided, and it does not recommend an even division. Its concern is how reliable the rankings are.",
+   "Incorrect. Text 2 describes little-surveyed regions that look poor in species, which are not the regions that Text 1 recommends. Text 2 offers them as a reason to doubt the rankings.",
+   "Correct. Text 1 recommends funding the regions with the most endemic plant species, as shown by surveys. Text 2 argues that the tallies reflect how thoroughly regions were searched, so the rankings may not measure true richness.",
+   "Incorrect. Text 2 does not discuss how much money is available or say that more should be raised. Its objection concerns how species tallies are produced."
+  ],
+  "explanation": "Text 1 bases a funding priority on survey tallies of endemic species. Text 2 does not reject the priority itself or discuss the size of the budget. Its point is that the tallies depend on how thoroughly each region has been searched, so a little-surveyed region may seem poor in species only because few collectors have visited it. If so, the rankings may direct money to places that are simply well studied. Text 2 therefore questions whether the evidence in Text 1 measures what the recommendation requires. The other choices attribute to Text 2 an even-division proposal, an example supporting Text 1, or a claim about the budget, none of which appears.",
+  "context": "science"
+ }
+]

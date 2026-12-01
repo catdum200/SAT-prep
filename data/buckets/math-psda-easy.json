@@ -123,6 +123,16 @@
     "difficulty": "easy",
     "format": "mc",
     "prompt": "A chemist plotted the mass $y$, in grams, of a growing crystal against the number of days $x$ the crystal had been in solution. The line of best fit for the scatterplot is given by the equation $y = 6.5x + 4$. According to this line of best fit, what is the predicted mass, in grams, of the crystal after $8$ days?",
+    "figure": {
+      "type": "graph",
+      "alt": "Scatterplot of the mass of a crystal, in grams, against the number of days it had been in solution, for days 1 through 7, with the line of best fit drawn.",
+      "x": {"min": 0, "max": 10, "step": 1, "title": "Days in solution"},
+      "y": {"min": 0, "max": 80, "step": 10, "title": "Mass (grams)"},
+      "scatter": [[1, 11.9], [2, 15.2], [3, 24.1], [4, 31.2], [5, 34.4], [6, 41.8], [7, 51.4]],
+      "lines": [
+        {"m": 6.5, "b": 4}
+      ]
+    },
     "choices": [
       "$10.5$",
       "$38.5$",

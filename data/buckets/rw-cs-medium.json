@@ -114,14 +114,14 @@
     "stimulus": "Astronomers cataloging the thousands of known exoplanets face a stubborn bias: the two most productive detection methods, transit photometry and radial velocity, both favor massive planets orbiting close to their stars. Such worlds tug hardest on their stars and block the most starlight, so they announce themselves first. A survey of the catalog therefore says less about which planets are common than about which planets are easy to notice. Only in the past decade have direct-imaging campaigns begun to fill in the catalog's far edges, where small, distant planets had been hiding all along.",
     "prompt": "Which choice best states the function of the third sentence (\"A survey . . . to notice\") in the text as a whole?",
     "choices": [
-      "It introduces a disagreement among astronomers about how the exoplanet catalog ought to be compiled.",
-      "It proposes a new detection method capable of finding planets that current techniques miss.",
+      "It introduces a disagreement among astronomers about how the catalog of thousands of known exoplanets ought to be compiled.",
+      "It proposes a new detection method capable of finding the small, distant planets that transit photometry and radial velocity miss.",
       "It states the conclusion about the catalog that follows from the properties of the detection methods just described.",
       "It concedes a weakness in a claim that the remainder of the text goes on to refute."
     ],
     "answer": 2,
     "distractorNotes": [
-      "Incorrect. The text describes a technical limitation shared by all users of these methods, not a dispute between rival camps of astronomers. No second position, no opposing researcher, and no debate about compilation practice appears anywhere in the passage.",
+      "Incorrect. The text describes a technical limitation shared by everyone using these methods to catalog the thousands of known exoplanets, not a dispute between rival camps of astronomers. No second position, no opposing researcher, and no debate about compilation practice appears anywhere in the passage.",
       "Incorrect. Direct imaging is mentioned, but in the fourth sentence and as an existing program already underway (\"Only in the past decade have direct-imaging campaigns begun\"). The third sentence proposes nothing; this choice attributes the content of a neighboring sentence to the wrong one.",
       "Correct. The first two sentences explain why transit photometry and radial velocity preferentially detect large, close-in planets. The signal word \"therefore\" marks the third sentence as the inference drawn from that explanation: because of what the methods can see, the catalog measures detectability rather than abundance. The sentence converts the mechanism into its consequence for the catalog.",
       "Incorrect. Nothing in the text refutes the third sentence. The closing sentence reports that direct imaging is now finding the small, distant planets that had been \"hiding all along,\" which confirms the bias rather than overturning it. The choice mistakes evidence of progress against a problem for evidence that the problem was misdiagnosed."
@@ -139,14 +139,14 @@
     "stimulus": "When mechanical looms reached the mills of the Merrimack Valley in the 1820s, owners predicted that a weaver's workday would shorten. It did not. Because a single operator could now tend several looms, the cost of an hour of weaving fell, and cloth that had been something of a luxury found a mass market; demand grew faster than output per worker did. Mills answered by adding shifts rather than trimming them. The episode has become a standard illustration of what economists call the rebound effect: gains in efficiency are swallowed by increases in consumption.",
     "prompt": "Which choice best describes the overall structure of the text?",
     "choices": [
-      "It describes a technological innovation, catalogs the objections workers raised against it, and assesses whether those objections proved warranted.",
+      "It describes a technological innovation, catalogs the objections the valley's mill workers raised against it, and assesses whether those objections proved warranted.",
       "It presents a prediction, notes that events failed to bear it out, explains the mechanism responsible, and identifies the principle the case illustrates.",
-      "It defines an economic principle, applies it to a historical case, and then acknowledges a second case the principle cannot explain.",
+      "It defines an economic principle, applies it to the case of the Merrimack Valley mills in the 1820s, and then acknowledges a second case the principle cannot explain.",
       "It traces a gradual reduction in working hours and attributes that reduction to shifts in consumer demand."
     ],
     "answer": 1,
     "distractorNotes": [
-      "Incorrect. No objections appear in the text. The only forecast quoted belongs to the mill owners, and it was optimistic rather than critical. Workers are mentioned solely as the operators tending the looms; their views are never reported, so there is nothing for the text to assess as warranted or unwarranted.",
+      "Incorrect. No objections appear in the text. The only forecast quoted belongs to the mill owners, and it was optimistic rather than critical. The valley's mill workers are mentioned solely as the operators tending the looms; their views are never reported, so there is nothing for the text to assess as warranted or unwarranted.",
       "Correct. The text runs in exactly this order: owners predicted shorter days (sentence 1); \"It did not\" (sentence 2) reports the prediction's failure; sentences 3 and 4 supply the causal chain—lower hourly cost, a mass market, demand outrunning productivity, and mills adding shifts; and the final sentence names the general pattern, the rebound effect, that the episode exemplifies.",
       "Incorrect. The order is reversed. The rebound effect is named in the last sentence as the lesson drawn from the case, not defined at the outset and then applied. The text also discusses a single case, the Merrimack Valley mills, and never presents an example the principle fails to cover.",
       "Incorrect. This misstates the outcome. Hours did not fall gradually or otherwise—\"It did not\"—and the mills responded by adding shifts. Rising consumer demand is indeed part of the explanation, but it explains why hours failed to drop, not a reduction that never occurred."
@@ -191,15 +191,15 @@
     "choices": [
       "By contending that the hand measurements Feld relies on cannot reliably establish the age of the people who made the stencils.",
       "By arguing that the stencils were in fact produced by adult women rather than by children.",
-      "By pointing out that hand stencils occur on too many continents for any single explanation to account for them.",
-      "By conceding that Feld's interpretation holds for some caves while denying that it holds for caves on other continents."
+      "By pointing out that hand stencils, which appear on four continents, are too widespread for any single explanation to account for them all.",
+      "By conceding that Feld's interpretation holds for some caves while denying that it holds for caves on the other continents where hand stencils appear."
     ],
     "answer": 0,
     "distractorNotes": [
       "Correct. Feld's chain of reasoning runs from small, slender-fingered stencils to child makers to caves as teaching sites. Okoro attacks the first link: because adult female and adolescent male hands overlap heavily in length and finger ratio, size cannot identify the maker's age. Her closing sentences say this directly—she grants that many stencils are small and denies that smallness reveals who made them.",
       "Incorrect. Okoro names adult female hands only as one of the overlapping groups that makes size-based sorting impossible; she is not nominating them as the true artists. Her point is that the measurements cannot settle the question at all, which is a refusal to identify the makers, not a rival identification.",
       "Incorrect. The four continents are a detail from Text 1 that Text 2 never takes up. Okoro's objection is methodological—about what hand measurements can and cannot show—and it would apply just as forcefully to stencils from a single cave.",
-      "Incorrect. Okoro offers no geographic exception. Her evidence concerns the anatomy of human hands generally, so if it undermines Feld's inference anywhere it undermines it everywhere. This choice invents a partial concession the text does not make."
+      "Incorrect. Okoro offers no geographic exception, though Text 1 does note that stencils appear on four continents. Her evidence concerns the anatomy of human hands generally, so if it undermines Feld's inference anywhere it undermines it everywhere. This choice invents a partial concession the text does not make."
     ],
     "explanation": "Feld's argument in Text 1 depends on a single inference: small stencils with slender fingers mean child makers, and child makers mean the caves were used for teaching. Okoro's response in Text 2 targets that inference rather than the observation behind it. Her comparison of living populations shows that adult female hands and adolescent male hands overlap so much in length and finger proportion that size cannot distinguish one group from the other. Her final two sentences make the shape of the objection explicit: she accepts that many stencils are small but denies that smallness reveals who made them. The credited choice states that objection. The others have her naming a different group of makers, borrowing an unrelated detail about geographic spread, or granting Feld a regional exception—none of which her methodological argument supports."
   },

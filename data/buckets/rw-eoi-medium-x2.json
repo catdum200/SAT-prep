@@ -1,0 +1,301 @@
+[
+  {
+    "id": "rw-eoi-medium-011",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Environmental DNA (eDNA) sampling detects animals by finding traces of genetic material that they shed into the water around them.\n- Traditional fish surveys capture fish in nets or stun them with electric currents.\n- Ecologist Priya Nambiar compared the two methods in 15 streams.\n- Nambiar’s eDNA samples detected every fish species that nets caught, plus four rare species that nets missed.\n- Nambiar’s team collected the water samples over a single week in June.",
+    "prompt": "The student wants to present the result of Nambiar’s comparison that shows an advantage of eDNA sampling over netting. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Unlike traditional fish surveys, which capture fish in nets or stun them with electric currents, eDNA sampling detects animals through genetic material they shed into the water.",
+      "In Nambiar’s comparison of 15 streams, eDNA sampling detected every species that netting caught and also four rare species that netting missed.",
+      "Nambiar compared eDNA sampling with netting in 15 streams, collecting the water samples over a single week in June.",
+      "Nambiar’s eDNA samples detected every fish species that nets caught in the 15 streams."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This contrasts how the two methods work, but it does not report any result of Nambiar’s comparison.",
+      "Correct. It reports the comparison’s result and includes the four extra rare species, which is where eDNA outperformed netting.",
+      "Incorrect. It describes the design of the comparison but reports no result.",
+      "Incorrect. This reports a result, but one that shows eDNA only matching netting; the advantage is in the additional rare species."
+    ],
+    "explanation": "The goal has two parts: the sentence must report a result of Nambiar’s comparison, and that result must show eDNA doing better than netting. Detecting every species that nets caught only shows equality; the four rare species that nets missed show the advantage. The other choices describe method differences or study design without a result, or give a result that shows no advantage.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-012",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Many gardeners believe that more fertilizer always means bigger tomatoes. Horticulturist Dina Park tested the idea on 40 tomato plants given different amounts of fertilizer. Plants given a moderate amount produced the heaviest fruit. ______ plants given the largest amount produced fewer tomatoes than plants given none, probably because the excess nutrients damaged their roots.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Similarly,",
+      "Therefore,",
+      "Meanwhile,",
+      "In fact,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Similarly” would suggest that the largest-dose plants did the same thing as the moderate-dose plants, but their outcome was much worse.",
+      "Incorrect. “Therefore” would make the poor result of the largest dose follow from the moderate dose’s success, which is not a logical consequence.",
+      "Incorrect. “Meanwhile” signals events happening at the same time, not a strengthened point.",
+      "Correct. The last sentence pushes the point further: beyond a moderate amount, more fertilizer was not just unhelpful but harmful. “In fact” introduces that stronger claim."
+    ],
+    "explanation": "The passage challenges the belief that more fertilizer is always better. The moderate-dose result shows that more is not necessarily better, and the sentence after the blank goes further by reporting that the largest dose did worse than no fertilizer at all. “In fact,” marks a follow-up that intensifies the preceding point. “Similarly” and “Meanwhile” misdescribe the relationship, and “Therefore” treats the final result as caused by the moderate-dose result, which it is not.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-013",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- A villanelle is a 19-line poem made of five three-line stanzas followed by a final stanza of four lines.\n- The first and third lines of the opening stanza return, one after the other, as refrains at the end of later stanzas.\n- Because the same lines keep returning, a villanelle often seems to circle back on a thought it cannot leave behind.\n- Marguerite Ashby’s villanelle “The Tide Table” takes up her father’s years as a ferry pilot.\n- Many villanelles are written about grief or obsession.",
+    "prompt": "The student wants to introduce the villanelle to readers unfamiliar with the form, including how its structure shapes the feel of the poems. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "A villanelle is a 19-line poem in which two lines from the opening stanza return as refrains, so that the poem seems to circle back on a thought it cannot leave behind.",
+      "A villanelle is a 19-line poem of five three-line stanzas and a final four-line stanza, in which the first and third lines of the opening stanza return, one after the other, as refrains.",
+      "Marguerite Ashby’s villanelle “The Tide Table” takes up her father’s years as a ferry pilot.",
+      "Many villanelles are written about grief or obsession."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It defines the form and links its repeated lines to the circling feel that the student wants to convey.",
+      "Incorrect. This accurately describes the stanzas and the returning refrains, but it never says how that structure shapes the feel of the poem, which is the second part of the goal.",
+      "Incorrect. This offers one example of a villanelle without explaining what the form is or how it works.",
+      "Incorrect. This notes common subjects for villanelles but does not describe the form or connect its structure to any effect."
+    ],
+    "explanation": "The goal has two requirements: introduce the form, and show how its structure shapes the poems’ feel. The correct choice identifies the villanelle as a 19-line poem with returning refrains and states the resulting circling effect. The distractors each use true notes but give only the structure without its effect, a single example, or common subject matter."
+  },
+  {
+    "id": "rw-eoi-medium-014",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "The city’s new bike lanes cost more than planners had estimated and opened eight months late. ______ by the measure that mattered most, the project has succeeded: within a year, the number of people commuting by bike had doubled.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Therefore,",
+      "Similarly,",
+      "Still,",
+      "Specifically,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Therefore” would make the success a consequence of the overrun and the delay, which is illogical.",
+      "Incorrect. “Similarly” would suggest that the success resembles the problems, but it opposes them.",
+      "Correct. The success is reported despite the cost overrun and delay, which “Still” signals as a concession.",
+      "Incorrect. “Specifically” would introduce a detail that narrows the earlier statement, but the second sentence reverses its direction."
+    ],
+    "explanation": "The first sentence lists the project’s problems; the second says it succeeded where it counted. The writer concedes the problems and affirms the success anyway, and “Still,” marks that move. “Therefore” and “Similarly” misstate the relationship, and “Specifically” would only narrow the first sentence rather than turning against it."
+  },
+  {
+    "id": "rw-eoi-medium-015",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Arctic terns make a round trip of roughly 70,000 kilometers each year between Arctic breeding grounds and Antarctic waters.\n- Terns feed and rest at sea during their journey, which stretches over several months.\n- Bar-tailed godwits fly nonstop from Alaska to New Zealand, a trip of about 11,000 kilometers.\n- The godwit’s flight takes roughly eight days.\n- Both species breed in the far north.",
+    "prompt": "The student wants to contrast the two species’ migration strategies. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Arctic terns and bar-tailed godwits both breed in the far north and both make very long migrations.",
+      "Arctic terns travel roughly 70,000 kilometers each year, feeding and resting at sea during a journey that stretches over several months.",
+      "Whereas Arctic terns cover roughly 70,000 kilometers a year by feeding and resting at sea over several months, bar-tailed godwits cross about 11,000 kilometers from Alaska to New Zealand in a single nonstop flight of roughly eight days.",
+      "Bar-tailed godwits fly nonstop from Alaska to New Zealand, about 11,000 kilometers, in roughly eight days."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This emphasizes what the species have in common, which is the opposite of a contrast.",
+      "Incorrect. This describes only the terns, so there is nothing to contrast them with.",
+      "Correct. It places the terns’ long journey with stops beside the godwits’ shorter nonstop flight, so the difference in strategy is explicit.",
+      "Incorrect. This describes only the godwits, so no contrast appears."
+    ],
+    "explanation": "A contrast needs both species and the feature that separates them. Here the feature is how they travel: terns make a long, stop-and-go trip over months, and godwits make one nonstop flight of about eight days. The correct choice states both sides using a contrasting structure. The distractors stress a similarity or describe only one species.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-016",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "The new parking fees raised enough revenue to repair every downtown sidewalk. ______ they cut the number of cars downtown by one-fifth, which shopkeepers say has made the streets safer for pedestrians.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Moreover,",
+      "Therefore,",
+      "In contrast,",
+      "Instead,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Reduced car traffic is a second benefit of the fees, added to the first, which “Moreover” signals.",
+      "Incorrect. “Therefore” would make the drop in cars a result of the sidewalk repairs, but both outcomes come from the fees themselves.",
+      "Incorrect. “In contrast” would set the two outcomes against each other, but both are benefits.",
+      "Incorrect. “Instead” would mean the fees cut traffic in place of repairing sidewalks, but the passage says they did both."
+    ],
+    "explanation": "The passage lists two effects of the fees: they paid for sidewalk repairs, and they reduced downtown traffic. The second effect adds to the first and points the same way, so “Moreover,” is the logical transition. The sidewalk repairs did not cause the drop in traffic, which rules out “Therefore”; and nothing in the passage contrasts the two effects or presents one as a replacement for the other."
+  },
+  {
+    "id": "rw-eoi-medium-017",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Harlow & Finch is a small bookstore in the town of Tillman.\n- In 2022 it began a matching service: customers fill out a short form about books they have enjoyed, and a staff member picks a book for them.\n- Staff choose each match from the store’s full shelves rather than from the table of bestsellers.\n- In the year after the service began, sales of books by little-known authors rose 35 percent.\n- Total sales at the store rose 8 percent over the same year.",
+    "prompt": "The student wants to explain how the matching service could account for the rise in sales of books by little-known authors. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Total sales at Harlow & Finch rose 8 percent in the year after the matching service began.",
+      "In the year after the matching service began, sales of books by little-known authors rose 35 percent.",
+      "Customers who use the matching service fill out a short form, and a staff member picks a book for them.",
+      "Because staff pick each match from the store’s full shelves rather than from the bestseller table, the matching service plausibly explains why sales of books by little-known authors rose 35 percent in the year after it began."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This reports total sales, not sales of books by little-known authors, and it offers no explanation.",
+      "Incorrect. This reports the rise but gives no explanation of how the service could be responsible.",
+      "Incorrect. This describes how the service works but never links it to any change in sales.",
+      "Correct. It connects a feature of the service (picking from the full shelves, not the bestseller table) to the rise in sales of little-known authors."
+    ],
+    "explanation": "The goal is explanatory: it must connect the service to the rise in sales of little-known authors. The correct choice joins two notes, the staff’s practice of choosing from the full shelves and the 35 percent increase, so the reader sees a plausible mechanism. The distractors report a different figure, report the rise without a reason, or describe the service without any link to sales."
+  },
+  {
+    "id": "rw-eoi-medium-018",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Urban noise affects the daily lives of birds in several ways. ______ male great tits in noisy city streets sing at higher pitches than males in quiet woodland, which helps their songs carry above the low rumble of traffic.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Nevertheless,",
+      "For example,",
+      "Consequently,",
+      "In contrast,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Nevertheless” signals that something holds despite what was just said, but the second sentence supports the first.",
+      "Correct. The great tits’ higher-pitched songs are one specific way urban noise affects birds, which “For example” introduces.",
+      "Incorrect. “Consequently” would treat the great tits’ singing as a result of the general claim, but it is an instance of that claim.",
+      "Incorrect. “In contrast” would signal opposition, but the second sentence illustrates the first."
+    ],
+    "explanation": "The first sentence makes a general claim: urban noise affects birds in several ways. The second sentence names one concrete way, the great tits’ higher-pitched singing. Moving from a general claim to a specific illustration calls for “For example,”. The other options suggest concession, result, or opposition.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-medium-019",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Sociologist Imani Clarke wanted to learn whether remote work changes how often employees talk with colleagues outside their own teams.\n- She analyzed anonymized calendar data for 2,000 employees at one software company over two years.\n- She compared the meetings of employees who worked remotely with those of employees who worked in the office.\n- Employees who worked remotely met with colleagues outside their teams 18 percent less often.\n- The company has offices in three countries.",
+    "prompt": "The student wants to present the aim and methodology of Clarke’s study without stating its results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "To learn whether remote work changes how often employees talk with colleagues outside their own teams, sociologist Imani Clarke compared two years of anonymized calendar data for remote and in-office employees at one software company.",
+      "Clarke found that employees who worked remotely met with colleagues outside their teams 18 percent less often than employees who worked in the office.",
+      "Sociologist Imani Clarke wanted to learn whether remote work changes how often employees talk with colleagues outside their own teams.",
+      "Clarke analyzed anonymized calendar data for 2,000 employees at a software company with offices in three countries."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It states the question being studied and how Clarke investigated it, and it leaves out the finding.",
+      "Incorrect. This states the result, which the student wants to leave out.",
+      "Incorrect. This states the aim only; the methodology is missing.",
+      "Incorrect. This describes some of the data but omits the aim and the comparison that makes up the method."
+    ],
+    "explanation": "The student wants two things (aim and methodology) and wants to withhold a third (the results). The correct choice gives the question and the comparison of remote and in-office employees’ calendars. One distractor gives the result, one gives only the aim, and one gives part of the data with neither the aim nor the comparison."
+  },
+  {
+    "id": "rw-eoi-medium-020",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "At the Ashgrove Cooperative, members vote on every purchase above a set amount. ______ at the neighboring Millbrook Cooperative, a board of three people makes all such decisions.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Likewise,",
+      "Therefore,",
+      "By contrast,",
+      "For example,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Likewise” signals that Millbrook does the same thing as Ashgrove, but it does not.",
+      "Incorrect. “Therefore” would make Millbrook’s system a consequence of Ashgrove’s, and there is no such link.",
+      "Correct. The two cooperatives handle the same kind of decision in opposite ways, which “By contrast” signals.",
+      "Incorrect. “For example” would present Millbrook as an instance of member voting, but Millbrook uses a board."
+    ],
+    "explanation": "Both sentences address how a cooperative makes large purchasing decisions, but the answers differ: all members vote at Ashgrove, while a three-person board decides at Millbrook. That opposition is marked by “By contrast,”. The other options would mean that Millbrook does the same thing, results from Ashgrove’s system, or illustrates it."
+  },
+  {
+    "id": "rw-eoi-medium-021",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Elsbeth Voss, a Danish painter working in the 1910s, painted the same fishing harbor more than 200 times.\n- Kofi Danquah, a Ghanaian painter working in the 1970s, painted the same market square about 300 times.\n- Voss painted in oils on small boards, while Danquah used acrylic paint on large canvases.\n- Both painters said that repeating a single scene let them notice how its light changed from hour to hour.",
+    "prompt": "The student wants to emphasize a similarity between the two painters’ working methods. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Voss painted in oils on small boards, while Danquah used acrylic paint on large canvases.",
+      "Although they worked decades apart and in different media, Voss and Danquah each painted a single scene hundreds of times, saying that the repetition revealed how its light changed from hour to hour.",
+      "Voss painted the same fishing harbor more than 200 times in the 1910s.",
+      "Kofi Danquah, a Ghanaian painter working in the 1970s, painted the same market square about 300 times in acrylic on large canvases, saying that repeating a single scene let him notice how its light changed from hour to hour."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This states a difference in materials and says nothing the painters share.",
+      "Correct. It names the shared practice (repeating one scene hundreds of times, to study changing light) and uses the differences only as a backdrop.",
+      "Incorrect. This describes only Voss, so no similarity can be drawn.",
+      "Incorrect. This describes only Danquah, so no similarity can be drawn."
+    ],
+    "explanation": "The goal is a similarity, so the sentence has to bring the painters together on a shared practice. They differ in era, materials, and scale, but both returned to one scene again and again to watch the light change. The correct choice states this; each distractor either highlights a difference or describes only one painter."
+  },
+  {
+    "id": "rw-eoi-medium-022",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulus": "Drug-resistant infections are becoming harder to treat with existing antibiotics. ______ microbiologists are searching soil, where bacteria have competed with one another for millions of years, for new antibacterial compounds.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Likewise,",
+      "Nevertheless,",
+      "For instance,",
+      "Consequently,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Likewise” would add a similar problem, but the second sentence describes a response.",
+      "Incorrect. “Nevertheless” would indicate that the search happens despite the problem, which reverses the logic.",
+      "Incorrect. “For instance” would present the search as an example of the problem, but it is a reaction to it.",
+      "Correct. The search for new compounds is a response to the growing problem in the first sentence, which “Consequently” signals."
+    ],
+    "explanation": "The first sentence states a problem (resistant infections resisting current antibiotics) and the second describes the scientific response (searching soil for new compounds). A response that follows from a problem is introduced by “Consequently,”. The other options suggest a similar fact, a concession, or an example.",
+    "context": "science"
+  }
+]

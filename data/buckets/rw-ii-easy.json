@@ -11,14 +11,14 @@
     "prompt": "Which choice best states the main idea of the text?",
     "choices": [
       "Okonkwo believes that muralists should be paid directly by the communities they serve.",
-      "Okonkwo learned the craft of painting by studying the work of retired garment workers.",
+      "Okonkwo learned the craft of painting by studying the work of three retired garment workers she met at a community center.",
       "Okonkwo's murals grow out of long conversations with residents of the neighborhoods where she paints.",
       "Okonkwo prefers working in the Fairview district to working in any other neighborhood."
     ],
     "answer": 2,
     "distractorNotes": [
       "Incorrect. This misreads the last sentence. Okonkwo says the paintings 'belong' to the people who told her what to paint, but she is describing artistic credit, not money. Payment, commissions, and funding are never mentioned anywhere in the text.",
-      "Incorrect. This misreads a detail. The three retired garment workers suggested an image for one mural; they did not teach Okonkwo to paint. The text says nothing about how she acquired her skills.",
+      "Incorrect. This misreads a detail. Okonkwo did meet three retired garment workers at a community center, but they suggested an image for one mural; they did not teach her to paint. The text says nothing about how she acquired her skills.",
       "Correct. Every sentence in the text describes the same process: Okonkwo talks with residents first, draws second, and credits the residents with the content of the finished work. The Fairview mural is offered as one illustration of that process. A statement that her murals come out of extended conversation with neighborhood residents covers the whole passage rather than one part of it.",
       "Incorrect. This mistakes a single supporting example for the point of the text. Fairview is introduced with the phrase 'for example' to show how the process works; the passage never compares Fairview with other neighborhoods or says anything about where Okonkwo would rather work."
     ],
@@ -61,14 +61,14 @@
     "prompt": "Which choice best describes the main idea of the text?",
     "choices": [
       "Amadi argues that the canal caused Lyle Junction's population to grow quickly after 1836.",
-      "Amadi argues that farmers near Lyle Junction earned considerably more money once the canal opened.",
-      "Amadi argues that the closing of general stores shows the canal ultimately damaged Lyle Junction.",
-      "Amadi argues that the canal changed the economic role Lyle Junction played rather than merely increasing the town's size."
+      "Amadi argues that farmers near Lyle Junction earned considerably more money once the canal let them ship their grain east.",
+      "Amadi argues that the drop from four general stores to two shows that the canal ultimately damaged the town of Lyle Junction.",
+      "Amadi argues that the canal changed Lyle Junction's economic role rather than merely increasing the town's size."
     ],
     "answer": 3,
     "distractorNotes": [
       "Incorrect. Population is never mentioned. This choice also lands on exactly the reading Amadi rules out in the second sentence, since growing 'bigger' is what she says the canal did not simply do.",
-      "Incorrect. This adds a claim about profits that the text does not make. The passage says only that farmers shipped grain east instead of selling it to neighbors; whether that earned them more, less, or the same is never stated.",
+      "Incorrect. This adds a claim about profits that the text does not make. The passage does say that farmers shipped grain east instead of selling it to neighbors, but whether that earned them more, less, or the same is never stated.",
       "Incorrect. This treats one detail as a verdict. The drop from four general stores to two is presented as part of the town's reorientation toward long-distance shipping, and it appears alongside an enlarged mill and eight new warehouses. Amadi describes a transformation, not a decline, and never says the canal harmed the town.",
       "Correct. Amadi's claim is stated directly and then illustrated: the canal 'did not simply make Lyle Junction bigger; it changed what the town did.' The details that follow, an expanding mill and new warehouses alongside fewer general stores, describe a shift from supplying local neighbors to shipping grain to distant cities, which is a change of role rather than a change of scale."
     ],
@@ -109,8 +109,8 @@
     "prompt": "Which finding, if true, would most strongly weaken Berger's hypothesis?",
     "choices": [
       "The clay used in the Halvern bowls matches clay deposits that occur only in the immediate vicinity of Serrin.",
-      "The glazed bowls found at Halvern are on average slightly smaller than the glazed bowls found at Serrin.",
-      "Several unglazed cooking pots at Halvern were formed from clay dug within walking distance of the site.",
+      "The glazed bowls found at Halvern are on average slightly smaller than the glazed bowls recovered at the coastal city of Serrin.",
+      "Several unglazed cooking pots excavated at Halvern were formed from clay dug within walking distance of the site.",
       "Bowls with a similar blue glaze have also turned up at two inland villages located near Halvern."
     ],
     "answer": 0,
@@ -227,7 +227,7 @@
     "prompt": "Which choice best describes data from the table that support Park's claim?",
     "choices": [
       "Students who reviewed the list in a single session recalled 24 words on average.",
-      "As the gap between review sessions grew from 1 day to 3 days to 7 days, the average number of words recalled rose from 19 to 24 to 29.",
+      "As the gap between review sessions grew from 1 to 3 to 7 days, average recall rose from 19 to 24 to 29 words.",
       "No group in the study recalled as many as 30 of the 40 words.",
       "Students who reviewed with a 1-day gap recalled more words on average than students who reviewed with a 7-day gap."
     ],
@@ -278,15 +278,15 @@
     "prompt": "Which choice most logically completes the text?",
     "choices": [
       "the costly outer positions being shared across the colony instead of falling to the same few birds.",
-      "the huddle's staying in one fixed spot on the ice from the beginning of winter to the end.",
-      "each penguin's ability to raise its own body temperature whenever the wind picks up.",
+      "the whole huddle's staying in one fixed spot on the ice from the beginning of the Antarctic winter to the end.",
+      "each penguin's ability to raise its own body temperature whenever the wind picks up at the exposed edge of the huddle.",
       "the colony's growing larger with each passing winter than it had been the winter before."
     ],
     "answer": 0,
     "distractorNotes": [
       "Correct. The text supplies both halves of the inference. The outer edge is expensive, because birds there lose heat several times faster, and the constant shuffling means every bird spends time there and time in the warm center. If the cost is real and it is distributed across all the birds, then survival rests on that sharing rather than on a few birds absorbing the whole burden.",
       "Incorrect. This contradicts the passage. The text states that the shuffling 'slowly carries the whole group across the ice,' so the huddle demonstrably does not stay in one spot.",
-      "Incorrect. This invents a physiological mechanism the text never describes. The passage explains warmth through position within the huddle and through rotation, not through any internal capacity to generate extra heat on demand.",
+      "Incorrect. This invents a physiological mechanism the text never describes. The exposed edge is real and costly, but the passage explains warmth through position within the huddle and through rotation, not through any internal capacity to generate extra heat on demand.",
       "Incorrect. This introduces a claim about colony size from year to year, which the text never addresses. The passage tracks one colony through one winter and says nothing about how its numbers change over time."
     ],
     "explanation": "The sentence containing the blank begins with 'Because every bird in the colony spends time on the exposed edge and time in the sheltered middle,' so the completion must follow from that rotation together with the facts established earlier. Those facts are that the outer edge is costly, since birds there lose heat several times faster than birds at the center, and that the shuffling from windward edge to downwind side keeps moving birds through both positions. Put together, the exposure is expensive but nobody bears it continuously; it is passed around. Choice A states exactly that and is forced by the passage. Choice B contradicts the text, which says the shuffling moves the whole group across the ice. Choice C supplies an internal heat-generating ability the passage never mentions, substituting physiology for the positional explanation the text actually gives. Choice D shifts to year-over-year colony growth, a topic outside the passage entirely."

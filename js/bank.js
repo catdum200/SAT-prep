@@ -85,6 +85,8 @@ function normalizeQuestion(raw) {
   if (raw.figure) q.figure = raw.figure;
   if (raw.distractorNotes) q.distractorNotes = raw.distractorNotes;
   if (raw.answerNote) q.answerNote = raw.answerNote;
+  if (raw.context) q.context = raw.context;
+  if (raw.blankToken) q.blankToken = raw.blankToken;
 
   if (q.format === 'mc') {
     if (!Array.isArray(raw.choices) || raw.choices.length !== 4) return null;
@@ -156,17 +158,20 @@ export async function bankStats() {
 
 /**
  * Filtered pool for untimed topic practice.
- * `filters` = { sections: [], domains: [], difficulties: [], formats: [] }
+ * `filters` = { sections: [], domains: [], skills: [], difficulties: [],
+ *               formats: [], contexts: [] }   (contexts: e.g. ['science'])
  */
 export async function selectByFilter(filters = {}, { limit = null, seed } = {}) {
   const questions = await allQuestions();
-  const { sections, domains, difficulties, formats } = filters;
+  const { sections, domains, skills, difficulties, formats, contexts } = filters;
 
   const pool = questions.filter((q) => {
     if (sections && sections.length && !sections.includes(q.section)) return false;
     if (domains && domains.length && !domains.includes(q.domain)) return false;
     if (difficulties && difficulties.length && !difficulties.includes(q.difficulty)) return false;
     if (formats && formats.length && !formats.includes(q.format)) return false;
+    if (skills && skills.length && !skills.includes(q.skill)) return false;
+    if (contexts && contexts.length && !contexts.includes(q.context)) return false;
     return true;
   });
 

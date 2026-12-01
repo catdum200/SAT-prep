@@ -1,0 +1,373 @@
+[
+  {
+    "id": "rw-ii-easy-023",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Bare rock looks like a hard place to live, yet lichens grow on it throughout the world. A lichen is a partnership between a fungus and an alga. The fungus releases mild acids that slowly dissolve tiny bits of the rock’s surface, and the alga makes food from sunlight. Over many years, the dissolved grains mix with dead lichen to form a thin layer of soil. Eventually, mosses and small plants can take root in that soil.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "A lichen is a partnership between a fungus that releases mild acids and an alga that makes food from sunlight.",
+      "Mosses and small plants must take root on the rock first, because lichens cannot grow until a layer of soil exists.",
+      "Lichens help turn bare rock into a thin soil in which other plants can later take root.",
+      "Lichens grow on bare rock throughout the world, probably because the rock supplies the sunlight that the alga needs to make food."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is accurate, but it only describes what a lichen is made of. It leaves out what lichens accomplish, which is the point of the whole passage.",
+      "Incorrect. This reverses the order of events. Lichens grow on bare rock and make the soil that mosses and small plants use afterward.",
+      "Correct. The passage traces how lichens dissolve rock, build up soil from the grains and dead lichen, and so prepare the way for mosses and small plants.",
+      "Incorrect. The passage says the alga makes food from sunlight, not from the rock. The rock is something the fungus’s acids slowly dissolve."
+    ],
+    "explanation": "The passage begins with a puzzle (life on bare rock) and then explains a sequence. A lichen’s fungus dissolves bits of rock, the grains mix with dead lichen to make soil, and mosses and small plants later root in it. The best statement of the main idea therefore says that lichens help change bare rock into soil for other plants. The choice describing what a lichen is made of gives only one early detail. The choice about mosses coming first reverses the sequence. The choice about sunlight from rock misattributes where the alga gets its energy."
+  },
+  {
+    "id": "rw-ii-easy-024",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The volunteers at Harbor FM, a small community radio station, take turns choosing the music for the weekday morning show. Because the volunteers differ widely in age and taste, a listener might hear a folk ballad, then a drum-heavy dance track, then a jazz standard within a single hour. Station manager Dolores Quint says the variety is deliberate. She believes that people who tune in expecting one kind of song stay only until it ends, while people who never know what comes next tend to keep listening.",
+    "prompt": "According to the text, why does the station manager value the mixture of music on the morning show?",
+    "choices": [
+      "She believes that listeners who cannot predict which song comes next are more likely to keep listening.",
+      "She believes that listeners who tune in expecting one kind of song tend to stay tuned longer than listeners who hear a mixture.",
+      "She hopes that the volunteers, who differ widely in age and taste, will eventually agree on one style for the whole hour.",
+      "She has found that the drum-heavy dance tracks the volunteers choose most often attract the largest morning audience."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The text says Quint thinks people who never know what comes next tend to keep listening.",
+      "Incorrect. This reverses her view. She says listeners expecting one kind of song stay only until it ends.",
+      "Incorrect. The text calls the variety deliberate, so she is not hoping for a single style. The difference in the volunteers’ tastes is the source of the variety.",
+      "Incorrect. The text does not say which tracks the volunteers choose most often or which attract the largest audience."
+    ],
+    "explanation": "The question asks for Quint’s reason for valuing the variety. The last sentence gives it directly: people who expect one kind of song stay only until it ends, while people who never know what comes next tend to keep listening. The correct choice restates that belief. One distractor flips it, so that predictability keeps listeners. Another claims that she wants the volunteers to settle on one style, which contradicts the statement that the variety is deliberate. The last invents audience figures about dance tracks that the text never gives."
+  },
+  {
+    "id": "rw-ii-easy-025",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "A beaver builds a dam from sticks and mud across a stream, and soon the water behind it spreads into a pond. The pond gives the beaver a safe place for its lodge, since land predators have trouble reaching the lodge’s underwater entrance. But the pond helps other animals too. Fish find calm water there to rest and feed, and ducks and herons gather along its edges. When the beaver family eventually leaves, the dam breaks down, and the pond slowly drains and becomes a meadow.",
+    "prompt": "According to the text, what happens after the beaver family leaves the area?",
+    "choices": [
+      "The pond stays where it is for many years, because the sticks and mud of the dam harden after the beavers go.",
+      "The fish that rested and fed in the calm water move to the edges of the pond and build a new lodge there.",
+      "The ducks and herons that gathered along the pond’s edges probably take over the lodge’s underwater entrance and defend it from predators.",
+      "The dam breaks down, and the pond gradually drains and turns into a meadow."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The text says the dam breaks down and the pond drains. Nothing is said about the dam hardening.",
+      "Incorrect. The text mentions fish only as animals that benefit from the calm water. It never says they build anything.",
+      "Incorrect. The text does not say any animal other than the beaver uses the lodge. The ducks and herons only gather along the edges.",
+      "Correct. The final sentence says that once the beavers leave, the dam breaks down and the pond slowly drains and becomes a meadow."
+    ],
+    "explanation": "The question is a detail question, so the answer must match the text. The last sentence says that when the beaver family leaves, the dam breaks down and the pond slowly drains and becomes a meadow. The correct choice says exactly that. The distractors borrow words from the passage (sticks and mud, calm water, ducks and herons, underwater entrance) but attach them to events the text never describes, such as the dam hardening, fish building a lodge, or birds defending the entrance."
+  },
+  {
+    "id": "rw-ii-easy-026",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Fireflies of many species flash in the dark, and each species flashes in its own pattern. Biologist Rina Castellan hypothesizes that these patterns let a male firefly attract mates of his own species and not mates of other species.",
+    "prompt": "Which finding, if true, would most directly support Castellan’s hypothesis?",
+    "choices": [
+      "Fireflies of every species flash more often on warm, humid nights than on cool, dry nights.",
+      "When a light was flashed in the pattern of one species, only the females of that species flashed back.",
+      "When a light was flashed in the pattern of one species, females of several other species flashed back as well.",
+      "Male fireflies of many species begin flashing soon after dark, and fewer of them keep flashing as the night grows colder."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This may be true, but it concerns how weather affects flashing, not whether the patterns attract mates of the same species.",
+      "Correct. If only females of the matching species respond to a species’ pattern, the pattern works to attract the right mates, as Castellan hypothesizes.",
+      "Incorrect. This would weaken the hypothesis. If females of other species answer, the pattern does not single out mates of the male’s own species.",
+      "Incorrect. This describes when males flash. It says nothing about which females respond to their patterns."
+    ],
+    "explanation": "Castellan’s hypothesis is that each species’ flash pattern attracts mates of that species only. Evidence that supports it must show females responding selectively to their own species’ pattern. The correct choice does this: only females of the matching species flashed back. The choice about warm, humid nights is about weather. The choice in which females of several species answer undermines the hypothesis. The choice about males flashing after dark concerns timing, not response."
+  },
+  {
+    "id": "rw-ii-easy-027",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "The following describes a fictional poem.",
+    "stimulus": "In the poem “Early Shift,” a speaker describes the hour before sunrise, when she wakes to make bread for the town’s only bakery. A critic claims that the poem presents the speaker’s solitary work as a source of quiet pride rather than as a burden.",
+    "prompt": "Which quotation from “Early Shift” most effectively illustrates the claim?",
+    "choices": [
+      "“Before the first bus, the street is empty, and the cold of the stone floor creeps up through my boots.”",
+      "“Before the first bus, I shape the loaves, and the dark hums with all that my hands have made.”",
+      "“I light the oven, check the clock, and wonder who will taste the bread before noon.”",
+      "“Others sleep behind their windows while I stand alone, and no one thanks the hands that knead.”"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This stresses the discomfort of the hour and the emptiness around her. It presents the work as hard, not as a source of pride.",
+      "Correct. The speaker works alone before dawn, and the image of the dark humming with what her hands have made expresses quiet pride in the work.",
+      "Incorrect. This describes her routine and a passing curiosity. It does not show pride or burden.",
+      "Incorrect. This presents her solitary work as unappreciated, which supports the idea of a burden rather than the critic’s claim."
+    ],
+    "explanation": "The critic claims that the poem treats the speaker’s solitary work as a source of quiet pride. The best quotation must show the speaker alone at work and feeling satisfied by it. The line about the dark humming with what her hands have made does both. The line about the cold stone floor stresses discomfort. The line about lighting the oven and wondering about customers is neutral. The line about no one thanking her suggests resentment, which is the opposite of the critic’s claim."
+  },
+  {
+    "id": "rw-ii-easy-028",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The Riverside Branch Library began a weekly story hour for four-year-olds last spring. Branch manager Gil Ostrander claims that the story hour has made the neighborhood’s young children more eager readers. As evidence, he points out that checkouts of picture books at the branch rose by a third in the six months after the program began.",
+    "prompt": "Which finding, if true, would most directly weaken Ostrander’s claim?",
+    "choices": [
+      "The story hour is held on Tuesday mornings, a time when the Riverside branch usually has the fewest visitors.",
+      "Families who attend the story hour check out more picture books each month than families who do not attend.",
+      "Many of the children who attend the story hour say that their favorite part is singing songs with the librarian.",
+      "Over the same six months, picture-book checkouts rose by a third at the town’s other library branch, which has no story hour."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The day and time of the program do not bear on whether the increase in checkouts was caused by the story hour.",
+      "Incorrect. This would support Ostrander’s claim, not weaken it, because it links the story hour to more picture-book checkouts.",
+      "Incorrect. A favorite activity at the story hour does not show whether the program increased or failed to increase reading.",
+      "Correct. If checkouts rose just as much where no story hour exists, the rise at Riverside probably has another cause, so it does not show that the story hour made children more eager readers."
+    ],
+    "explanation": "Ostrander infers a cause (the story hour) from an increase in picture-book checkouts. A finding that weakens the claim offers another explanation for the increase. If checkouts rose by the same amount at a branch with no story hour, something other than the program probably explains the rise. The choice about Tuesday mornings is irrelevant, the choice about attendees’ checkouts would strengthen the claim, and the choice about the children’s favorite part concerns enjoyment of songs, not reading."
+  },
+  {
+    "id": "rw-ii-easy-029",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Student Priya Nair soaked bean seeds in water at four different temperatures, using 40 seeds at each temperature, and counted how many had sprouted after seven days. She concludes that these seeds sprout best in moderately warm water rather than in the coldest or the warmest water she tested.",
+    "table": {
+      "caption": "Bean Seeds Sprouted out of 40 after Seven Days, by Water Temperature",
+      "headers": [
+        "Water temperature (°C)",
+        "Seeds sprouted (out of 40)"
+      ],
+      "rows": [
+        [
+          "5",
+          "2"
+        ],
+        [
+          "15",
+          "18"
+        ],
+        [
+          "25",
+          "36"
+        ],
+        [
+          "35",
+          "11"
+        ]
+      ]
+    },
+    "prompt": "Which choice best uses data from the table to support Priya’s conclusion?",
+    "choices": [
+      "The most seeds sprouted at 25°C, 36 of 40, while far fewer sprouted at the coldest and warmest temperatures, 2 at 5°C and 11 at 35°C.",
+      "More seeds sprouted at 15°C than at 5°C, 18 compared with 2, so the number of sprouted seeds rose as the water got warmer.",
+      "The most seeds sprouted at 35°C, 36 of 40, while far fewer sprouted at the cooler temperatures, 2 at 5°C and 11 at 25°C.",
+      "Fewer than half of the 40 seeds sprouted at every temperature except 25°C, where exactly half of them sprouted."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The peak at 25°C, with lower counts at both extremes, matches the claim about moderately warm water.",
+      "Incorrect. These two values are accurate, but the number of sprouted seeds fell between 25°C and 35°C, so it did not keep rising. This choice ignores the warmest water.",
+      "Incorrect. The values are attached to the wrong temperatures. Thirty-six seeds sprouted at 25°C, and 11 sprouted at 35°C.",
+      "Incorrect. At 25°C, 36 of 40 seeds sprouted, which is far more than half. The statement misreads the value at 25°C."
+    ],
+    "explanation": "Priya’s conclusion has two parts: sprouting is best at a moderate temperature, and it is worse at both the coldest and the warmest. The table shows 36 sprouted seeds at 25°C, compared with 2 at 5°C and 11 at 35°C, so the correct choice reports the peak and both lower values. The choice comparing 15°C and 5°C is accurate but covers only the cold end. The choice that swaps temperatures misplaces the values. The choice saying exactly half sprouted at 25°C misreads 36 of 40."
+  },
+  {
+    "id": "rw-ii-easy-030",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "A student council member, Jonas Aldrete, surveyed 100 sixth graders and 100 eighth graders at his school about how they usually get to school. He claims that eighth graders are more likely than sixth graders to bike to school and less likely to be driven by car.",
+    "table": {
+      "caption": "How Students Usually Get to School, by Grade (Percent of Students Surveyed)",
+      "headers": [
+        "Grade",
+        "Walk",
+        "Bike",
+        "Bus",
+        "Car"
+      ],
+      "rows": [
+        [
+          "Sixth",
+          "28",
+          "6",
+          "38",
+          "28"
+        ],
+        [
+          "Eighth",
+          "24",
+          "22",
+          "40",
+          "14"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Jonas’s claim?",
+    "choices": [
+      "Of the sixth graders surveyed, 22 percent bike and 14 percent arrive by car, compared with 6 percent and 28 percent of the eighth graders.",
+      "In both grades, taking the bus was the most common way to get to school, with 38 percent of sixth graders and 40 percent of eighth graders.",
+      "Of the eighth graders surveyed, 22 percent bike and 14 percent arrive by car, compared with 6 percent and 28 percent of the sixth graders.",
+      "Walking was more common among eighth graders than among sixth graders, at 24 percent compared with 28 percent."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The grades are swapped. The 22 percent and 14 percent figures belong to the eighth graders.",
+      "Incorrect. These values are accurate, but the bus is not part of Jonas’s claim, so they do not support it.",
+      "Correct. Eighth graders bike more (22 percent versus 6 percent) and are driven less (14 percent versus 28 percent), matching both parts of the claim.",
+      "Incorrect. The numbers show the opposite: 28 percent of sixth graders walk, which is more than the 24 percent of eighth graders. Walking is also not part of the claim."
+    ],
+    "explanation": "Jonas’s claim compares two grades on two ways of getting to school: biking and being driven. The table shows 22 percent of eighth graders biking against 6 percent of sixth graders, and 14 percent of eighth graders arriving by car against 28 percent of sixth graders. That supports both parts of the claim. The choice that swaps the grades reverses the pattern. The choice about the bus uses accurate figures for a topic the claim does not address. The choice about walking misreads the numbers and is also off topic."
+  },
+  {
+    "id": "rw-ii-easy-031",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Lucia Verdi manages a small community theater that offers a matinee and an evening performance of each play on Friday, Saturday, and Sunday. After one season she averaged the audience size for each type of performance on each day. She concludes that matinees draw larger audiences than evening shows on the weekend days but not on Friday.",
+    "table": {
+      "caption": "Average Audience Size at the Community Theater, by Day and Performance",
+      "headers": [
+        "Day",
+        "Matinee",
+        "Evening"
+      ],
+      "rows": [
+        [
+          "Friday",
+          "85",
+          "140"
+        ],
+        [
+          "Saturday",
+          "210",
+          "190"
+        ],
+        [
+          "Sunday",
+          "230",
+          "120"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that illustrate Verdi’s conclusion?",
+    "choices": [
+      "The Sunday matinee had the largest average audience of any performance, 230 people, and the Friday matinee had the smallest, 85 people.",
+      "On Saturday and Sunday, evening shows averaged 210 and 230 people and matinees 190 and 120, but on Friday the evening show averaged 85 and the matinee 140.",
+      "Matinees averaged more people than evening shows on all three days, with the biggest gap on Sunday, where 230 people attended the matinee.",
+      "On Saturday and Sunday, matinees averaged 210 and 230 people and evening shows 190 and 120, but on Friday the matinee averaged 85 and the evening show 140."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. These extremes are accurate, but they do not compare matinees with evening shows on each day, so they do not illustrate the conclusion.",
+      "Incorrect. The two kinds of performance are swapped for every day, which reverses the pattern the table shows.",
+      "Incorrect. On Friday the evening show averaged 140 people, which is more than the 85 people at the matinee, so matinees did not outdraw evening shows on all three days.",
+      "Correct. Both weekend matinees outdrew the evening shows, while on Friday the evening show drew the larger audience."
+    ],
+    "explanation": "Verdi’s conclusion has a contrast built into it: matinees draw more on Saturday and Sunday, but evening shows draw more on Friday. The table gives matinee and evening averages of 210 and 190 on Saturday, 230 and 120 on Sunday, and 85 and 140 on Friday. The correct choice reports all three comparisons correctly. The choice about the largest and smallest audiences is accurate but does not compare the two kinds of performance. The swapped choice reverses the pattern, and the choice claiming a matinee lead on all three days ignores Friday."
+  },
+  {
+    "id": "rw-ii-easy-032",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The Maple Street bus line has two routes. Route 4 runs every ten minutes all day, while Route 9 runs only twice an hour. Last month the transit authority counted the passengers on both routes and found that Route 9 carried nearly as many riders in total as Route 4, even though Route 9 makes far fewer trips. This suggests that, on average, each Route 9 bus is ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "carrying fewer passengers per trip than each Route 4 bus does.",
+      "carrying more passengers on each trip than a typical Route 4 bus does.",
+      "making stops along the street more often than each Route 4 bus does.",
+      "arriving at the bus stops more frequently than each Route 4 bus does."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. With far fewer trips and nearly the same total riders, each Route 9 trip must carry more passengers, not fewer.",
+      "Correct. Route 9 carried nearly the same total with far fewer trips, so each of its trips must have carried more riders on average.",
+      "Incorrect. The passage compares how often the routes run and how many riders they carry. It says nothing about how many stops either route makes.",
+      "Incorrect. The text says that Route 9 runs only twice an hour, while Route 4 runs every ten minutes, so Route 9 arrives less often."
+    ],
+    "explanation": "Total riders equal the number of trips multiplied by the average riders per trip. Route 9 makes far fewer trips than Route 4 but carries nearly as many riders overall, so its average load per trip must be higher. The correct choice states that. The choice with fewer passengers per trip reverses the logic. The choice about stops and the choice about arriving more frequently bring in ideas that are missing from the passage or conflict with it, since Route 9 runs only twice an hour."
+  },
+  {
+    "id": "rw-ii-easy-033",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "In autumn, many trees stop making chlorophyll, the pigment that gives leaves their green color. As the chlorophyll breaks down, the yellow and orange pigments that were in the leaf all summer become visible. A botanist noticed that one maple tree in a schoolyard kept bright green leaves for weeks after the maples around it had turned yellow. This observation suggests that the schoolyard maple ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "had no yellow or orange pigments in its leaves during the summer, unlike the maples around it.",
+      "lost its leaves earlier in the autumn than the maples around it did.",
+      "was still making chlorophyll later in the autumn than the maples around it were.",
+      "was making more yellow and orange pigment than the maples around it were."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The text says yellow and orange pigments are in leaves all summer and are hidden by chlorophyll. Green leaves do not show that these pigments are missing.",
+      "Incorrect. The tree kept bright green leaves for weeks, so it did not lose its leaves earlier than the other maples.",
+      "Correct. Leaves stay green as long as chlorophyll is present, so a tree whose leaves stayed green was still making chlorophyll after its neighbors had stopped.",
+      "Incorrect. These pigments are already present in summer and become visible only when chlorophyll breaks down. More of them would not keep leaves green."
+    ],
+    "explanation": "Leaves look green because of chlorophyll, and the yellow and orange pigments show only after chlorophyll breaks down. The schoolyard maple stayed green after its neighbors turned yellow, so its chlorophyll had not yet broken down, which means it was still making chlorophyll later. The choice saying it lacked other pigments ignores that they are present but hidden. The choice about losing leaves early contradicts the green leaves that stayed for weeks. The choice about extra yellow and orange pigment misunderstands why those colors appear in autumn."
+  },
+  {
+    "id": "rw-ii-easy-034",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Snow is full of tiny air pockets, which makes it a poor conductor of heat. On a winter night when the air temperature falls far below freezing, the ground under a thick blanket of snow stays close to freezing, while nearby bare ground freezes hard. Small animals such as voles can therefore stay active beneath the snow, and plants whose roots lie just below the surface of the ground are probably ______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "less likely to be damaged by freezing temperatures where snow covers the ground than where it does not.",
+      "more likely to be damaged by freezing temperatures where snow covers the ground than where it does not.",
+      "likely to be eaten by voles before the snow covering the ground has melted in spring.",
+      "unaffected by freezing air temperatures whether or not snow covers the ground above them."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The snow keeps the ground near freezing instead of letting it freeze hard, so roots just below the surface under snow face less severe cold.",
+      "Incorrect. This reverses the logic. Snow keeps the ground from freezing hard, so roots beneath it should be better protected, not more exposed.",
+      "Incorrect. The text says voles stay active beneath the snow but never says they eat plant roots, so this goes beyond the passage.",
+      "Incorrect. The text says nearby bare ground freezes hard, so roots without a snow cover are exposed to the cold. Only the ground under snow stays close to freezing."
+    ],
+    "explanation": "The passage says snow is a poor heat conductor, so the ground beneath it stays near freezing while bare ground freezes hard. Roots just below the surface under snow are therefore insulated from the harshest cold and are less likely to be damaged. The correct choice states this. The reversed choice says the opposite. The choice about voles eating roots adds a claim that the passage does not make. The choice saying roots are unaffected either way ignores that bare ground freezes hard."
+  }
+]

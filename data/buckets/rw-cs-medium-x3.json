@@ -1,0 +1,309 @@
+[
+ {
+  "id": "rw-cs-medium-023",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a magazine profile of an atmospheric scientist.",
+  "stimulus": "When atmospheric physicist Ravi Menon first proposed that dust blown from distant deserts could seed rain clouds over the Alps, many of his colleagues were ______. They did not reject the idea outright, but few were willing to pay for the years of measurements that would be needed to test it.",
+  "blankToken": "______",
+  "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+  "choices": [
+   "dismissive",
+   "oblivious",
+   "skeptical",
+   "enthusiastic"
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. “Dismissive” means treating an idea as not worth consideration. The passage says colleagues “did not reject the idea outright,” so they did not wave it away. The word is tempting because few of them funded the work.",
+   "Incorrect. “Oblivious” means unaware. The colleagues knew about the proposal and made a decision about funding it, so they were not unaware of it.",
+   "Correct. Colleagues doubted the idea enough to withhold money but not enough to reject it outright, and they wanted years of measurements to test it. That attitude is skepticism.",
+   "Incorrect. “Enthusiastic” would suggest eagerness to support the work, but the passage says few colleagues were willing to pay for the measurements."
+  ],
+  "explanation": "The second sentence describes the colleagues’ reaction: they “did not reject the idea outright,” yet “few were willing to pay” for the measurements needed to test it. This is an attitude of doubt that stops short of refusal, which is what “skeptical” means. “Dismissive” goes too far because the idea was not rejected outright, “enthusiastic” contradicts the lack of funding, and “oblivious” suggests the colleagues did not know about the proposal at all.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-medium-024",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a book review.",
+  "stimulus": "Critics of the novel often complain that its plot is too thin, but the complaint overlooks how much of the book’s meaning turns on a single, easily missed exchange in the third chapter. When the heroine mishears a stranger’s remark about the river, every later decision she makes follows from that error. Readers who skim past the exchange may conclude that nothing much happens.",
+  "prompt": "As used in the text, what does the word “turns” most nearly mean?",
+  "choices": [
+   "depends",
+   "rotates",
+   "reverses",
+   "veers"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. The heroine’s mishearing in the third chapter is the source of “every later decision,” so the book’s meaning rests on that exchange. “Turns on” here means “depends on.”",
+   "Incorrect. “Rotates” is the physical meaning of “turn,” as in a wheel turning. Meaning cannot rotate around a conversation in a book.",
+   "Incorrect. “Reverses” fits a plot that turns around or a fortune that turns. The passage does not describe any reversal; it describes how later events depend on an early error.",
+   "Incorrect. “Veers” suggests a sudden change of direction. The passage describes the heroine’s decisions following from one exchange, not the book changing course."
+  ],
+  "explanation": "The sentence says the book’s meaning “turns on” one exchange in the third chapter, and the next sentence explains what the exchange does: every later decision the heroine makes follows from her mishearing. The book’s meaning therefore depends on that moment. “Rotates” is a literal meaning of “turn” that does not fit an abstract idea like meaning, while “reverses” and “veers” suggest a change in direction that the passage never describes."
+ },
+ {
+  "id": "rw-cs-medium-025",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an article about the study of wartime diaries.",
+  "stimulus": "Because the diarist Margit Halloran rarely mentioned the war that dominated her era, historians once judged her journals to be ______ documents. More recent scholars disagree. They argue that her careful notes on bread prices, weather, and the weekly arrival of grain reveal the war’s effects on ordinary households more vividly than any battle report.",
+  "blankToken": "______",
+  "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+  "choices": [
+   "authoritative",
+   "unreliable",
+   "impartial",
+   "trivial"
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. “Authoritative” means trusted as a leading source. Historians who found little about the war in her journals would not have called them authoritative, and the second sentence says later scholars disagree with the earlier view.",
+   "Incorrect. “Unreliable” means not trustworthy. The earlier historians’ complaint was that the journals left out the war, not that what they recorded was false. The later scholars praise her “careful notes.”",
+   "Incorrect. “Impartial” means fair and free of bias. It is tempting because a diarist who rarely mentioned the war might seem to take no side, but the later scholars do not answer a judgment about fairness. They argue that the journals are valuable, which disputes a judgment that they were unimportant.",
+   "Correct. Historians once thought the journals did not matter because they rarely mentioned the war. Later scholars find the same ordinary details valuable. The earlier view is that the journals were unimportant, or trivial."
+  ],
+  "explanation": "The first sentence says historians judged the journals this way because Halloran “rarely mentioned the war.” The next sentences present the opposite view: her notes on prices, weather, and grain reveal the war’s effects. The earlier opinion must therefore have been that the journals held little of value, which is the meaning of “trivial.” “Authoritative” is the reverse of that judgment, “unreliable” suggests a complaint about accuracy that the passage does not make, and “impartial” describes fairness, which is not what the later scholars dispute."
+ },
+ {
+  "id": "rw-cs-medium-026",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Words in Context",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an article about plant biology.",
+  "stimulus": "Plants have no eyes, yet they register differences in light with remarkable precision. A seedling growing in the shade of a neighbor receives light that is relatively rich in far-red wavelengths, because leaves absorb red light and let far-red pass through. Sensing that ratio, the seedling lengthens its stem to grow above the competition.",
+  "prompt": "As used in the text, what does the word “register” most nearly mean?",
+  "choices": [
+   "enroll",
+   "detect",
+   "display",
+   "list"
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. “Enroll” is a meaning of “register” in the sense of signing up, as in registering for a class. Plants do not sign up for anything, so this meaning does not fit.",
+   "Correct. The next sentences describe the seedling “sensing that ratio” of far-red to red light and responding to it. To “register” differences in light is to notice or detect them.",
+   "Incorrect. “Display” would mean to show or exhibit. The passage is about how a seedling takes in information from light, not how it shows anything.",
+   "Incorrect. “List” is a sense of “register” as in a written register of names. The seedling does not write anything down; it senses light."
+  ],
+  "explanation": "The passage says plants “register differences in light,” and the following sentences explain how: the seedling receives light rich in far-red wavelengths and, by “sensing that ratio,” responds by lengthening its stem. So “register” describes taking in information from the light, which means “detect.” The other choices are other meanings of “register” (to sign up, to show, to write down) that do not describe what a seedling does.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-medium-027",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an article about insects.",
+  "stimulus": "For centuries, the so-called jumping beans of northern Mexico have puzzled anyone who set one on a warm palm and watched it hop and roll, and early observers often assumed that the seed itself was reacting to the heat. In the nineteenth century, naturalists who split the seeds open traced the motion instead to the larva of a small moth, which lives inside the hollowed seed and jerks its body against the wall. Later researchers proposed a purpose for the jumping: on sun-baked ground, the hops may carry the seed into shade, where the larva is less likely to overheat and dry out.",
+  "prompt": "Which choice best describes the overall structure of the text?",
+  "choices": [
+   "It describes a natural phenomenon, confirms its accepted explanation, and then gives a second similar example.",
+   "It describes a natural phenomenon, reports that a better explanation replaced an early one, and then notes a proposed function.",
+   "It identifies a mystery in a natural phenomenon, and then argues that it cannot be solved with present methods.",
+   "It compares two explanations of a natural phenomenon, and then recommends the older one."
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. The early explanation (the seed reacting to heat) was replaced rather than shown to be correct, and the passage gives no second example of a similar phenomenon.",
+   "Correct. The passage begins with the hopping seeds, reports that early observers credited the seed itself, says that naturalists later found a moth larva was the cause, and finishes with a proposal about why the larva makes the seed jump.",
+   "Incorrect. The passage reports that the motion was explained in the nineteenth century. It never says the question is unsolvable.",
+   "Incorrect. The passage does mention two explanations, but it presents them in time order and treats the newer one as the answer. It does not recommend the older one."
+  ],
+  "explanation": "Follow the passage in order. First comes the phenomenon, seeds that hop and roll on a warm surface, along with the early explanation that the seed itself was reacting to heat. Next, nineteenth-century naturalists replaced that explanation by finding a moth larva inside the seed as the source of the motion. Last, later researchers suggested why the larva makes the seed jump: the hops may carry it into shade, where the larva is less likely to overheat and dry out. The structure is therefore phenomenon, replacement of an early explanation, then a proposed function. The other choices describe a confirmed explanation, an unsolvable mystery, or a recommendation of the older view, none of which the passage presents.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-medium-028",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from a magazine essay about reading health news.",
+  "stimulus": "Headlines have claimed that people who own dogs live longer than people who do not. The finding is appealing. It is also hard to interpret, because dog owners differ from other people in many respects: they walk more, they are more likely to have yards, and they may have been healthier before they ever adopted a dog. A claim that cannot separate one cause from many is a hypothesis, not a finding.",
+  "prompt": "Which choice best describes the function of the sentence “A claim that cannot separate one cause from many is a hypothesis, not a finding” in the text?",
+  "choices": [
+   "It supplies new evidence that dog owners live longer because of the exercise they get.",
+   "It adds a further difference between dog owners and other people to the list in the preceding sentence.",
+   "It proves that the claim in the headlines about dog owners is false.",
+   "It states the general standard the author uses to judge the claim described earlier in the text."
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. The sentence is about what kinds of claims count as findings. It provides no evidence about exercise or about how long dog owners live.",
+   "Incorrect. The list of differences (walking, yards, earlier health) comes in the preceding sentence. The final sentence draws a general conclusion rather than adding another item.",
+   "Incorrect. Calling the claim a “hypothesis” means it is untested, not that it is false. The author never says dog owners fail to live longer.",
+   "Correct. The sentence gives the rule the author uses: a claim that mixes many causes is only a hypothesis. The preceding sentences show why the dog-owner claim fails that test."
+  ],
+  "explanation": "The first sentences present the claim that dog owners live longer, and then explain that dog owners differ from others in several ways that could also affect lifespan. The last sentence steps back from the example and states a general rule: a claim that cannot separate one cause from many is a hypothesis, not a finding. Its function is to state the standard behind the author’s hesitation about the headlines. It does not give evidence, add another difference, or show the claim to be false, since a hypothesis may still turn out to be true."
+ },
+ {
+  "id": "rw-cs-medium-029",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an essay about historical research.",
+  "stimulus": "Historians have long mined official records, such as tax rolls, court cases, and treaties, while dismissing the handwritten recipe books that households kept for generations. This is a mistake. A recipe book records which ingredients a family could afford, which they could obtain, and which they merely hoped for, and its margins preserve the prices, illnesses, and neighbors’ names that no ledger bothered to note. To ignore such books is to ignore the daily life of precisely the people whom official records overlook.",
+  "prompt": "Which choice best states the main purpose of the text?",
+  "choices": [
+   "To argue that a kind of historical source deserves more attention than it has received",
+   "To describe how households organized their recipe books and passed them down over generations",
+   "To show that recipe books are a more reliable source than tax rolls and court cases",
+   "To explain why historians have relied mainly on official records in their research"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. The author says that dismissing recipe books “is a mistake,” explains what the books reveal, and concludes that ignoring them means ignoring people the official records overlook. The author is arguing that historians should pay these sources more attention.",
+   "Incorrect. The passage mentions that households kept recipe books for generations, but it never explains how the books were organized or handed down.",
+   "Incorrect. The passage says recipe books record things that ledgers did not, but it does not claim they are more reliable than tax rolls or court cases.",
+   "Incorrect. The first sentence notes that historians have used official records, but the author does not explain why. The author’s concern is what historians have missed."
+  ],
+  "explanation": "The author begins with a contrast: historians have used official records and dismissed recipe books. The next sentence, “This is a mistake,” reveals the author’s purpose, which is to argue against that dismissal. The rest of the passage supports that argument by listing what recipe books reveal, such as prices, illnesses, and neighbors’ names, and by saying that ignoring them leaves out people who official records overlook. The best statement of the purpose is therefore an argument that this type of source deserves more attention. The wrong choices describe the books’ organization, rank their reliability, or explain historians’ habits, none of which is the passage’s aim."
+ },
+ {
+  "id": "rw-cs-medium-030",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Text Structure and Purpose",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following text is adapted from an article about everyday physics.",
+  "stimulus": "A soap bubble is a film of water only a few hundred nanometers thick, held between two layers of soap molecules. Light reflecting from the outer surface of the film and light reflecting from its inner surface travel slightly different distances, so the two reflections interfere. Where the waves reinforce each other, a color is intensified; where they cancel, it fades. Because the film thins as it drains, the colors shift constantly until the film is too thin to reflect any visible color and the bubble pops.",
+  "prompt": "Which choice best describes the overall structure of the text?",
+  "choices": [
+   "It introduces a familiar object, rejects a common explanation of how it works, and then offers a replacement.",
+   "It lists several kinds of bubbles and ranks them by how long each one lasts before it finally pops.",
+   "It describes what a bubble is made of, explains how that produces its colors, and traces how they change.",
+   "It states a hypothesis about soap bubbles and then reports an experiment that confirms the hypothesis."
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. The passage never mentions a common explanation, and it does not reject anything. It simply explains why the colors appear.",
+   "Incorrect. The passage discusses a single kind of bubble. It mentions that bubbles pop when the film gets too thin, but it does not rank or compare bubbles.",
+   "Correct. The first sentence describes the film and its layers, the next two explain how reflections interfere to produce colors, and the last traces how the colors shift as the film thins until the bubble pops.",
+   "Incorrect. The passage states established physical facts. It neither proposes a hypothesis nor reports any experiment."
+  ],
+  "explanation": "Notice what each part of the passage does. The first sentence describes what a bubble is made of: a thin water film between two soap layers. The second and third sentences explain how light reflecting from the film’s two surfaces interferes to intensify or cancel colors. The last sentence follows the effect over time, as the film drains and thins, the colors shift, and the bubble finally pops. This is the structure of makeup, then mechanism, then change over time. The other choices describe a rejected explanation, a ranking of bubbles, or a hypothesis with an experiment, none of which appears.",
+  "context": "science"
+ },
+ {
+  "id": "rw-cs-medium-031",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two essays about books.",
+  "stimulus": "Text 1\nListening to an audiobook is not reading. Reading requires a person to decode the words, to pause, and to look back over a difficult sentence. A listener, by contrast, is carried along at the narrator’s pace and cannot linger on a line that deserves it.\n\nText 2\nSkeptics of audiobooks assume that decoding printed words is what matters about reading. Yet tests of comprehension find that adults retain as much from a narrated book as from a printed one, and listeners can and do rewind. What matters is a person’s engagement with the language, not the route by which the language enters the mind.",
+  "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1 that listening is not reading?",
+  "choices": [
+   "By agreeing that a narrated book is not reading, but arguing that it is equally valuable",
+   "By citing surveys showing that most adults today prefer narrated books to printed ones",
+   "By arguing that what Text 1 treats as essential to reading does not decide whether a book is understood",
+   "By maintaining that decoding printed words is the most demanding part of the reading process"
+  ],
+  "answer": 2,
+  "distractorNotes": [
+   "Incorrect. Text 2 does not say audiobooks are something other than reading. It argues that the skeptics are wrong about what matters, and it does not concede Text 1’s definition.",
+   "Incorrect. Text 2 cites tests of comprehension, not surveys of preference, and it does not say that most adults prefer narrated books.",
+   "Correct. Text 1 says reading requires decoding, pausing, and looking back. Text 2 answers that adults retain as much from narrated books, that listeners can rewind, and that engagement with language is what matters, not the route by which the language arrives.",
+   "Incorrect. Text 2 says that decoding is not what matters about reading, so its author would not describe decoding as the most demanding part."
+  ],
+  "explanation": "Text 1 defines reading by what the reader does: decode, pause, and look back. Text 2 answers these points. It says tests show that people understand narrated books as well as printed ones, that listeners can rewind, and that what counts is engagement with the language, not the route it takes. The author of Text 2 would therefore respond that the features Text 1 treats as essential are not what determines understanding. The wrong choices attribute to Text 2 a concession it does not make, a survey it does not cite, or a view of decoding that it explicitly rejects."
+ },
+ {
+  "id": "rw-cs-medium-032",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two articles about medieval architecture.",
+  "stimulus": "Text 1\nNo architectural plans survive from the construction of the cathedral at Orlen, and the building itself shows it: the nave’s bays vary in width, and the vaults do not quite meet. The builders must have worked without drawings, improvising as each section rose.\n\nText 2\nThe absence of surviving plans proves little. Plans in this period were commonly scratched into plaster floors or drawn on boards, then scraped clean and reused, so they would not be expected to survive even if every builder used one. And uneven bays are what one finds in buildings raised over several generations, however carefully the work was planned at the start.",
+  "prompt": "Which choice best describes the relationship between Text 1 and Text 2?",
+  "choices": [
+   "Text 2 adds examples of other cathedrals built without plans to the evidence presented in Text 1.",
+   "Text 2 accepts the observations made in Text 1 but argues that they do not support Text 1’s conclusion.",
+   "Text 2 disputes the claim in Text 1 that no plans survive from the construction of the cathedral at Orlen.",
+   "Text 2 proposes a new method of dating the cathedral that would settle the question raised in Text 1."
+  ],
+  "answer": 1,
+  "distractorNotes": [
+   "Incorrect. Text 2 mentions no other cathedrals and does not support Text 1’s conclusion. It challenges that conclusion.",
+   "Correct. Text 2 does not deny that no plans survive or that the bays are uneven. It argues that missing plans would be expected anyway, and that uneven bays are common in buildings raised over generations, so neither fact shows that the builders had no plans.",
+   "Incorrect. Text 2 says that plans would not be expected to survive, which grants Text 1’s claim that none do. It does not dispute that claim.",
+   "Incorrect. Text 2 mentions how long buildings took to raise, but it proposes no method of dating the cathedral."
+  ],
+  "explanation": "Text 1 gives two pieces of evidence, the lack of surviving plans and the uneven bays, and concludes that the builders worked without drawings. Text 2 does not challenge either observation. Instead it explains why each would be found even if plans had been used: plans were scratched on floors or boards that were reused, and uneven bays appear in buildings that were raised over several generations. Text 2 therefore accepts the observations but denies that they lead to Text 1’s conclusion. It does not add support, disagree about the facts, or offer a dating method."
+ },
+ {
+  "id": "rw-cs-medium-033",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two essays about the history of art.",
+  "stimulus": "Text 1\nWhen the camera became cheap enough for ordinary use, painters lost their monopoly on likeness. Realistic portraiture, once a respected trade, could no longer compete, and painters turned toward abstraction as the one field the camera could not enter.\n\nText 2\nThe turn toward abstraction began before the camera was common: experiments with flattened space and loose brushwork are visible in the 1850s. Photography did not start the movement. It did, however, give painters one more reason to continue it, since the painstaking detail that had been their pride could now be produced mechanically.",
+  "prompt": "Which choice best describes a point on which the authors of both texts would likely agree?",
+  "choices": [
+   "Painters began to experiment with abstraction before cameras came into common use.",
+   "Realistic portraiture disappeared as a trade once cameras became cheap enough for ordinary use.",
+   "Painters came to resent photographers for taking over the work of making likenesses.",
+   "The spread of photography encouraged painters to move away from detailed realism."
+  ],
+  "answer": 3,
+  "distractorNotes": [
+   "Incorrect. Only Text 2 says that abstraction began before the camera was common. Text 1 presents the camera as the reason painters turned to abstraction.",
+   "Incorrect. Text 1 says realistic portraiture “could no longer compete,” but Text 2 does not say the trade vanished, and Text 1 does not say it disappeared completely.",
+   "Incorrect. Neither text mentions any resentment on the part of painters. Both are about how painters’ styles changed.",
+   "Correct. Text 1 says painters turned toward abstraction because of the camera. Text 2 says photography did not start the movement but did give painters one more reason to continue it. Both therefore agree that photography pushed painters away from detailed realism."
+  ],
+  "explanation": "The two authors disagree about origins. Text 1 treats the camera as the cause of the turn toward abstraction, while Text 2 says the movement started earlier. Yet Text 2 adds that photography “gave painters one more reason” to continue, because mechanical photography could now produce the detail painters had prided themselves on. So both agree that photography encouraged painters to move away from detailed realism. The other choices state ideas found in only one text (earlier experiments, the fate of portraiture) or in neither (resentment)."
+ },
+ {
+  "id": "rw-cs-medium-034",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "skill": "Cross-Text Connections",
+  "difficulty": "medium",
+  "format": "mc",
+  "stimulusNote": "The following texts are adapted from two articles about river restoration.",
+  "stimulus": "Text 1\nWhen the small Alder Mill dam was removed from the Perrin River, migratory fish reached their upstream spawning grounds for the first time in a century, and counts of spawning adults tripled within five years. Wherever such dams are old and serve no purpose, removal should be the rule.\n\nText 2\nDam removal can restore fish passage, but a dam also traps sediment, and decades of that sediment may hold metals and chemical residues from upstream industry. Released all at once, it can foul the downstream habitat the fish need. Before any dam comes out, its sediment should be tested and, if necessary, removed or managed.",
+  "prompt": "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1 that removal of old dams “should be the rule”?",
+  "choices": [
+   "By warning that no dam should come out until the sediment behind it has been tested",
+   "By denying that removing a dam helps migratory fish reach their upstream spawning grounds",
+   "By arguing that old dams should be repaired and kept in place instead of being removed",
+   "By pointing out that spawning fish rose less after the Alder Mill removal than Text 1 states"
+  ],
+  "answer": 0,
+  "distractorNotes": [
+   "Correct. Text 2 agrees that removal can restore fish passage, but warns that sediment trapped behind a dam may contain metals and chemical residues that could foul downstream habitat. It therefore asks that sediment be tested before a dam comes out.",
+   "Incorrect. Text 2 begins by saying that dam removal “can restore fish passage,” so its author grants the main benefit Text 1 describes.",
+   "Incorrect. Text 2 does not recommend repairing dams. It supports removal as long as the sediment is tested and managed first.",
+   "Incorrect. Text 2 does not mention the Alder Mill dam or dispute the count of spawning fish. Its objection concerns sediment."
+  ],
+  "explanation": "Text 1 uses one success, the Alder Mill removal, to argue that old dams should be removed as a rule. Text 2 accepts that removal can help fish but raises a risk: a dam traps decades of sediment that may contain metals and chemical residues, and releasing it all at once can damage the downstream habitat the fish need. Its recommendation is to test the sediment first. So its author would respond with a caution about harm to habitat unless sediment is assessed. It does not deny the benefit to fish, call for repairs, or dispute the spawning counts.",
+  "context": "science"
+ }
+]

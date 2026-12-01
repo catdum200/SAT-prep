@@ -1,0 +1,384 @@
+[
+  {
+    "id": "rw-ii-easy-011",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Hermit crabs do not grow their own shells; they live in empty shells left behind by sea snails. As a crab grows, its borrowed shell becomes cramped, and the crab must find a larger one. On rocky shores, researchers have watched crabs gather around a single large shell and line up by size. When one crab claims the big shell, the next crab in line moves into the shell it just left, and so on down the line, until every crab in the group has traded up. Scientists call this a vacancy chain, because one empty shell makes room for many crabs.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Hermit crabs grow more quickly when they live in shells that are larger than they need.",
+      "Sea snails leave their shells behind on purpose so that hermit crabs can use them.",
+      "When one large empty shell appears, a line of hermit crabs may each trade up to a bigger shell in turn.",
+      "Hermit crabs on rocky shores often fight one another for the largest shells, and the biggest crab usually wins."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The text says crabs move to larger shells because they grow and their shells become cramped. It never says that a roomy shell speeds growth, so this reverses the cause and effect.",
+      "Incorrect. The text says only that crabs use shells 'left behind' by sea snails. It does not say the snails abandon them in order to help crabs.",
+      "Correct. The text explains how hermit crabs use borrowed shells and then describes the vacancy chain: one crab takes the large shell, the next takes the shell just vacated, and so on until all have traded up. This choice covers the whole passage.",
+      "Incorrect. The text describes crabs lining up by size and taking turns, which is an orderly process, not a series of fights."
+    ],
+    "explanation": "A main-idea question asks for the point that covers the whole passage. The first two sentences give background: hermit crabs live in borrowed shells and must move to larger ones as they grow. The rest of the passage describes the key event, a vacancy chain, in which crabs gather around one big shell, line up by size, and each moves into the shell the crab ahead of it left behind. Choice C states this process. Choice A invents a link between roomy shells and faster growth. Choice B claims snails leave shells on purpose, which the text never says. Choice D describes fighting, but the text describes crabs lining up in order."
+  },
+  {
+    "id": "rw-ii-easy-012",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "A tool library in the town of Marlow lends out drills, ladders, and garden shovels the way an ordinary library lends books. Members pay a small yearly fee and can borrow up to three tools at a time for a week. Founder Dolores Vance says she started the library after noticing that most households buy a power drill and use it for less than an hour in its entire life. Since opening, the library has lent tools more than four thousand times, and members say the greatest benefit is not having to find storage space for equipment they rarely use.",
+    "prompt": "According to the text, what did Vance notice that led her to start the tool library?",
+    "choices": [
+      "Most households own a power drill that gets very little use.",
+      "Residents of Marlow wanted to pay a yearly fee to borrow tools.",
+      "Many households did not have enough space to store their tools.",
+      "Tools in Marlow were being borrowed less often than library books."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The text says Vance started the library 'after noticing that most households buy a power drill and use it for less than an hour in its entire life.'",
+      "Incorrect. The fee is a feature of how the library works, not something Vance noticed before starting it. The text never says residents asked for it.",
+      "Incorrect. Storage space is what members say is the greatest benefit now. The text does not say Vance noticed a storage problem before she started the library.",
+      "Incorrect. The text makes no comparison between how often tools and books are borrowed."
+    ],
+    "explanation": "The question asks what Vance noticed, so the answer must come from the sentence about her reason for starting the library. That sentence says she noticed that most households buy a power drill and use it for less than an hour in its entire life, which is choice A. The other choices pull in nearby details. Choice C comes from the last sentence, but that sentence reports what members say is the benefit of the library, not what led Vance to start it. Choice B treats the yearly fee as a demand from residents, which the text does not say. Choice D invents a comparison between tools and books."
+  },
+  {
+    "id": "rw-ii-easy-013",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Central Ideas and Details",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "In Namibia's coastal desert, almost no rain falls, but fog rolls in from the ocean most mornings. The darkling beetle takes advantage of it. At dawn the beetle climbs to the top of a sand dune and tilts its body into the wind, head down. Tiny droplets of fog collect on bumps along its back and join into larger drops. When a drop grows heavy enough, it rolls down toward the beetle's mouth, and the beetle drinks. Engineers have studied the beetle's bumpy shell in the hope of designing nets that could gather drinking water from fog.",
+    "prompt": "Which choice best states the main idea of the text?",
+    "choices": [
+      "Fog is more common in Namibia's coastal desert than it is anywhere else in the world.",
+      "Darkling beetles survive in the desert by digging down to find water underground.",
+      "Engineers have already built nets based on the beetle's bumpy shell that supply drinking water from fog to desert towns.",
+      "The darkling beetle gets water in a rainless desert by collecting fog on its back, a method engineers hope to copy."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The text says fog arrives most mornings in this desert, but it never compares Namibia with other places.",
+      "Incorrect. The beetle gets its water from fog while standing on top of a dune. Digging is never mentioned.",
+      "Incorrect. The text says engineers have studied the shell 'in the hope of' designing such nets. It does not say any have been built or used.",
+      "Correct. This covers both parts of the passage: how the beetle gathers water from fog on the bumps of its back, and the engineers' interest in copying that method."
+    ],
+    "explanation": "The passage has two parts. The first describes how the darkling beetle gets water: it faces into the fog at dawn, droplets collect on the bumps of its back, and they roll down to its mouth. The last sentence adds that engineers have studied the shell hoping to design fog-gathering nets. Choice D combines both parts. Choice A makes a comparison between Namibia and other places that the text never makes. Choice B replaces the beetle's real method with digging. Choice C overstates the last sentence, which describes a hope, not a finished product."
+  },
+  {
+    "id": "rw-ii-easy-014",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The stone lighthouse at Pelham Point, built in 1852, stands on a headland that large ships bound for the harbor rarely pass close to. Local historian Corinne Tavares claims that the lighthouse was built mainly to guide small fishing boats home, not to serve the large cargo ships that visited the harbor.",
+    "prompt": "Which finding, if true, would most directly support Tavares's claim?",
+    "choices": [
+      "The lighthouse is taller than most of the other lighthouses that were built along the coast in the same decade.",
+      "Records show that the lighthouse lamp was lit on nights when fishing boats were out and left dark when only cargo ships were expected.",
+      "The harbor handled far more cargo in 1852 than it had in the years before the lighthouse was built, according to port records.",
+      "Several cargo ship captains wrote letters to the harbor office praising the lighthouse's bright lamp."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Height does not show who the light was meant for. A tall light could help any kind of boat.",
+      "Correct. The claim is about who the lighthouse was meant to serve. A lamp lit for fishing boats and dark when only cargo ships were due is direct evidence that the fishing boats were the intended users.",
+      "Incorrect. This gives a reason someone might have wanted a lighthouse for cargo ships, so it works against Tavares rather than for her.",
+      "Incorrect. This suggests that cargo ships used and valued the light, which weakens the claim that it was built mainly for fishing boats."
+    ],
+    "explanation": "To support a claim, a finding has to make it more likely to be true. Tavares claims the lighthouse was built mainly for fishing boats. The best support would show the light operating on a schedule that matches the needs of fishing boats and not the needs of cargo ships. Choice B does this: the lamp burned on nights the fishing boats were out and stayed dark when only cargo ships were expected. Choice A is about the lighthouse's height, which says nothing about its users. Choice C and choice D each point toward cargo ships being the intended users, so they would weaken the claim."
+  },
+  {
+    "id": "rw-ii-easy-015",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Crows are known to remember human faces. Biologist Hana Ito hypothesizes that young crows learn which faces are dangerous by watching how adult crows react, rather than only by being threatened themselves. To test this, researchers wearing a particular rubber mask captured adult crows. Later, Ito's team observed how young crows that had never been captured responded to the mask.",
+    "prompt": "Which finding, if true, would most strongly support Ito's hypothesis?",
+    "choices": [
+      "Adult crows that had been captured by the masked researchers kept scolding the mask for several years afterward.",
+      "Young crows that were captured by the masked researchers themselves scolded the mask more loudly than any other group of crows did.",
+      "Crows showed no alarm toward other researchers who walked through the same area without wearing the mask.",
+      "Young crows that had never been captured but had watched adults scold the masked researchers later scolded the mask too."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This shows that adults who were captured remember the mask. It says nothing about whether young crows learn from watching them.",
+      "Incorrect. These young crows learned from their own experience. Ito's hypothesis is about young crows that learn without being captured.",
+      "Incorrect. This shows that the crows reacted to the mask specifically, but it does not show how any young crow came to react to it.",
+      "Correct. The young crows had no personal bad experience with the mask. If they still scolded it after watching adults react, they must have learned the danger from the adults, which is Ito's hypothesis."
+    ],
+    "explanation": "Ito hypothesizes that young crows can learn which faces are dangerous just by watching adults. Useful evidence therefore has to involve young crows that were never captured. Choice D describes exactly that: young crows that had watched adults scold the mask, were never captured, and still scolded the mask later. Choice A concerns adult crows, which tells us nothing about how young crows learn. Choice B concerns young crows that were captured, so their reaction can be explained by their own experience. Choice C shows only that the crows told the mask apart from other faces."
+  },
+  {
+    "id": "rw-ii-easy-016",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Textual)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "When Orchard Hill Middle School moved its first bell from 7:30 a.m. to 8:30 a.m., principal Dale Whitcomb claimed that the later start time improved student attendance. Attendance did rise over the following semester, but a new bus schedule was also introduced across the district that same fall.",
+    "prompt": "Which finding, if true, would most strongly support Whitcomb's claim?",
+    "choices": [
+      "Lakeview Middle School, which adopted the same new bus schedule but kept its 7:30 a.m. start time, saw no rise in attendance that semester.",
+      "Orchard Hill is one of the larger middle schools in the district, with more than six hundred students.",
+      "Lakeview Middle School, which kept its 7:30 a.m. start time, saw attendance rise by about the same amount that semester.",
+      "Attendance at Orchard Hill had been rising slowly for several years before the start time changed."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Lakeview shares the new bus schedule but not the later start time. Because its attendance did not rise, the bus schedule is unlikely to explain Orchard Hill's increase, which leaves the later start time as the better explanation.",
+      "Incorrect. The size of the school has no clear connection to whether the later start time raised attendance.",
+      "Incorrect. If attendance rose at a school that did not change its start time, something other than the start time (such as the bus schedule) probably explains the rise, which weakens Whitcomb's claim.",
+      "Incorrect. An existing upward trend gives another possible reason for the rise, so this weakens the claim rather than supporting it."
+    ],
+    "explanation": "The passage points out a complication: two things changed at once, the start time and the bus schedule. Evidence that supports Whitcomb has to separate the two. Choice A does this by describing a school with the new bus schedule but no change in start time, where attendance did not rise. That points to the start time as the cause. Choice B offers a fact about school size that does not bear on the question. Choice C shows attendance rising without a start-time change, which weakens the claim. Choice D describes a rising trend that existed before the change, which also weakens the claim."
+  },
+  {
+    "id": "rw-ii-easy-017",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "A student, Marisol, grew basil seedlings under four kinds of LED light to see how light color affects growth. Each group had the same number of seedlings, the same soil, and the same amount of water. After 14 days she measured the average height of the seedlings in each group. Marisol claims that seedlings grew taller under a combination of red and blue light than under red light alone or blue light alone.",
+    "table": {
+      "caption": "Average Height of Basil Seedlings after 14 Days, by Light Color",
+      "headers": [
+        "Light color",
+        "Seedlings",
+        "Average height (cm)"
+      ],
+      "rows": [
+        [
+          "Red",
+          "12",
+          "8.2"
+        ],
+        [
+          "Blue",
+          "12",
+          "7.1"
+        ],
+        [
+          "Green",
+          "12",
+          "5.0"
+        ],
+        [
+          "Red and blue together",
+          "12",
+          "11.4"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Marisol's claim?",
+    "choices": [
+      "Seedlings under red light averaged 8.2 cm, taller than the 7.1 cm averaged under blue light.",
+      "Seedlings under red and blue light together averaged 11.4 cm, taller than those under red alone (8.2 cm) or blue alone (7.1 cm).",
+      "Seedlings under green light averaged 5.0 cm, which was the shortest average of any of the four groups.",
+      "Seedlings under red and blue light together averaged 15.3 cm, the sum of the average heights under red light alone and blue light alone."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The numbers are read correctly, but this compares two single colors with each other. It says nothing about the combination of red and blue.",
+      "Correct. This compares the combined-light group with each single-color group, which is exactly what the claim describes. 11.4 is greater than both 8.2 and 7.1.",
+      "Incorrect. This is accurate, but green light is not part of the claim. It does not show how the combined light compared with red or blue alone.",
+      "Incorrect. The table gives 11.4 cm for the combined group. The figure 15.3 is made up by adding two other rows together."
+    ],
+    "explanation": "Marisol's claim compares one group, red and blue light together, with two others, red alone and blue alone. The correct choice has to report all three averages correctly. The table shows 11.4 cm for the combined light, 8.2 cm for red alone, and 7.1 cm for blue alone, so the combination produced the tallest seedlings of the three, as choice B says. Choice A is true but compares only red with blue. Choice C is true but is about green light, which the claim does not mention. Choice D reports a number that is not in the table."
+  },
+  {
+    "id": "rw-ii-easy-018",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The owner of the Brindle Street Bookshop, Anil Rao, wondered whether inviting authors to give readings affects sales of their books. Over four months, he recorded how many copies of locally written books the shop sold and how many author readings it hosted each month. Rao claims that months with author readings had higher sales of local books than months without them.",
+    "table": {
+      "caption": "Local Book Sales and Author Readings, Brindle Street Bookshop",
+      "headers": [
+        "Month",
+        "Author readings held",
+        "Local books sold"
+      ],
+      "rows": [
+        [
+          "January",
+          "0",
+          "40"
+        ],
+        [
+          "February",
+          "2",
+          "95"
+        ],
+        [
+          "March",
+          "0",
+          "38"
+        ],
+        [
+          "April",
+          "3",
+          "130"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Rao's claim?",
+    "choices": [
+      "The shop sold slightly more local books in January than it did in March, 40 copies compared with 38 copies.",
+      "In March, a month in which the shop held 3 readings, the shop sold fewer local books than it did in April.",
+      "February and April, with 2 and 3 readings, had sales of 95 and 130 local books; January and March, with no readings, had 40 and 38.",
+      "In February the shop held more author readings than it did in April, and yet it sold more local books in February than in any other month."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The numbers are right, but neither January nor March had a reading, so this compares two months without readings. It cannot show an effect of readings.",
+      "Incorrect. The table shows that March had no readings. April had 3. The choice assigns April's readings to the wrong month.",
+      "Correct. This sorts the months by whether readings were held and compares sales in the two kinds of months. Both months with readings had far higher sales than both months without.",
+      "Incorrect. February had 2 readings and April had 3, and April's sales were higher (130 compared with 95). Both parts of this statement are wrong."
+    ],
+    "explanation": "Rao's claim compares months with readings to months without. The table shows February (2 readings) and April (3 readings) with sales of 95 and 130, and January and March (no readings) with sales of 40 and 38. Choice C reports that contrast, so it supports the claim. Choice A compares two months that both lacked readings. Choice B mixes up which month had readings. Choice D reverses the table, since April had more readings and more sales than February."
+  },
+  {
+    "id": "rw-ii-easy-019",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Command of Evidence (Quantitative)",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Before winter, a town's road crew asked which material melts ice fastest. A student, Devon, tested this by placing identical 100-gram ice blocks in four trays, adding 20 grams of a different substance to three of them and nothing to the fourth, and measuring how much ice had melted after 30 minutes at the same temperature. Devon claims that salt melted more ice than any other substance he tested, and that sand made almost no difference compared with adding nothing.",
+    "table": {
+      "caption": "Ice Melted after 30 Minutes, by Substance Added",
+      "headers": [
+        "Substance added",
+        "Ice melted (g)"
+      ],
+      "rows": [
+        [
+          "None",
+          "4"
+        ],
+        [
+          "Sand",
+          "5"
+        ],
+        [
+          "Sugar",
+          "11"
+        ],
+        [
+          "Salt",
+          "19"
+        ]
+      ]
+    },
+    "prompt": "Which choice best describes data from the table that support Devon's claim?",
+    "choices": [
+      "Salt melted 19 grams, more than sugar (11 grams) or sand (5 grams), and sand melted only 1 gram more than the tray with nothing added.",
+      "Sugar melted 11 grams of ice, which is more than the 4 grams melted in the tray with nothing added.",
+      "Sand melted 5 grams of ice, which was more than the amount of ice that the salt tray melted.",
+      "The tray with nothing added melted 4 grams of ice, which was more than the sand tray melted, so adding sand slightly slowed the melting."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It covers both parts of the claim: salt's 19 grams is the largest amount, and sand's 5 grams is only 1 gram more than the 4 grams in the tray with nothing added.",
+      "Incorrect. This is true, but it does not show that salt melted the most, and it does not address sand.",
+      "Incorrect. This reverses the table. Salt melted 19 grams and sand melted 5.",
+      "Incorrect. The sand tray melted 5 grams, which is more than the 4 grams in the tray with nothing added, so the comparison is backward."
+    ],
+    "explanation": "Devon makes two claims: salt melted the most ice, and sand made almost no difference. Supporting data must address both. The table shows salt at 19 grams, sugar at 11, sand at 5, and nothing at 4. Choice A says salt beat the others and that sand was only 1 gram above the untreated tray. Choice B is true but speaks only to sugar. Choice C swaps the salt and sand results. Choice D reverses the comparison between the untreated tray and the sand tray."
+  },
+  {
+    "id": "rw-ii-easy-020",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "context": "science",
+    "stimulus": "Sea urchins eat kelp, the tall brown seaweed that forms underwater forests. Sea otters eat sea urchins. Along one stretch of coast where otters had been hunted out, urchin numbers soared and the kelp forest shrank to a bare, rocky seafloor. Along a nearby stretch where otters were still common, the kelp forest stayed thick. Based on these observations, bringing sea otters back to the bare stretch of coast would most likely ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "increase the number of urchins, since otters would leave the kelp alone.",
+      "have little effect on the kelp, since urchins feed mainly on bare rock.",
+      "reduce the number of urchins and give the kelp a chance to grow back.",
+      "cause the kelp to shrink further as otters compete with urchins for food."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The text says otters eat urchins, so bringing otters back would lower urchin numbers, not raise them.",
+      "Incorrect. The text says urchins eat kelp, and that the kelp disappeared where urchins multiplied.",
+      "Correct. Where otters are present, urchins are held in check and the kelp survives. Returning otters to the bare coast would likely produce the same result there.",
+      "Incorrect. Otters eat urchins; they do not compete with them for kelp. The coast where otters live still has thick kelp."
+    ],
+    "explanation": "The two coasts form a comparison. Where otters were hunted out, urchins multiplied and the kelp vanished. Where otters remained, the kelp stayed thick. Since otters eat urchins and urchins eat kelp, otters protect the kelp indirectly. Returning them to the bare coast would therefore most likely lower the urchin population and let kelp recover, which is choice C. Choice A has otters increasing urchins, the opposite of eating them. Choice B says urchins eat rock, which the text contradicts. Choice D says otters compete with urchins, but the text says they eat them."
+  },
+  {
+    "id": "rw-ii-easy-021",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The Copper Kettle café used to offer free Wi-Fi. Many customers would order one coffee and work at a table for hours, and on busy mornings people often waited for a seat. After the owner turned the Wi-Fi off, the average visit dropped from about 95 minutes to about 50 minutes. The number of customers per day rose, and daily sales rose with it. These results suggest that the free Wi-Fi had mainly ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "attracted customers who would not otherwise have visited the café at all.",
+      "kept customers at their tables so long that fewer people could be served each day.",
+      "convinced customers to buy more food and drinks during each visit.",
+      "made the café's seats more comfortable for customers who wanted to stay."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The number of customers per day went up after the Wi-Fi was removed, so the Wi-Fi was not bringing in extra customers.",
+      "Correct. Visits got shorter after the Wi-Fi was removed, and more customers came each day. That fits the idea that long stays were limiting how many people the café could serve.",
+      "Incorrect. The text says many Wi-Fi users ordered only one coffee. Sales rose after the Wi-Fi was removed, not before.",
+      "Incorrect. The text says nothing about seat comfort. It reports visit length, customer counts, and sales."
+    ],
+    "explanation": "The blank asks what the free Wi-Fi had mainly done, so the answer should explain the changes after it was removed. Visits became much shorter (95 to 50 minutes), and both customers per day and daily sales went up. Before, people ordered one coffee and stayed for hours while others waited for seats. The best explanation is that the long stays limited how many customers could be served, which is choice B. Choice A is contradicted by the rise in customers after the change. Choice C conflicts with the report that users bought only one coffee. Choice D introduces seat comfort, which the text never mentions."
+  },
+  {
+    "id": "rw-ii-easy-022",
+    "section": "rw",
+    "domain": "Information and Ideas",
+    "skill": "Inferences",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Census records for the town of Alder Creek list the Hollis family's occupation as barrel-making in 1850 and again in 1860. Most barrel-makers in the town worked at its only barrel factory, which closed in 1865. In the 1870 census, the Hollis family is still listed at the same house, but their occupation is farming. This pattern suggests that the Hollis family ______",
+    "blankToken": "______",
+    "prompt": "Which choice most logically completes the text?",
+    "choices": [
+      "moved away from Alder Creek soon after the barrel factory closed.",
+      "had begun farming before the barrel factory opened.",
+      "worked at the barrel factory for only a few years before 1850.",
+      "probably turned to farming after the barrel factory closed."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. The 1870 census lists the family at the same house, so they did not leave the town.",
+      "Incorrect. The records show barrel-making in 1850 and 1860. Farming appears only in 1870, after the factory closed.",
+      "Incorrect. The text does not say how long the family worked in barrel-making before 1850, so nothing supports this.",
+      "Correct. The family made barrels until at least 1860, the factory closed in 1865, and by 1870 they were farming in the same house. The most reasonable inference is that the closing led to the change."
+    ],
+    "explanation": "Put the dates in order. The Hollis family is listed as barrel-makers in 1850 and 1860, the town's only barrel factory closes in 1865, and in 1870 the family is farming while still living in the same house. The sequence suggests that the factory closing pushed them to change work, which is choice D. Choice A is contradicted by the same address in 1870. Choice B reverses the order of the occupations. Choice C makes a claim about the years before 1850 that the text gives no information about."
+  }
+]

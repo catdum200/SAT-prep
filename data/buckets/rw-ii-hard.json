@@ -13,14 +13,14 @@
       "Damaged leaves release volatile compounds in proportion to how much tissue has been destroyed.",
       "Bruun argues that the volatiles are better understood as a byproduct of injury that predators exploit than as a signal produced in order to summon help.",
       "Bruun's trials indicate that plants adjust the volatiles they emit according to which insect species is feeding on them.",
-      "Bruun denies that the release of volatile compounds is of any benefit to an attacked plant."
+      "Bruun denies that the release of volatile compounds is of any benefit to an attacked plant, since leaves merely punctured with a sterile pin release the same compounds."
     ],
     "answer": 1,
     "distractorNotes": [
       "Incorrect. This is an accurate detail, which is what makes it tempting, but it is a piece of Bruun's evidence rather than his point. The dose-response pattern matters to him only because it argues against the volatiles' being tailored to a particular attacker; standing alone it does not say what the text is about.",
       "Correct. The text is organized around a single objection. Bruun grants the observation everyone starts from, that the volatiles attract predators, and then attacks the interpretation packed into the word 'signaling.' His three pieces of evidence all point the same way: a sterile pin triggers the emission, the amount tracks damage rather than attacker, and the predators are described as eavesdropping on a cue given off 'regardless.' A byproduct that others exploit is exactly what those three findings add up to, and the final sentence states the distinction outright.",
       "Incorrect. This reverses a specific finding. The text says release scaled with the amount of tissue damaged 'rather than with the identity of the attacker,' so the trials indicate the opposite of species-specific adjustment. The choice is attractive because tailoring emissions to an attacker is what the signaling account would predict, but it is the account Bruun is arguing against.",
-      "Incorrect. This pushes Bruun's position past the concession he explicitly makes. The last sentence says he does not deny that the volatiles benefit the plant. His objection is narrower and more interesting: benefit is not the same as reason, and a trait can help an organism without having been produced in order to help it."
+      "Incorrect. This pushes Bruun's position past the concession he explicitly makes. The sterile-pin result is real, but Bruun uses it to show that the volatiles are a response to injury, not to deny that they help. The last sentence says he does not deny that the volatiles benefit the plant. His objection is narrower and more interesting: benefit is not the same as reason, and a trait can help an organism without having been produced in order to help it."
     ],
     "explanation": "The text sets up a common description and then challenges it, so the main idea has to be the challenge, stated at the right strength. Bruun's target is named in the second sentence: 'signaling' imports a purpose. Everything after that is evidence against purpose rather than against the phenomenon. A sterile pin, which involves no insect at all, produces the same volatiles, so the emission is triggered by injury rather than keyed to herbivore attack. The quantity released tracks how much tissue was damaged, not which insect did the damage, so the emission is not tailored to an attacker. And the predators are said to have evolved to eavesdrop on a cue the plant gives off 'regardless,' which locates the adaptation in the predator rather than the plant. Choice B captures that: injury produces the volatiles, and predators take advantage of them. Choice A restates one of the three findings; true, but a supporting detail rather than the idea the passage is built to establish. Choice C contradicts that same finding, since the text explicitly denies that attacker identity governs release. Choice D overshoots the final sentence, in which Bruun concedes the benefit and disputes only that the benefit explains the trait."
   },
@@ -36,14 +36,14 @@
     "prompt": "Which choice best states the main idea of the text?",
     "choices": [
       "Ines resents her sister for having let a family instrument fall into disrepair.",
-      "Ines has concluded, after many visits, that offering help to her family is always a mistake.",
-      "Ines suppresses a criticism she expects would be badly received and then acts on it in a form her sister cannot take as a rebuke.",
-      "Ines decides that her nephew's progress at the piano matters more to her than the instrument's condition does."
+      "Ines has concluded, after a dozen visits to the family home, that offering her relatives help of any kind is always a mistake.",
+      "Ines withholds a criticism she expects to be badly received, then acts on it in a form her sister cannot take as a rebuke.",
+      "Ines decides, after praising the boy's posture, that her nephew's progress at the piano matters more to her than the instrument's condition does."
     ],
     "answer": 2,
     "distractorNotes": [
       "Incorrect. This supplies an emotion the text withholds. Ines winces at the sound and keeps quiet, but nothing attributes blame to her sister, and the closing gesture, done quietly and at her own expense, reads as care rather than grievance. The choice imports a motive that would explain silence but not the receipt in the coat pocket.",
-      "Incorrect. This turns a situational judgment into an absolute one, and the last sentence contradicts it. Ines has learned how help is received in this particular house, which is why she changes the delivery. She does not stop helping; she stops announcing it. A reader who stops at the third sentence will find this choice plausible, but the story does not end there.",
+      "Incorrect. The dozen visits come from the text, but this turns a situational judgment into an absolute one, and the last sentence contradicts it. Ines has learned how help is received in this particular house, which is why she changes the delivery. She does not stop helping; she stops announcing it. A reader who stops at the third sentence will find this choice plausible, but the story does not end there.",
       "Correct. The text moves in two halves that this choice joins. First the restraint: the piano is audibly out of tune, but a remark offered as help 'arrives as a verdict' here, so Ines redirects every opening she is given, including her sister's direct question. Then the action: she writes down the tuner's number and leaves it where her sister will find it without being told. The point of the story is that she does not abandon the criticism, she only changes its form into one that carries no verdict.",
       "Incorrect. This misreads a deflection as a genuine change of priorities. Ines praises the boy's posture because posture is safe to praise, not because she has decided his playing matters more than the instrument. The final sentence shows the instrument still matters to her enough to act on."
     ],
@@ -62,15 +62,15 @@
     "choices": [
       "Vasilache argues that fulling mills were in fact less efficient than foot-fulling was in thirteenth-century England.",
       "Vasilache shows that fulling mills spread more quickly on the Continent than they did in England.",
-      "Vasilache maintains that where and when English fulling mills were built is better explained by landlords' legal powers than by the efficiency earlier accounts emphasized.",
-      "Vasilache concludes that thirteenth-century English cloth production grew fastest in the regions that were already producing the most cloth."
+      "Vasilache maintains that where and when English fulling mills were built is better explained by landlords' legal powers than by the machines' efficiency.",
+      "Vasilache concludes that thirteenth-century English cloth production grew fastest in the regions that were already producing the most cloth, where the mills clustered."
     ],
     "answer": 2,
     "distractorNotes": [
       "Incorrect. This reverses Vasilache's position on efficiency. She never disputes that a mill finished cloth faster; the final two sentences grant efficiency a real explanatory job, namely accounting for how a mill repaid its cost. Her complaint is that this job is narrower than historians have assumed, not that the machines were slow.",
       "Incorrect. This misreads the Continental detail. The text says mills appeared on the Continent 'decades earlier without displacing foot-fulling there,' which describes slow uptake despite an early start, the opposite of rapid spread. Vasilache cites the Continent precisely because efficiency alone did not carry the day there.",
       "Correct. The passage states an accepted explanation, calls it incomplete, supplies two facts efficiency cannot account for, and then divides the explanatory labor explicitly. The English clustering is the decisive fact: mills went up where landlords could dam a stream and force tenants to use the mill, not where the most cloth was being made. Efficiency governs whether a mill pays; legal power over water and tenants governs where and when one appears.",
-      "Incorrect. This inverts an explicit statement. The text says mills clustered 'not where cloth output was heaviest,' which is the fact that embarrasses the efficiency account. The choice also swaps the subject, since the passage is about the siting of mills, not about the growth rate of cloth production."
+      "Incorrect. This inverts an explicit statement. The text says mills clustered 'not where cloth output was heaviest,' which is the fact that embarrasses the efficiency account, so placing the mills in the busiest cloth regions gets the finding backward. The choice also swaps the subject, since the passage is about the siting of mills, not about the growth rate of cloth production."
     ],
     "explanation": "This is a revision passage: an established explanation, an objection, evidence, and a restatement of what the old explanation can and cannot do. The established explanation is efficiency. Vasilache's two pieces of evidence both target it. On the Continent, mills existed decades earlier and did not push out foot-fulling, so efficiency by itself does not guarantee adoption. In England, mills appear where landlords could dam streams and compel tenants to use the lord's mill, and pointedly not where cloth output was heaviest, so the pattern tracks legal power rather than industrial demand. The last two sentences then say exactly what she is claiming: efficiency explains how a mill paid for itself, not where or when it was built. Choice C states that. Choice A makes her deny efficiency, which she does not. Choice B turns 'appeared decades earlier without displacing foot-fulling' into faster spread, reading an earlier start as a quicker one. Choice D asserts the reverse of the clustering finding and shifts from where mills were built to how fast cloth output grew."
   },
@@ -84,15 +84,15 @@
     "stimulus": "Fragments of thin, high-fired ceramic bowls turn up at three inland settlements in the Vahren valley, several hundred kilometers from the coastal workshops whose clay beds match the fabric. Archaeologist Meret Oyelaran proposes that the bowls arrived not as merchandise but as packaging: they came inland full of a coastal foodstuff and were kept afterward simply because a sound bowl is useful. The rival explanation, long the standard one, holds that the bowls were themselves the desirable object, acquired by valley households for their own sake.",
     "prompt": "Which finding, if true, would most strongly support Oyelaran's proposal over the rival explanation?",
     "choices": [
-      "The fabric of the inland fragments is chemically indistinguishable from that of bowls excavated at the coastal workshops.",
-      "At each inland settlement, bowl fragments come overwhelmingly from the largest and most elaborately built houses.",
+      "The fabric of the inland fragments is chemically indistinguishable from that of bowls excavated at the coastal workshops several hundred kilometers away.",
+      "At each inland settlement, bowl fragments come overwhelmingly from the largest and most elaborately built houses, alongside imported jewelry and other luxury goods.",
       "The three inland settlements lie along a single river route that also carried coastal timber into the valley.",
-      "Residues on the interior surfaces of the inland fragments come from salted marine fish, and no other trace of marine fish has been recovered at the three settlements."
+      "Residues inside the inland fragments come from salted marine fish, and no other trace of marine fish has been recovered at the three settlements."
     ],
     "answer": 3,
     "distractorNotes": [
       "Incorrect. This confirms a premise both explanations already share. The passage states that the coastal clay beds match the fabric, so neither side disputes that the bowls were made on the coast and moved inland. A finding that settles a point nobody contests cannot favor one explanation over the other; the question at issue is why the bowls moved, not where they came from.",
-      "Incorrect. This is evidence, but for the other side. Concentration in the largest and most elaborate houses is what one expects of a prized possession acquired for its own sake and distributed by wealth. Under Oyelaran's proposal the bowls are ordinary packaging retained for its usefulness, which should scatter them across households rather than pooling them in the grandest ones.",
+      "Incorrect. This is evidence, but for the other side. Concentration in the largest and most elaborate houses, next to jewelry and other luxuries, is what one expects of a prized possession acquired for its own sake and distributed by wealth. Under Oyelaran's proposal the bowls are ordinary packaging retained for its usefulness, which should scatter them across households rather than pooling them in the grandest ones.",
       "Incorrect. This establishes only that a plausible transport route existed, which both explanations require and neither one denies. Merchandise and packaging travel the same rivers. A finding that is equally consistent with two hypotheses does not discriminate between them.",
       "Correct. Oyelaran's proposal makes a prediction the rival does not: if the bowls were containers, they should carry traces of what they contained when they traveled. Marine fish residue on the interiors supplies that trace, and the second clause closes the obvious loophole. Because the recovered record puts no marine fish at these settlements by any other route, the fish that reached them came inside the bowls, which is precisely the claim that the bowls arrived full. The rival explanation, on which the bowls were acquired for their own sake, predicts nothing about interior residues and cannot account for coastal fish appearing only inside them."
     ],
@@ -109,14 +109,14 @@
     "prompt": "Which finding, if true, would most directly undermine Kirchner's hypothesis?",
     "choices": [
       "Rural adults moved into a noisy city raise the pitch of their songs within a few weeks of arriving.",
-      "In several cities, traffic noise is loudest during the hours in which songbirds sing most.",
-      "Nestlings taken from a city population and hand-reared from hatching in a quiet rural aviary, where the only adult songs they heard were low-pitched rural recordings, grow up singing at the elevated city pitch.",
+      "In several cities, traffic noise is loudest during the early-morning hours in which songbirds sing most, when its low rumble can drown out low-pitched songs.",
+      "City-born nestlings hand-reared from hatching in a quiet aviary, where they heard only low-pitched rural songs, grow up singing at the higher city pitch.",
       "One species of city songbird sings at a higher pitch than another species of city songbird does."
     ],
     "answer": 2,
     "distractorNotes": [
       "Incorrect. This looks like a contradiction because Kirchner talks about nestlings and this finding concerns adults, but the mismatch is superficial. A bird that changes its pitch after moving is changing it within its lifetime, which is the core of Kirchner's hypothesis and the thing the rival explanation denies. The finding therefore strengthens his side of the contrast, not weakens it.",
-      "Incorrect. This is consistent with the hypothesis rather than damaging to it. If traffic is loudest exactly when birds sing, low-frequency masking during the hours that matter is more plausible, which is the mechanism Kirchner proposes. A fact that makes the proposed mechanism easier to believe cannot be what undermines it.",
+      "Incorrect. This is consistent with the hypothesis rather than damaging to it. If traffic is loudest exactly when birds sing, and its rumble drowns out low songs then, low-frequency masking during the hours that matter is more plausible, which is the mechanism Kirchner proposes. A fact that makes the proposed mechanism easier to believe cannot be what undermines it.",
       "Correct. Kirchner's hypothesis predicts that the acoustic environment of a bird's upbringing determines its adult pitch. This finding removes both parts of that environment, the traffic noise and the high-pitched models, and the birds still sing high. Under his account they should have converged on the low-pitched rural songs they actually heard. Because pitch persists in birds that never encountered the conditions supposed to produce it, the difference cannot be an adjustment made in response to city noise, and the second possibility he named, that pitch belongs to the birds who settle in cities, is left standing.",
       "Incorrect. This compares two city species with each other and so bears on neither hypothesis. Both explanations concern why city birds of a given species differ from country birds of that same species. Variation between species has other, ordinary causes, such as body size, and says nothing about the origin of the urban-rural gap."
     ],
@@ -258,15 +258,15 @@
     "choices": [
       "the beam cannot have been put in place before 1247, though it may have been installed long after that year.",
       "the tree from which the beam was cut was felled in 1247.",
-      "the building was put up in or close to 1247, since builders worked with freshly felled timber.",
-      "a carpenter shaved the outer rings from this particular beam before it was installed."
+      "the building was put up in or close to 1247, since medieval builders worked with freshly felled timber rather than stored stock.",
+      "a carpenter shaved the soft outer rings from this particular beam while squaring the log, before it was installed."
     ],
     "answer": 0,
     "distractorNotes": [
       "Correct. Both complications the passage names push in the same direction. Shaving the outer rings removes the last years of the tree's life, so felling happened in or after 1247. Stockpiling delays use, so installation happened in or after felling. Chain them together and 1247 becomes an earliest possible date for the beam's installation, with no upper bound supplied. That is exactly what the choice asserts, and it is the only conclusion the two complications jointly force. Note that the choice stops at the beam, which is as far as the evidence reaches: the passage's whole point is that the ring date bears on when the timber was put in place.",
       "Incorrect. This ignores the shaving. The date belongs to the outermost ring that survives, and the passage says carpenters routinely removed outer rings while squaring a log, so an unknown number of the tree's final years may be missing. The felling year is therefore 1247 or later, and the ring date cannot pin it down.",
       "Incorrect. This contradicts the passage outright. The text states that builders sometimes stockpiled timber for a decade before using it, which is offered precisely to block the assumption that timber was fresh when installed.",
-      "Incorrect. This converts a general practice into a certainty about one beam. The passage says shaving was routine, not universal, and it says nothing about this beam in particular. The inference the passage supports concerns what the 1247 date can and cannot establish, not what a particular carpenter did."
+      "Incorrect. This converts a general practice into a certainty about one beam. Squaring a log is when the passage says shaving happened, but it calls shaving routine, not universal, and it says nothing about this beam in particular. The inference the passage supports concerns what the 1247 date can and cannot establish, not what a particular carpenter did."
     ],
     "explanation": "The sentence with the blank asks what a ring date of 1247 establishes, and the two preceding sentences are there to constrain the answer. Take them in order. The dated ring is the outermost one that survives; because carpenters shaved off outer rings, the tree may have gone on living past 1247, so felling occurred in or after 1247. Because builders sometimes held timber for a decade, installation occurred in or after felling. Neither adjustment can move the date earlier, and together they leave the gap between 1247 and installation unbounded above. A one-directional constraint of this kind yields an earliest possible date and nothing more, which is what choice A states. Choice B stops one step short by treating the outermost surviving ring as the last ring the tree grew, which the shaving sentence rules out. Choice C asserts fresh timber, contradicting the stockpiling sentence. Choice D takes 'routinely' to mean 'certainly in this case,' inferring a fact about one beam from a statement about general practice."
   },

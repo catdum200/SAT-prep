@@ -50,7 +50,7 @@ export const DOMAINS = {
   ],
   math: [
     { id: 'algebra',                            name: 'Algebra',                            short: 'Algebra',    count: [13, 15], weight: 0.35,
-      skills: ['Linear equations in one variable', 'Linear equations in two variables', 'Linear functions', 'Systems of two linear equations in two variables', 'Linear inequalities in one or two variables'] },
+      skills: ['Linear equations in 1 variable', 'Linear equations in 2 variables', 'Linear functions', 'Systems of two linear equations in two variables', 'Linear inequalities in 1 or 2 variables'] },
     { id: 'advanced-math',                      name: 'Advanced Math',                      short: 'Advanced',   count: [13, 15], weight: 0.35,
       skills: ['Equivalent expressions', 'Nonlinear equations in one variable and systems of equations in two variables', 'Nonlinear functions'] },
     { id: 'problem-solving-and-data-analysis',  name: 'Problem-Solving and Data Analysis',  short: 'Data',       count: [5, 7],   weight: 0.15,
@@ -125,4 +125,36 @@ export const PRACTICE_MODES = {
   module:   { id: 'module',   name: 'Timed module',       timed: true },
   full:     { id: 'full',     name: 'Full practice test', timed: true },
   adaptive: { id: 'adaptive', name: 'Adaptive test',      timed: true },
+  skill:    { id: 'skill',    name: 'Skill quiz',         timed: false },
+  mixed:    { id: 'mixed',    name: 'Mixed quiz',         timed: false },
+  science:  { id: 'science',  name: 'Science set',        timed: false },
+  drill:    { id: 'drill',    name: 'Math drill',         timed: false },
+  review:   { id: 'review',   name: 'Review',             timed: false },
 };
+
+/** Modes that estimate a 200–800 score. Short untimed sets cannot support one. */
+export const SCORED_MODES = new Set(['module', 'full', 'adaptive']);
+
+/**
+ * Every skill as a flat list, in blueprint order. `weight` is the skill's
+ * share of its section (domain weight split evenly across the domain's skills),
+ * used to rank what to study next.
+ */
+export const ALL_SKILLS = Object.entries(DOMAINS).flatMap(([section, domains]) =>
+  domains.flatMap((d) => d.skills.map((skill) => ({
+    section,
+    domain: d.name,
+    domainId: d.id,
+    domainShort: d.short,
+    skill,
+    slug: slugify(skill),
+    weight: d.weight / d.skills.length,
+  }))));
+
+export function slugify(text) {
+  return String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+export function skillBySlug(slug) {
+  return ALL_SKILLS.find((s) => s.slug === slug) || null;
+}

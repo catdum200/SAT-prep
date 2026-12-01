@@ -9,6 +9,8 @@ import { el, clear, LETTERS } from '../util.js';
 import { setRich, renderRich } from '../mathtext.js';
 import { renderFigure, renderTable } from '../figure.js';
 import { parseSprInput } from '../session.js';
+import { stepsDetails } from '../steps.js';
+import { registerPane, registerStimulus } from '../tutor-context.js';
 
 const BLANK = '______';
 
@@ -106,7 +108,7 @@ export function renderStimulus(question) {
     if (figure) wrap.appendChild(figure);
   }
 
-  return wrap;
+  return registerStimulus(wrap, question);
 }
 
 /**
@@ -179,7 +181,8 @@ export function renderQuestionPane(question, opts = {}) {
       el('span', { class: 'chip', text: question.format === 'spr' ? 'Student-produced response' : 'Multiple choice' })));
   }
 
-  return wrap;
+  // The tutor reads the question from here, and sees the key only once it is shown.
+  return registerPane(wrap, { kind: 'question', question, revealed: () => showFeedback });
 }
 
 function renderChoices(question, { response, readOnly, showFeedback, toolsEnabled, onAnswer, onStrike }) {
@@ -292,7 +295,7 @@ function renderSpr(question, { response, readOnly, showFeedback, onAnswer }) {
     const alternates = (question.acceptedAnswers || []).slice(1);
     wrap.appendChild(el('div', {
       class: 'spr__rules',
-      style: 'margin-top:12px;border-left-color:var(--good-line)',
+      style: 'margin-top:12px;border-color:var(--good-line)',
     },
       el('strong', { text: `Correct answer: ${correctText}` }),
       alternates.length ? el('div', { text: `Also credited: ${alternates.join(', ')}` }) : null,
@@ -345,6 +348,10 @@ function renderFeedback(question, response) {
         list));
     }
   }
+
+  // Generated Math questions carry their own steps, by hand and with Desmos.
+  const steps = stepsDetails(question);
+  if (steps) body.appendChild(el('div', { class: 'feedback__section' }, steps));
 
   card.appendChild(body);
   return card;

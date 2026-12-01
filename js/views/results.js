@@ -5,10 +5,9 @@
 
 import { el, clear, formatDuration, formatDateTime, groupBy, toast, confirmDialog } from '../util.js';
 import * as session from '../session.js';
-import * as bank from '../bank.js';
 import * as db from '../db.js';
 import { STAGE } from '../session.js';
-import { SECTIONS, DOMAINS } from '../framework.js';
+import { SECTIONS, DOMAINS, PRACTICE_MODES } from '../framework.js';
 import { scoreRange, routeNote } from '../scoring.js';
 import { routeLabel } from '../adaptive.js';
 import { renderStimulus, renderQuestionPane } from './question.js';
@@ -34,7 +33,7 @@ export async function renderResults(ctx, sessionId) {
     type: 'button',
     style: 'margin-bottom:14px;margin-left:-11px',
     onclick: () => ctx.navigate('#/'),
-  }, '← Home'));
+  }, '← Today'));
 
   /* ---------------- score ---------------- */
 
@@ -73,7 +72,7 @@ export async function renderResults(ctx, sessionId) {
     tile('Avg per question', results.answered ? formatDuration(results.timeSpentMs / Math.max(1, results.total)) : '—')));
 
   page.appendChild(el('p', { class: 'stat__sub', style: 'margin:0 0 26px',
-    text: `${modeName(sess.mode)} · finished ${formatDateTime(sess.finishedAt || Date.now())}` }));
+    text: `${modeName(sess.mode)}, finished ${formatDateTime(sess.finishedAt || Date.now())}` }));
 
   /* ---------------- domain breakdown ---------------- */
 
@@ -128,8 +127,10 @@ export async function renderResults(ctx, sessionId) {
 
   /* ---------------- actions ---------------- */
 
+  const again = againAction(ctx, sess);
   page.appendChild(el('div', { style: 'display:flex;gap:10px;margin-top:34px;flex-wrap:wrap' },
-    el('button', { class: 'btn btn--primary', type: 'button', onclick: () => ctx.navigate('#/') }, 'Back to home'),
+    ...(again ? [again] : []),
+    el('button', { class: again ? 'btn' : 'btn btn--primary', type: 'button', onclick: () => ctx.navigate('#/') }, 'Back to Today'),
     el('button', { class: 'btn', type: 'button', onclick: () => ctx.navigate('#/progress') }, 'Progress dashboard'),
     el('button', {
       class: 'btn btn--danger',
@@ -155,7 +156,7 @@ function scoreHero(report) {
   return el('div', { class: 'scorehero' },
     el('div', { class: 'scorehero__label', text: 'Estimated total score' }),
     el('div', { class: 'scorehero__value', text: String(report.total) }),
-    el('div', { class: 'scorehero__range', text: `Likely range ${scoreRange(report.total, report.margin)} · scale 400–1600` }),
+    el('div', { class: 'scorehero__range', text: `Likely range ${scoreRange(report.total, report.margin)} on the 400–1600 scale` }),
     el('div', { class: 'scorehero__split' },
       rw ? el('div', { class: 'scorehero__part' },
         el('div', { class: 'n', text: String(rw.scaled) }),
@@ -171,7 +172,7 @@ function sectionOnlyHero(report) {
     el('div', { class: 'scorehero__label', text: `Estimated ${SECTIONS[part.section].name} score` }),
     el('div', { class: 'scorehero__value', text: String(part.scaled) }),
     el('div', { class: 'scorehero__range',
-      text: `Likely range ${scoreRange(part.scaled, part.margin)} · scale 200–800${part.route ? ` · ${routeLabel(part.route)}` : ''}` }));
+      text: `Likely range ${scoreRange(part.scaled, part.margin)} on the 200–800 scale${part.route ? `. ${routeLabel(part.route)}.` : ''}` }));
 }
 
 function tile(label, value, sub) {
@@ -189,7 +190,7 @@ export function barChart(rows) {
     bars.appendChild(el('div', {},
       el('div', { class: 'bar__top' },
         el('span', { class: 'bar__name', text: row.name }),
-        el('span', { class: 'bar__val', text: `${row.correct}/${row.total} · ${pct}%` })),
+        el('span', { class: 'bar__val', text: `${pct}% (${row.correct} of ${row.total})` })),
       el('div', { class: 'bar__track' },
         el('div', { class: `bar__fill ${tone ? `bar__fill--${tone}` : ''}`.trim(), style: `width:${pct}%` }))));
   }
@@ -206,7 +207,7 @@ async function buildReview(sess, host) {
   const entries = [];
 
   for (const stage of stages) {
-    const questions = await bank.getQuestions(stage.questionIds);
+    const questions = await session.resolveQuestions(sess, stage.questionIds);
     const byId = new Map(questions.map((q) => [q.id, q]));
     stage.questionIds.forEach((id, i) => {
       const question = byId.get(id);
@@ -333,10 +334,33 @@ function shortDomain(name) {
 }
 
 function modeName(mode) {
-  return {
-    topic: 'Untimed practice',
-    module: 'Timed module',
-    full: 'Full practice test',
-    adaptive: 'Adaptive test',
-  }[mode] || mode;
+  return PRACTICE_MODES[mode]?.name || mode;
+}
+
+/** "Do another one" for the short untimed modes, with the same settings. */
+function againAction(ctx, sess) {
+  if (sess.mode === 'review') {
+    return el('button', { class: 'btn btn--primary', type: 'button', onclick: () => ctx.navigate('#/review') },
+      'Back to review');
+  }
+  if (!['skill', 'mixed', 'science', 'drill'].includes(sess.mode)) return null;
+  return el('button', {
+    class: 'btn btn--primary',
+    type: 'button',
+    onclick: async (event) => {
+      event.currentTarget.disabled = true;
+      try {
+        const next = await session.createSession({
+          mode: sess.mode,
+          skills: sess.config.skills || undefined,
+          difficulty: sess.config.difficulty || undefined,
+          limit: sess.config.limit || undefined,
+        });
+        ctx.navigate(`#/practice/${next.id}`);
+      } catch (error) {
+        toast(error.message);
+        event.currentTarget.disabled = false;
+      }
+    },
+  }, 'Practice another set');
 }

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "math-psda-hard-011",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "One-variable data: distributions and measures of center and spread",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A materials scientist recorded the strength, in megapascals, of $12$ test specimens. The mean of the $12$ values is $62$ and the median is $71$. The lowest value, $8$, came from a faulty sensor and is removed, leaving $11$ values. Which of the following must be true about the mean and the median of the remaining $11$ values?",
+    "choices": [
+      "The mean is greater than $62$, and the median is at least $71$.",
+      "The mean is greater than $62$, and the median is less than $71$.",
+      "The mean is less than $62$, and the median is at least $71$.",
+      "The mean is greater than $62$, and the median is exactly $71$."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The new mean is $\\frac{12(62) - 8}{11} = \\frac{736}{11} \\approx 66.9 > 62$. The new median is the original seventh value, and since the original median $71$ is the average of the sixth and seventh values, the seventh value is at least $71$.",
+      "Incorrect. The mean does rise, but the median cannot fall below $71$: removing the lowest value shifts the middle to the right, to the original seventh value, which is at least as large as the average of the sixth and seventh.",
+      "Incorrect. Removing a value below the mean raises the mean. The mean was $62$ and the removed value $8$ is far below it, so the remaining values have a larger mean.",
+      "Incorrect. The median is at least $71$, but it need not equal $71$. It equals $71$ only if the sixth and seventh original values are both $71$; if the sixth is smaller, the seventh is larger than $71$."
+    ],
+    "explanation": "Handle the mean and the median separately. Mean: the original total is $12 \\times 62 = 744$. Removing $8$ leaves a total of $736$ over $11$ values, so the new mean is $\\frac{736}{11} \\approx 66.9$, which is greater than $62$ (removing a value below the mean always raises the mean). Median: list the original values in order as $v_1 \\le v_2 \\le \\dots \\le v_{12}$. The median of $12$ values is $\\frac{v_6 + v_7}{2} = 71$, so $v_6 + v_7 = 142$. Because $v_6 \\le v_7$, we have $v_7 \\ge 71$. After $v_1$ is removed, the $11$ remaining values have median equal to their sixth value, which is the original $v_7$. So the new median is at least $71$, but it could be larger than $71$ (for example, $v_6 = 70$ and $v_7 = 72$), so it is not necessarily exactly $71$. The only statement that must be true is that the mean is greater than $62$ and the median is at least $71$.",
+    "verify": {
+      "code": "n = 12\nold_mean = 62\nremoved = 8\nnew_mean = Rational(n * old_mean - removed, n - 1)\nmean_increases = new_mean > old_mean\n\n# Order statistics: v6 <= v7 and (v6 + v7)/2 = 71.\nv6, v7 = symbols('v6 v7', real=True)\nv7_expr = solve(Eq((v6 + v7) / 2, 71), v7)[0]          # 142 - v6\n# v6 <= v7 gives v6 <= 71, so v7 = 142 - v6 >= 71\nv6_max = solve(Eq(v6, v7_expr), v6)[0]                  # boundary where v6 = v7\nv7_min = v7_expr.subs(v6, v6_max)\n# After removing the lowest value, the median of the 11 remaining is the original v7.\nmedian_at_least = v7_min                                 # 71\nmedian_can_exceed = v7_expr.subs(v6, v6_max - 1) > median_at_least\nassert median_can_exceed        # so \"exactly 71\" is not forced\n\nif mean_increases and median_at_least == 71 and median_can_exceed:\n    result = Integer(1)         # mean > 62 and median at least 71\nelif mean_increases and median_at_least > 71:\n    result = Integer(4)\nelse:\n    result = Integer(0)\n",
+      "expect": "1",
+      "choiceValues": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-012",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Two-variable data: models and scatterplots",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "prompt": "At a mountain research station, the depth $h$, in centimeters, of the snowpack is modeled by $h = 240 - 3.5t$, where $t$ is the number of days since January $1$. A second researcher measures time in weeks since January $15$ and uses $s$ for the number of weeks since January $15$. Which of the following equations gives the same model in terms of $s$?",
+    "choices": [
+      "$h = 226 - 24.5s$",
+      "$h = 191 - 24.5s$",
+      "$h = 191 - 3.5s$",
+      "$h = 289 - 24.5s$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This subtracts $14$ from the constant term, $240 - 14$, instead of substituting for $t$. The shift of $14$ days changes $h$ by $3.5 \\times 14 = 49$, not by $14$.",
+      "Correct. January $15$ is $14$ days after January $1$, so $t = 14 + 7s$. Then $h = 240 - 3.5(14 + 7s) = 240 - 49 - 24.5s = 191 - 24.5s$.",
+      "Incorrect. This replaces $t$ with $14 + s$, shifting the start date correctly but forgetting that $s$ counts weeks, so each unit of $s$ is $7$ days and the slope must be $3.5 \\times 7 = 24.5$.",
+      "Incorrect. This uses $t = 7s - 14$, shifting the start date in the wrong direction. The later start date means $t = 14 + 7s$, which gives a smaller constant term, not a larger one."
+    ],
+    "explanation": "Express the old time variable $t$ (days since January $1$) in terms of the new variable $s$ (weeks since January $15$). January $15$ is $14$ days after January $1$, and each week is $7$ days, so $t = 14 + 7s$. Substitute into the model: $h = 240 - 3.5(14 + 7s) = 240 - 49 - 24.5s = 191 - 24.5s$. Interpretation check: at $s = 0$ (January $15$) the model gives $191$ cm, which equals $240 - 3.5(14)$, the depth the original model gives at $t = 14$. The slope is $-24.5$ centimeters per week, which is $-3.5$ centimeters per day times $7$ days per week.",
+    "verify": {
+      "code": "s, t = symbols('s t')\ndays_before_start = 14           # January 15 is 14 days after January 1\ndays_per_week = 7\nt_in_terms_of_s = days_before_start + days_per_week * s\nh = 240 - Rational(7, 2) * t\nresult = expand(h.subs(t, t_in_terms_of_s))\n",
+      "expect": "191 - 49*s/2",
+      "choiceValues": [
+        "226 - 49*s/2",
+        "191 - 49*s/2",
+        "191 - 7*s/2",
+        "289 - 49*s/2"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-013",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A greenhouse manager treated $65\\%$ of the seedlings in a large nursery with a fungicide and left the rest untreated. Among the treated seedlings, $20\\%$ developed leaf spots; among the untreated seedlings, $35\\%$ developed leaf spots. If a seedling that developed leaf spots is selected at random, what is the probability that it was treated with the fungicide?",
+    "choices": [
+      "$\\frac{13}{100}$",
+      "$\\frac{1}{5}$",
+      "$\\frac{101}{400}$",
+      "$\\frac{52}{101}$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is $0.65 \\times 0.20$, the probability that a seedling is both treated and has leaf spots. The question restricts to seedlings that have leaf spots, so this must be divided by the probability of leaf spots.",
+      "Incorrect. This is the probability of leaf spots given that a seedling was treated, $20\\%$. The question asks for the reverse: the probability of treatment given leaf spots.",
+      "Incorrect. This is the overall probability that a seedling has leaf spots, $0.13 + 0.1225 = 0.2525$. It is the denominator of the answer, not the answer.",
+      "Correct. Treated seedlings with spots make up $0.65 \\times 0.20 = 0.13$ of all seedlings; untreated with spots make up $0.35 \\times 0.35 = 0.1225$. The probability is $\\frac{0.13}{0.13 + 0.1225} = \\frac{52}{101}$."
+    ],
+    "explanation": "Imagine $10{,}000$ seedlings. Treated: $65\\%$ of them, or $6{,}500$, and $20\\%$ of those, $1{,}300$, developed leaf spots. Untreated: $3{,}500$ seedlings, and $35\\%$ of those, $1{,}225$, developed leaf spots. In all, $1{,}300 + 1{,}225 = 2{,}525$ seedlings developed leaf spots. Given that a selected seedling has leaf spots, it is chosen from those $2{,}525$, and $1{,}300$ of them were treated. The probability is $\\frac{1{,}300}{2{,}525} = \\frac{52}{101}$. In other words, the answer is $P(\\text{treated} \\mid \\text{spots}) = \\frac{P(\\text{treated and spots})}{P(\\text{spots})} = \\frac{0.13}{0.2525}$, which is not the same as $P(\\text{spots} \\mid \\text{treated}) = 0.20$.",
+    "verify": {
+      "code": "p_treated = Rational(65, 100)\np_spots_given_treated = Rational(20, 100)\np_spots_given_untreated = Rational(35, 100)\np_treated_and_spots = p_treated * p_spots_given_treated\np_untreated_and_spots = (1 - p_treated) * p_spots_given_untreated\nresult = p_treated_and_spots / (p_treated_and_spots + p_untreated_and_spots)\n",
+      "expect": "52/101",
+      "choiceValues": [
+        "13/100",
+        "1/5",
+        "101/400",
+        "52/101"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-014",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Probability and conditional probability",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "A drawer contains $5$ black socks and $3$ white socks. Two socks are removed from the drawer at random, one after the other, without replacement. Given that at least one of the two socks removed is black, what is the probability that both socks are black?",
+    "answerValue": 0.4,
+    "acceptedAnswers": [
+      "2/5",
+      "0.4",
+      ".4",
+      "20/50"
+    ],
+    "answerNote": "Any entry equal to 2/5 is credited, including .4 and 0.4.",
+    "explanation": "Use the conditional probability formula: $P(\\text{both black} \\mid \\text{at least one black}) = \\frac{P(\\text{both black})}{P(\\text{at least one black})}$ (both black is a subset of at least one black). Without replacement, $P(\\text{both black}) = \\frac{5}{8} \\times \\frac{4}{7} = \\frac{20}{56}$. The complement of 'at least one black' is 'both white', which has probability $\\frac{3}{8} \\times \\frac{2}{7} = \\frac{6}{56}$, so $P(\\text{at least one black}) = 1 - \\frac{6}{56} = \\frac{50}{56}$. The conditional probability is $\\frac{20/56}{50/56} = \\frac{20}{50} = \\frac{2}{5}$. The condition is 'at least one black,' not 'the first is black'; the latter would give $\\frac{4}{7}$.",
+    "verify": {
+      "code": "black, white = 5, 3\ntotal = black + white\np_both_black = Rational(black, total) * Rational(black - 1, total - 1)\np_both_white = Rational(white, total) * Rational(white - 1, total - 1)\np_at_least_one_black = 1 - p_both_white\nresult = p_both_black / p_at_least_one_black\n",
+      "expect": "2/5"
+    }
+  },
+  {
+    "id": "math-psda-hard-015",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Inference from sample statistics and margin of error",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A polling group took independent random samples of residents in two cities, Ardmore and Belton, and asked each resident whether they support a proposed bike-lane program. In Ardmore, $54\\%$ of the sampled residents supported the program, with a margin of error of $3.5$ percentage points. In Belton, $49\\%$ of the sampled residents supported the program, with a margin of error of $3.4$ percentage points. Which of the following conclusions is best supported by these results?",
+    "choices": [
+      "The percent of all residents who support the program is definitely greater in Ardmore than in Belton, because $54\\%$ is greater than $49\\%$.",
+      "Fewer than half of all Belton residents support the program, because $49\\%$ is less than $50\\%$.",
+      "Because the two intervals overlap, it is plausible that the percents of all residents who support the program are the same in the two cities.",
+      "Because the margins of error are different, at least one of the two polls must have used a biased sampling method."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The sample percents differ, but each is only an estimate. The intervals are $50.5\\%$ to $57.5\\%$ and $45.6\\%$ to $52.4\\%$, which overlap, so the true percents could be equal.",
+      "Incorrect. The Belton interval, $45.6\\%$ to $52.4\\%$, includes values above $50\\%$, so the data do not rule out a majority of Belton residents supporting the program.",
+      "Correct. The intervals overlap between $50.5\\%$ and $52.4\\%$, so a single value in that range, such as $51\\%$, is plausible for both cities.",
+      "Incorrect. Margins of error depend on sample sizes and the sample percents, so different margins are expected and say nothing about bias."
+    ],
+    "explanation": "A margin of error gives a range of plausible values for the population percent. For Ardmore the range is $54 \\pm 3.5$, which is $50.5\\%$ to $57.5\\%$. For Belton it is $49 \\pm 3.4$, which is $45.6\\%$ to $52.4\\%$. The two ranges overlap from $50.5\\%$ to $52.4\\%$, so there are values (for example $51\\%$) that are plausible for both cities; the data therefore do not establish that Ardmore's support is higher. The Belton range also contains values above $50\\%$, so the data do not show that fewer than half of Belton residents support the program. Different margins of error do not indicate bias; they reflect different sample sizes and sample percents, and the problem states that the samples are random.",
+    "verify": {
+      "code": "a_low, a_high = Rational(54) - Rational('3.5'), Rational(54) + Rational('3.5')\nb_low, b_high = Rational(49) - Rational('3.4'), Rational(49) + Rational('3.4')\nintervals_overlap = max(a_low, b_low) <= min(a_high, b_high)\nbelton_could_exceed_half = b_high > 50\nmargins_imply_bias = False       # margins depend on n and the sample percent; samples are random\n\nif not intervals_overlap:\n    result = Integer(1)          # would justify \"definitely greater\"\nelif not belton_could_exceed_half:\n    result = Integer(2)          # would justify \"fewer than half\"\nelif intervals_overlap and not margins_imply_bias:\n    result = Integer(3)          # overlap -> equal percents plausible\nelse:\n    result = Integer(4)\n",
+      "expect": "3",
+      "choiceValues": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-016",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Inference from sample statistics and margin of error",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "A random sample of $n$ adults in a county was surveyed about whether they own a bicycle. The sample proportion of adults who own a bicycle was $0.20$. The margin of error for the estimate of the county proportion is given by $2\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$, where $\\hat{p}$ is the sample proportion. If the margin of error was $0.032$, what was the sample size $n$?",
+    "answerValue": 625,
+    "acceptedAnswers": [
+      "625"
+    ],
+    "explanation": "Substitute $\\hat{p} = 0.20$ and the margin of error $0.032$ into the formula: $2\\sqrt{\\frac{0.20(0.80)}{n}} = 0.032$. Divide both sides by $2$: $\\sqrt{\\frac{0.16}{n}} = 0.016$. Square both sides: $\\frac{0.16}{n} = 0.000256$. Then $n = \\frac{0.16}{0.000256} = 625$. As a check, $\\sqrt{\\frac{0.16}{625}} = \\frac{0.4}{25} = 0.016$, and $2(0.016) = 0.032$.",
+    "verify": {
+      "code": "n = symbols('n', positive=True)\np_hat = Rational(20, 100)\nmargin = Rational(32, 1000)\nresult = solve(Eq(2 * sqrt(p_hat * (1 - p_hat) / n), margin), n)[0]\n",
+      "expect": "625"
+    }
+  },
+  {
+    "id": "math-psda-hard-017",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Evaluating statistical claims: observational studies and experiments",
+    "difficulty": "hard",
+    "format": "mc",
+    "context": "science",
+    "prompt": "A botanist grew $40$ tomato plants in a greenhouse. The $20$ plants on the east bench were given a new fertilizer, and the $20$ plants on the west bench received none. After eight weeks, the plants on the east bench had a greater mean height than the plants on the west bench. The east bench receives several more hours of direct sunlight each day than the west bench. Which of the following is the most appropriate conclusion?",
+    "choices": [
+      "The difference in mean height could be due to the fertilizer, the extra sunlight, or both, so the study does not show that the fertilizer caused the difference.",
+      "The new fertilizer caused the plants on the east bench to grow taller, because the plants were grown under controlled greenhouse conditions.",
+      "The new fertilizer has no effect on plant growth, because the extra sunlight on the east bench explains the difference.",
+      "The new fertilizer causes taller growth in all tomato plants, because $40$ plants is a large enough sample."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The fertilizer and the amount of sunlight differ together between the two groups, so their effects are confounded. Because the plants were not randomly assigned to benches, the study cannot separate the two.",
+      "Incorrect. A greenhouse controls some conditions, but sunlight differs between the benches, so the groups are not alike except for the fertilizer. A cause-and-effect conclusion is not justified.",
+      "Incorrect. This overcorrects. The extra sunlight might explain the difference, but the study also cannot rule out an effect of the fertilizer. The data are consistent with either.",
+      "Incorrect. This extends a causal claim to all tomato plants. The plants were neither randomly assigned to fertilizer groups nor randomly selected from all tomato plants."
+    ],
+    "explanation": "Cause-and-effect conclusions require that the groups being compared differ only in the treatment, which is usually achieved by randomly assigning plants to groups. Here, the plants were assigned by bench, and the benches differ in a second way: sunlight. The fertilizer and the sunlight are confounded, meaning that the taller growth on the east bench could be due to the fertilizer, the sunlight, or a combination, and the data cannot separate these. So the study does not show that the fertilizer caused the difference, though it also does not show that the fertilizer had no effect. A larger number of plants would not fix the problem, and the plants were not selected at random from all tomato plants, so the result could not be extended to them anyway.",
+    "verify": {
+      "code": "randomly_assigned = False        # assigned by bench\nother_difference_between_groups = True   # sunlight differs between benches\ndifferences_observed = True\n\n# Choice 1: confounded, cannot separate fertilizer from sunlight\n# Choice 2: causal because greenhouse is controlled\n# Choice 3: no effect (sunlight explains it)\n# Choice 4: causal for all tomato plants\ncausal_supported = randomly_assigned and not other_difference_between_groups\nno_effect_supported = False       # data cannot rule out a fertilizer effect either\nif differences_observed and not causal_supported and not no_effect_supported:\n    result = Integer(1)\nelif causal_supported:\n    result = Integer(2)\nelse:\n    result = Integer(3)\n",
+      "expect": "1",
+      "choiceValues": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "math-psda-hard-018",
+    "section": "math",
+    "domain": "Problem-Solving and Data Analysis",
+    "skill": "Evaluating statistical claims: observational studies and experiments",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "A researcher randomly selected $300$ of the $5{,}000$ customers on a bakery's mailing list. She then randomly assigned $150$ of the $300$ customers to receive a coupon by email and the other $150$ to receive no coupon. Over the next month, the customers who received the coupon spent significantly more, on average, than the customers who did not. Which of the following is the most appropriate conclusion?",
+    "choices": [
+      "The coupon caused higher spending among the $300$ customers in the study only, and the result cannot be extended to any larger group.",
+      "The coupon caused higher mean spending among the $5{,}000$ customers on the mailing list, but the result should not be extended to bakery customers who are not on the list.",
+      "The coupon is associated with higher spending, but a cause-and-effect conclusion is not justified because the study did not include all $5{,}000$ customers on the list.",
+      "The coupon would cause higher spending among all customers of the bakery, including customers who are not on the mailing list."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This ignores random selection. Because the $300$ customers were randomly selected from the $5{,}000$, the result can be extended to the mailing list, not just to the $300$.",
+      "Correct. Random assignment supports a causal conclusion, and random selection from the mailing list allows that conclusion to be extended to the mailing list. Customers who are not on the list were not part of the population sampled.",
+      "Incorrect. A causal conclusion does not require including everyone. It requires random assignment to groups, which this study used. Random selection of $300$ from $5{,}000$ lets the result be extended to all $5{,}000$.",
+      "Incorrect. The sample was selected from the mailing list, so the conclusion reaches only that list. Customers who are not on the list might respond to coupons differently."
+    ],
+    "explanation": "Two features of the design determine what can be concluded. Random assignment of customers to coupon or no coupon makes the two groups comparable at the start, so a significant difference in spending can be attributed to the coupon: this is a cause-and-effect conclusion. Random selection of the $300$ from the $5{,}000$ on the list makes the sample representative of that list, so the conclusion can be extended to all $5{,}000$ customers on the mailing list. The population that was sampled is the mailing list, not all customers of the bakery, so extending the result to customers off the list is not justified. The correct conclusion is causal for the $5{,}000$ customers on the list and no further.",
+    "verify": {
+      "code": "random_selection_from_list = True\nrandom_assignment = True\npopulation_sampled = 5000          # the mailing list\nsignificant_difference = True\n\ncausal = random_assignment and significant_difference\nif causal and random_selection_from_list:\n    scope = population_sampled     # conclusion reaches the whole list, and no further\nelif causal:\n    scope = 300\nelse:\n    scope = 0\n# Choices: 1 = causal, 300 only; 2 = causal, list of 5000; 3 = association only; 4 = causal, all customers\nif causal and scope == 5000:\n    result = Integer(2)\nelif causal and scope == 300:\n    result = Integer(1)\nelse:\n    result = Integer(3)\n",
+      "expect": "2",
+      "choiceValues": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  }
+]

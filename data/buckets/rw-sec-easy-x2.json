@@ -1,0 +1,319 @@
+[
+  {
+    "id": "rw-sec-easy-011",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Monarch butterflies leave Canada in early autumn and fly more than two thousand miles to central Mexico. Researchers tag a few thousand of them each ______ tags weigh less than a grain of rice and do not slow the insects down.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "year, the",
+      "year the",
+      "year; the",
+      "year, which the"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. A comma alone cannot join two independent clauses. The result is a comma splice.",
+      "Incorrect. With no punctuation at all, the two independent clauses run together (a fused sentence, or run-on).",
+      "Correct. “Researchers tag a few thousand of them each year” and “the tags weigh less than a grain of rice and do not slow the insects down” can each stand alone as a sentence, and a semicolon is a legitimate way to join two independent clauses.",
+      "Incorrect. “Which” turns the second part into a relative clause, but “the tags weigh less than a grain of rice” already has its own subject and verb and cannot be hung on the first clause this way. The sentence becomes ungrammatical."
+    ],
+    "explanation": "When a sentence contains two complete thoughts, each with its own subject and finite verb, the boundary between them needs a period, a semicolon, a colon (if the second explains the first), or a comma plus a coordinating conjunction such as and, but, or so. A comma by itself produces a comma splice, and no punctuation at all produces a run-on. Here both halves are independent clauses, and only the semicolon option marks the boundary correctly.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-easy-012",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The community art center offers drawing classes for adults on Thursday evenings. Before the first lesson, each student in the drawing class receives three ______ a sketchbook, a set of charcoal pencils, and a kneaded eraser.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "items:",
+      "items,",
+      "items;",
+      "items including:"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. “Each student in the drawing class receives three items” is a complete sentence, so a colon can follow it to introduce the list that spells out what the items are.",
+      "Incorrect. A comma is too weak to introduce a list that follows a complete independent clause; the list needs a colon.",
+      "Incorrect. A semicolon must join two independent clauses, and “a sketchbook, a set of charcoal pencils, and a kneaded eraser” is only a list of noun phrases with no verb.",
+      "Incorrect. “Including” already introduces the list, so a colon after it interrupts a word and the things it governs. Punctuation should not separate a preposition-like word from its objects."
+    ],
+    "explanation": "A colon may follow a complete independent clause to introduce a list, an explanation, or an example. The words before the colon must be able to stand alone as a sentence. Here “each student ... receives three items” is complete, so the colon is correct. Do not place a colon after a word that needs a complement (such as including, are, or of), and do not use a comma or semicolon to introduce a list after a complete clause."
+  },
+  {
+    "id": "rw-sec-easy-013",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The giant Pacific octopus, which lives in cold coastal waters from Japan to ______ change the color and texture of its skin in less than a second.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "California can",
+      "California; can",
+      "California: can",
+      "California, can"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. Without a closing comma, the nonessential clause is never ended, and the reader cannot tell where the interruption stops and the main verb begins.",
+      "Incorrect. A semicolon cannot close a clause that a comma opened, and the words after it (“can change ...”) are not an independent clause because the subject is on the other side.",
+      "Incorrect. A colon must follow a complete independent clause, and “The giant Pacific octopus, which lives ... California” has no main verb.",
+      "Correct. “Which lives in cold coastal waters from Japan to California” is a nonessential clause set off by a pair of commas. The opening comma follows “octopus,” so a matching comma must follow “California” before the main verb."
+    ],
+    "explanation": "A nonessential element such as a which-clause or an appositive is set off with a matched pair of commas, one on each side. If you see an opening comma, look for its partner. Test the sentence by removing the element: “The giant Pacific octopus can change the color and texture of its skin in less than a second” still works, so the pair of commas belongs. Never close an interruption with a lone semicolon or colon, and never leave it unclosed.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-easy-014",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The Linden Park gate is locked each evening, and the ranger posts a notice on the board by the entrance. Visitors ______ after six o’clock will find the north gate locked and must use the east entrance.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      ", who arrive",
+      "who arrive",
+      "; who arrive",
+      ": who arrive"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A comma between the subject “Visitors” and the clause that identifies which visitors breaks the connection between them, and there is no matching comma to close it.",
+      "Correct. “Who arrive after six o’clock” is essential: it tells which visitors are affected. An essential (restrictive) clause takes no commas.",
+      "Incorrect. “Visitors” is not an independent clause, so a semicolon has nothing to join, and “who arrive after six o’clock” would be a fragment.",
+      "Incorrect. A colon must follow a complete independent clause, and “Visitors” is only a noun."
+    ],
+    "explanation": "To decide whether a modifier is essential, remove it and see what happens. Without “who arrive after six o’clock,” the sentence would claim that all visitors find the gate locked, which changes the meaning, so the clause is essential and takes no punctuation. Commas are reserved for nonessential information that can be dropped without changing the core meaning, and then they must come in a pair."
+  },
+  {
+    "id": "rw-sec-easy-015",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Standing beside the boulder, the geologist asked her students how a rock that large could have traveled so far from its ______ No one answered at first, so she pointed to the scratches in the bedrock.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "source?",
+      "source;",
+      "source,",
+      "source."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A question mark ends a direct question. Here the question is embedded in a declarative sentence (an indirect question), so the sentence itself is not a question.",
+      "Incorrect. The next sentence begins with a capital letter, and a semicolon does not end a sentence. Capitalizing after a semicolon is also nonstandard.",
+      "Incorrect. A comma followed by a new capitalized sentence joins two independent clauses with only a comma, which is a comma splice.",
+      "Correct. The sentence reports a question rather than asking one directly (“asked her students how ...”), so the sentence as a whole is a statement and ends with a period."
+    ],
+    "explanation": "Choose end punctuation by the form of the whole sentence, not by the presence of a question word. A direct question (“How could a rock that large travel so far?”) takes a question mark. An indirect question reported inside a statement (“She asked how a rock that large could travel so far.”) takes a period. A comma or semicolon cannot stand in for the period when a new sentence begins.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-easy-016",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Ferry service across the strait runs from first light until well after dark. The ferries that cross the strait each ______ passengers from the island’s three villages to the mainland market.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "morning, carry",
+      "morning carry",
+      "morning; carry",
+      "morning: carry"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A single comma splits the subject from its verb. It would only be acceptable as the second half of a pair setting off a nonessential phrase, and there is no opening comma.",
+      "Correct. The subject is “ferries” and the verb is “carry.” The clause “that cross the strait each morning” is essential and needs no punctuation, and nothing should separate a subject from its verb.",
+      "Incorrect. The words before the semicolon are not an independent clause, and “carry passengers ...” has no subject of its own.",
+      "Incorrect. A colon needs a complete independent clause before it, and “The ferries that cross the strait each morning” has no main verb yet."
+    ],
+    "explanation": "A subject and its verb should not be separated by a single punctuation mark, however long the subject becomes. Find the subject (“ferries”), find its verb (“carry”), and ignore the modifier between them. If that modifier is essential, there is no punctuation at all; if it is nonessential, it needs a pair of commas, never just one."
+  },
+  {
+    "id": "rw-sec-easy-017",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The cluster of mineral samples collected from the three caves ______ stored in a climate-controlled drawer at the university museum, where it will remain until the analysis is finished.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "is",
+      "are",
+      "were",
+      "have been"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The subject is the singular “cluster,” so the verb is singular. The phrase “of mineral samples collected from the three caves” modifies it but does not change its number.",
+      "Incorrect. “Are” is plural and would agree with “samples,” which is only the object of the preposition “of,” not the subject.",
+      "Incorrect. “Were” is plural and also moves the sentence into the past, which clashes with “will remain” later in the sentence.",
+      "Incorrect. “Have” is a plural helping verb and does not agree with the singular subject “cluster.”"
+    ],
+    "explanation": "A verb agrees with its subject, not with the nearest noun. Cross out prepositional and participial phrases (“of mineral samples collected from the three caves”) and the core “The cluster ... is stored” is clear. Words such as cluster, group, set, and collection take singular verbs when they refer to one unit.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-easy-018",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Judges praised the clear charts and the bold color scheme. Our lab’s award for best poster was shared between Dalia Haddad and ______ because we had built the display together over several weekends.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "I",
+      "my",
+      "me",
+      "mine"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “I” is a subject-case pronoun. It is not the subject of any verb here; it follows the preposition “between,” which requires the object case.",
+      "Incorrect. “My” is a possessive determiner that must be followed by a noun; it cannot stand alone as the object of “between.”",
+      "Correct. The pronoun is the object of the preposition “between,” so it takes the object case: “me.”",
+      "Incorrect. “Mine” is a possessive pronoun meaning “belonging to me.” The sentence needs a pronoun naming the person, not something owned."
+    ],
+    "explanation": "A pronoun that follows a preposition (between, with, for, to, from) takes the object case: me, him, her, us, them. A quick check is to drop the other person from the phrase: no one would say “shared between I.” Use subject-case pronouns (I, he, she, we, they) only for the subject of a verb."
+  },
+  {
+    "id": "rw-sec-easy-019",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Last spring, a research team installed twelve motion-triggered cameras along a mountain ridge in Nepal. Within a week, the cameras ______ clear images of a snow leopard.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "capture",
+      "captured",
+      "will capture",
+      "have captured"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The present tense shifts the narration out of the past even though the time markers (“Last spring,” “within a week” of installation) are fixed in the past.",
+      "Correct. The passage describes completed past events (“installed,” “Last spring”), and “within a week” locates this event in the same past narrative, so the simple past “captured” is consistent.",
+      "Incorrect. The future tense contradicts a sequence of events already described as having happened.",
+      "Incorrect. The present perfect links the action to the present, which does not fit a narrative set in a particular past period (“within a week” of the installation)."
+    ],
+    "explanation": "Keep verb tense consistent with the time frame the passage establishes. When earlier sentences describe events that took place at a specific past time, later events in the same sequence also take the past tense unless a time marker signals a change. Look for time expressions such as last spring or in 1998 to confirm the frame.",
+    "context": "science"
+  },
+  {
+    "id": "rw-sec-easy-020",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The old public library will close early on Fridays this month because ______ roof is being repaired, and the staff will move the reading room to the community center.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "it’s",
+      "their",
+      "its’",
+      "its"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “It’s” is a contraction of “it is” or “it has.” “It is roof” makes no sense.",
+      "Incorrect. “Their” is plural, but its antecedent “library” is singular.",
+      "Incorrect. “Its’” is not a word in standard English; the possessive “its” never takes an apostrophe.",
+      "Correct. “Its” is the possessive form of “it,” showing that the roof belongs to the library."
+    ],
+    "explanation": "“Its” (no apostrophe) shows possession, like his or her. “It’s” always means “it is” or “it has.” To check, substitute “it is”: if the sentence breaks, you need “its.” The pronoun must also agree in number with its antecedent, so a singular noun such as library calls for “its,” not “their.”"
+  },
+  {
+    "id": "rw-sec-easy-021",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The Alvarez family’s roof had been leaking since March, and the forecast called for heavy rain by evening. Hoping to finish before the storm arrived, ______",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "the roofers worked through lunch without taking a break.",
+      "a break for lunch was skipped by the roofers.",
+      "the roof was shingled without a lunch break.",
+      "lunch was skipped in order to finish the roof."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The modifying phrase “Hoping to finish before the storm arrived” describes the people doing the work, and “the roofers” is placed immediately after the comma.",
+      "Incorrect. The subject placed right after the comma is “a break,” which cannot hope to finish anything. The modifier dangles.",
+      "Incorrect. The roof cannot hope to finish before the storm; the opening phrase dangles from the wrong subject.",
+      "Incorrect. “Lunch” is the subject right after the comma, but lunch does not hope to finish anything."
+    ],
+    "explanation": "An introductory phrase with no subject of its own (“Hoping to finish ...”) is attached to the first noun that follows the comma. That noun must be the person or thing the phrase describes. If a different noun follows, the modifier dangles and the sentence says something illogical. To fix it, put the doer of the action right after the comma."
+  },
+  {
+    "id": "rw-sec-easy-022",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Residents had complained for years that the clock in the square ran slow. The old clock tower in the market square, which has stood since 1902 and survived two floods, ______ a new bell last month, paid for by the town’s schoolchildren.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "receiving",
+      "to receive",
+      "received",
+      "having received"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “Receiving” is a participle and cannot serve as the main verb of a sentence without a helping verb. The sentence would have no predicate.",
+      "Incorrect. “To receive” is an infinitive, a nonfinite verb form that cannot function as the main verb.",
+      "Correct. The sentence needs a finite main verb for the subject “tower,” and “received” is a past-tense verb that completes it.",
+      "Incorrect. “Having received” is a participial phrase, also nonfinite, so the subject would still lack a main verb."
+    ],
+    "explanation": "Every complete sentence needs a finite verb, one that shows tense and agrees with its subject (received, receives, has received). Verb forms such as -ing participles and to-infinitives are nonfinite and cannot stand alone as the main verb. When a long modifier such as a which-clause separates the subject from the blank, check that the blank supplies a finite verb for that subject."
+  }
+]

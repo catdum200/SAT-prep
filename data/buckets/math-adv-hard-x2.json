@@ -1,0 +1,239 @@
+[
+  {
+    "id": "math-adv-hard-011",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "Which of the following is equivalent to $\\frac{x}{x - 3} - \\frac{18}{x^2 - 9}$, where $x > 3$?",
+    "choices": [
+      "$\\dfrac{x + 6}{x + 3}$",
+      "$\\dfrac{x + 6}{x - 3}$",
+      "$\\dfrac{x - 18}{x^2 - 9}$",
+      "$\\dfrac{x^2 + 3x + 18}{x^2 - 9}$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Over the common denominator $x^2 - 9$ the numerator is $x(x + 3) - 18 = (x + 6)(x - 3)$, and the factor $x - 3$ cancels.",
+      "Incorrect. This factors the numerator correctly but cancels the wrong factor. The denominator $x^2 - 9 = (x - 3)(x + 3)$ keeps $x + 3$ after the factor $x - 3$ cancels.",
+      "Incorrect. This multiplies the first fraction's denominator by $x + 3$ but forgets to multiply its numerator by $x + 3$ as well.",
+      "Incorrect. This adds the 18 instead of subtracting it, a sign error when combining the fractions."
+    ],
+    "explanation": "Factor the second denominator: $x^2 - 9 = (x - 3)(x + 3)$. The common denominator is $(x - 3)(x + 3)$, so rewrite the first fraction:\n\n$\\frac{x}{x - 3} = \\frac{x(x + 3)}{(x - 3)(x + 3)}$.\n\nSubtract:\n\n$\\frac{x(x + 3) - 18}{(x - 3)(x + 3)} = \\frac{x^2 + 3x - 18}{(x - 3)(x + 3)}$.\n\nFactor the numerator: $x^2 + 3x - 18 = (x + 6)(x - 3)$. Then cancel the common factor $x - 3$ (allowed since $x > 3$):\n\n$\\frac{(x + 6)(x - 3)}{(x - 3)(x + 3)} = \\frac{x + 6}{x + 3}$.\n\nCheck with $x = 6$: the original is $2 - \\frac{18}{27} = \\frac{4}{3}$, and $\\frac{12}{9} = \\frac{4}{3}$.",
+    "verify": {
+      "code": "x = symbols('x')\nresult = simplify(x/(x - 3) - 18/(x**2 - 9))",
+      "expect": "(x+6)/(x+3)",
+      "choiceValues": [
+        "(x+6)/(x+3)",
+        "(x+6)/(x-3)",
+        "(x-18)/(x**2-9)",
+        "(x**2+3*x+18)/(x**2-9)"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-012",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "For positive numbers $a$ and $b$, which of the following is equivalent to $\\left(a^{-2}b^{3}\\right)^{-1/2}\\left(a^{4}b^{-2}\\right)^{3/2}$?",
+    "choices": [
+      "$\\dfrac{a^{5}}{b^{3/2}}$",
+      "$a^{7}b^{3/2}$",
+      "$\\dfrac{a^{7}}{b^{3}}$",
+      "$\\dfrac{a^{7}}{b^{9/2}}$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This drops the negative sign when applying the exponent $-\\frac{1}{2}$ to $a^{-2}$, getting $a^{-1}$ instead of $a^{1}$.",
+      "Incorrect. This applies $\\frac{3}{2}$ to $b^{-2}$ and gets $b^{3}$, losing the negative sign, so the $b$ exponents sum to $-\\frac{3}{2} + 3$.",
+      "Incorrect. The $a$ part is right, but this loses the $-\\frac{3}{2}$ contribution from the first factor, using only $b^{-3}$ from the second.",
+      "Correct. The first factor is $a^{1}b^{-3/2}$ and the second is $a^{6}b^{-3}$, so the product is $a^{7}b^{-9/2}$."
+    ],
+    "explanation": "Apply each outer exponent by multiplying it into the exponents inside.\n\nFirst factor, exponent $-\\frac{1}{2}$: $a^{(-2)(-1/2)}b^{(3)(-1/2)} = a^{1}b^{-3/2}$.\n\nSecond factor, exponent $\\frac{3}{2}$: $a^{(4)(3/2)}b^{(-2)(3/2)} = a^{6}b^{-3}$.\n\nMultiply, adding exponents of like bases: $a^{1 + 6}b^{-3/2 + (-3)} = a^{7}b^{-9/2} = \\frac{a^7}{b^{9/2}}$.\n\nCheck with $a = 1$, $b = 4$: the original is $(64)^{-1/2}(4^{-2})^{3/2} = \\frac{1}{8}\\cdot\\frac{1}{64} = \\frac{1}{512}$ and $\\frac{1}{4^{9/2}} = \\frac{1}{512}$.",
+    "verify": {
+      "code": "a, b = symbols('a b', positive=True)\nresult = simplify((a**-2*b**3)**Rational(-1, 2)*(a**4*b**-2)**Rational(3, 2)).subs({a: Symbol('a'), b: Symbol('b')})",
+      "expect": "a**7/b**(9/2)",
+      "choiceValues": [
+        "a**5/b**(3/2)",
+        "a**7*b**(3/2)",
+        "a**7/b**3",
+        "a**7/b**(9/2)"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-013",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "What is the sum of the squares of all real solutions to the equation $x^4 - 13x^2 + 36 = 0$?",
+    "choices": [
+      "$5$",
+      "$13$",
+      "$26$",
+      "$36$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This adds only the positive solutions, $2 + 3$, instead of squaring all four real solutions and adding.",
+      "Incorrect. This is $4 + 9$, the sum of the two values of $x^2$. Each value of $x^2$ comes from two solutions ($\\pm 2$ and $\\pm 3$), so it must be counted twice.",
+      "Correct. The solutions are $\\pm 2$ and $\\pm 3$, so the sum of squares is $4 + 4 + 9 + 9 = 26$.",
+      "Incorrect. This is the product of all four solutions, $(2)(-2)(3)(-3)$, which is the constant term, not the sum of squares."
+    ],
+    "explanation": "The equation is quadratic in $x^2$. Let $u = x^2$:\n\n$u^2 - 13u + 36 = 0$\n\n$(u - 4)(u - 9) = 0$, so $u = 4$ or $u = 9$.\n\nThen $x^2 = 4$ gives $x = \\pm 2$ and $x^2 = 9$ gives $x = \\pm 3$. There are four real solutions: $-3, -2, 2, 3$.\n\nThe sum of their squares is $9 + 4 + 4 + 9 = 26$. As a shortcut, each root $u$ of the quadratic is the square of two solutions, so the answer is $2(4 + 9) = 26$.",
+    "verify": {
+      "code": "x = symbols('x')\nsols = solve(x**4 - 13*x**2 + 36, x)\nresult = sum(s**2 for s in sols)",
+      "expect": "26",
+      "choiceValues": [
+        "5",
+        "13",
+        "26",
+        "36"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-014",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "If $x$ and $y$ satisfy the system of equations $2^{x} \\cdot 4^{y} = 512$ and $\\dfrac{3^{x}}{9^{y}} = 3$, what is the value of $xy$?",
+    "choices": [
+      "$2$",
+      "$5$",
+      "$7$",
+      "$10$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This is the value of $y$ alone. The question asks for the product $xy$.",
+      "Incorrect. This is the value of $x$ alone. The question asks for the product $xy$.",
+      "Incorrect. This is $x + y = 5 + 2$, the sum instead of the product.",
+      "Correct. The exponent equations are $x + 2y = 9$ and $x - 2y = 1$, so $x = 5$, $y = 2$, and $xy = 10$."
+    ],
+    "explanation": "Rewrite each equation with a single base.\n\nFirst equation: $4^y = (2^2)^y = 2^{2y}$, so $2^x \\cdot 2^{2y} = 2^{x + 2y}$. Since $512 = 2^9$, $x + 2y = 9$.\n\nSecond equation: $9^y = 3^{2y}$, so $\\frac{3^x}{3^{2y}} = 3^{x - 2y}$. Since $3 = 3^1$, $x - 2y = 1$.\n\nAdd the two linear equations: $2x = 10$, so $x = 5$. Then $2y = 9 - 5 = 4$, so $y = 2$.\n\nThe product is $xy = 5 \\cdot 2 = 10$. Check: $2^5 \\cdot 4^2 = 32 \\cdot 16 = 512$ and $\\frac{3^5}{9^2} = \\frac{243}{81} = 3$.",
+    "verify": {
+      "code": "x, y = symbols('x y')\nsol = solve([Eq(x + 2*y, log(512, 2)), Eq(x - 2*y, log(3, 3))], [x, y])\nresult = sol[x]*sol[y]",
+      "expect": "10",
+      "choiceValues": [
+        "2",
+        "5",
+        "7",
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-015",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "The period $T$, in seconds, of a certain pendulum is modeled by $T = 2\\sqrt{L}$, where $L$ is the length of the pendulum in meters. When the length of the pendulum is increased by 5 meters, its period triples. What was the original length of the pendulum, in meters?",
+    "answerValue": 0.625,
+    "acceptedAnswers": [
+      "5/8",
+      "0.625"
+    ],
+    "explanation": "Let $L$ be the original length. The original period is $2\\sqrt{L}$ and the new period, for length $L + 5$, is $2\\sqrt{L + 5}$. The new period is 3 times the old one:\n\n$2\\sqrt{L + 5} = 3\\left(2\\sqrt{L}\\right)$\n\n$\\sqrt{L + 5} = 3\\sqrt{L}$.\n\nSquare both sides:\n\n$L + 5 = 9L$\n\n$5 = 8L$\n\n$L = \\frac{5}{8} = 0.625$.\n\nCheck: $\\sqrt{0.625 + 5} = \\sqrt{5.625} \\approx 2.372$ and $3\\sqrt{0.625} \\approx 2.372$. Squaring can introduce extra solutions, but here both sides are positive, so the solution is valid. Either $5/8$ or $0.625$ is accepted.",
+    "verify": {
+      "code": "L = symbols('L', positive=True)\nT = lambda length: 2*sqrt(length)\nresult = solve(Eq(T(L + 5), 3*T(L)), L)[0]",
+      "expect": "0.625"
+    },
+    "context": "science"
+  },
+  {
+    "id": "math-adv-hard-016",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The quadratic function $f$ has zeros at $x = -1$ and $x = 5$, and $f(2) = 18$. What is the value of $f(0)$?",
+    "choices": [
+      "$-10$",
+      "$-5$",
+      "$10$",
+      "$18$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This takes the leading coefficient as $+2$, getting $a(-9) = 18$ wrong in sign. Since $f(2) = -9a = 18$, $a = -2$, not 2.",
+      "Incorrect. This assumes the leading coefficient is 1, so $f(x) = (x + 1)(x - 5)$ and $f(0) = -5$, without using $f(2) = 18$.",
+      "Correct. $f(x) = a(x + 1)(x - 5)$ and $f(2) = -9a = 18$ gives $a = -2$, so $f(0) = -2(1)(-5) = 10$.",
+      "Incorrect. This is $f(2)$. The graph is symmetric about $x = 2$, and $f(0)$ is not equal to $f(2)$."
+    ],
+    "explanation": "A quadratic with zeros at $-1$ and $5$ can be written in factored form as\n\n$f(x) = a(x + 1)(x - 5)$,\n\nwhere $a$ is a constant. Use $f(2) = 18$ to find $a$:\n\n$a(2 + 1)(2 - 5) = 18$\n\n$a(3)(-3) = 18$\n\n$-9a = 18$, so $a = -2$.\n\nThen $f(0) = -2(0 + 1)(0 - 5) = -2(1)(-5) = 10$.\n\nCheck: $f(x) = -2(x^2 - 4x - 5)$, and $f(2) = -2(4 - 8 - 5) = 18$.",
+    "verify": {
+      "code": "x, a = symbols('x a')\na_val = solve(Eq(a*(2 + 1)*(2 - 5), 18), a)[0]\nf = a_val*(x + 1)*(x - 5)\nresult = f.subs(x, 0)",
+      "expect": "10",
+      "choiceValues": [
+        "-10",
+        "-5",
+        "10",
+        "18"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-017",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "hard",
+    "format": "mc",
+    "prompt": "The function $f$ is defined by $f(x) = 2x^2 - 12x + k$, where $k$ is a constant. The minimum value of $f$ is $-5$. What is the value of $f(1)$?",
+    "choices": [
+      "$-15$",
+      "$3$",
+      "$13$",
+      "$27$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This treats the minimum value $-5$ as the constant $k$, so $f(1) = 2 - 12 - 5 = -15$. The $-5$ is the value at the vertex, $f(3)$, not $f(0)$.",
+      "Correct. The vertex is at $x = 3$, so $f(3) = 18 - 36 + k = -5$ gives $k = 13$. Then $f(1) = 2 - 12 + 13 = 3$.",
+      "Incorrect. This is the value of $k$, which equals $f(0)$. The question asks for $f(1)$.",
+      "Incorrect. This finds $k = 13$ but then computes $f(1) = 2 + 12 + 13$, using the wrong sign on the $12x$ term."
+    ],
+    "explanation": "The parabola opens upward ($2 > 0$), so its minimum occurs at the vertex, where $x = -\\frac{b}{2a} = -\\frac{-12}{2 \\cdot 2} = 3$.\n\nUse the minimum value to find $k$:\n\n$f(3) = 2(9) - 12(3) + k = 18 - 36 + k = k - 18$.\n\nSet $k - 18 = -5$ to get $k = 13$, so $f(x) = 2x^2 - 12x + 13$.\n\nThen $f(1) = 2(1) - 12(1) + 13 = 3$.\n\nIn Desmos, use a slider for $k$ and move it until the vertex reads $-5$.",
+    "verify": {
+      "code": "x, k = symbols('x k')\nxv = -Rational(-12, 2*2)\nk_val = solve(Eq((2*x**2 - 12*x + k).subs(x, xv), -5), k)[0]\nresult = (2*x**2 - 12*x + k_val).subs(x, 1)",
+      "expect": "3",
+      "choiceValues": [
+        "-15",
+        "3",
+        "13",
+        "27"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-hard-018",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "hard",
+    "format": "spr",
+    "prompt": "The population $P$, in thousands, of a bacterial culture $t$ hours after an experiment begins is modeled by $P(t) = a \\cdot b^{t}$, where $a$ and $b$ are positive constants. The model gives $P(1) = 12$ and $P(3) = 108$. According to the model, what is the population, in thousands, at $t = 4$?",
+    "answerValue": 324,
+    "acceptedAnswers": [
+      "324"
+    ],
+    "explanation": "Write the two given values as equations:\n\n$ab = 12$ and $ab^3 = 108$.\n\nDivide the second equation by the first:\n\n$\\frac{ab^3}{ab} = b^2 = \\frac{108}{12} = 9$.\n\nSince $b > 0$, $b = 3$. Then $a = \\frac{12}{3} = 4$, so $P(t) = 4 \\cdot 3^t$.\n\nAt $t = 4$: $P(4) = 4 \\cdot 81 = 324$ thousand.\n\nCheck against $P(3) = 4 \\cdot 27 = 108$. Shortcut: each hour multiplies the population by $b = 3$, and $P(3) \\cdot 3 = 324$.",
+    "verify": {
+      "code": "a, b = symbols('a b', positive=True)\nsol = solve([Eq(a*b, 12), Eq(a*b**3, 108)], [a, b], dict=True)[0]\nresult = (a*b**4).subs(sol)",
+      "expect": "324"
+    },
+    "context": "science"
+  }
+]

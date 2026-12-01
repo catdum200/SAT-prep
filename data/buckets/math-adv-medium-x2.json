@@ -1,0 +1,238 @@
+[
+  {
+    "id": "math-adv-medium-011",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "For $x > 0$, which of the following is equivalent to $\\left(27x^{9}\\right)^{2/3}$?",
+    "choices": [
+      "$9x^{6}$",
+      "$18x^{6}$",
+      "$27x^{6}$",
+      "$3x^{3}$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. $27^{2/3} = (\\sqrt[3]{27})^2 = 9$ and $\\left(x^9\\right)^{2/3} = x^{6}$.",
+      "Incorrect. This multiplies 27 by $\\frac{2}{3}$ instead of raising it to the power $\\frac{2}{3}$.",
+      "Incorrect. This applies the exponent $\\frac{2}{3}$ to the $x$ term but leaves the coefficient 27 unchanged. The exponent applies to every factor inside the parentheses.",
+      "Incorrect. This applies only the cube root and forgets to square. The exponent $\\frac{2}{3}$ means cube root and then square."
+    ],
+    "explanation": "The exponent applies to each factor inside the parentheses:\n\n$(27x^9)^{2/3} = 27^{2/3}\\cdot\\left(x^9\\right)^{2/3}$.\n\nFor the coefficient, $27^{2/3} = \\left(\\sqrt[3]{27}\\right)^2 = 3^2 = 9$.\n\nFor the variable, multiply the exponents: $9 \\cdot \\frac{2}{3} = 6$, so $\\left(x^9\\right)^{2/3} = x^6$.\n\nThe result is $9x^6$. In Desmos, graph $y = (27x^9)^{2/3}$ and each choice for $x > 0$ to see which curve matches.",
+    "verify": {
+      "code": "x = symbols('x', positive=True)\nresult = simplify((27*x**9)**Rational(2, 3)).subs(x, Symbol('x'))",
+      "expect": "9*x**6",
+      "choiceValues": [
+        "9*x**6",
+        "18*x**6",
+        "27*x**6",
+        "3*x**3"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-012",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Equivalent expressions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The mass of a radioactive sample, in milligrams, is modeled by $M(t) = 80\\left(\\frac{1}{2}\\right)^{t/12}$, where $t$ is the number of hours since the sample was prepared. Which of the following functions gives the mass of the sample, in milligrams, in terms of $d$, the number of days since the sample was prepared?",
+    "choices": [
+      "$80\\left(\\frac{1}{2}\\right)^{d/12}$",
+      "$80\\left(\\frac{1}{2}\\right)^{d/2}$",
+      "$80\\left(\\frac{1}{2}\\right)^{12d}$",
+      "$80\\left(\\frac{1}{2}\\right)^{2d}$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This keeps the original exponent and replaces $t$ with $d$ without converting hours to days.",
+      "Incorrect. This converts in the wrong direction, writing $t = \\frac{d}{24}$ and then simplifying to an exponent of $\\frac{d}{2}$ by dividing 12 by 24. A day has 24 hours, so $t = 24d$, which multiplies $d$.",
+      "Incorrect. This inverts the exponent's fraction, using $12d$. The exponent $\\frac{24d}{12}$ simplifies to $2d$.",
+      "Correct. Since $t = 24d$, the exponent is $\\frac{24d}{12} = 2d$."
+    ],
+    "explanation": "One day is 24 hours, so $d$ days is $t = 24d$ hours. Substitute into the model:\n\n$M = 80\\left(\\frac{1}{2}\\right)^{24d/12} = 80\\left(\\frac{1}{2}\\right)^{2d}$.\n\nCheck with $d = 1$: the sample has gone through two half-lives of 12 hours, so the mass is $\\frac{80}{4} = 20$ milligrams. The choice gives $80\\left(\\frac{1}{2}\\right)^2 = 20$.\n\nYou could also write the result as $80\\left(\\frac{1}{4}\\right)^d$, which shows the mass drops to one quarter each day.",
+    "verify": {
+      "code": "t, d = symbols('t d')\nM_t = 80*Rational(1, 2)**(t/12)\nresult = M_t.subs(t, 24*d)",
+      "expect": "80*(1/2)**(2*d)",
+      "choiceValues": [
+        "80*(1/2)**(d/12)",
+        "80*(1/2)**(d/2)",
+        "80*(1/2)**(12*d)",
+        "80*(1/2)**(2*d)"
+      ]
+    },
+    "context": "science"
+  },
+  {
+    "id": "math-adv-medium-013",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "What is the solution to the equation $9^{x - 1} = 27^{x + 2}$?",
+    "choices": [
+      "$-8$",
+      "$-3$",
+      "$4$",
+      "$8$"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Writing both sides as powers of 3 gives $2(x - 1) = 3(x + 2)$, so $2x - 2 = 3x + 6$ and $x = -8$.",
+      "Incorrect. This distributes the 2 only to $x$, writing $2x - 1 = 3x + 2$. The exponent $2(x - 1)$ expands to $2x - 2$.",
+      "Incorrect. This distributes the 3 incorrectly, getting $2x - 2 = 3x - 6$, which gives $x = 4$. The exponent $3(x + 2)$ expands to $3x + 6$.",
+      "Incorrect. This reaches $-x = 8$ correctly but then drops the negative sign."
+    ],
+    "explanation": "Write both sides with base 3. Since $9 = 3^2$ and $27 = 3^3$,\n\n$\\left(3^2\\right)^{x - 1} = \\left(3^3\\right)^{x + 2}$\n\n$3^{2(x - 1)} = 3^{3(x + 2)}$.\n\nEqual bases mean equal exponents:\n\n$2(x - 1) = 3(x + 2)$\n\n$2x - 2 = 3x + 6$\n\n$-8 = x$.\n\nCheck: $9^{-9} = 3^{-18}$ and $27^{-6} = 3^{-18}$. The negative answer is fine because the exponents can be negative.",
+    "verify": {
+      "code": "x = symbols('x')\ne1 = 2*(x - 1)\ne2 = 3*(x + 2)\nresult = solve(Eq(e1, e2), x)[0]",
+      "expect": "-8",
+      "choiceValues": [
+        "-8",
+        "-3",
+        "4",
+        "8"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-014",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "The system of equations $y = x^2 - 6x + 5$ and $y = 2x - 7$ has two solutions $(x, y)$. What is the value of $y$ in the solution with the greater $x$-value?",
+    "choices": [
+      "$-3$",
+      "$5$",
+      "$6$",
+      "$12$"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. This is the $y$-value of the solution with the lesser $x$-value, $x = 2$. The question asks about the greater $x$-value.",
+      "Correct. Setting the expressions equal gives $x^2 - 8x + 12 = 0$, so $x = 2$ or $x = 6$. At $x = 6$, $y = 2(6) - 7 = 5$.",
+      "Incorrect. This is the greater $x$-value itself. The question asks for the $y$-value.",
+      "Incorrect. This is $2x$ at $x = 6$, leaving out the $-7$ in $y = 2x - 7$."
+    ],
+    "explanation": "Set the two expressions for $y$ equal:\n\n$x^2 - 6x + 5 = 2x - 7$\n\n$x^2 - 8x + 12 = 0$\n\n$(x - 2)(x - 6) = 0$.\n\nSo $x = 2$ or $x = 6$. The greater $x$-value is 6. Use the simpler linear equation to find $y$:\n\n$y = 2(6) - 7 = 5$.\n\nCheck in the parabola: $6^2 - 6(6) + 5 = 5$. The other solution is $(2, -3)$. In Desmos, graph both equations and click the intersections.",
+    "verify": {
+      "code": "x = symbols('x')\nxs = solve(Eq(x**2 - 6*x + 5, 2*x - 7), x)\nx_big = max(xs)\nresult = 2*x_big - 7",
+      "expect": "5",
+      "choiceValues": [
+        "-3",
+        "5",
+        "6",
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "math-adv-medium-015",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "Two pumps drain a retention pond. Working alone, the faster pump drains the pond in $x$ hours and the slower pump drains it in $x + 2$ hours. Working together, the two pumps drain the pond in 2.4 hours. What is the value of $x$?",
+    "answerValue": 4,
+    "acceptedAnswers": [
+      "4"
+    ],
+    "explanation": "Each pump's rate is the fraction of the pond it drains per hour: $\\frac{1}{x}$ and $\\frac{1}{x + 2}$. Together they drain $\\frac{1}{2.4} = \\frac{5}{12}$ of the pond per hour:\n\n$\\frac{1}{x} + \\frac{1}{x + 2} = \\frac{5}{12}$.\n\nMultiply by $12x(x + 2)$:\n\n$12(x + 2) + 12x = 5x(x + 2)$\n\n$24x + 24 = 5x^2 + 10x$\n\n$5x^2 - 14x - 24 = 0$\n\n$(5x + 6)(x - 4) = 0$.\n\nSo $x = 4$ or $x = -\\frac{6}{5}$. A time must be positive, so $x = 4$.\n\nCheck: $\\frac{1}{4} + \\frac{1}{6} = \\frac{5}{12}$.",
+    "verify": {
+      "code": "x = symbols('x', positive=True)\nresult = solve(Eq(1/x + 1/(x + 2), 1/Rational(12, 5)), x)[0]",
+      "expect": "4"
+    }
+  },
+  {
+    "id": "math-adv-medium-016",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "medium",
+    "format": "spr",
+    "prompt": "The quadratic function $f$ is defined by $f(x) = a(x - 2)(x + 6)$, where $a$ is a positive constant. The minimum value of $f$ is $-32$. What is the value of $a$?",
+    "answerValue": 2,
+    "acceptedAnswers": [
+      "2"
+    ],
+    "explanation": "The zeros of $f$ are $x = 2$ and $x = -6$. A parabola is symmetric about the vertical line through the midpoint of its zeros, so the vertex has\n\n$x = \\frac{2 + (-6)}{2} = -2$.\n\nBecause $a > 0$ the parabola opens upward, so the minimum is at the vertex:\n\n$f(-2) = a(-2 - 2)(-2 + 6) = a(-4)(4) = -16a$.\n\nSet $-16a = -32$ to get $a = 2$. In Desmos, define a slider for $a$ and adjust it until the minimum reads $-32$.",
+    "verify": {
+      "code": "a = symbols('a')\nxv = Rational(2 + (-6), 2)\nresult = solve(Eq(a*(xv - 2)*(xv + 6), -32), a)[0]",
+      "expect": "2"
+    }
+  },
+  {
+    "id": "math-adv-medium-017",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "On a small moon, the height, in meters, of a ball thrown upward is modeled by $h(t) = -3(t - 2)^2 + 27$, where $t$ is the number of seconds after the ball is thrown. How many seconds after the ball is thrown does it land on the moon's surface?",
+    "choices": [
+      "$2$",
+      "$3$",
+      "$5$",
+      "$9$"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This is the time at which the ball reaches its greatest height (the vertex), not the time it lands.",
+      "Incorrect. This is $\\sqrt{9}$, the result of taking the square root of $(t - 2)^2 = 9$ and then not adding the 2 back to $t - 2 = 3$.",
+      "Correct. Setting $h(t) = 0$ gives $(t - 2)^2 = 9$, so $t = 5$ or $t = -1$. Only $t = 5$ is after the throw.",
+      "Incorrect. This is the value of $(t - 2)^2$ at the landing time, $27 \\div 3$, before taking the square root."
+    ],
+    "explanation": "The ball lands when its height is 0:\n\n$-3(t - 2)^2 + 27 = 0$\n\n$(t - 2)^2 = 9$\n\n$t - 2 = 3$ or $t - 2 = -3$.\n\nSo $t = 5$ or $t = -1$. Time after the throw cannot be negative, so the ball lands at $t = 5$ seconds. Since it was thrown at $t = 0$, it is in the air for 5 seconds. (At $t = 0$ the height is $-3(4) + 27 = 15$ meters, so the ball is thrown from a height.) In Desmos, graph $h$ and click the positive $x$-intercept.",
+    "verify": {
+      "code": "t = symbols('t')\nts = [s for s in solve(Eq(-3*(t - 2)**2 + 27, 0), t) if s > 0]\nresult = ts[0]",
+      "expect": "5",
+      "choiceValues": [
+        "2",
+        "3",
+        "5",
+        "9"
+      ]
+    },
+    "context": "science"
+  },
+  {
+    "id": "math-adv-medium-018",
+    "section": "math",
+    "domain": "Advanced Math",
+    "skill": "Nonlinear functions",
+    "difficulty": "medium",
+    "format": "mc",
+    "prompt": "A delivery van is purchased for 28,000 dollars. Its value decreases by 20% every 3 years. Which of the following functions models the van's value, in dollars, $t$ years after it was purchased?",
+    "choices": [
+      "$V(t) = 28{,}000(0.2)^{t/3}$",
+      "$V(t) = 28{,}000(0.8)^{3t}$",
+      "$V(t) = 28{,}000(1.2)^{t/3}$",
+      "$V(t) = 28{,}000(0.8)^{t/3}$"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This uses the percent lost, 0.2, as the decay factor. A 20% decrease leaves 80% of the value, so the factor is 0.8.",
+      "Incorrect. This multiplies the exponent by 3 instead of dividing. The drop happens once every 3 years, so the exponent is $\\frac{t}{3}$.",
+      "Incorrect. This is exponential growth. A decrease of 20% means multiplying by $1 - 0.20 = 0.8$, not $1.2$.",
+      "Correct. The value is multiplied by 0.8 once every 3 years, so the number of multiplications after $t$ years is $\\frac{t}{3}$."
+    ],
+    "explanation": "An exponential model has the form $V(t) = V_0 \\cdot b^{t/p}$ when the quantity is multiplied by $b$ once every $p$ years.\n\nHere $V_0 = 28{,}000$. A 20% decrease leaves 80% of the value, so $b = 1 - 0.20 = 0.8$. The decrease happens every 3 years, so $p = 3$:\n\n$V(t) = 28{,}000(0.8)^{t/3}$.\n\nCheck: at $t = 3$ the value is $28{,}000(0.8) = 22{,}400$, which is 20% less than 28,000. At $t = 6$ it is $28{,}000(0.64) = 17{,}920$.",
+    "verify": {
+      "code": "t = symbols('t')\nfactor = 1 - Rational(20, 100)\nresult = 28000*factor**(t/3)",
+      "expect": "28000*(4/5)**(t/3)",
+      "choiceValues": [
+        "28000*(1/5)**(t/3)",
+        "28000*(4/5)**(3*t)",
+        "28000*(6/5)**(t/3)",
+        "28000*(4/5)**(t/3)"
+      ]
+    }
+  }
+]

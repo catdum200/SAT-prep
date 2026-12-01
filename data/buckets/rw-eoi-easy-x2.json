@@ -1,0 +1,301 @@
+[
+  {
+    "id": "rw-eoi-easy-011",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Sea otters are marine mammals that live along the Pacific coast and eat clams, crabs, and sea urchins.\n- Biologists in a California bay watched otters float on their backs and crack clams open against a flat stone balanced on their chests.\n- Crows in a Japanese city were seen dropping walnuts onto crosswalks so that passing cars would crack the shells.\n- Otters are mammals that live in the ocean, while crows are birds that live in cities.\n- Many animals eat hard-shelled foods that they cannot open with their mouths alone.",
+    "prompt": "The student wants to emphasize a similarity between the otters’ and the crows’ feeding behavior. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Sea otters, marine mammals that live along the Pacific coast and eat clams, crabs, and sea urchins, float on their backs and crack clams open against a flat stone balanced on their chests.",
+      "Crows in a Japanese city were seen dropping walnuts onto crosswalks so that passing cars would crack the shells.",
+      "Although one is an ocean mammal and the other a city bird, sea otters and crows both use outside objects, a stone or passing cars, to crack open hard-shelled food.",
+      "Sea otters are marine mammals that live in the ocean, whereas crows are birds that live in cities."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This describes only the otters. With no mention of the crows, the sentence cannot show that the two animals behave alike.",
+      "Incorrect. This describes only the crows. A similarity needs both animals in the same sentence.",
+      "Correct. The sentence names a shared behavior (using an outside object to crack hard-shelled food) and gives each animal’s version of it, so the similarity is the point of the sentence.",
+      "Incorrect. This sentence is accurate, but it sets the two animals apart (ocean mammal versus city bird) instead of pointing to what they share."
+    ],
+    "explanation": "The goal is to emphasize a similarity, so the correct sentence must bring both animals together and name what they have in common. Only the correct choice does this: otters use a stone and crows use passing cars, but in both cases an outside object does the cracking. The other choices each use accurate notes. Two describe a single animal, and one states a difference between them, so none of them emphasizes a similarity.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-012",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "When most liquids freeze, their molecules settle into a tighter arrangement, so the solid is denser than the liquid and sinks in it. ______ water expands as it freezes, which is why ice cubes float in a glass.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "However,",
+      "Therefore,",
+      "Similarly,",
+      "For example,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. The first sentence describes what most liquids do; the second describes water doing the opposite. “However” signals that contrast.",
+      "Incorrect. “Therefore” would make water’s behavior a result of what most liquids do, but water behaves differently from them.",
+      "Incorrect. “Similarly” signals that water does the same thing as other liquids, which is the reverse of what the passage says.",
+      "Incorrect. “For example” would present water as one instance of the pattern in the first sentence, but water is an exception to that pattern."
+    ],
+    "explanation": "The first sentence says that most liquids become denser when they freeze and so the solid sinks. The second says that water expands when it freezes and so ice floats. These ideas oppose each other, so the logical transition is “However,”. The other options would suggest a result, a similarity, or an example, none of which matches the exception the passage describes.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-013",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- A tool library is a community organization that lends tools to its members.\n- Members borrow tools such as drills, ladders, and saws for up to a week at a time.\n- The Maple Street Tool Library opened in 2021 and now holds about 1,400 tools.\n- Members pay a small yearly fee instead of buying tools they would rarely use.\n- The library is run mostly by volunteers.",
+    "prompt": "The student wants to introduce the idea of a tool library to readers who have never heard of one. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "The Maple Street Tool Library opened in 2021 and now holds about 1,400 tools.",
+      "Run mostly by volunteers, the Maple Street Tool Library lets members keep a borrowed saw for up to a week.",
+      "Members of the Maple Street Tool Library, which opened in 2021 and is run mostly by volunteers, pay a small yearly fee, and the library now holds about 1,400 tools.",
+      "A tool library is a community organization whose members, for a small yearly fee, borrow tools such as drills and ladders instead of buying them."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This reports when one library opened and how many tools it has, but it never explains what a tool library is.",
+      "Incorrect. It describes one library’s staffing and lending period without explaining the general idea of lending tools to members.",
+      "Incorrect. It mentions the opening year, the volunteers, a fee, and a tool count but never says that members borrow tools, so a newcomer still would not know what a tool library does.",
+      "Correct. It defines what a tool library is and how it works, which is what readers unfamiliar with the idea need."
+    ],
+    "explanation": "For readers who have never heard of a tool library, the best sentence defines the concept: a community organization whose members borrow tools instead of buying them. The correct choice does that and adds the small fee as part of the explanation. The other choices pull accurate details about one specific library, such as its opening year, its volunteers, or its tool count, but none of them tells a newcomer what a tool library is."
+  },
+  {
+    "id": "rw-eoi-easy-014",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Maya practiced the cello for an hour every morning before school for a full year. ______ she won a seat in the regional youth orchestra this fall.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "However,",
+      "As a result,",
+      "For example,",
+      "Similarly,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “However” signals a contrast, but winning a seat does not contrast with practicing.",
+      "Correct. Winning the seat is the outcome of a year of daily practice, which “As a result” expresses.",
+      "Incorrect. “For example” would present the seat as an instance of the practice, but it is a different kind of fact.",
+      "Incorrect. “Similarly” would compare Maya with someone else; the passage is about a single cause and its effect."
+    ],
+    "explanation": "The first sentence gives a cause (a year of daily practice) and the second gives the outcome (a seat in the orchestra). The transition that links a cause to its effect is “As a result,”. The other choices suggest contrast, example, or comparison, none of which describes the relationship between practicing and winning."
+  },
+  {
+    "id": "rw-eoi-easy-015",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Drip irrigation sends water through small tubes directly to the roots of each plant.\n- Sprinklers spray water over an entire field, including the bare soil between rows.\n- Much of the water from sprinklers evaporates before plants can use it.\n- On one farm, switching from sprinklers to drip irrigation cut water use by 40 percent.\n- Drip systems cost more to install than sprinkler systems.",
+    "prompt": "The student wants to explain an advantage of drip irrigation over sprinklers. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Drip systems cost more to install than sprinkler systems, which spray water over an entire field.",
+      "Because drip irrigation delivers water directly to plant roots instead of spraying it across bare soil, where it can evaporate, one farm that switched from sprinklers cut its water use by 40 percent.",
+      "Drip irrigation and sprinkler systems are both used to water crops, but sprinklers spray an entire field, including bare soil.",
+      "Drip irrigation sends water through small tubes to the roots of each plant, while sprinklers spray an entire field."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. Installation cost is a disadvantage of drip systems, so this sentence points the wrong way.",
+      "Correct. It names the advantage (less wasted water) and gives the reason and the evidence from the farm that switched.",
+      "Incorrect. It states that both systems water crops and how sprinklers spray, but it never says what drip irrigation does better.",
+      "Incorrect. It describes how each system works, but it does not state any advantage of drip irrigation."
+    ],
+    "explanation": "The goal is an advantage of drip irrigation, so the sentence must say what drip irrigation does better. The correct choice does: it delivers water to the roots instead of letting it evaporate from bare soil, and one farm saved 40 percent of its water. One distractor states a drawback, and the other two only describe how the systems differ without claiming any benefit.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-016",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Ravi checks the weather forecast before he plans any hike, and he never sets out without studying a trail map first. ______ his sister checks the trail conditions online before she leaves the house.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "However,",
+      "Therefore,",
+      "Instead,",
+      "Similarly,"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “However” signals a contrast, but the two habits are alike.",
+      "Incorrect. “Therefore” would make the sister’s habit a result of Ravi’s, and there is no such link.",
+      "Incorrect. “Instead” would mean that the sister does something in place of Ravi’s habit, but she does a comparable thing in addition.",
+      "Correct. Both siblings do a careful check before heading out, so the second sentence extends a parallel habit."
+    ],
+    "explanation": "Ravi prepares for a hike by checking the forecast, and his sister prepares by checking trail conditions. The two sentences describe parallel habits, so “Similarly,” is the logical transition. The other options would signal contrast, cause and effect, or replacement."
+  },
+  {
+    "id": "rw-eoi-easy-017",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- Biologist Lena Ortiz wanted to learn whether bees prefer some flower colors over others.\n- She planted 30 identical flower beds: 10 with blue flowers, 10 with yellow flowers, and 10 with white flowers.\n- Over one week, she counted the bee visits to each bed.\n- Bees visited the blue beds most often.\n- Ortiz plans to repeat the study with purple flowers next summer.",
+    "prompt": "The student wants to present the study’s aim and methodology. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "To learn whether bees prefer some flower colors over others, biologist Lena Ortiz counted the bee visits to 30 flower beds, 10 each of blue, yellow, and white flowers, over one week.",
+      "Bees visited the blue flower beds most often during Ortiz’s week-long count.",
+      "Biologist Lena Ortiz wanted to learn whether bees prefer some flower colors over others.",
+      "Ortiz plans to repeat the study with purple flowers next summer, after finding that bees visited blue beds most often."
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. It states the question the study asked and how Ortiz went about answering it.",
+      "Incorrect. This reports a result, not the aim or the methods.",
+      "Incorrect. This gives the aim but says nothing about how the study was carried out.",
+      "Incorrect. This describes a future plan and a result; it states neither the aim nor the method of the original study."
+    ],
+    "explanation": "The goal calls for both the aim (what the study wanted to learn) and the methodology (what was done). The correct sentence gives both: the question about color preference and the count of bee visits across 30 beds in one week. One distractor gives only the aim, another gives only a result, and the third turns to future plans.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-018",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The community garden on Pine Street gives neighbors fresh vegetables all summer. ______ it gives them a place to meet and talk with people they might otherwise never get to know.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "However,",
+      "Instead,",
+      "Moreover,",
+      "Otherwise,"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. “However” would introduce a contrast, but the second benefit does not oppose the first.",
+      "Incorrect. “Instead” would mean the garden offers meeting space in place of vegetables, but the passage says it offers both.",
+      "Correct. The second sentence adds a second benefit of the garden to the first, which “Moreover” signals.",
+      "Incorrect. “Otherwise” would introduce what happens if something does not occur, which is not the logic here."
+    ],
+    "explanation": "Both sentences list good things the garden does: it supplies vegetables, and it gives neighbors a place to meet. The second benefit is added to the first, so “Moreover,” is the logical transition. The other options would suggest contrast, replacement, or an alternative outcome."
+  },
+  {
+    "id": "rw-eoi-easy-019",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- The Dunmore Public Library started a program called Read to a Dog in March.\n- In the program, children read aloud to trained therapy dogs.\n- The program is meant for children who feel nervous about reading aloud in front of people.\n- Sessions are held on Thursdays at 4:00 p.m.\n- Each session lasts 20 minutes.",
+    "prompt": "The student wants to explain the purpose of the Read to a Dog program. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "The Dunmore Public Library holds Read to a Dog sessions on Thursdays at 4:00 p.m., and each session lasts 20 minutes.",
+      "The Dunmore Public Library started its Read to a Dog program in March, and in each 20-minute session, held on Thursdays at 4:00 p.m., children read aloud to trained therapy dogs.",
+      "Each 20-minute Read to a Dog session is held on Thursdays at 4:00 p.m., and the program began at the Dunmore Public Library in March.",
+      "The Dunmore Public Library’s Read to a Dog program gives children who feel nervous about reading aloud a chance to practice by reading to trained therapy dogs."
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. This gives scheduling details, not the reason the program exists.",
+      "Incorrect. It tells when the program began, when sessions meet, and what happens in them, but it does not say why the program exists.",
+      "Incorrect. It combines schedule and start date and leaves the purpose unstated.",
+      "Correct. It says who the program is for and what it is meant to help them do, which is its purpose."
+    ],
+    "explanation": "A purpose is the reason something exists. The notes state that the program is meant for children who feel nervous reading aloud, and the correct choice turns that into a statement of what the program offers them. The other choices use accurate details about when and how the program runs but never address why it exists."
+  },
+  {
+    "id": "rw-eoi-easy-020",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "Many animals have ways to hide from predators. ______ the stick insect looks so much like a twig that birds often fly right past it.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "However,",
+      "For example,",
+      "Therefore,",
+      "Meanwhile,"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “However” signals a contrast, but the stick insect illustrates the opening claim rather than opposing it.",
+      "Correct. The stick insect is a specific case of an animal that hides from predators, which “For example” introduces.",
+      "Incorrect. “Therefore” would make the stick insect’s appearance a consequence of the general claim, but it is an instance of it.",
+      "Incorrect. “Meanwhile” signals events happening at the same time, which is not the relationship here."
+    ],
+    "explanation": "The first sentence makes a general claim (many animals hide from predators) and the second gives a specific case (the stick insect). Moving from a general statement to a particular instance calls for “For example,”. The other options signal contrast, consequence, or simultaneity.",
+    "context": "science"
+  },
+  {
+    "id": "rw-eoi-easy-021",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "While researching a topic, a student has taken the following notes:\n- The Harbor Lights Festival is held each autumn in the town of Port Alder.\n- It began in 1990 as a one-evening event with 12 lantern floats.\n- Today the festival lasts three days and features 80 floats.\n- Visitors can buy food from local vendors along the waterfront.\n- The festival is organized by the Port Alder Merchants’ Association.",
+    "prompt": "The student wants to emphasize how much the festival has grown since it began. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      "Today the Harbor Lights Festival lasts three days and features 80 floats.",
+      "The Harbor Lights Festival began in 1990 as a one-evening event with 12 lantern floats.",
+      "Since beginning in 1990 as a one-evening event with 12 lantern floats, the Harbor Lights Festival has grown into a three-day celebration with 80 floats.",
+      "Organized by the Port Alder Merchants’ Association, the Harbor Lights Festival is held each autumn in the town of Port Alder and offers visitors food from local vendors along the waterfront."
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. This gives only the present size, so a reader cannot see any growth.",
+      "Incorrect. This gives only the starting point, so it shows no change.",
+      "Correct. It sets the festival’s small beginning beside its present size, so the growth is visible.",
+      "Incorrect. This describes who organizes the festival and what visitors can buy, which says nothing about growth."
+    ],
+    "explanation": "To emphasize growth, a sentence needs a before and an after. The correct choice pairs the 1990 beginning (one evening, 12 floats) with today’s three days and 80 floats. The distractors each give only one side of the comparison or turn to unrelated details."
+  },
+  {
+    "id": "rw-eoi-easy-022",
+    "section": "rw",
+    "domain": "Expression of Ideas",
+    "skill": "Transitions",
+    "difficulty": "easy",
+    "format": "mc",
+    "stimulus": "The trail to the summit was steep, the morning was bitterly cold, and a stiff wind numbed the hikers’ fingers at every rest stop. ______ the group reached the top before noon.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      "Still,",
+      "Therefore,",
+      "For example,",
+      "Similarly,"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Reaching the summit despite the steep trail and cold is a concession, which “Still” signals.",
+      "Incorrect. “Therefore” would make reaching the summit a result of the difficulty, which is illogical.",
+      "Incorrect. “For example” would present reaching the summit as an instance of the difficulty.",
+      "Incorrect. “Similarly” would suggest that reaching the summit is like the steepness and cold, but it is the opposite kind of fact."
+    ],
+    "explanation": "The first sentence describes obstacles, and the second reports that the hikers succeeded anyway. A success despite difficulty is marked by “Still,”. A cause-and-effect, example, or similarity transition would misrepresent the relationship."
+  }
+]

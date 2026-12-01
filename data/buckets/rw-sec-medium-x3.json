@@ -1,0 +1,319 @@
+[
+  {
+    "id": "rw-sec-medium-023",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Dung beetles—which roll balls of dung in straight lines across open ______ steer by the glow of the Milky Way when the moon is down, a habit that researchers confirmed by fitting the insects with tiny cardboard hats.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "sand, steer",
+      "sand—steer",
+      "sand; steer",
+      "sand steer"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. A comma cannot close a supplement that was opened with a dash; the pair is mismatched.",
+      "Correct. The dash after “Dung beetles” opens the supplement “which roll balls of dung in straight lines across open sand,” so a closing dash is needed before the main verb “steer.”",
+      "Incorrect. A semicolon does not close the supplement and cannot separate a subject from its verb.",
+      "Incorrect. With no punctuation the dash that opens the supplement is never closed, and the supplement runs into the main verb."
+    ],
+    "explanation": "A supplement that interrupts a sentence must be marked off by a matching pair: two commas, two dashes, or two parentheses. A dash cannot be paired with a comma. Here the opening dash follows “Dung beetles,” so the closing mark after “sand” must also be a dash. Test it by removing everything between the dashes: “Dung beetles steer by the glow of the Milky Way” is a complete, correct sentence."
+  },
+  {
+    "id": "rw-sec-medium-024",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The bookbinding workshop at the community college teaches several practical ______ sewing signatures, trimming page edges, and covering boards in cloth. Students finish the course with a hardbound journal of their own.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "skills, including:",
+      "skills: including",
+      "skills; including",
+      "skills, including"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. A colon should not follow “including,” because “including” is itself the word that introduces the list.",
+      "Incorrect. A colon would be correct after “skills” on its own, but it cannot be followed by the introducer “including.”",
+      "Incorrect. A semicolon requires an independent clause after it, and “including sewing signatures…” is not one.",
+      "Correct. “The bookbinding workshop … teaches several practical skills” is complete, and the comma sets off the phrase “including…” that gives examples of those skills."
+    ],
+    "explanation": "A colon must come after a complete independent clause and introduces a list, explanation, or example; it should not be added after a word that already introduces the list, such as “including,” “such as,” or “like.” Choose either “skills: sewing …” or “skills, including sewing …,” never both. A semicolon, meanwhile, joins two independent clauses, so it cannot introduce the phrase that begins with “including.”"
+  },
+  {
+    "id": "rw-sec-medium-025",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The first edition of the atlas was bound entirely by hand by Hana ______ ran a small press in Lisbon before the war. No other binder of that name worked in the city during those years.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "Moritz, who",
+      "Moritz who",
+      "Moritz; who",
+      "Moritz: who"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. Hana Moritz is already fully identified, so “who ran a small press in Lisbon before the war” is extra information and is set off with a comma.",
+      "Incorrect. Without a comma the clause reads as essential, but a person’s full name already identifies her, so the clause is nonessential.",
+      "Incorrect. A semicolon needs an independent clause after it, but “who ran a small press…” is a dependent clause.",
+      "Incorrect. The words before the colon do form a complete clause, but a colon must introduce a list, explanation, or example; here it would cut the relative clause “who ran a small press…” off from “Moritz,” the noun it describes."
+    ],
+    "explanation": "A relative clause beginning with “who” or “which” that only adds information about an already-identified person or thing is nonessential and is set off with commas. A proper name identifies its owner completely, so a clause after it is normally nonessential. A semicolon cannot be used here because it must join two independent clauses, and “who ran a small press…” is dependent. A colon also fails: the words before it are a complete clause, but a colon introduces a list, explanation, or example, not a relative clause that describes the noun right before it."
+  },
+  {
+    "id": "rw-sec-medium-026",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The regional bridge tournament drew more than sixty pairs of players from three ______ the winners received tickets to the national finals in Chicago.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "states, and,",
+      "states; and",
+      "states, and",
+      "states: and"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The extra comma after “and” interrupts the second independent clause for no reason.",
+      "Incorrect. A semicolon already joins independent clauses, so it should not be combined with the conjunction “and.”",
+      "Correct. “The tournament drew … three states” and “the winners received tickets…” are independent clauses, joined by a comma plus the coordinating conjunction “and.”",
+      "Incorrect. A colon introduces an explanation or list, and it cannot be combined with “and.”"
+    ],
+    "explanation": "Two independent clauses can be joined with a comma followed by a coordinating conjunction (for, and, nor, but, or, yet, so). The comma goes before the conjunction, not after it. A semicolon or a colon replaces the conjunction rather than combining with it. Here each side has its own subject and verb, so the comma-plus-“and” pattern applies, and no further punctuation is needed."
+  },
+  {
+    "id": "rw-sec-medium-027",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Each summer, the wetland survey team includes Maya Oduya, a botanist from Nairobi; Lars Veit, a soil chemist from ______ Priya Anand, a drone pilot from Chennai who maps the shoreline from the air.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "Bergen, and",
+      "Bergen and",
+      "Bergen; and",
+      "Bergen: and"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. A comma would blend into the commas inside the items and make the list ambiguous.",
+      "Incorrect. Without a semicolon the second and third team members run together, and the series is left inconsistent.",
+      "Correct. Each item in the series already contains commas, so the items are separated with semicolons, including the one before the last item.",
+      "Incorrect. A colon is used to introduce a list or explanation, not to separate items within a list."
+    ],
+    "explanation": "When items in a series contain commas of their own, separate the items with semicolons so the reader can tell where each item ends. Keep the semicolons consistent, including before the final “and.” Using commas between the items would make the list hard to follow, and a colon is used to introduce a list, never to separate its entries."
+  },
+  {
+    "id": "rw-sec-medium-028",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Boundaries",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Storms last winter washed out only four of the park’s twelve trails. The ______ were damaged will reopen in June after volunteer crews rebuild the bridges, while the other eight remain open all year.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "trails that",
+      "trails, that",
+      "trails; that",
+      "trails: that"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. “That were damaged” is an essential clause identifying which trails will reopen, so no punctuation precedes “that.”",
+      "Incorrect. A comma before “that” sets off the clause as nonessential, but “that” clauses are always essential.",
+      "Incorrect. A semicolon requires an independent clause on both sides, and “that were damaged” is a dependent clause.",
+      "Incorrect. A colon must follow an independent clause, but “The trails” is only the beginning of the subject."
+    ],
+    "explanation": "A clause that begins with “that” is essential to the meaning of its noun and is not set off with commas. Nonessential clauses use “which” (or “who/whom”) with commas. A semicolon or colon cannot interrupt a subject and the clause that modifies it. Delete the clause to test: “The trails will reopen” no longer says which trails, so the clause is needed."
+  },
+  {
+    "id": "rw-sec-medium-029",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "In the survey, the oxygen level in the lake, along with the temperature readings logged at every depth, ______ sharply once the ice melts each spring.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "rise",
+      "are rising",
+      "have risen",
+      "rises"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Rise” is plural and agrees with the nearby “readings” instead of the true subject “level.”",
+      "Incorrect. “Are rising” is plural and also changes the habitual present of “melts each spring.”",
+      "Incorrect. “Have risen” is plural and shifts the tense away from the habitual present.",
+      "Correct. The subject is the singular “level,” so the singular verb “rises” is needed; “along with the temperature readings” is a modifier and does not make the subject plural."
+    ],
+    "explanation": "Phrases introduced by “along with,” “as well as,” “together with,” or “in addition to” are interrupters and do not change the number of the subject. Remove the commas and the phrase between them to see the true subject: “the oxygen level … rises.” Then check the tense against the time clue: “each spring” signals a habitual present action."
+  },
+  {
+    "id": "rw-sec-medium-030",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "A regional museum owns hundreds of Bronze Age tools, but only the three axes recovered from the riverbank are on display. The axes are more than three thousand years old, yet ______ blades still show the faint scratches left by an ancient grinding stone.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "its",
+      "their",
+      "it’s",
+      "there"
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. “Its” is singular, but “axes” is plural.",
+      "Correct. The antecedent is the plural noun “axes,” so the plural possessive pronoun “their” is needed.",
+      "Incorrect. “It’s” is a contraction of “it is” or “it has,” and it also fails to agree with “axes.”",
+      "Incorrect. “There” is an adverb of place and cannot show possession of “blades.”"
+    ],
+    "explanation": "A pronoun must agree in number with its antecedent. “Axes” is plural, so the possessive pronoun is “their.” Remember the confusing forms: “its” is a singular possessive, “it’s” is only a contraction of “it is,” “their” is a plural possessive, and “there” indicates a place. Substituting “they are” or “it is” in the blank helps to test the contractions."
+  },
+  {
+    "id": "rw-sec-medium-031",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The observatory’s new radio dish will begin scanning the sky next spring. By the time its first full survey ends in 2031, astronomers ______ more than ten thousand pulsars with the dish.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "will have detected",
+      "would have detected",
+      "had detected",
+      "detected"
+    ],
+    "answer": 0,
+    "distractorNotes": [
+      "Correct. “By the time its first full survey ends in 2031” sets a future deadline, and an action completed before that point takes the future perfect, “will have detected.”",
+      "Incorrect. “Would have detected” describes an unreal past possibility, not a future completion.",
+      "Incorrect. “Had detected” places the action in the past, but the dish has not yet begun scanning.",
+      "Incorrect. The simple past “detected” also places the action in the past, which contradicts “will begin scanning … next spring.”"
+    ],
+    "explanation": "Use the future perfect (“will have” + past participle) for an action that will be finished before a specified future time. The phrase “By the time … ends in 2031” sets that future time, and the first sentence confirms that the work is still to come. Past-tense choices cannot describe an event that has not started yet, and “would have” is used for unreal or hypothetical past situations."
+  },
+  {
+    "id": "rw-sec-medium-032",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The newspaper’s three editors agree on little. Still, the ______ joint statement, published on the front page last May, announced that the weekend edition would stay and the printing budget would shrink.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "editor’s",
+      "editors",
+      "editors’s",
+      "editors’"
+    ],
+    "answer": 3,
+    "distractorNotes": [
+      "Incorrect. “Editor’s” is the singular possessive, but the sentence refers to three editors.",
+      "Incorrect. “Editors” is a plural noun with no possessive marker, so it cannot show that the statement belongs to them.",
+      "Incorrect. “Editors’s” is not a standard form; plural nouns ending in -s take only an apostrophe.",
+      "Correct. The statement belongs to all three editors, so the plural possessive is formed by adding only an apostrophe to “editors.”"
+    ],
+    "explanation": "To form the possessive of a plural noun that already ends in -s, add only an apostrophe: “editors’ statement.” Add apostrophe + s to a singular noun (“editor’s”). A plain plural with no apostrophe does not show ownership. First decide whether the owner is singular or plural, here “three editors,” and then choose the matching possessive form."
+  },
+  {
+    "id": "rw-sec-medium-033",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "context": "science",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "The new coating not only repels water but also ______ the glass from scratches, which is why the engineers chose it for the windows of the weather station.",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "protecting",
+      "to protect",
+      "protects",
+      "protected"
+    ],
+    "answer": 2,
+    "distractorNotes": [
+      "Incorrect. The -ing form does not match the finite verb “repels” on the other side of the pair.",
+      "Incorrect. The infinitive “to protect” does not match the finite verb “repels.”",
+      "Correct. The pair “not only … but also” must join parallel elements. “Repels” is a present-tense verb, so the second verb must be a matching present-tense verb: “protects.”",
+      "Incorrect. The past tense “protected” is not parallel in tense with “repels,” and the coating’s qualities are described in the present."
+    ],
+    "explanation": "Paired conjunctions such as “not only … but also,” “both … and,” and “either … or” require parallel grammar on each side. Here “not only repels water” uses a present-tense verb, so “but also ______ the glass” must use a verb in the same form and tense. Check the element right after each half of the pair and make them match."
+  },
+  {
+    "id": "rw-sec-medium-034",
+    "section": "rw",
+    "domain": "Standard English Conventions",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "medium",
+    "format": "mc",
+    "stimulusNote": "A short original passage written for this question bank.",
+    "stimulus": "Film scores often reflect the early training of the people who write them, and the habits of a first instrument can last a lifetime. Trained as a cellist before turning to film, ______",
+    "blankToken": "______",
+    "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      "the scores of Odile Karras often center on a solo cello.",
+      "Odile Karras often builds her scores around a solo cello.",
+      "Odile Karras’s scores often center on a solo cello.",
+      "a solo cello often anchors the scores of Odile Karras."
+    ],
+    "answer": 1,
+    "distractorNotes": [
+      "Incorrect. The subject is “the scores,” and scores were not trained as cellists.",
+      "Correct. The opening phrase describes a person who was trained, so the subject that follows the comma must be that person, “Odile Karras.”",
+      "Incorrect. The possessive “Odile Karras’s” is only a modifier of “scores”; the grammatical subject is still “scores.”",
+      "Incorrect. The subject is “a solo cello,” and a cello was not trained as a cellist."
+    ],
+    "explanation": "A modifying phrase at the start of a sentence must be followed immediately by the noun it describes, and that noun must be the grammatical subject. “Trained as a cellist” can describe only a person. Possessives are a trap: in “Odile Karras’s scores,” the subject is “scores,” not the person, so the modifier still dangles. Only the choice that makes the person herself the subject is correct."
+  }
+]
