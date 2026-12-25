@@ -11,7 +11,7 @@ import { el, clear, formatClock, formatDuration, confirmDialog, modal, toast, LE
 import * as session from '../session.js';
 import { STAGE } from '../session.js';
 import { SECTIONS } from '../framework.js';
-import { renderStimulus, renderQuestionPane } from './question.js';
+import { renderStimulus, renderQuestionPane, PHONE_QUERY } from './question.js';
 import { Timer, createTimerDisplay } from '../timer.js';
 import { getCalculator } from '../calculator.js';
 import { openReference } from '../reference.js';
@@ -304,12 +304,32 @@ class PracticeController {
     if (this.session.config.immediateFeedback) {
       await session.markRevealed(this.session, question.id);
       this.renderQuestionView();
+      this.showResultOnPhone();
     } else {
       // Re-render just the selection state; a full re-render would steal focus
       // from the grid-in field mid-typing.
       if (question.format === 'mc') this.renderQuestionView();
       else this.renderBottomBar();
     }
+  }
+
+  /**
+   * On a phone the result card sits below the passage and the choices, off the
+   * first screen, and re-rendering jumps back to the top. Scroll so its head
+   * and first lines show above the Back/Next bar.
+   */
+  showResultOnPhone() {
+    if (!globalThis.matchMedia?.(PHONE_QUERY).matches) return;
+    const card = document.querySelector('.pane--right .feedback');
+    if (!card) return;
+    const top = card.getBoundingClientRect().top + window.scrollY;
+    const topbar = document.getElementById('topbar')?.getBoundingClientRect().height || 0;
+    const bottombar = document.getElementById('bottombar')?.getBoundingClientRect().height || 0;
+    const want = top + 220 - (window.innerHeight - bottombar);
+    const y = Math.max(0, Math.min(want, top - topbar - 8));
+    if (y <= 0) return;
+    const smooth = !globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
   }
 
   async flag() {

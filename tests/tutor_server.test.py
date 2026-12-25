@@ -8,6 +8,7 @@ one saved, is never read or touched.
     python tests/tutor_server.test.py
 """
 
+import gzip
 import http.client
 import json
 import os
@@ -159,7 +160,7 @@ class Endpoints(unittest.TestCase):
         cls.key_file = os.path.join(cls.tmp.name, "nested", "key")
         cls.port = free_port()
         env = dict(os.environ, SAT_TUTOR_FAKE="1", SAT_TUTOR_KEY_FILE=cls.key_file, ANTHROPIC_API_KEY="")
-        cls.server = subprocess.Popen([sys.executable, "serve.py", str(cls.port)], cwd=ROOT, env=env,
+        cls.server = subprocess.Popen([sys.executable, "serve.py", str(cls.port), "--local-progress"], cwd=ROOT, env=env,
                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(80):
             try:
@@ -268,6 +269,36 @@ class Endpoints(unittest.TestCase):
         code, text = self.request("GET", "/index.html", origin=None)
         self.assertEqual(code, 200)
         self.assertIn('id="tutorHost"', text)
+
+    def test_files_are_compressed_and_revalidated(self):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
+        host = {"Host": f"127.0.0.1:{self.port}"}
+
+        def get(path, **headers):  # one connection throughout: keep-alive has to work
+            conn.request("GET", path, headers={**host, **headers})
+            resp = conn.getresponse()
+            return resp, resp.read()
+
+        with open(os.path.join(ROOT, "js", "app.js"), "rb") as fh:
+            source = fh.read()
+        zipped = {"Accept-Encoding": "gzip"}
+        plain, body = get("/js/app.js")
+        self.assertIsNone(plain.getheader("Content-Encoding"))
+        self.assertEqual(body, source)
+        packed, body = get("/js/app.js", **zipped)
+        self.assertEqual(packed.getheader("Content-Encoding"), "gzip")
+        self.assertEqual(gzip.decompress(body), source)
+        self.assertEqual(packed.getheader("Cache-Control"), "no-cache")  # always asks, so edits show at once
+        tag = packed.getheader("ETag")
+        same, body = get("/js/app.js", **zipped, **{"If-None-Match": tag})
+        self.assertEqual((same.status, body), (304, b""))
+        other, _ = get("/js/app.js", **zipped, **{"If-None-Match": '"something-else"'})
+        self.assertEqual(other.status, 200)
+        self.assertEqual(get("/nope.js")[0].status, 404)
+        conn.close()
+        conn.request("GET", "/api/tutor/status", headers=host)
+        self.assertIn("no-store", conn.getresponse().getheader("Cache-Control"))
+        conn.close()
 
 
 if __name__ == "__main__":

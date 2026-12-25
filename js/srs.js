@@ -283,7 +283,9 @@ export async function loadDeck() {
     const res = await fetch('data/flashcards.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    deckCache = Array.isArray(data.cards) ? data.cards : [];
+    // Cards are studied as four-choice questions, so one without its choices is left out.
+    deckCache = (Array.isArray(data.cards) ? data.cards : [])
+      .filter((c) => typeof c.right === 'string' && Array.isArray(c.wrong) && c.wrong.length === 3);
   } catch (error) {
     console.warn('Flashcards unavailable:', error);
     deckCache = [];

@@ -3,18 +3,20 @@
  *
  * Hash-based routing, no framework and no build step. The whole app is static
  * files plus IndexedDB — open it from a local server and it works with
- * networking disabled.
+ * networking disabled. When serve.py keeps progress on the computer (so a
+ * phone and the PC share it), js/db.js reads and writes it there instead.
  */
 
 import { el, clear, toast } from './util.js';
-import { seedBank } from './bank.js';
+import { prefetchBank, seedBank } from './bank.js';
+import { initStorage, isShared, refreshLessons } from './db.js';
 import { getCalculator } from './calculator.js';
 import { closeReference } from './reference.js';
 import { renderModes, renderSetup } from './views/home.js';
 import { renderToday } from './views/today.js';
 import { renderReview } from './views/review.js';
 import { renderSkills, renderSkill } from './views/skills.js';
-import { dueCount } from './srs.js';
+import { dueCount, getTestDate, loadDeck, setTestDate } from './srs.js';
 import { renderPractice } from './views/practice.js';
 import { renderResults } from './views/results.js';
 import { renderProgress } from './views/progress.js';
@@ -32,6 +34,8 @@ const themeBtn = document.getElementById('themeBtn');
 const brandBtn = document.getElementById('brandBtn');
 const appnav = document.getElementById('appnav');
 const reviewBadge = document.getElementById('reviewBadge');
+const moreBtn = document.getElementById('moreBtn');
+const moreSheet = document.getElementById('moreSheet');
 
 let leaveHandlers = [];
 let extrasHost = null;
@@ -102,6 +106,8 @@ const THEME_KEY = 'sat-prep-theme';
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
+  // The phone browser's own bar takes the colour of the top bar.
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#23262a' : '#fcfdfb');
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
@@ -147,13 +153,116 @@ let routing = false;
 let rerouteQueued = false;
 
 function markNav(key) {
+  const scrolls = appnav.scrollWidth > appnav.clientWidth + 1;
   for (const link of appnav.querySelectorAll('[data-nav]')) {
     if (link.dataset.nav === key) {
       link.setAttribute('aria-current', 'page');
       // On narrow screens the nav scrolls sideways; keep the current link in sight.
-      link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (scrolls) link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     } else link.removeAttribute('aria-current');
   }
+  // On a phone these pages live under More, so More shows as the current tab.
+  moreBtn.classList.toggle('is-current', MORE_LINKS.some((item) => item.nav === key));
+}
+
+/* ------------------------------------------------- More (phone tab bar) */
+
+const MORE_LINKS = [
+  { href: '#/skills', nav: 'skills', label: 'Skills', hint: 'Every skill, and how sure you are on each' },
+  { href: '#/progress', nav: 'progress', label: 'Progress', hint: 'Scores, history, export and reset' },
+  { href: '#/guide', nav: 'guide', label: 'Strategy guide', hint: 'Timing, guessing and the usual traps' },
+];
+let moreReturnFocus = true;
+
+function isoDate(ms) {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+async function openMore() {
+  const current = appnav.querySelector('[aria-current="page"]')?.dataset.nav;
+  let testDate = null;
+  try { testDate = await getTestDate(); } catch { /* shown empty; saving reports the problem */ }
+
+  const dateInput = el('input', { class: 'input', type: 'date', id: 'moreDate', min: isoDate(Date.now()) });
+  if (testDate && testDate >= new Date().setHours(0, 0, 0, 0)) dateInput.value = isoDate(testDate);
+  const saveDate = async () => {
+    if (!dateInput.value) { dateInput.focus(); return; }
+    const [y, m, d] = dateInput.value.split('-').map(Number);
+    try {
+      await setTestDate(new Date(y, m - 1, d).getTime());
+    } catch (error) {
+      toast(error.message || String(error), 6000);
+      return;
+    }
+    toast('Test date saved.');
+    closeMore();
+    if (/^#?\/?$/.test(window.location.hash)) route();
+  };
+
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const themeSwitch = el('button', {
+    class: 'themeswitch', type: 'button', role: 'switch', id: 'moreTheme',
+    'aria-checked': String(dark), 'aria-labelledby': 'moreThemeLabel',
+    onclick: () => {
+      const next = themeSwitch.getAttribute('aria-checked') !== 'true';
+      applyTheme(next ? 'dark' : 'light');
+      themeSwitch.setAttribute('aria-checked', String(next));
+    },
+  });
+
+  const panel = el('div', { class: 'moresheet__panel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'moreTitle' },
+    el('div', { class: 'moresheet__head' },
+      el('h2', { id: 'moreTitle', text: 'More' }),
+      el('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => closeMore() }, 'Close')),
+    el('ul', { class: 'moresheet__links' }, MORE_LINKS.map((item) => el('li', {},
+      el('a', {
+        href: item.href,
+        'aria-current': item.nav === current ? 'page' : null,
+        onclick: () => { moreReturnFocus = false; },
+      }, item.label, el('small', { text: item.hint }))))),
+    el('div', { class: 'moresheet__row' },
+      el('label', { class: 'moresheet__label', for: 'moreDate' }, 'Test date',
+        el('small', { text: 'Reviews are spaced to finish before it.' })),
+      el('div', { class: 'moresheet__date' },
+        dateInput,
+        el('button', { class: 'btn btn--sm', type: 'button', onclick: saveDate }, 'Save'))),
+    el('div', { class: 'moresheet__row' },
+      el('span', { class: 'moresheet__label', id: 'moreThemeLabel', text: 'Dark mode' }),
+      themeSwitch));
+
+  moreSheet.replaceChildren(el('div', { class: 'moresheet__scrim', onclick: () => closeMore() }), panel);
+  moreSheet.hidden = false;
+  moreBtn.setAttribute('aria-expanded', 'true');
+  moreReturnFocus = true;
+  panel.querySelector('a')?.focus({ preventScroll: true });
+}
+
+function closeMore() {
+  if (moreSheet.hidden) return;
+  moreSheet.hidden = true;
+  moreSheet.replaceChildren();
+  moreBtn.setAttribute('aria-expanded', 'false');
+  if (moreReturnFocus) moreBtn.focus({ preventScroll: true });
+}
+
+function initMore() {
+  moreBtn.addEventListener('click', () => (moreSheet.hidden ? openMore() : closeMore()));
+  moreSheet.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { event.stopPropagation(); closeMore(); return; }
+    if (event.key !== 'Tab') return;
+    // Keep Tab inside the sheet while it is open.
+    const items = [...moreSheet.querySelectorAll('a, button, input')];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  window.addEventListener('hashchange', () => closeMore());
+  // Widen the window past phone size and the More button disappears; so does the sheet.
+  window.matchMedia('(max-width: 620px)').addEventListener?.('change', (event) => {
+    if (!event.matches) { moreReturnFocus = false; closeMore(); }
+  });
 }
 
 async function route() {
@@ -218,6 +327,14 @@ function showLoading(message) {
       el('div', { text: message }))));
 }
 
+function showStorageError(error) {
+  ctx.setView(el('div', { class: 'page' },
+    el('h1', { text: 'Could not load your progress' }),
+    el('p', { class: 'lede', text: error.message || String(error) }),
+    el('p', { text: 'Your progress is kept on the computer that runs serve.py. Check that it is on and serve.py is running, then try again.' }),
+    el('button', { class: 'btn btn--primary', type: 'button', onclick: () => window.location.reload() }, 'Try again')));
+}
+
 function showFatal(error) {
   ctx.setView(el('div', { class: 'page' },
     el('h1', { text: 'Could not start' }),
@@ -256,12 +373,33 @@ function fitTopbar() {
 }
 
 async function start() {
+  // Both files are needed on every page, so fetch them while storage opens.
+  prefetchBank();
+  loadDeck();
+
   initTheme();
   initTutor();
+  initMore();
   fitTopbar();
 
   brandBtn.addEventListener('click', () => { window.location.hash = '#/'; });
   window.addEventListener('hashchange', route);
+
+  showLoading('Loading your progress…');
+
+  // Shared progress first: the bank's seeding reads this browser's own meta.
+  try {
+    const storage = await initStorage();
+    if (storage.copied) toast('Your progress is now saved on this computer, so your other devices see it too.', 6000);
+    if (storage.problem) {
+      toast('Your progress is saved in this browser only. The computer shares it at localhost or its '
+        + `Tailscale address, not this one (${storage.problem})`, 8000);
+    }
+  } catch (error) {
+    console.error(error);
+    showStorageError(error);
+    return;
+  }
 
   showLoading('Loading question bank…');
 
@@ -280,6 +418,15 @@ async function start() {
   }
 
   await route();
+
+  // Coming back to the app after using it on another device: pick up what
+  // changed there. Pages mid-task (a quiz, a lesson, a review deck) are left alone.
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || !isShared()) return;
+    try { await refreshLessons(); } catch { return; }
+    if (/^(#?\/?|#\/(modes|learn|skills|progress))$/.test(window.location.hash)) route();
+    else ctx.refreshBadge();
+  });
 }
 
 // Warn before leaving mid-module; answers are saved, but the timer is not.

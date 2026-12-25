@@ -208,28 +208,68 @@ await step('skills sheet lists every skill', async () => {
   const n = await page.locator('.skillrow').count();
   if (n < 25) throw new Error('only ' + n + ' skill rows');
 });
+// A skill not taught yet (no SAT lesson learned, not Familiar from practice).
+const untaught = await page.evaluate(async () => {
+  const learn = await import('/js/views/learn.js');
+  const { isBasics } = await import('/js/basics/index.js');
+  const { skillStats } = await import('/js/mastery.js');
+  const db = await import('/js/db.js');
+  const stats = skillStats(await db.allAttempts());
+  const taught = await learn.taughtNow(stats);
+  const stat = [...stats.values()].find((s) => !taught.has(s.skill)
+    && learn.lessonsForSkill(s.skill).some((l) => !isBasics(l)));
+  return stat && { slug: stat.slug, lesson: learn.lessonsForSkill(stat.skill).find((l) => !isBasics(l)).id };
+});
 await step('skill detail opens', async () => {
   await page.click('.skillrow >> nth=0');
-  await page.waitForSelector('button.mode:has-text("Skill quiz")', { timeout: 8000 });
+  await page.waitForSelector('h2:has-text("Practise it")', { timeout: 8000 });
 });
-await step('skill quiz starts', async () => {
+await step('an untaught skill points to its lesson instead of a quiz', async () => {
+  if (!untaught) throw new Error('every skill already taught');
+  await page.goto(BASE + '/#/skills/' + untaught.slug, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.learnfirst a[href^="#/learn/"]', { timeout: 8000 });
+  if (await page.locator('button.mode:has-text("Skill quiz")').count()) throw new Error('quiz offered before the skill was taught');
+});
+await step('skill quiz starts once its first SAT lesson is learned', async () => {
+  await page.evaluate((id) => {
+    const key = 'sat-prep-lessons-solved';
+    const have = JSON.parse(localStorage.getItem(key) || '[]');
+    localStorage.setItem(key, JSON.stringify([...new Set([...have, id])]));
+  }, untaught.lesson);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('button.mode:has-text("Skill quiz")', { timeout: 8000 });
+  if (await page.locator('.learnfirst').count()) throw new Error('lesson pointer still shown');
   await page.click('button.mode:has-text("Skill quiz")');
   await page.waitForSelector('.qhead', { timeout: 8000 });
+  // Later steps expect a course with nothing learned yet.
+  await page.evaluate((id) => {
+    const key = 'sat-prep-lessons-solved';
+    const have = JSON.parse(localStorage.getItem(key) || '[]');
+    localStorage.setItem(key, JSON.stringify(have.filter((x) => x !== id)));
+  }, untaught.lesson);
 });
 
 console.log('\n== review ==');
-await step('flashcards: reveal and grade', async () => {
-  await page.goto(BASE + '#/review', { waitUntil: 'networkidle' });
-  await page.waitForSelector('h1:has-text("Review")', { timeout: 8000 });
+await step('flashcards: a four-choice question marked as soon as you pick', async () => {
+  await page.goto(BASE + '#/review/deck-transitions-and-logic', { waitUntil: 'networkidle' });
+  await page.waitForSelector('h1:has-text("Flashcards: Transitions and logic")', { timeout: 8000 });
   await page.click('button:has-text("Study flashcards")');
-  await page.waitForSelector('.flash__front', { timeout: 5000 });
+  await page.waitForSelector('.cardq .flash__front', { timeout: 5000 });
+  if (await page.locator('.cardq .choice').count() !== 4) throw new Error('not four choices');
+  if (await page.locator('.cardq .flash__back').count()) throw new Error('the explanation shows before you answer');
   const before = (await page.textContent('.review__bar span')).trim();
-  await page.keyboard.press('Space');
-  await page.waitForSelector('.grade', { timeout: 5000 });
-  const ivl = (await page.textContent('.grade:nth-child(3) .grade__ivl')).trim();
-  if (!ivl) throw new Error('no interval on Good');
-  await page.keyboard.press('3');
-  await page.waitForFunction((b) => document.querySelector('.review__bar span')?.textContent.trim() !== b, before, { timeout: 5000 });
+  await page.keyboard.press('a');
+  await page.waitForSelector('.cardq.is-answered', { timeout: 5000 });
+  if (await page.locator('.cardq .choice.is-correct').count() !== 1) throw new Error('the right answer is not marked');
+  if (await page.locator('.cardq .choice:not([disabled])').count()) throw new Error('choices still clickable after answering');
+  if (!(await page.textContent('.cardq__verdict')).trim()) throw new Error('no verdict');
+  if (!(await page.textContent('.cardq__result .flash__back')).trim()) throw new Error('no explanation');
+  await page.waitForFunction(() => !/Saving/.test(document.querySelector('.cardq__when')?.textContent || 'Saving'), null, { timeout: 5000 });
+  await page.keyboard.press('Enter');
+  await page.waitForFunction((b) => {
+    const bar = document.querySelector('.review__bar span');
+    return bar && bar.textContent.trim().split(' ')[0] !== b.split(' ')[0] && !document.querySelector('.cardq.is-answered');
+  }, before, { timeout: 5000 });
 });
 await step('decks list links to a single deck', async () => {
   await page.goto(BASE + '#/review', { waitUntil: 'networkidle' });

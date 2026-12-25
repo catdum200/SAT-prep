@@ -7,7 +7,11 @@
  * per-origin limit browsers put on it, and IndexedDB gives us indexed queries
  * for the progress dashboard instead of parsing one giant JSON blob.
  *
- * Nothing here talks to the network.
+ * serve.py can instead keep progress on the computer it runs on (see
+ * progress_store.py), so a phone and the PC share one record. Then the
+ * progress stores are read and written there, through /api/progress on the
+ * same server that serves the app; the question bank always stays here.
+ * Nothing here talks to any other address.
  */
 
 const DB_NAME = 'sat-prep';
@@ -109,9 +113,115 @@ function reqAsPromise(req) {
   });
 }
 
+/* -------------------------------------------------------- shared progress */
+
+// What lives on the computer when serve.py shares progress. The two meta rows
+// describe this browser's own copy of the question bank, so they stay here:
+// shared, they would tell a phone its bank was loaded when it wasn't.
+const SHARED_STORES = new Set([STORE.attempts, STORE.sessions, STORE.meta, STORE.srs]);
+const LOCAL_META = new Set(['bankVersion', 'bankSeededAt', 'bankTag']);
+const SOLVED_KEY = 'sat-prep-lessons-solved';
+
+let shared = false;
+
+/** Whether progress is kept on the computer running serve.py (decided by initStorage). */
+export function isShared() {
+  return shared;
+}
+
+function onServer(storeName, key) {
+  return shared && SHARED_STORES.has(storeName) && !(storeName === STORE.meta && LOCAL_META.has(key));
+}
+
+async function serverCall(op, body = {}) {
+  let res;
+  try {
+    res = await fetch('/api/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ op, ...body }),
+    });
+  } catch {
+    throw new Error('Could not reach the computer that keeps your progress. Check that serve.py is still running there.');
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data?.ok) {
+    const error = new Error(data?.error || `Saving progress failed (error ${res.status}).`);
+    error.status = res.status;
+    throw error;
+  }
+  return data.result;
+}
+
+/** A key or IDBKeyRange, in the form progress_store.py reads. */
+function rangeJson(query) {
+  if (query === undefined || query === null) return null;
+  if (typeof IDBKeyRange !== 'undefined' && query instanceof IDBKeyRange) {
+    return { lower: query.lower ?? null, upper: query.upper ?? null, lowerOpen: query.lowerOpen, upperOpen: query.upperOpen };
+  }
+  return { only: query };
+}
+
+/**
+ * Asks serve.py, once at startup, whether it keeps progress. The first browser
+ * to connect copies whatever progress it already has up to the computer (its
+ * own copy stays where it is); from then on every device uses the computer's.
+ * Returns { shared, copied, problem }.
+ */
+export async function initStorage() {
+  let info;
+  try {
+    info = await serverCall('info');
+  } catch (error) {
+    // An older serve.py, or another static server: progress stays in this browser.
+    if ([404, 405, 501].includes(error.status)) return { shared: false };
+    // Reached by an address serve.py doesn't accept for saving progress.
+    if (error.status === 403) return { shared: false, problem: error.message };
+    throw error;
+  }
+  if (!info?.shared) return { shared: false };
+  const copied = info.empty ? await copyUp() : false;
+  shared = true;
+  await refreshLessons();
+  return { shared: true, copied };
+}
+
+async function copyUp() {
+  const [attempts, sessions, srsRows, metaRows] = await Promise.all([
+    localGetAll(STORE.attempts), localGetAll(STORE.sessions), localGetAll(STORE.srs), localGetAll(STORE.meta)]);
+  const meta = metaRows.filter((row) => !LOCAL_META.has(row.key));
+  const lessons = [...readSolved()];
+  if (!attempts.length && !sessions.length && !srsRows.length && !meta.length && !lessons.length) return false;
+  const result = await serverCall('import', { stores: { attempts, sessions, srs: srsRows, meta }, lessons });
+  return Boolean(result?.imported);
+}
+
+function readSolved() {
+  try { return new Set(JSON.parse(globalThis.localStorage?.getItem(SOLVED_KEY) || '[]')); } catch { return new Set(); }
+}
+
+function writeSolved(ids) {
+  try { globalThis.localStorage?.setItem(SOLVED_KEY, JSON.stringify(ids)); } catch { /* private mode */ }
+}
+
+/**
+ * Learned lessons stay in localStorage, where js/views/learn.js reads them
+ * without waiting. When progress is shared, that is a copy of the computer's
+ * list, refreshed here.
+ */
+export async function refreshLessons() {
+  if (shared) writeSolved(await serverCall('lessons'));
+}
+
+/** Records a learned lesson on the computer as well (a no-op when progress isn't shared). */
+export async function shareLesson(id) {
+  if (shared) writeSolved(await serverCall('lessons', { add: [id] }));
+}
+
 /* ---------------------------------------------------------------- generic */
 
 export async function put(storeName, value) {
+  if (onServer(storeName, value?.key)) return serverCall('put', { store: storeName, value });
   const db = await openDb();
   const { tx, done } = txStores(db, [storeName], 'readwrite');
   const result = await reqAsPromise(tx.objectStore(storeName).put(value));
@@ -121,6 +231,7 @@ export async function put(storeName, value) {
 
 export async function putMany(storeName, values) {
   if (!values.length) return 0;
+  if (onServer(storeName)) return serverCall('putMany', { store: storeName, values });
   const db = await openDb();
   const { tx, done } = txStores(db, [storeName], 'readwrite');
   const store = tx.objectStore(storeName);
@@ -130,30 +241,39 @@ export async function putMany(storeName, values) {
 }
 
 export async function get(storeName, key) {
+  if (onServer(storeName, key)) return (await serverCall('get', { store: storeName, key })) ?? undefined;
   const db = await openDb();
   const { tx } = txStores(db, [storeName], 'readonly');
   return reqAsPromise(tx.objectStore(storeName).get(key));
 }
 
 export async function getAll(storeName, query, count) {
+  if (onServer(storeName)) return serverCall('getAll', { store: storeName, range: rangeJson(query), count: count ?? null });
+  return localGetAll(storeName, query, count);
+}
+
+async function localGetAll(storeName, query, count) {
   const db = await openDb();
   const { tx } = txStores(db, [storeName], 'readonly');
   return reqAsPromise(tx.objectStore(storeName).getAll(query, count));
 }
 
 export async function getAllByIndex(storeName, indexName, query) {
+  if (onServer(storeName)) return serverCall('getAllByIndex', { store: storeName, index: indexName, range: rangeJson(query) });
   const db = await openDb();
   const { tx } = txStores(db, [storeName], 'readonly');
   return reqAsPromise(tx.objectStore(storeName).index(indexName).getAll(query));
 }
 
 export async function count(storeName) {
+  if (onServer(storeName)) return serverCall('count', { store: storeName });
   const db = await openDb();
   const { tx } = txStores(db, [storeName], 'readonly');
   return reqAsPromise(tx.objectStore(storeName).count());
 }
 
 export async function del(storeName, key) {
+  if (onServer(storeName, key)) return serverCall('del', { store: storeName, key });
   const db = await openDb();
   const { tx, done } = txStores(db, [storeName], 'readwrite');
   tx.objectStore(storeName).delete(key);
@@ -161,6 +281,11 @@ export async function del(storeName, key) {
 }
 
 export async function clear(storeName) {
+  if (onServer(storeName)) return serverCall('clear', { store: storeName });
+  return localClear(storeName);
+}
+
+async function localClear(storeName) {
   const db = await openDb();
   const { tx, done } = txStores(db, [storeName], 'readwrite');
   tx.objectStore(storeName).clear();
@@ -252,6 +377,7 @@ export async function completedSessions() {
 }
 
 export async function deleteSession(id) {
+  if (shared) return serverCall('deleteSession', { id });
   const db = await openDb();
   const { tx, done } = txStores(db, [STORE.sessions, STORE.attempts], 'readwrite');
   tx.objectStore(STORE.sessions).delete(id);
@@ -296,22 +422,23 @@ export async function resetProgress() {
   // The daily hour's plan and finished days (js/hour.js) go with the history.
   await del(STORE.meta, 'hourPlan');
   await del(STORE.meta, 'hourDays');
-  forgetLearnedLessons();
+  await forgetLearnedLessons();
 }
 
 /** Wipes everything, including the bank. Next load re-seeds. */
 export async function resetAll() {
-  await clear(STORE.attempts);
-  await clear(STORE.sessions);
-  await clear(STORE.questions);
-  await clear(STORE.meta);
-  await clear(STORE.srs);
-  forgetLearnedLessons();
+  for (const name of [STORE.attempts, STORE.sessions, STORE.questions, STORE.meta, STORE.srs]) {
+    // Shared progress goes on the computer; this browser's bank and meta go here.
+    if (onServer(name)) await clear(name);
+    await localClear(name);
+  }
+  await forgetLearnedLessons();
 }
 
-/** Which lessons you have learned lives in localStorage (js/views/learn.js). */
-function forgetLearnedLessons() {
-  try { globalThis.localStorage?.removeItem('sat-prep-lessons-solved'); } catch { /* private mode */ }
+/** Which lessons you have learned lives in localStorage (js/views/learn.js), and on the computer when shared. */
+async function forgetLearnedLessons() {
+  try { globalThis.localStorage?.removeItem(SOLVED_KEY); } catch { /* private mode */ }
+  if (shared) await serverCall('clear', { store: 'lessons' });
 }
 
 export async function estimateUsage() {

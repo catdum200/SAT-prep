@@ -170,6 +170,34 @@ await step('Today shows how far through the course you are', async () => {
   if (!/0 of 30 skills Mastered/.test(text)) throw new Error('no mastered count: ' + text);
   if (!/hour.s pace/.test(text)) throw new Error('no pace: ' + text);
 });
+await step('the hour’s quiz waits until its lessons are done', async () => {
+  const quiz = slots[slots.length - 1];
+  if (!await page.locator(`.task[data-step="${quiz.step}"] button`).isDisabled()) throw new Error('quiz open before the lessons');
+  const why = await page.textContent(`.task[data-step="${quiz.step}"] .task__why`);
+  if (!/Opens once you have done today.s lessons? above/.test(why)) throw new Error('no reason given: ' + why);
+});
+await step('Practice: before anything is taught, short sets open a lesson instead of a quiz', async () => {
+  await page.goto(BASE + '/#/modes', { waitUntil: 'networkidle' });
+  await page.waitForSelector('button.mode:has-text("Mixed quiz, Math")', { timeout: 8000 });
+  for (const title of ['Mixed quiz, Reading and Writing', 'Mixed quiz, Math', 'Science set', 'Math drill']) {
+    const meta = await page.textContent(`button.mode:has-text("${title}") .mode__meta`);
+    if (meta !== 'Learn first') throw new Error(`${title}: ${meta}`);
+  }
+  await page.click('button.mode:has-text("Mixed quiz, Math")');
+  await page.waitForURL(/#\/learn\//, { timeout: 8000 });
+  const r = await inApp(async () => {
+    const learn = await import('/js/views/learn.js');
+    const session = await import('/js/session.js');
+    return { section: learn.findLesson(location.hash.split('/').pop())?.section, active: Boolean(await session.findActiveSession()) };
+  });
+  if (r.section !== 'math' || r.active) throw new Error(JSON.stringify(r));
+});
+await step('Skills: nothing to quiz yet, so it suggests the next lesson', async () => {
+  await page.goto(BASE + '/#/skills', { waitUntil: 'networkidle' });
+  await page.waitForSelector('.resume a:has-text("Open lesson")', { timeout: 8000 });
+  if (await page.locator('button:has-text("Start skill quiz")').count()) throw new Error('quiz suggested before anything was taught');
+  await gotoToday();
+});
 
 console.log('\n== day one: the basics lesson ==');
 const firstBasics = basicsById(lessonSlots[0]?.id);
@@ -309,13 +337,17 @@ await step('a method-page Learn step opens the method page', async () => {
   await page.click('.task[data-step="learn"] button');
   await page.waitForSelector('h1:has-text("How to answer Boundaries")', { timeout: 8000 });
 });
-await step('method cards are a self-test that opens one at a time', async () => {
+await step('method cards are four-choice questions that mark themselves', async () => {
   const n = await page.locator('.method__card').count();
   if (n < 10) throw new Error('only ' + n + ' cards');
-  if (await page.locator('.method__card[open]').count()) throw new Error('a card starts open');
-  await page.click('.method__card >> nth=0 >> summary');
-  if (await page.locator('.method__card[open]').count() !== 1) throw new Error('card did not open');
-  if (!(await page.textContent('.method__card[open] .method__back')).trim()) throw new Error('empty answer');
+  if (await page.locator('.method__card .cardq.is-answered').count()) throw new Error('a card starts answered');
+  if (await page.locator('.method__card .flash__back').count()) throw new Error('an explanation shows before answering');
+  const first = page.locator('.method__card').nth(0);
+  if (await first.locator('.choice').count() !== 4) throw new Error('not four choices');
+  await first.locator('.choice').nth(0).click();
+  if (await page.locator('.method__card .cardq.is-answered').count() !== 1) throw new Error('not exactly one card marked');
+  if (await first.locator('.choice.is-correct').count() !== 1) throw new Error('the right answer is not shown');
+  if (!(await first.locator('.cardq__result .flash__back').textContent()).trim()) throw new Error('empty explanation');
   const back = await page.getAttribute('.backlink', 'href');
   if (back !== '#/') throw new Error('back link = ' + back);
 });
@@ -504,6 +536,25 @@ await step('"Not today" swaps it for a regular hour', async () => {
   await page.click('.task[data-step="timed"] button:has-text("Not today")');
   await page.waitForFunction(() => document.querySelectorAll('.tasks.hour .task').length >= 3
     && !document.querySelector('.task[data-step="timed"]'), null, { timeout: 8000 });
+});
+
+await step('Practice: a mixed quiz asks only about skills already taught', async () => {
+  await page.goto(BASE + '/#/modes', { waitUntil: 'networkidle' });
+  await page.waitForSelector('button.mode:has-text("Mixed quiz, Math")', { timeout: 8000 });
+  const meta = await page.textContent('button.mode:has-text("Mixed quiz, Math") .mode__meta');
+  if (meta !== '10 questions') throw new Error('no taught Math skills by now: ' + meta);
+  await page.click('button.mode:has-text("Mixed quiz, Math")');
+  await page.waitForURL(/#\/practice\//, { timeout: 10000 });
+  const r = await inApp(async () => {
+    const session = await import('/js/session.js');
+    const learn = await import('/js/views/learn.js');
+    const taught = await learn.taughtNow();
+    const s = await session.loadSession((await session.findActiveSession()).id);
+    const qs = await session.resolveQuestions(s, s.stages.flatMap((st) => st.questionIds || []));
+    await session.abandonSession(s);
+    return { n: qs.length, untaught: [...new Set(qs.filter((q) => !taught.has(q.skill)).map((q) => q.skill))] };
+  });
+  if (!r.n || r.untaught.length) throw new Error(JSON.stringify(r));
 });
 
 console.log('\n== phone ==');

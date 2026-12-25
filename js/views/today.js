@@ -11,7 +11,7 @@ import { el, formatDate, confirmDialog } from '../util.js';
 import * as db from '../db.js';
 import * as srs from '../srs.js';
 import * as session from '../session.js';
-import { SECTIONS, PRACTICE_MODES, slugify } from '../framework.js';
+import { SECTIONS, PRACTICE_MODES, ALL_SKILLS, slugify } from '../framework.js';
 import { skillStats, mixedQuizSkills } from '../mastery.js';
 import { setRich } from '../mathtext.js';
 import { skillSheet, whyNext } from './skills.js';
@@ -22,6 +22,8 @@ import * as hour from '../hour.js';
 const DAY = 86_400_000;
 const startOfDay = hour.startOfDay;
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+const SKILL_SECTION = new Map(ALL_SKILLS.map((s) => [s.skill, s.section]));
 
 const isLessonSlot = (slot) => slot.kind === 'lesson' || slot.kind === 'method';
 
@@ -66,10 +68,12 @@ export async function renderToday(ctx) {
   const days = finished ? await hour.markDayFinished() : await hour.finishedDays();
 
   const page = el('div', { class: 'page page--wide' });
-  page.append(
+  // Room for the 3D answer sheet: one bubble per lesson, a pencil at the next.
+  const sheet = el('div', { class: 'hero__scene', 'aria-hidden': 'true' });
+  page.append(el('div', { class: 'hero' }, el('div', { class: 'hero__text' },
     el('div', { class: 'today__date', text: new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) }),
     el('h1', { text: 'Today' }),
-    testDayLine(ctx, testDate));
+    testDayLine(ctx, testDate)), sheet));
 
   if (active) page.appendChild(resumeCard(ctx, active));
 
@@ -114,6 +118,16 @@ export async function renderToday(ctx) {
 
   page.appendChild(el('div', { class: 'today' }, leftCol, right));
   ctx.setView(page);
+
+  const nextId = slots.find((s) => s.kind === 'lesson' && !status[s.step] && !solved.has(s.id))?.id;
+  const bubbles = (section) => lessons.filter((l) => (l.section || SKILL_SECTION.get(l.skill)) === section)
+    .map((l) => ({ id: l.id, learned: solved.has(l.id) }));
+  let unmount = null;
+  let gone = false;
+  ctx.onLeave(() => { gone = true; unmount?.(); });
+  import('../scene.js')
+    .then((scene) => { if (!gone) unmount = scene.mountSheet(sheet, { sections: [bubbles('rw'), bubbles('math')], nextId }); })
+    .catch(() => { sheet.hidden = true; });
 }
 
 /** One line on what today's hour is for. */
@@ -156,7 +170,7 @@ function buildSteps(ctx, plan, status, { stats, dueQ, dueC, newLeft }) {
       ? (status.reviewedToday
         ? `${status.reviewedToday} ${status.reviewedToday === 1 ? 'item' : 'items'} reviewed today.${stillDue ? ` ${stillDue} more can wait until tomorrow.` : ''}`
         : 'Nothing is due today.')
-      : `${listJoin(parts)}. Recalling things just as you start to forget them is what makes them stick.${stillDue > hour.REVIEW_ENOUGH ? ` Stop after about ${hour.REVIEW_ENOUGH}; the rest can wait.` : ''}`,
+      : `${listJoin(parts)}. Recalling things just as you start to forget them is what makes them stick.${stillDue > hour.REVIEW_ENOUGH ? ` Stop after about ${hour.REVIEW_ENOUGH}, counting each vocabulary word as two; the rest can wait.` : ''}`,
     action: status.review && !stillDue ? null : go(status.review ? 'Review more' : 'Start review', () => ctx.navigate('#/review')),
   });
 
@@ -179,16 +193,20 @@ function buildSteps(ctx, plan, status, { stats, dueQ, dueC, newLeft }) {
     return out;
   }
 
-  // 2. The day's lessons and quizzes.
-  for (const slot of hour.planSlots(plan)) out.push(slotStep(ctx, plan, slot, status, stats));
+  // 2. The day's lessons and quizzes. A quiz waits until the hour's lessons are
+  // done, so nothing is practised before it is taught.
+  const lessonsLeft = hour.planSlots(plan).filter((s) => isLessonSlot(s) && !status[s.step]).length;
+  for (const slot of hour.planSlots(plan)) out.push(slotStep(ctx, plan, slot, status, stats, lessonsLeft));
   return out;
 }
 
 /** One lesson or quiz of the hour, as a step. */
-function slotStep(ctx, plan, slot, status, stats) {
+function slotStep(ctx, plan, slot, status, stats, lessonsLeft = 0) {
   const done = Boolean(status[slot.step]);
   const base = { id: slot.step, done, minutes: slot.minutes };
-  const go = (label, onclick) => ({ label, onclick });
+  const go = (label, onclick, disabled = false) => ({ label, onclick, disabled });
+  const locked = !done && lessonsLeft > 0;
+  const wait = locked ? ` Opens once you have done today's ${lessonsLeft === 1 ? 'lesson' : 'lessons'} above.` : '';
 
   if (isLessonSlot(slot)) {
     const lesson = slot.kind === 'lesson' ? findLesson(slot.id) : null;
@@ -226,9 +244,9 @@ function slotStep(ctx, plan, slot, status, stats) {
     return {
       ...base,
       title: `Practise: ${slot.skill}`,
-      why: `${slot.size} questions pitched at your level, easiest first, with the explanation after each.${stat ? ` ${whyNext(stat)}` : ''}`,
+      why: `${slot.size} questions pitched at your level, easiest first, with the explanation after each.${stat ? ` ${whyNext(stat)}` : ''}${wait}`,
       action: go(done ? 'Another set' : 'Start quiz',
-        (e) => launch(ctx, { mode: 'skill', skills: [slot.skill], limit: slot.size, level }, e)),
+        (e) => launch(ctx, { mode: 'skill', skills: [slot.skill], limit: slot.size, level }, e), locked),
     };
   }
 
@@ -236,9 +254,9 @@ function slotStep(ctx, plan, slot, status, stats) {
   return {
     ...base,
     title: `Mixed quiz: ${SECTIONS[slot.section].name}`,
-    why: `${slot.size} questions across ${listJoin(slot.skills.map(shortSkill))}, each pitched at your level in that skill. Mixing skills trains you to spot which method a question needs, the way the real test does.`,
+    why: `${slot.size} questions across ${listJoin(slot.skills.map(shortSkill))}, each pitched at your level in that skill. Mixing skills trains you to spot which method a question needs, the way the real test does.${wait}`,
     action: go(done ? 'Another set' : 'Start quiz',
-      (e) => launch(ctx, { mode: 'mixed', skills: slot.skills, limit: slot.size, levels }, e)),
+      (e) => launch(ctx, { mode: 'mixed', skills: slot.skills, limit: slot.size, levels }, e), locked),
   };
 }
 
@@ -249,6 +267,7 @@ function task({ id, done, current, minutes, title, richTitle, why, action, extra
   const button = action ? el('button', {
     class: current ? 'btn btn--primary' : done ? 'btn btn--ghost btn--sm' : 'btn',
     type: 'button',
+    disabled: action.disabled || undefined,
     onclick: action.onclick,
   }, action.label) : null;
   return el('li', { class: `task${done ? ' is-done' : ''}${current ? ' is-current' : ''}`, 'data-step': id },

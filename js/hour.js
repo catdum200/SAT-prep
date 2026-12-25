@@ -39,6 +39,9 @@ export const SKILL_QUIZ_SIZE = 8;
 export const MIXED_QUIZ_SIZE = 12;
 /** Review items that fill the 10 minutes; anything still due waits for tomorrow. */
 export const REVIEW_ENOUGH = 25;
+/** A vocabulary word is a definition and four questions, so it counts as this many. */
+export const WORD_WEIGHT = 2;
+const WORD_DECK = 'Words in context';
 /** A pacing day comes when timed practice is this many days old... */
 export const PACING_EVERY_DAYS = 7;
 /** ...and only after this many finished hours, so day one is not a timed test... */
@@ -464,7 +467,9 @@ export function stepStatus(plan, { today = startOfDay(), sessions = [], srsItems
   const since = Math.max(today, plan.startedAt || 0);
   const thisHour = todays.filter((s) => (s.finishedAt || 0) >= since);
 
-  const cardsToday = srsItems.filter((i) => i.kind === 'card' && (i.last || 0) >= today).length;
+  const doneCards = srsItems.filter((i) => i.kind === 'card' && (i.last || 0) >= today);
+  const cardsToday = doneCards.length;
+  const extraForWords = (WORD_WEIGHT - 1) * doneCards.filter((i) => i.deck === WORD_DECK).length;
   const reSolvedToday = todays.filter((s) => s.mode === 'review')
     .reduce((n, s) => n + Object.keys(s.responses || {}).length, 0);
   const reviewedToday = cardsToday + reSolvedToday;
@@ -481,7 +486,7 @@ export function stepStatus(plan, { today = startOfDay(), sessions = [], srsItems
   };
 
   const out = {
-    review: !review.due && !review.newLeft ? true : reviewedToday >= REVIEW_ENOUGH,
+    review: !review.due && !review.newLeft ? true : reviewedToday + extraForWords >= REVIEW_ENOUGH,
     reviewedToday,
     timed: todays.some((s) => SCORED_MODES.has(s.mode)),
   };

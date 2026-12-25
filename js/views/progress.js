@@ -27,7 +27,9 @@ export async function renderProgress(ctx) {
 
   page.append(
     el('h1', { text: 'Progress' }),
-    el('p', { class: 'lede', text: 'Everything here is stored only in this browser. Clearing site data for this page erases it, so export a copy now and then.' }),
+    el('p', { class: 'lede', text: db.isShared()
+      ? 'Everything here is saved on the computer that runs the app, so your phone and your PC show the same record. Export a copy now and then.'
+      : 'Everything here is stored only in this browser. Clearing site data for this page erases it, so export a copy now and then.' }),
   );
 
   if (!attempts.length) {
@@ -188,7 +190,7 @@ export async function renderProgress(ctx) {
         type: 'button',
         onclick: async () => {
           const yes = await confirmDialog('Reset all progress?',
-            'Every attempt and score is deleted. The question bank is kept.', 'Reset progress', 'danger');
+            db.isShared() ? 'Every attempt and score is deleted, on your phone and your PC alike. The question bank is kept.' : 'Every attempt and score is deleted. The question bank is kept.', 'Reset progress', 'danger');
           if (!yes) return;
           await db.resetProgress();
           toast('Progress cleared.');

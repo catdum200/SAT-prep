@@ -14,6 +14,9 @@ import { registerPane, registerStimulus } from '../tutor-context.js';
 
 const BLANK = '______';
 
+// Phone-sized screens get the short result card (styles.css uses the same width).
+export const PHONE_QUERY = '(max-width: 620px)';
+
 function iconFlag() {
   const ns = 'http://www.w3.org/2000/svg';
   const s = document.createElementNS(ns, 'svg');
@@ -314,6 +317,7 @@ function renderSpr(question, { response, readOnly, showFeedback, onAnswer }) {
 }
 
 function renderFeedback(question, response) {
+  if (globalThis.matchMedia?.(PHONE_QUERY).matches) return renderCompactFeedback(question, response);
   const answered = response && response.value !== null && response.value !== undefined && response.value !== '';
   const correct = Boolean(response?.correct);
 
@@ -355,6 +359,77 @@ function renderFeedback(question, response) {
 
   card.appendChild(body);
   return card;
+}
+
+/**
+ * The result card on a phone: what was right, the app's note on the choice you
+ * picked (and on the key), then the full explanation and every choice's note
+ * one tap away, and a button that opens the tutor with the question typed in.
+ */
+function renderCompactFeedback(question, response) {
+  const answered = response && response.value !== null && response.value !== undefined && response.value !== '';
+  const correct = Boolean(response?.correct);
+  const mc = question.format === 'mc';
+  const key = mc ? LETTERS[question.answer] : '';
+  const picked = mc && answered ? Number(response.value) : null;
+
+  const card = el('div', {
+    class: `feedback feedback--compact ${answered ? (correct ? 'feedback--good' : 'feedback--bad') : ''}`.trim(),
+  });
+  let headText = 'Correct';
+  if (!correct) headText = `${answered ? 'Not quite.' : 'Not answered.'}${mc ? ` The answer is ${key}.` : ''}`;
+  card.appendChild(el('div', { class: 'feedback__head' },
+    answered ? (correct ? iconCheck() : iconX()) : null,
+    el('span', { text: headText })));
+
+  const body = el('div', { class: 'feedback__body' });
+  const notes = mc && Array.isArray(question.distractorNotes) ? question.distractorNotes : [];
+  const reasons = [];
+  if (picked !== null && picked !== question.answer && notes[picked]) reasons.push(picked);
+  if (notes[question.answer]) reasons.push(question.answer);
+  const explanation = setRich(el('div', { class: 'explanation' }), question.explanation);
+
+  if (reasons.length) {
+    for (const i of reasons) {
+      body.appendChild(el('p', { class: 'feedback__why' },
+        el('strong', { text: `${LETTERS[i]}. ` }),
+        setRich(el('span', {}), notes[i])));
+    }
+    body.appendChild(fold(question.section === 'math' ? 'Worked solution' : 'Full explanation', explanation));
+  } else {
+    // No notes to lead with: the explanation is the reason.
+    body.appendChild(explanation);
+  }
+
+  if (notes.some(Boolean)) {
+    const list = el('ul', { class: 'dnotes' });
+    notes.forEach((note, i) => {
+      if (note) list.appendChild(el('li', { class: i === question.answer ? 'is-key' : '' },
+        el('span', { class: 'dnotes__k', text: LETTERS[i] }),
+        setRich(el('span', {}), note)));
+    });
+    body.appendChild(fold('Choice by choice', list));
+  }
+
+  const steps = stepsDetails(question);
+  if (steps) body.appendChild(el('div', { class: 'feedback__steps' }, steps));
+
+  let ask = 'Can you walk me through how to get the answer to this question?';
+  if (mc && picked !== null && !correct) ask = `Why is ${key} the answer and not ${LETTERS[picked]}?`;
+  else if (mc) ask = `Why is ${key} the answer?`;
+  body.appendChild(el('div', { class: 'feedback__actions' },
+    el('button', {
+      class: 'btn btn--sm', type: 'button',
+      // Loaded on tap: the question views don't import the tutor panel.
+      onclick: () => import('../tutor.js').then((tutor) => tutor.ask(ask)),
+    }, 'Ask tutor why')));
+
+  card.appendChild(body);
+  return card;
+}
+
+function fold(title, content) {
+  return el('details', { class: 'feedback__fold' }, el('summary', { text: title }), content);
 }
 
 /** Convenience: builds both panes at once. */

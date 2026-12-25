@@ -8,9 +8,10 @@ import { el, formatDate } from '../util.js';
 import * as db from '../db.js';
 import * as srs from '../srs.js';
 import { DOMAINS, SECTIONS, skillBySlug } from '../framework.js';
-import { skillStats, recommendNext, LEVELS } from '../mastery.js';
+import { skillStats, rankSkills, LEVELS } from '../mastery.js';
+import { setRich } from '../mathtext.js';
 import { launch, generatorSkills } from './launch.js';
-import { lessonsForSkill, lessonRow, solvedSet } from './learn.js';
+import { lessonsForSkill, lessonRow, solvedSet, taughtNow, nextLessonFor } from './learn.js';
 
 /* ------------------------------------------------------------ shared bits */
 
@@ -74,7 +75,9 @@ export async function loadSkillStats() {
 export async function renderSkills(ctx) {
   ctx.setTopbarCtx('');
   const stats = await loadSkillStats();
-  const next = recommendNext(stats);
+  // Only a skill you have been taught is suggested for a quiz; before any, the next lesson is.
+  const taught = await taughtNow(stats);
+  const next = rankSkills(stats).find((s) => taught.has(s.skill)) || null;
 
   const page = el('div', { class: 'page page--wide' });
   page.append(
@@ -91,6 +94,15 @@ export async function renderSkills(ctx) {
         type: 'button',
         onclick: (e) => launch(ctx, { mode: 'skill', skills: [next.skill] }, e),
       }, 'Start skill quiz')));
+  } else {
+    const lesson = nextLessonFor({ stats });
+    if (lesson) {
+      page.appendChild(el('div', { class: 'resume' },
+        el('div', { class: 'resume__text' },
+          el('div', { class: 'resume__title' }, 'Start with a lesson: ', setRich(el('span', {}), lesson.title)),
+          el('div', { class: 'resume__sub', text: `Nothing has been taught yet, so there is nothing to quiz you on. A skill's quizzes open up once you have learned its first lesson. This one comes next in the course, on ${lesson.skill}.` })),
+        el('a', { class: 'btn btn--primary', href: `#/learn/${lesson.id}` }, 'Open lesson')));
+    }
   }
 
   page.appendChild(el('div', { class: 'grid grid--2', style: 'align-items:start' },
@@ -181,7 +193,18 @@ export async function renderSkill(ctx, slug) {
       el('div', { class: 'sheet sheet--lessons' }, lessons.map((l) => lessonRow(l, solved))));
   }
 
-  page.append(el('h2', { text: 'Practise it' }), modes);
+  // Nothing is quizzed before it is taught: until then this points to the first lesson.
+  const first = (await taughtNow(stats)).has(meta.skill) ? null : nextLessonFor({ skill: meta.skill });
+  if (first) {
+    page.append(el('h2', { text: 'Practise it' }),
+      el('div', { class: 'callout learnfirst' },
+        el('p', {},
+          'You have not been taught this skill yet. Its quizzes, drills and flashcards open up once you have learned its first SAT lesson, so start with the lessons above. Next up: ',
+          el('strong', {}, setRich(el('span', {}), first.title)), '.'),
+        el('a', { class: 'btn btn--primary btn--sm', href: `#/learn/${first.id}` }, 'Open lesson')));
+  } else {
+    page.append(el('h2', { text: 'Practise it' }), modes);
+  }
 
   const recent = attempts.filter((a) => a.skill === meta.skill && a.answered !== false)
     .sort((a, b) => b.ts - a.ts).slice(0, 12);

@@ -14,6 +14,7 @@
 import { el, clear, LETTERS } from './util.js';
 import { renderRich } from './mathtext.js';
 import { paneInfo, stimulusQuestion } from './tutor-context.js';
+import { cardOnScreen } from './cardquiz.js';
 import { getCalculator } from './calculator.js';
 
 const MAX_TURNS = 20;
@@ -381,14 +382,25 @@ export async function snapshot() {
     if (!pane.revealed) lines.push('', describeQuestion(pane, figureForQuestion));
   }
 
-  const flash = view.querySelector('.flash');
-  const flashHidden = Boolean(flash && isRendered(flash) && !flash.querySelector('.flash__back'));
-  if (flashHidden) lines.push('', 'Flashcard: the back is not shown yet (ANSWER HIDDEN). Help the student recall it; do not say it.');
+  // Flashcards are four-choice questions too; until one is answered its key stays hidden.
+  const openCards = [...view.querySelectorAll('.cardq')]
+    .filter((node) => isRendered(node) && cardOnScreen(node))
+    .map((node) => ({ node, card: cardOnScreen(node) }));
+  const cardsInView = openCards.filter((c) => inViewport(c.node));
+  const describedCards = (cardsInView.length ? cardsInView : openCards).slice(0, 3);
+  for (const { card } of describedCards) {
+    lines.push('', `Flashcard question, not answered yet (ANSWER HIDDEN): ${card.front}`,
+      ...card.choices.map((text, i) => `${LETTERS[i]}) ${text}`));
+  }
+  if (openCards.length > describedCards.length) {
+    lines.push(`(${openCards.length - describedCards.length} more unanswered flashcard questions on this page are not described.)`);
+  }
 
   const text = pageText(view, {
     figureLabel,
     skip: (node) => (node.hasAttribute('data-tutor-pane') && node.getAttribute('data-tutor-pane') === 'question')
-      || (node.hasAttribute('data-tutor-stimulus') && describedQuestions.has(stimulusQuestion(node))),
+      || (node.hasAttribute('data-tutor-stimulus') && describedQuestions.has(stimulusQuestion(node)))
+      || describedCards.some((c) => c.node === node),
   });
   if (text) lines.push('', 'Other text on the page:', text);
 
@@ -398,8 +410,8 @@ export async function snapshot() {
   // The server's giveaway check needs the values it must not let through. They never go to the model.
   const hiddenPanes = panes.filter((p) => !p.revealed);
   const guard = {
-    hidden: hiddenPanes.length > 0 || flashHidden,
-    questions: hiddenPanes.map(({ node, info }) => {
+    hidden: hiddenPanes.length > 0 || openCards.length > 0,
+    questions: [...hiddenPanes.map(({ node, info }) => {
       const q = info.question;
       if (q.format === 'spr') {
         return {
@@ -409,7 +421,7 @@ export async function snapshot() {
         };
       }
       return { format: 'mc', choices: q.choices.map(String) };
-    }),
+    }), ...openCards.map(({ card }) => ({ format: 'mc', choices: card.choices.map(String) }))],
   };
 
   return { screen: lines.join('\n'), images, guard };
@@ -803,6 +815,19 @@ export function toggle(force) {
   } else {
     btn?.focus({ preventScroll: true });
   }
+}
+
+/**
+ * Opens the panel with a question already typed in, for the student to send
+ * or change. It is not sent: each message costs API credit, so that is the
+ * student's tap.
+ */
+export function ask(text) {
+  toggle(true);
+  ui.input.value = text;
+  autoGrow();
+  ui.input.focus({ preventScroll: true });
+  ui.input.setSelectionRange(text.length, text.length);
 }
 
 export function initTutor() {

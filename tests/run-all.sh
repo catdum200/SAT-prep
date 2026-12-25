@@ -6,6 +6,9 @@
 #
 # Node suites need no dependencies. The browser suites need Playwright
 # (npm install playwright); they are skipped with a notice if it is missing.
+#
+# Every server the tests start uses --local-progress, so nothing here touches
+# the progress serve.py keeps on this computer (~/.sat-prep/progress.sqlite3).
 
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -30,6 +33,7 @@ run() {
 }
 
 run "syntax"          node tests/syntax.test.mjs
+run "static files"    node tests/static.test.mjs
 run "expression eval" node tests/expr.test.mjs
 run "grading/scoring" node tests/grading.test.mjs
 run "bank structure"  node tests/bank.test.mjs
@@ -41,14 +45,24 @@ run "basics lessons"  node tests/basics.test.mjs
 run "math answer keys" "$PY" tools/verify_math.py
 run "bank validation"  "$PY" tools/build_bank.py --report --strict
 run "tutor check + server" "$PY" tests/tutor_server.test.py
+run "shared progress store" "$PY" tests/progress_store.test.py
 
 if node -e "require.resolve('playwright')" >/dev/null 2>&1; then
   server=""
   if curl -sf -o /dev/null "http://localhost:$PORT/" 2>/dev/null; then
+    # The browser suites reset progress. Never run them against a server that
+    # keeps real, shared progress.
+    info=$(curl -s -X POST -H "Content-Type: application/json" -H "Origin: http://localhost:$PORT"       -d '{"op":"info"}' "http://localhost:$PORT/api/progress" 2>/dev/null)
+    if printf '%s' "$info" | grep -q '"shared": *true'; then
+      echo
+      echo "The server on port $PORT keeps shared progress, and the browser tests would wipe it."
+      echo "Stop it, or restart it with: $PY serve.py $PORT --local-progress"
+      exit 1
+    fi
     echo
     echo "Reusing the server already listening on port $PORT."
   else
-    "$PY" serve.py "$PORT" >/dev/null 2>&1 &
+    "$PY" serve.py "$PORT" --local-progress >/dev/null 2>&1 &
     server=$!
     trap '[ -n "$server" ] && kill $server 2>/dev/null' EXIT
     # Wait for the server rather than sleeping a fixed amount.
@@ -63,6 +77,10 @@ if node -e "require.resolve('playwright')" >/dev/null 2>&1; then
   run "browser: math"     node tests/math.test.mjs
   run "browser: adaptive" node tests/adaptive.test.mjs
   run "browser: daily hour" node tests/daily.test.mjs
+  run "browser: words + scenes" node tests/vocab.test.mjs
+  run "browser: phone"    node tests/phone.test.mjs
+  # Starts its own servers with a throwaway progress file.
+  run "browser: shared progress" env SAT_PY="$PY" node tests/shared.test.mjs
   # Starts its own fake-mode server: no key needed, nothing sent to Anthropic.
   run "browser: tutor"    env SAT_PY="$PY" node tests/tutor.test.mjs
 else

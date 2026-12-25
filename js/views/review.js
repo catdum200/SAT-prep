@@ -3,16 +3,22 @@
  *
  * Missed questions come back as a short untimed set (Math ones as a fresh
  * generated variant where a generator exists). Flashcards are studied right
- * here: read the front, recall, show the answer, grade yourself. The grade
- * sets when the card comes back; the buttons show that interval.
+ * here as four-choice questions, like the test: pick one and it is marked at
+ * once, with the explanation. A right answer counts as Good and the card comes
+ * back in days; a wrong one comes back before the set ends and again in ten
+ * minutes. "I guessed" treats a lucky right answer as a miss.
  *
- * Keys: Space or Enter shows the answer; 1–4 grade it.
+ * A vocabulary word is more than one question: its definition, then four
+ * questions on it (js/vocab.js), graded once at the end.
+ *
+ * Keys: A–D or 1–4 answer; Enter goes on.
  */
 
 import { el, clear } from '../util.js';
 import * as srs from '../srs.js';
 import { skillBySlug, slugify } from '../framework.js';
-import { setRich } from '../mathtext.js';
+import { cardQuestion } from '../cardquiz.js';
+import { loadVocab, wordQuiz } from '../vocab.js';
 import { launch } from './launch.js';
 import { taughtNow } from './learn.js';
 
@@ -25,11 +31,12 @@ const MAX_QUESTIONS = 20;
 export async function renderReview(ctx, slug = null) {
   ctx.setTopbarCtx('');
 
-  const [due, deck, introduced, all] = await Promise.all([
+  const [due, deck, introduced, all, words] = await Promise.all([
     srs.dueItems(),
     srs.loadDeck(),
     srs.newCardsIntroducedToday(),
     srs.stats(),
+    loadVocab(),
   ]);
   const deckNames = [...new Set(deck.map((c) => c.deck))];
   const deckName = slug?.startsWith('deck-')
@@ -64,7 +71,7 @@ export async function renderReview(ctx, slug = null) {
   page.append(
     el('h1', { text: deckName ? `Flashcards: ${deckName}` : skill ? `Review: ${skill}` : 'Review' }),
     el('p', { class: 'lede', text: deckName
-      ? 'Only this deck. New cards still count toward the daily limit, so the rest of your review stays short.'
+      ? `${deckName === srs.VOCAB_DECK ? 'Each word shows its definition, then asks you four questions about it. ' : ''}Only this deck. New cards still count toward the daily limit, so the rest of your review stays short.`
       : 'Questions you missed and flashcards you are learning come back here just before you would forget them. A few minutes a day beats a long session once a week.' }));
 
   /* ---------------- missed questions ---------------- */
@@ -123,7 +130,7 @@ export async function renderReview(ctx, slug = null) {
         onclick: () => study(ctx, host, [
           ...dueCards.map((item) => ({ item, card: cardsById.get(item.ref) })).filter((x) => x.card),
           ...newCards.map((card) => ({ item: srs.newCardItem(card), card, isNew: true })),
-        ], overviewAfter),
+        ].map((entry) => ({ ...entry, word: words.get(entry.card.id) || null })), overviewAfter),
       }, 'Study flashcards')));
   };
 
@@ -165,111 +172,203 @@ function deckList(deck, unseen, dueCards, cardsById) {
 
 /* ------------------------------------------------------------------ study */
 
+const KEY_INDEX = { a: 0, b: 1, c: 2, d: 3, 1: 0, 2: 1, 3: 2, 4: 3 };
+
 function study(ctx, host, queue, onDone) {
   let index = 0;
-  let revealed = false;
-  let busy = false;
-  let reviewed = 0;
+  let word = null; // the vocabulary word on screen, until its four questions are done
+  let current = null; // the card question or word on screen
+  let pending = null; // the save of the last answer
+  let moving = false;
+  let answered = 0;
+  let right = 0;
+  let count = null; // "3 of 15", which grows when a missed card is queued again
 
   const bar = el('div', { class: 'review__bar' });
-  const card = el('div', { class: 'flash', 'aria-live': 'polite' });
-  const controls = el('div', {});
-  const wrap = el('div', { class: 'review' }, bar, card, controls);
+  const slot = el('div', {});
+  const controls = el('div', { class: 'cardq__after' });
+  const wrap = el('div', { class: 'review' }, bar, slot, controls);
   clear(host);
   host.appendChild(wrap);
+  // While studying, the rest of the page steps aside (.is-studying in styles.css).
+  host.classList.add('review-host');
+  const page = host.closest('.page');
+  page?.classList.add('is-studying');
+  window.scrollTo(0, 0);
 
   const onKey = (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.target.closest?.('input, textarea, select')) return;
-    if (!revealed && (event.key === ' ' || event.key === 'Enter')) {
+    if (!current) return;
+    if (!current.answered) {
+      const i = KEY_INDEX[event.key.toLowerCase()];
+      if (i !== undefined) {
+        event.preventDefault();
+        current.choose(i);
+      }
+    } else if (event.key === 'Enter' && !event.target.closest?.('button, a')) {
+      // A focused button handles Enter itself.
       event.preventDefault();
-      reveal();
-    } else if (revealed && ['1', '2', '3', '4'].includes(event.key)) {
-      event.preventDefault();
-      grade(Number(event.key));
+      if (word) word.advance();
+      else next();
     }
   };
   document.addEventListener('keydown', onKey);
-  ctx.onLeave(() => document.removeEventListener('keydown', onKey));
-
-  const finish = () => {
+  let left = false;
+  ctx.onLeave(() => {
+    left = true;
+    word?.stop();
     document.removeEventListener('keydown', onKey);
-    clear(host);
-    host.appendChild(el('div', { class: 'resume' },
+  });
+
+  const finish = async () => {
+    const halfway = Boolean(word);
+    word?.stop();
+    word = null;
+    current = null;
+    document.removeEventListener('keydown', onKey);
+    page?.classList.remove('is-studying');
+    await pending;
+    clear(bar);
+    clear(slot);
+    clear(controls);
+    slot.appendChild(el('div', { class: 'resume' },
       el('div', { class: 'resume__text' },
-        el('div', { class: 'resume__title', text: `Done: ${reviewed} ${reviewed === 1 ? 'card' : 'cards'} reviewed` }),
-        el('div', { class: 'resume__sub', text: 'Each one is scheduled to come back when you are about to forget it.' })),
+        el('div', { class: 'resume__title', text: answered
+          ? `Done: ${right} of ${answered} ${answered === 1 ? 'question' : 'questions'} right`
+          : 'Stopped before the first card' }),
+        el('div', { class: 'resume__sub', text: answered
+          ? `Each card comes back just before you would forget it; the ones you missed come back first.${halfway ? ' The word you stopped on was not graded.' : ''}`
+          : 'Nothing was graded. The cards are still waiting.' })),
       el('button', { class: 'btn btn--primary', type: 'button', onclick: onDone }, 'Back to review')));
     ctx.refreshBadge?.();
+    // Only for a set seen through to the end, and never after leaving the page.
+    if (index >= queue.length && answered && !left) import('../scene.js').then((scene) => scene.burst());
   };
 
-  const draw = async () => {
+  const draw = () => {
     if (index >= queue.length) {
       finish();
       return;
     }
-    const { card: data, isNew } = queue[index];
-    revealed = false;
+    const entry = queue[index];
+    const { card: data } = entry;
 
     clear(bar);
+    count = el('span', { text: `${index + 1} of ${queue.length}` });
+    const fill = el('div', { class: 'review__fill', style: `width:${(index / queue.length) * 100}%` });
     bar.append(
-      el('span', { text: `${index + 1} of ${queue.length}` }),
-      el('div', { class: 'review__track' },
-        el('div', { class: 'review__fill', style: `width:${(index / queue.length) * 100}%` })),
+      count,
+      el('div', { class: 'review__track' }, fill),
       el('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: finish }, 'Stop'));
 
-    clear(card);
-    card.append(
-      el('div', { class: 'flash__deck', text: isNew ? `${data.deck}, new card` : data.deck }),
-      setRich(el('div', { class: 'flash__front' }), data.front));
+    const label = entry.isNew ? `${data.deck}, new card` : entry.again ? `${data.deck}, again` : data.deck;
+    clear(slot);
+    if (entry.word) {
+      word = wordQuiz(data, entry.word, {
+        label: entry.isNew ? 'New word' : entry.again ? 'Again: do you remember it?' : 'Do you remember it?',
+        isNew: Boolean(entry.isNew),
+        onStep: (done) => { fill.style.width = `${((index + done / 4) / queue.length) * 100}%`; },
+        onAnswer: ({ correct }) => { answered += 1; if (correct) right += 1; },
+        onDone: ({ grade }) => {
+          word = null;
+          onGraded(entry, grade);
+        },
+      });
+      current = word;
+      slot.appendChild(word.node);
+      clear(controls);
+      controls.appendChild(word.controls);
+      return;
+    }
 
+    current = cardQuestion(data, {
+      label,
+      onAnswer: ({ correct }) => {
+        answered += 1;
+        if (correct) right += 1;
+        onGraded(entry, correct ? srs.GRADE.good : srs.GRADE.again);
+      },
+    });
+    current.node.classList.add('is-entering');
+    slot.appendChild(current.node);
     clear(controls);
-    controls.appendChild(el('div', { class: 'reveal' },
-      el('button', { class: 'btn btn--primary btn--lg', type: 'button', onclick: reveal },
-        'Show answer ', el('kbd', { text: 'Space' }))));
+    controls.appendChild(el('p', { class: 'cardq__hint muted small', text: 'Pick the best answer. You can also press A, B, C or D.' }));
   };
 
-  async function reveal() {
-    if (revealed || index >= queue.length) return;
-    revealed = true;
-    const { item, card: data } = queue[index];
+  const when = (item) => (item.ivl >= 1 ? `in ${srs.formatInterval(item.ivl)}` : 'later today');
 
-    const back = setRich(el('div', { class: 'flash__back' }), data.back);
-    card.appendChild(back);
-    if (data.example) card.appendChild(setRich(el('div', { class: 'flash__example' }), data.example));
-
-    const preview = await srs.previewFor(item);
+  /** Saves the grade for the card or word just finished and offers the next one. */
+  function onGraded(entry, grade) {
+    const correct = grade !== srs.GRADE.again;
+    const note = el('p', { class: 'cardq__when', text: correct ? 'Saving…' : `${entry.word ? 'Two or more missed, so the word' : 'It'} comes back before this set ends, and again in 10 minutes.` });
+    const nextButton = el('button', { class: 'btn btn--primary', type: 'button', onclick: () => next() },
+      'Next card ', el('kbd', { text: 'Enter' }));
+    const guessButton = correct ? el('button', {
+      class: 'btn btn--ghost',
+      type: 'button',
+      disabled: true,
+      title: 'Count it as a miss, so it comes back soon',
+      onclick: () => guessed(entry, note, guessButton, nextButton),
+    }, 'I guessed') : null;
     clear(controls);
-    controls.appendChild(el('div', { class: 'grades', role: 'group', 'aria-label': 'How well did you remember it?' },
-      [1, 2, 3, 4].map((g) => el('button', {
-        class: `grade${g === 1 ? ' grade--again' : ''}`,
-        type: 'button',
-        onclick: () => grade(g),
-      },
-        el('span', { class: 'grade__name', text: srs.GRADE_NAMES[g] }),
-        el('span', { class: 'grade__ivl', text: g === 1 ? 'in 10 min' : srs.formatInterval(preview[g]) }),
-        el('kbd', { text: String(g) })))));
-    controls.querySelector('.grade:nth-child(3)')?.focus({ preventScroll: true });
-  }
+    controls.append(note, el('div', { class: 'row cardq__buttons' }, nextButton, guessButton));
+    nextButton.focus({ preventScroll: true });
+    // Bring the explanation and Next into view, scrolling no more than needed.
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    controls.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
 
-  async function grade(g) {
-    if (!revealed || busy || index >= queue.length) return;
-    busy = true;
-    const entry = queue[index];
-    try {
+    const before = entry.item;
+    pending = (async () => {
       if (entry.isNew) {
         await srs.noteNewCardIntroduced();
         entry.isNew = false;
       }
-      const next = await srs.gradeItem(entry.item, g);
-      entry.item = next;
-      reviewed += 1;
-      // A forgotten card comes back later in this same sitting.
-      if (g === srs.GRADE.again) queue.push({ ...entry });
+      entry.before = before;
+      entry.item = await srs.gradeItem(before, grade);
+      if (correct) {
+        note.textContent = `${grade === srs.GRADE.hard ? 'One missed, so it comes back sooner:' : 'It comes back'} ${when(entry.item)}.`;
+        if (guessButton) guessButton.disabled = false;
+      } else {
+        requeue(entry);
+      }
+      ctx.refreshBadge?.();
+    })().catch((error) => {
+      console.warn('Could not save the answer:', error);
+      note.textContent = 'This answer could not be saved, so the card stays due.';
+    });
+  }
+
+  function requeue(entry) {
+    queue.push({ item: entry.item, card: entry.card, word: entry.word, again: true });
+    if (count) count.textContent = `${index + 1} of ${queue.length}`;
+  }
+
+  async function guessed(entry, note, guessButton, nextButton) {
+    guessButton.disabled = true;
+    await pending;
+    pending = (async () => {
+      entry.item = await srs.gradeItem(entry.before, srs.GRADE.again);
+      if (!entry.word) right -= 1;
+      requeue(entry);
+      note.textContent = 'Counted as a miss: it comes back before this set ends, and again in 10 minutes.';
+      guessButton.remove();
+      nextButton.focus({ preventScroll: true });
+    })().catch((error) => {
+      console.warn('Could not save the answer:', error);
+      note.textContent = 'This could not be saved.';
+    });
+  }
+
+  async function next() {
+    if (moving || !current?.answered) return;
+    moving = true;
+    try {
+      await pending;
     } finally {
-      busy = false;
+      moving = false;
     }
     index += 1;
-    ctx.refreshBadge?.();
     draw();
   }
 

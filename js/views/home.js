@@ -13,6 +13,7 @@ import { DOMAINS, SECTIONS, DIFFICULTIES, ROUTING_THRESHOLD, BREAK_MINUTES, PRAC
 import { mixedQuizSkills } from '../mastery.js';
 import { loadSkillStats } from './skills.js';
 import { launch, generatorSkills } from './launch.js';
+import { taughtNow, nextLessonFor } from './learn.js';
 
 /* --------------------------------------------------------------- icons */
 
@@ -55,6 +56,27 @@ export async function renderModes(ctx) {
     bank.selectByFilter({ contexts: ['science'] }).then((list) => list.length),
   ]);
 
+  // Short sets ask only about skills you have been taught. Until a section has
+  // one, its row opens the next lesson there instead of quizzing you cold.
+  const taught = await taughtNow(skillStats);
+  const taughtIn = (section) => new Set([...taught].filter((s) => skillStats.get(s)?.section === section));
+  const drillSkills = [...taughtIn('math')].filter((s) => gen.has(s));
+  const scienceTaught = taught.size
+    ? (await bank.selectByFilter({ contexts: ['science'], skills: [...taught] })).length
+    : 0;
+  const learnFirst = ({ icon: path, title, section, then }) => {
+    const lesson = nextLessonFor({ section, stats: skillStats });
+    const where = section ? SECTIONS[section].name : 'either section';
+    return modeRow({
+      icon: path,
+      title,
+      desc: `Nothing in ${where} has been taught yet, so this opens your next ${section ? `${where} ` : ''}lesson instead. ${then}`,
+      meta: 'Learn first',
+      disabled: !lesson,
+      onClick: lesson ? () => ctx.navigate(`#/learn/${lesson.id}`) : undefined,
+    });
+  };
+
   const page = el('div', { class: 'page' });
   page.append(
     el('h1', { text: 'Practice' }),
@@ -71,33 +93,41 @@ export async function renderModes(ctx) {
       meta: 'Choose a skill',
       onClick: () => ctx.navigate('#/skills'),
     }),
-    ...['rw', 'math'].map((section) => modeRow({
-      icon: ICONS.mixed,
-      title: `Mixed quiz, ${SECTIONS[section].name}`,
-      desc: 'Ten questions across your four weakest skills in this section, shuffled so you have to work out which method each one needs.',
-      meta: '10 questions',
-      onClick: (e) => launch(ctx, { mode: 'mixed', skills: mixedQuizSkills(skillStats, { section, count: 4 }) }, e),
-    })),
-    modeRow({
+    ...['rw', 'math'].map((section) => {
+      const allowed = taughtIn(section);
+      const title = `Mixed quiz, ${SECTIONS[section].name}`;
+      if (!allowed.size) {
+        return learnFirst({ icon: ICONS.mixed, title, section, then: 'Once you have learned one, this quizzes you on what you have been taught.' });
+      }
+      return modeRow({
+        icon: ICONS.mixed,
+        title,
+        desc: 'Ten questions across the skills you have been taught in this section, weakest first, shuffled so you have to work out which method each one needs.',
+        meta: '10 questions',
+        onClick: (e) => launch(ctx, { mode: 'mixed', skills: mixedQuizSkills(skillStats, { section, count: 4, allowed }) }, e),
+      });
+    }),
+    taught.size ? modeRow({
       icon: ICONS.science,
       title: PRACTICE_MODES.science.name,
-      desc: 'Ten questions built on experiments, studies and data, the likeliest source of the Science Practices score that reports add in spring 2027.',
-      meta: `${scienceCount} in the bank`,
-      disabled: !scienceCount,
-      onClick: (e) => launch(ctx, { mode: 'science' }, e),
-    }),
-    modeRow({
+      desc: 'Ten questions built on experiments, studies and data, from the skills you have been taught. They are the likeliest source of the Science Practices score that reports add in spring 2027.',
+      meta: scienceTaught ? `${scienceTaught} ${scienceTaught === 1 ? 'question' : 'questions'} on taught skills` : 'None on taught skills yet',
+      disabled: !scienceTaught,
+      onClick: (e) => launch(ctx, { mode: 'science', skills: [...taught] }, e),
+    }) : learnFirst({ icon: ICONS.science, title: PRACTICE_MODES.science.name, then: 'Once you have learned one, this asks science questions on what you have been taught.' }),
+    // Never an empty skill list here: to the drill, empty means every skill.
+    drillSkills.length || !gen.size ? modeRow({
       icon: ICONS.drill,
       title: PRACTICE_MODES.drill.name,
-      desc: 'Ten generated Math questions with new numbers every time, so you can drill a method as long as you like.',
-      meta: gen.size ? `${gen.size} skills` : 'Not available',
-      disabled: !gen.size,
-      onClick: (e) => launch(ctx, { mode: 'drill', skills: [] }, e),
-    }),
+      desc: 'Ten generated questions on the Math skills you have been taught, with new numbers every time, so you can drill a method as long as you like.',
+      meta: drillSkills.length ? `${drillSkills.length} ${drillSkills.length === 1 ? 'skill' : 'skills'}` : 'Not available',
+      disabled: !drillSkills.length,
+      onClick: (e) => launch(ctx, { mode: 'drill', skills: drillSkills }, e),
+    }) : learnFirst({ icon: ICONS.drill, title: PRACTICE_MODES.drill.name, section: 'math', then: 'Once you have learned one, this drills it with new numbers every time.' }),
     modeRow({
       icon: ICONS.topic,
       title: 'Untimed practice by topic',
-      desc: 'Choose any mix of section, domain, difficulty, format and science context.',
+      desc: 'Choose any mix of section, domain, difficulty, format and science context. This draws on the whole bank, including skills you have not been taught yet.',
       meta: `${stats.total} questions`,
       onClick: () => ctx.navigate('#/setup/topic'),
     }),
@@ -113,6 +143,7 @@ export async function renderModes(ctx) {
 
   /* timed */
   page.appendChild(el('h2', { text: 'Timed tests' }));
+  page.appendChild(el('p', { class: 'muted small modes__note', text: 'These cover every skill on the test, including any you have not been taught yet. Your daily hour starts bringing in a timed module once most of a section is taught.' }));
   const timed = el('div', { class: 'modes' });
   timed.append(
     modeRow({

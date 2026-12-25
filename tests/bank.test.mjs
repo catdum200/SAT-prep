@@ -229,5 +229,98 @@ check('no figure prints the answer', () => {
   if (bad.length) throw new Error(bad.slice(0, 4).join(', '));
 });
 
-console.log(`\nbank: ${pass} passed, ${failures.length} failed  (${questions.length} questions, version ${bank.version})`);
+console.log('\n== flashcards ==');
+
+// Every card is studied as a four-choice question, so its choices get the same
+// care as the bank's: one right answer, three distinct wrong ones, nothing the
+// renderer would choke on, and no "pick the longest" shortcut.
+const deck = JSON.parse(readFileSync(path.join(ROOT, 'data', 'flashcards.json'), 'utf8'));
+const cards = deck.cards;
+const cardText = (s) => String(s).replace(/\$/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+check(`every flashcard has a right answer and three wrong ones (${cards.length} cards)`, () => {
+  const bad = cards.filter((c) => typeof c.right !== 'string' || !Array.isArray(c.wrong) || c.wrong.length !== 3
+    || [c.right, ...c.wrong].some((t) => typeof t !== 'string' || !t.trim()));
+  if (bad.length) throw new Error(bad.slice(0, 4).map((c) => c.id).join(', '));
+});
+
+check('flashcard choices are four different answers', () => {
+  const bad = cards.filter((c) => new Set([c.right, ...(c.wrong || [])].map(cardText)).size !== 4);
+  if (bad.length) throw new Error(bad.slice(0, 4).map((c) => c.id).join(', '));
+});
+
+check('flashcard ids are unique', () => {
+  const seen = new Set();
+  const dupes = cards.filter((c) => seen.has(c.id) || !seen.add(c.id));
+  if (dupes.length) throw new Error(dupes.slice(0, 4).map((c) => c.id).join(', '));
+});
+
+check('flashcard choices are short and their math delimiters balance', () => {
+  const bad = [];
+  for (const c of cards) {
+    for (const t of [c.front, c.back, c.example, c.right, ...(c.wrong || [])]) {
+      if (t === undefined) continue;
+      if ((String(t).replace(/\\\$/g, '').match(/\$/g) || []).length % 2 !== 0) bad.push(`${c.id} unbalanced $`);
+    }
+    for (const t of [c.right, ...(c.wrong || [])]) {
+      if (String(t).length > 130) bad.push(`${c.id} choice over 130 characters`);
+    }
+  }
+  if (bad.length) throw new Error(bad.slice(0, 4).join(', '));
+});
+
+check('flashcard answer is not reliably the longest choice', () => {
+  const byDeck = new Map();
+  for (const c of cards) {
+    const g = byDeck.get(c.deck) || { n: 0, longest: 0 };
+    g.n += 1;
+    if (c.wrong.every((w) => cardText(c.right).length > cardText(w).length)) g.longest += 1;
+    byDeck.set(c.deck, g);
+  }
+  const bad = [...byDeck].filter(([, g]) => g.longest / g.n > 1 / 3).map(([name, g]) => `${name}: ${g.longest}/${g.n}`);
+  if (bad.length) throw new Error(bad.join('; '));
+});
+
+// A vocabulary card is a definition and four questions: the card's own, and
+// these three from data/vocab.json (js/vocab.js puts them together).
+const vocab = JSON.parse(readFileSync(path.join(ROOT, 'data', 'vocab.json'), 'utf8')).words;
+const PARTS = ['scene', 'fit', 'fit2'];
+const blanks = (t) => (t.match(/_+/g) || []).filter((m) => m === '______').length === 1 && (t.match(/_/g) || []).length === 6;
+const firstFew = (bad) => { if (bad.length) throw new Error(`${bad.length}: ${bad.slice(0, 5).join('; ')}`); };
+
+check(`every vocabulary card has its word data, and nothing else does (${vocab.length} words)`, () => {
+  const want = cards.filter((c) => c.deck === 'Words in context').map((c) => c.id).sort();
+  const have = vocab.map((w) => w.id).sort();
+  if (want.join() !== have.join()) throw new Error(`${have.length} words for ${want.length} cards`);
+});
+
+check('words have a definition, an example and three complete questions', () => {
+  firstFew(vocab.flatMap((w) => [
+    ...['word', 'pos', 'def', 'example'].filter((k) => typeof w[k] !== 'string' || !w[k].trim()).map((k) => `${w.id} ${k}`),
+    ...PARTS.filter((k) => !w[k] || w[k].wrong?.length !== 3 || [w[k].right, w[k].why, ...w[k].wrong].some((t) => typeof t !== 'string' || !t.trim())
+      || new Set([w[k].right, ...w[k].wrong].map(cardText)).size !== 4).map((k) => `${w.id} ${k}`),
+  ]));
+});
+
+check('sentence questions have one blank per choice; other text has none, and no math', () => {
+  firstFew(vocab.flatMap((w) => [
+    ...['fit', 'fit2'].flatMap((k) => [w[k].right, ...w[k].wrong].filter((t) => !blanks(t)).map(() => `${w.id} ${k}`)),
+    ...[w.def, w.example, w.scene.right, ...w.scene.wrong, ...PARTS.map((k) => w[k].why)].filter((t) => /_/.test(t)).map(() => `${w.id} stray blank`),
+    ...(JSON.stringify(w).includes('$') ? [`${w.id} has a $`] : []),
+  ]));
+});
+
+check('a word is not printed in its own choices, and its definition does not use it', () => {
+  firstFew(vocab.flatMap((w) => {
+    const re = new RegExp(`\\b${w.word}\\b`, 'i');
+    return [w.def, ...PARTS.flatMap((k) => [w[k].right, ...w[k].wrong])].filter((t) => re.test(t)).map((t) => `${w.id}: ${t.slice(0, 50)}`);
+  }));
+});
+
+check('the right choice is not reliably the longest in any word question', () => {
+  firstFew(PARTS.map((k) => [k, vocab.filter((w) => w[k].wrong.every((t) => w[k].right.length > t.length)).length / vocab.length])
+    .filter(([, share]) => share > 0.36).map(([k, share]) => `${k} ${Math.round(share * 100)}%`));
+});
+
+console.log(`\nbank: ${pass} passed, ${failures.length} failed  (${questions.length} questions, version ${bank.version}; ${cards.length} flashcards)`);
 process.exit(failures.length ? 1 : 0);

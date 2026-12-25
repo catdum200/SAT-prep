@@ -26,7 +26,7 @@
  * right marks the lesson learned and fills its bubble on the index.
  */
 
-import { el, LETTERS, randomSeed, shuffle } from '../util.js';
+import { el, LETTERS, randomSeed, shuffle, toast } from '../util.js';
 import { setRich, toPlainText } from '../mathtext.js';
 import { GENERATORS, MATH_SKILLS, generate } from '../gen/index.js';
 import { gradeQuestion, recordLessonAnswer } from '../session.js';
@@ -40,7 +40,7 @@ import {
 } from '../steps.js';
 import { slugify, DOMAINS, SECTIONS, SECTION_ORDER } from '../framework.js';
 import { registerPane } from '../tutor-context.js';
-import { noteLearned, isTodaysLearn, taughtSkills } from '../hour.js';
+import { noteLearned, isTodaysLearn, taughtSkills, nextLesson } from '../hour.js';
 import { skillStats } from '../mastery.js';
 import { RW_LESSONS } from '../rw-lessons.js';
 import { BASICS, UNIT_ORDER, isBasics } from '../basics/index.js';
@@ -113,6 +113,33 @@ export async function taughtNow(stats = null) {
   return taughtSkills({ lessons: courseLessons(), solved: solvedSet(), stats: levels });
 }
 
+/**
+ * Where to send you when something is not taught yet: a skill's first lesson
+ * you have not learned (basics first), or else the course's next lesson, the
+ * one the daily hour would teach, in one section or in both.
+ */
+export function nextLessonFor({ skill = null, section = null, stats = new Map() } = {}) {
+  const solved = solvedSet();
+  if (skill) {
+    const own = lessonsForSkill(skill);
+    return own.find((l) => !solved.has(l.id)) || own[0] || null;
+  }
+  const lessons = courseLessons().filter((l) => !section || l.section === section);
+  return nextLesson({ lessons, solved, stats });
+}
+
+/** On an SAT lesson, a pointer back to the skill's basics while any are unlearned. */
+function basicsFirst(lesson) {
+  const solved = solvedSet();
+  const open = lessonsForSkill(lesson.skill).find((l) => isBasics(l) && !solved.has(l.id));
+  if (!open) return null;
+  return el('div', { class: 'callout lesson__basics' },
+    el('strong', { text: 'New to this? ' }),
+    `This lesson builds on the basics of ${lesson.skill}. If the idea above is new to you, start with `,
+    el('a', { href: `#/learn/${open.id}` }, setRich(el('span', {}), open.title)),
+    ', then come back.');
+}
+
 /** A section's lessons in the order the lesson list shows them: domain, skill, then course order. */
 function listOrder(section) {
   const lessons = courseLessons();
@@ -151,6 +178,8 @@ function markSolved(id) {
   if (set.has(id)) return;
   set.add(id);
   try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch { /* private mode */ }
+  // With shared progress the computer keeps the list too, so a phone sees it.
+  db.shareLesson(id).catch((error) => toast(`This lesson wasn't saved to your computer: ${error.message}`, 6000));
 }
 
 function formatLabel(lesson) {
@@ -276,6 +305,8 @@ export function renderLesson(ctx, id) {
       el('span', { class: 'chip', text: formatLabel(lesson) }),
       el('a', { class: 'chip chip--link', href: `#/skills/${slugify(lesson.skill)}`, text: 'Skill page' })),
     setRich(el('p', { class: 'lesson__idea' }), lesson.idea));
+  const pointer = basicsFirst(lesson);
+  if (pointer) page.appendChild(pointer);
 
   /* ---- worked example ---- */
   const exampleHost = el('div', {});
@@ -571,6 +602,7 @@ async function renderRwLesson(ctx, lesson) {
       el('span', { class: 'chip', text: `${lesson.questions.length} practice questions` }),
       el('a', { class: 'chip chip--link', href: `#/skills/${slugify(lesson.skill)}`, text: 'Skill page' })),
     el('p', { class: 'lesson__idea', text: lesson.idea }),
+    basicsFirst(lesson) || '',
     el('h2', { text: 'The method' }),
     el('ol', { class: 'steps steps--method' }, lesson.steps.map((s) => el('li', {}, el('span', { class: 'steps__text', text: s })))));
 

@@ -394,6 +394,9 @@ eq(minutesLeft({ ...slotted, pacing: { section: 'rw' } }, { review: true, timed:
 eq(stepStatus(slotted, { today: TODAY, review: { due: 0, newLeft: 0 } }).review, true, 'review is done when nothing is due');
 const cards = Array.from({ length: REVIEW_ENOUGH }, (_, i) => ({ kind: 'card', last: TODAY + 1000 + i }));
 eq(stepStatus(slotted, { today: TODAY, srsItems: cards, review: { due: 80, newLeft: 0 } }).review, true, `review is done after ${REVIEW_ENOUGH} items even with a backlog`);
+const words = (n) => Array.from({ length: n }, (_, i) => ({ kind: 'card', deck: 'Words in context', last: TODAY + 1000 + i }));
+const reviewDone = (srsItems) => stepStatus(slotted, { today: TODAY, srsItems, review: { due: 80, newLeft: 0 } }).review;
+eq([reviewDone(words(Math.ceil(REVIEW_ENOUGH / 2))), reviewDone(words(Math.ceil(REVIEW_ENOUGH / 2) - 1))], [true, false], 'a vocabulary word (four questions) counts as two items');
 const oldCards = cards.map((c) => ({ ...c, last: TODAY - 1000 }));
 eq(stepStatus(slotted, { today: TODAY, srsItems: oldCards, review: { due: 80, newLeft: 0 } }).review, false, 'yesterday’s reviews do not count');
 const reSolve = [{ mode: 'review', finishedAt: TODAY + 5000, responses: Object.fromEntries(Array.from({ length: REVIEW_ENOUGH }, (_, i) => [`q${i}`, {}])) }];

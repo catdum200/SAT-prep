@@ -145,6 +145,11 @@ export async function renderResults(ctx, sessionId) {
     }, 'Delete attempt')));
 
   ctx.setView(page);
+
+  // Straight after finishing, not when an old attempt is opened from history.
+  if (results.answered && Date.now() - (sess.finishedAt || 0) < 8000) {
+    import('../scene.js').then((scene) => scene.burst());
+  }
 }
 
 /* ------------------------------------------------------------------ bits */

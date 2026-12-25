@@ -24,14 +24,30 @@ let cache = null;
  * Loads `data/questions.json` and writes it into IndexedDB if the stored bank
  * is missing or older. Returns a short report for the boot screen.
  */
+let early = null;
+
+/** Starts the download while the page is still opening its storage. */
+export function prefetchBank() {
+  // no-cache: ask whether it changed, and reuse the browser's copy if not.
+  early = fetch(BANK_URL, { cache: 'no-cache' });
+  early.catch(() => {}); // seedBank reports it
+}
+
 export async function seedBank({ force = false } = {}) {
   const storedVersion = await db.getMeta('bankVersion', 0);
   const storedCount = await db.questionCount();
 
   let payload;
+  let tag = null;
   try {
-    const response = await fetch(BANK_URL, { cache: 'no-store' });
+    const response = await (early || fetch(BANK_URL, { cache: 'no-cache' }));
+    early = null;
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    tag = response.headers.get('ETag');
+    // The very file already stored: skip reading 1.5 MB of JSON again.
+    if (!force && tag && storedCount > 0 && tag === await db.getMeta('bankTag', null)) {
+      return { seeded: false, count: storedCount, version: storedVersion };
+    }
     payload = await response.json();
   } catch (error) {
     if (storedCount > 0) {
@@ -52,6 +68,7 @@ export async function seedBank({ force = false } = {}) {
   }
 
   if (!force && storedCount > 0 && storedVersion >= version) {
+    await db.setMeta('bankTag', tag);
     return { seeded: false, count: storedCount, version: storedVersion };
   }
 
@@ -59,6 +76,7 @@ export async function seedBank({ force = false } = {}) {
   await db.replaceQuestions(normalized);
   await db.setMeta('bankVersion', version);
   await db.setMeta('bankSeededAt', Date.now());
+  await db.setMeta('bankTag', tag);
   cache = null;
 
   return { seeded: true, count: normalized.length, version };

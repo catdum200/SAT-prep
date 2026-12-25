@@ -1,17 +1,17 @@
 /**
  * How to answer one skill: the method and rule flashcards for it, laid out as
- * a short self-test. Each card shows its question; you answer in your head,
- * then open it. This is the Learn step of the daily hour for Reading and
- * Writing skills (Math skills get a full lesson instead).
+ * a short self-test. Each card is a four-choice question that marks itself as
+ * soon as you pick, then explains. This is the Learn step of the daily hour for
+ * Reading and Writing skills (Math skills get a full lesson instead).
  *
- * Opening cards here does not grade them or change when they come back in
- * review: it is reading with recall, not a review session.
+ * Answering cards here does not grade them or change when they come back in
+ * review: it is learning with recall, not a review session.
  */
 
 import { el } from '../util.js';
 import * as srs from '../srs.js';
 import { skillBySlug, SECTIONS } from '../framework.js';
-import { setRich } from '../mathtext.js';
+import { cardQuestion } from '../cardquiz.js';
 import { noteLearned, isTodaysLearn } from '../hour.js';
 
 /** The vocabulary deck is studied in review; only a handful show here. */
@@ -43,7 +43,7 @@ export async function renderMethod(ctx, slug) {
   page.append(
     el('div', { class: 'today__date', text: `${SECTIONS[meta.section].name}, ${meta.domain}` }),
     el('h1', { text: `How to answer ${meta.skill}` }),
-    el('p', { class: 'lede', text: 'Read each question and answer it in your head before you open it. Testing yourself like this sticks far better than rereading.' }));
+    el('p', { class: 'lede', text: 'Answer each question before you read the explanation. Testing yourself like this sticks far better than rereading, and nothing here is graded.' }));
 
   if (!cards.length && !words.length) {
     page.appendChild(el('p', { class: 'muted', text: 'There are no method cards for this skill yet. Its skill page has quizzes and, for Math, step-by-step lessons.' }));
@@ -77,13 +77,7 @@ function cardList(cards, title, note = null) {
     note ? el('p', { class: 'muted small', text: note }) : null);
   const list = el('ol', { class: 'method__list' });
   for (const card of cards) {
-    const answer = el('div', { class: 'method__back' });
-    setRich(answer, card.back);
-    list.appendChild(el('li', {},
-      el('details', { class: 'method__card' },
-        setRich(el('summary', { class: 'method__front' }), card.front),
-        answer,
-        card.example ? setRich(el('div', { class: 'method__example' }), card.example) : null)));
+    list.appendChild(el('li', { class: 'method__card' }, cardQuestion(card, { compact: true }).node));
   }
   wrap.appendChild(list);
   return wrap;

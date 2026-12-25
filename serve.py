@@ -6,10 +6,18 @@ The app needs an http:// origin: browsers block ES modules over file:// (CORS)
 and treat file:// as an opaque origin, which makes IndexedDB unreliable or
 unavailable. This uses only the standard library — no install step.
 
-    python3 serve.py [port]
+    python3 serve.py [port] [--local-progress] [--progress-file PATH]
 
 Then open http://localhost:8000. Apart from the tutor, nothing here talks to
 the network; the server only reads files out of this folder.
+
+Progress (practice history, reviews, the daily hour, learned lessons) is saved
+on this computer, in ~/.sat-prep/progress.sqlite3, so every device that opens
+the app sees the same record: the PC at localhost, and a phone through
+`tailscale serve`, which gives this computer a private https://<name>.ts.net
+address on your Tailscale network. The server still listens only on this
+computer; Tailscale forwards to it. --local-progress keeps progress in each
+browser instead, as the tests do.
 
 The tutor (the "Ask tutor" panel) is the one exception. Its messages go to
 /api/tutor/chat, and this server hands each one to tutor.py, which sends it to
@@ -19,26 +27,35 @@ key lives outside the project, in ~/.sat-prep/anthropic-api-key, unless the
 ANTHROPIC_API_KEY environment variable is set, which then wins.
 """
 
+import argparse
+import gzip
 import http.server
+import io
 import json
 import os
 import re
+import shutil
 import socketserver
+import sqlite3
 import subprocess
 import sys
 import threading
+import time
 
+import progress_store
 import tutor
 
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TUTOR_SCRIPT = os.path.join(ROOT, "tutor.py")
 KEY_FILE = os.environ.get("SAT_TUTOR_KEY_FILE") or os.path.join(
     os.path.expanduser("~"), ".sat-prep", "anthropic-api-key")
 FAKE = os.environ.get("SAT_TUTOR_FAKE") == "1"
+PROGRESS_FILE = os.environ.get("SAT_PROGRESS_FILE") or os.path.join(
+    os.path.expanduser("~"), ".sat-prep", "progress.sqlite3")
 
 MAX_CHAT_BODY = 16 * 1024 * 1024  # room for a few figures and a screenshot
 MAX_SMALL_BODY = 16 * 1024
+MAX_PROGRESS_BODY = 64 * 1024 * 1024  # the first copy of a long practice history
 CHAT_TIMEOUT = 300
 KEY_SHAPE = re.compile(r"[A-Za-z0-9_\-]{20,300}")
 
@@ -91,6 +108,44 @@ def save_key(key):
         fh.write(key + "\n")
 
 
+TAILSCALE_PATHS = (
+    r"C:\Program Files\Tailscale\tailscale.exe",
+    "/Applications/Tailscale.app/Contents/MacOS/Tailscale",
+)
+_tailnet = {"name": None, "at": float("-inf")}
+_tailnet_lock = threading.Lock()
+
+
+def tailnet_name():
+    """This computer's own Tailscale name, like pc.tail1234.ts.net, or None.
+
+    Asked of the tailscale command at most every 30 seconds, so signing in to
+    Tailscale while the server runs is picked up without a restart.
+    SAT_TAILNET_NAME overrides it (the tests use that).
+    """
+    override = os.environ.get("SAT_TAILNET_NAME", "").strip().lower()
+    if override:
+        return override
+    with _tailnet_lock:
+        if time.monotonic() - _tailnet["at"] < 30:
+            return _tailnet["name"]
+        _tailnet["at"] = time.monotonic()
+        name = None
+        exe = shutil.which("tailscale") or next((p for p in TAILSCALE_PATHS if os.path.isfile(p)), None)
+        if exe:
+            try:
+                done = subprocess.run([exe, "status", "--json"], capture_output=True, timeout=5,
+                                      creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                status = json.loads(done.stdout.decode("utf-8") or "{}")
+                dns = str((status.get("Self") or {}).get("DNSName") or "").rstrip(".").lower()
+                if dns.endswith(".ts.net"):
+                    name = dns
+            except (OSError, subprocess.TimeoutExpired, ValueError, AttributeError):
+                pass
+        _tailnet["name"] = name
+        return name
+
+
 def child_env(key):
     env = dict(os.environ)
     env["PYTHONIOENCODING"] = "utf-8"
@@ -100,14 +155,75 @@ def child_env(key):
     return env
 
 
+GZIP_TYPES = (".html", ".css", ".js", ".mjs", ".json", ".svg", ".md", ".txt")
+_gzipped = {}  # path -> (etag, compressed bytes), so each file is compressed once
+
+
+def gzipped(path, etag, data):
+    kept = _gzipped.get(path)
+    if kept is None or kept[0] != etag:
+        kept = (etag, gzip.compress(data, 6, mtime=0))
+        _gzipped[path] = kept
+    return kept[1]
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
+    # Keeps a connection open between files, which saves a round trip for each
+    # of the few dozen the page needs (it matters on a phone).
+    protocol_version = "HTTP/1.1"
+    timeout = 60
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                      ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json",
+                      ".woff2": "font/woff2"}
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
 
+    def is_api(self):
+        return getattr(self, "path", "").split("?")[0].startswith("/api/")
+
     def end_headers(self):
-        # No caching, so an edited question bank shows up on reload.
-        self.send_header("Cache-Control", "no-store, max-age=0")
+        if self.is_api():
+            self.send_header("Cache-Control", "no-store, max-age=0")
+            # The tutor's answer streams without a length, and a refused request
+            # may leave its body unread: both need the connection to end here.
+            self.send_header("Connection", "close")
+        else:
+            # Keep a copy but ask every time whether it changed, so an edited
+            # question bank still shows up on reload and nothing else is resent.
+            self.send_header("Cache-Control", "no-cache")
         super().end_headers()
+
+    def send_head(self):
+        """A file with an ETag (304 when unchanged), compressed if it is text."""
+        path = self.translate_path(self.path)
+        if os.path.isdir(path) and self.path.split("?")[0].split("#")[0].endswith("/"):
+            path = os.path.join(path, "index.html")
+        try:
+            with open(path, "rb") as fh:
+                info = os.fstat(fh.fileno())
+                data = fh.read()
+        except OSError:
+            return super().send_head()  # folders, redirects and 404s
+
+        squeeze = (path.lower().endswith(GZIP_TYPES)
+                   and "gzip" in (self.headers.get("Accept-Encoding") or "").lower())
+        etag = f'"{info.st_mtime_ns:x}-{info.st_size:x}{"-gz" if squeeze else ""}"'
+        seen = [re.sub(r"^W/", "", t.strip()) for t in (self.headers.get("If-None-Match") or "").split(",")]
+        fresh = etag in seen
+        self.send_response(304 if fresh else 200)
+        self.send_header("ETag", etag)
+        self.send_header("Vary", "Accept-Encoding")
+        if fresh:
+            self.end_headers()
+            return io.BytesIO(b"")
+        if squeeze:
+            data = gzipped(path, etag, data)
+            self.send_header("Content-Encoding", "gzip")
+        self.send_header("Content-Type", self.guess_type(path))
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        return io.BytesIO(data)
 
     def log_message(self, fmt, *args):
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
@@ -143,6 +259,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             ("POST", "/api/tutor/key"): self.tutor_save_key,
             ("DELETE", "/api/tutor/key"): self.tutor_delete_key,
             ("POST", "/api/tutor/chat"): self.tutor_chat,
+            ("POST", "/api/progress"): self.progress_request,
         }
         handler = routes.get((method, path))
         if handler:
@@ -159,10 +276,20 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         """
         port = self.server.server_address[1]
         hosts = {f"localhost:{port}", f"127.0.0.1:{port}"}
-        if (self.headers.get("Host") or "").lower() not in hosts:
-            return "Wrong host."
+        origins = {"http://" + h for h in hosts}
+        host = (self.headers.get("Host") or "").lower()
         origin = self.headers.get("Origin")
-        if origin is not None and origin.lower() not in {"http://" + h for h in hosts}:
+        # Through `tailscale serve` the app is https://<this computer>.ts.net.
+        # Only that one name is added: a rebinding attacker can't make a
+        # browser send it, because only Tailscale resolves it to this machine.
+        if host.endswith((".ts.net", ".ts.net:443")) or (origin or "").lower().endswith(".ts.net"):
+            name = tailnet_name()
+            if name:
+                hosts |= {name, name + ":443"}
+                origins.add("https://" + name)
+        if host not in hosts:
+            return "Wrong host."
+        if origin is not None and origin.lower() not in origins:
             return "Cross-site requests are not allowed."
         if method != "GET":
             if origin is None:
@@ -200,6 +327,30 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_json(400, {"error": "The request was not understood."})
             return None
         return data
+
+    # ------------------------------------------------------------ progress
+
+    def progress_request(self):
+        """One read or write from js/db.js against the progress kept on this computer."""
+        data = self.read_json(MAX_PROGRESS_BODY)
+        if data is None:
+            return
+        store = self.server.progress
+        if store is None:
+            if data.get("op") == "info":
+                self.send_json(200, {"ok": True, "result": {"shared": False}})
+            else:
+                self.send_json(409, {"error": "Progress is kept in each browser here (serve.py --local-progress)."})
+            return
+        try:
+            result = store.run(data)
+        except progress_store.StoreError as exc:
+            self.send_json(400, {"error": str(exc)})
+            return
+        except sqlite3.Error as exc:
+            self.send_json(500, {"error": f"Couldn't save progress on this computer: {exc}"})
+            return
+        self.send_json(200, {"ok": True, "result": result})
 
     # ------------------------------------------------------------ the tutor
 
@@ -318,11 +469,33 @@ class Server(socketserver.ThreadingMixIn, socketserver.TCPServer):
     # On Windows this flag lets a second server bind the same port and take
     # some of the requests; elsewhere it only avoids "address in use" on restart.
     allow_reuse_address = os.name != "nt"
+    # The shared progress store, or None to leave progress in each browser.
+    progress = None
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Serve the Digital SAT Prep app on this computer.")
+    parser.add_argument("port", nargs="?", type=int, default=8000, help="port to listen on (default 8000)")
+    parser.add_argument("--local-progress", action="store_true",
+                        help="keep progress in each browser instead of on this computer (the tests use this)")
+    parser.add_argument("--progress-file", default=PROGRESS_FILE,
+                        help="where progress is saved (default ~/.sat-prep/progress.sqlite3)")
+    return parser.parse_args(argv)
 
 
 if __name__ == "__main__":
-    with Server(("127.0.0.1", PORT), Handler) as httpd:
-        print(f"Digital SAT Prep running at http://localhost:{PORT}")
+    args = parse_args()
+    with Server(("127.0.0.1", args.port), Handler) as httpd:
+        if not args.local_progress:
+            httpd.progress = progress_store.ProgressStore(args.progress_file)
+        print(f"Digital SAT Prep running at http://localhost:{args.port}")
+        if httpd.progress:
+            print("Progress is saved on this computer, so every device you open the app on shares it.")
+        else:
+            print("Progress stays in each browser (--local-progress).")
+        name = tailnet_name()
+        if name:
+            print(f"On your Tailscale network: https://{name} (once `tailscale serve --bg {args.port}` is set up)")
         print("Press Ctrl+C to stop.")
         try:
             httpd.serve_forever()

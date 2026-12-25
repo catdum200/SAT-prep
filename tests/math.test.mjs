@@ -278,7 +278,9 @@ await step('reference sheet closes', async () => {
 
 console.log('\n== grid-in (student-produced response) ==');
 await step('find a grid-in item', async () => {
-  await page.goto(BASE + '#/setup/topic', { waitUntil: 'networkidle' });
+  // Only the hash changes, so nothing loads: wait for the setup screen itself. Waiting for
+  // network idle here hung now and then on the stubbed Desmos frames the calculator steps leave.
+  await page.goto(BASE + '#/setup/topic');
   await page.waitForSelector('.pills');
   await page.click('.pill:has-text("Grid-in")');
   await page.waitForTimeout(600);

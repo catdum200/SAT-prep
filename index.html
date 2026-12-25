@@ -2,9 +2,62 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfdfb">
 <title>Digital SAT Prep</title>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Every module app.js imports, so they load side by side instead of one level
+     at a time. tests/static.test.mjs checks the list is complete. -->
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/vocab.js">
+<link rel="modulepreload" href="js/util.js">
+<link rel="modulepreload" href="js/bank.js">
+<link rel="modulepreload" href="js/db.js">
+<link rel="modulepreload" href="js/framework.js">
+<link rel="modulepreload" href="js/calculator.js">
+<link rel="modulepreload" href="js/expr.js">
+<link rel="modulepreload" href="js/reference.js">
+<link rel="modulepreload" href="js/mathtext.js">
+<link rel="modulepreload" href="js/views/home.js">
+<link rel="modulepreload" href="js/session.js">
+<link rel="modulepreload" href="js/srs.js">
+<link rel="modulepreload" href="js/adaptive.js">
+<link rel="modulepreload" href="js/scoring.js">
+<link rel="modulepreload" href="js/mastery.js">
+<link rel="modulepreload" href="js/views/skills.js">
+<link rel="modulepreload" href="js/views/launch.js">
+<link rel="modulepreload" href="js/views/learn.js">
+<link rel="modulepreload" href="js/gen/index.js">
+<link rel="modulepreload" href="js/gen/core.js">
+<link rel="modulepreload" href="js/gen/algebra.js">
+<link rel="modulepreload" href="js/gen/pics.js">
+<link rel="modulepreload" href="js/gen/advanced.js">
+<link rel="modulepreload" href="js/gen/data.js">
+<link rel="modulepreload" href="js/gen/geometry.js">
+<link rel="modulepreload" href="js/views/question.js">
+<link rel="modulepreload" href="js/figure.js">
+<link rel="modulepreload" href="js/steps.js">
+<link rel="modulepreload" href="js/tutor-context.js">
+<link rel="modulepreload" href="js/hour.js">
+<link rel="modulepreload" href="js/rw-lessons.js">
+<link rel="modulepreload" href="js/basics/index.js">
+<link rel="modulepreload" href="js/basics/math-algebra.js">
+<link rel="modulepreload" href="js/basics/math-advanced.js">
+<link rel="modulepreload" href="js/basics/math-data.js">
+<link rel="modulepreload" href="js/basics/math-geometry.js">
+<link rel="modulepreload" href="js/basics/rw-conventions.js">
+<link rel="modulepreload" href="js/basics/rw-reading.js">
+<link rel="modulepreload" href="js/views/today.js">
+<link rel="modulepreload" href="js/views/review.js">
+<link rel="modulepreload" href="js/cardquiz.js">
+<link rel="modulepreload" href="js/views/practice.js">
+<link rel="modulepreload" href="js/timer.js">
+<link rel="modulepreload" href="js/views/results.js">
+<link rel="modulepreload" href="js/views/progress.js">
+<link rel="modulepreload" href="js/views/guide.js">
+<link rel="modulepreload" href="js/views/method.js">
+<link rel="modulepreload" href="js/tutor.js">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128218;</text></svg>">
 </head>
 <body>
@@ -17,14 +70,18 @@
       </button>
       <span class="topbar__ctx" id="topbarCtx"></span>
     </div>
+    <!-- On a phone (styles.css, max-width 620px) this becomes a tab bar along the
+         bottom: Today, Lessons, Practice, Review, and More, which holds the links
+         marked appnav__link--more plus the test date and dark mode. -->
     <nav class="appnav" id="appnav" aria-label="Main">
-      <a class="appnav__link" href="#/" data-nav="today">Today</a>
-      <a class="appnav__link" href="#/modes" data-nav="practice">Practice</a>
-      <a class="appnav__link" href="#/learn" data-nav="learn">Lessons</a>
-      <a class="appnav__link" href="#/review" data-nav="review">Review <span class="appnav__badge" id="reviewBadge" aria-label="items due"></span></a>
-      <a class="appnav__link" href="#/skills" data-nav="skills">Skills</a>
-      <a class="appnav__link" href="#/progress" data-nav="progress">Progress</a>
-      <a class="appnav__link" href="#/guide" data-nav="guide">Guide</a>
+      <a class="appnav__link" href="#/" data-nav="today"><svg class="appnav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5l2.2 2.2 4.8-4.8"/></svg>Today</a>
+      <a class="appnav__link" href="#/modes" data-nav="practice"><svg class="appnav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M13.8 6.8l3.4 3.4"/></svg>Practice</a>
+      <a class="appnav__link" href="#/learn" data-nav="learn"><svg class="appnav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>Lessons</a>
+      <a class="appnav__link" href="#/review" data-nav="review"><svg class="appnav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="3.5" width="14" height="12" rx="2"/><path d="M3.5 7.5v10a2 2 0 0 0 2 2h11"/></svg>Review <span class="appnav__badge" id="reviewBadge" aria-label="items due"></span></a>
+      <a class="appnav__link appnav__link--more" href="#/skills" data-nav="skills">Skills</a>
+      <a class="appnav__link appnav__link--more" href="#/progress" data-nav="progress">Progress</a>
+      <a class="appnav__link appnav__link--more" href="#/guide" data-nav="guide">Guide</a>
+      <button class="appnav__more" id="moreBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreSheet"><svg class="appnav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>More</button>
     </nav>
     <div class="topbar__center" id="topbarCenter"></div>
     <div class="topbar__right" id="topbarRight">
@@ -41,6 +98,7 @@
 
 <div id="calcHost" class="calc-host" hidden></div>
 <div id="refHost" class="ref-host" hidden></div>
+<div id="moreSheet" class="moresheet" hidden></div>
 <div id="modalHost" class="modal-host" hidden></div>
 <div id="tutorHost"></div>
 <div id="toastHost" class="toast-host" aria-live="polite"></div>

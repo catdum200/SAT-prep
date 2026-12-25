@@ -24,7 +24,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const keyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sat-tutor-'));
 const keyFile = path.join(keyDir, 'key');
 
-const server = spawn(process.env.SAT_PY || 'python', ['serve.py', String(PORT)], {
+const server = spawn(process.env.SAT_PY || 'python', ['serve.py', String(PORT), '--local-progress'], {
   cwd: ROOT,
   env: { ...process.env, SAT_TUTOR_FAKE: '1', SAT_TUTOR_KEY_FILE: keyFile, ANTHROPIC_API_KEY: '' },
   stdio: 'ignore',
@@ -186,6 +186,41 @@ await step('top bar items never overlap beside the open panel', async () => {
     if (await clash()) throw new Error('overlap at ' + width + 'px');
   }
   await page.setViewportSize({ width: 1400, height: 900 });
+});
+
+console.log('\n== flashcards ==');
+await step('an unanswered flashcard is guarded; answering it releases the explanation', async () => {
+  await page.goto(BASE + '#/review/deck-transitions-and-logic', { waitUntil: 'networkidle' });
+  await page.click('button:has-text("Study flashcards")');
+  await page.waitForSelector('.cardq .choice', { timeout: 8000 });
+  const before = await snap();
+  if (!before.screen.includes('Flashcard question, not answered yet (ANSWER HIDDEN)')) throw new Error('card not marked hidden');
+  if (!before.guard.hidden) throw new Error('guard off on an unanswered card');
+  const choices = await page.$$eval('.cardq .choice__body', (els) => els.map((e) => e.textContent.trim()));
+  const q = before.guard.questions.find((g) => g.format === 'mc' && g.choices.length === 4);
+  if (!q || q.choices.join('|') !== choices.join('|')) throw new Error('guard lacks the card choices: ' + JSON.stringify(before.guard));
+  await page.click('.cardq .choice >> nth=0');
+  await page.waitForSelector('.cardq.is-answered .flash__back', { timeout: 5000 });
+  const back = (await page.textContent('.cardq .flash__back')).trim();
+  if (before.screen.includes(back)) throw new Error('explanation was visible to the tutor before answering');
+  const after = await snap();
+  if (after.screen.includes('Flashcard question, not answered yet')) throw new Error('answered card still hidden');
+  if (after.guard.hidden) throw new Error('guard still on after answering');
+  if (!after.screen.includes(back)) throw new Error('explanation not passed on after answering');
+});
+
+await step('a vocabulary word: the tutor sees the definition on the card, not during its questions', async () => {
+  await page.goto(BASE + '#/review/deck-words-in-context', { waitUntil: 'networkidle' });
+  await page.click('button:has-text("Study flashcards")');
+  await page.waitForSelector('.wordcard.is-turned .wordcard__def', { timeout: 8000 });
+  const def = (await page.textContent('.wordcard__def')).trim();
+  const card = await snap();
+  if (!card.screen.includes(def)) throw new Error('definition on screen but not passed on');
+  await page.click('button:has-text("Start the questions")');
+  await page.waitForSelector('.cardq .choice', { timeout: 5000 });
+  const asked = await snap();
+  if (asked.screen.includes(def)) throw new Error('definition still passed on during the questions');
+  if (!asked.guard.hidden) throw new Error('guard off during a word question');
 });
 
 console.log('\n== key handling ==');

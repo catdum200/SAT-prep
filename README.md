@@ -6,8 +6,10 @@ test, a daily study hour that works through it, spaced repetition
 for missed questions and flashcards, skill-by-skill mastery levels, timed
 modules, real between-module adaptive routing, the Desmos calculator the real
 test uses (with a built-in calculator for offline use), and progress tracking.
-Everything runs in the browser with no backend. The only thing that ever loads
-from another site is Desmos, and only when you open the calculator. The one
+Everything runs on your own computer: the browser does the work, and
+`serve.py`, a small local server, keeps your progress so a phone can share it
+through Tailscale. The only thing that ever loads from another site is Desmos,
+and only when you open the calculator. The one
 optional exception is the **Ask tutor** panel, which sends your question to
 Claude with your own Anthropic API key (see [Ask tutor](#ask-tutor-optional)).
 
@@ -24,9 +26,19 @@ python3 serve.py
 (On Windows the command is usually `python serve.py`.) Then open
 <http://localhost:8000>. Pass a port as an argument if 8000 is taken.
 
+`serve.py` also keeps your progress on the computer, in
+`~/.sat-prep/progress.sqlite3`, so a phone and the PC share one record (see
+[Use it on your phone](#use-it-on-your-phone-tailscale)). Two options change that:
+
+```
+python serve.py --local-progress            # progress stays in each browser, as before
+python serve.py --progress-file D:/sat.db   # keep the record somewhere else
+```
+
 Any static server works — `npx serve`, `php -S localhost:8000`, whatever you
-already have. Nothing is installed and nothing is fetched. Only the tutor needs
-`serve.py` specifically, because the server holds the API key.
+already have. Nothing is installed and nothing is fetched. Progress then stays
+in that browser. The tutor and shared progress need `serve.py` itself, because
+the server holds the API key and the record.
 
 ### Verifying it really is offline
 
@@ -41,6 +53,59 @@ call to Anthropic. The browser smoke test fails the run if any page makes a
 request to a host other than the local server (it does not open the
 calculator), the tutor suite checks the same with the panel in use, and the
 math suite stubs desmos.com to test the Desmos panel without the internet.
+
+## Use it on your phone (Tailscale)
+
+The app runs on the PC; a phone opens it through
+[Tailscale](https://tailscale.com), which gives the PC a private `https://`
+address that only your own devices can reach. Nothing is put on the internet.
+
+1. Install Tailscale on the PC and on the phone, and sign in to the same
+   account on both.
+2. In the Tailscale admin console, under **DNS**, turn on **MagicDNS** and
+   **HTTPS Certificates**. The `https://…ts.net` address needs both.
+3. On the PC, run `python serve.py` and open <http://localhost:8000> once. If
+   that browser already has progress, it is copied to the computer then (a
+   message says so). This happens only once, while the computer's record is
+   empty.
+4. On the PC, run:
+
+   ```
+   tailscale serve --bg 8000
+   ```
+
+   It prints the address, something like `https://my-pc.tail1234.ts.net`.
+   `serve.py` prints it too when Tailscale is running. The setting stays on
+   until you remove it, across restarts. `tailscale serve status` shows it, and
+   `tailscale serve --https=443 off` removes it. (`tailscale serve reset` removes
+   every serve setting on the PC, not just this one.)
+5. On the phone, open that address. To get an app icon, use **Add to Home
+   Screen** in the browser's share menu.
+
+The PC has to be on, with `serve.py` running, for the phone to work. Don't use
+`tailscale funnel` for this: funnel puts the address on the public internet.
+
+**What is shared.** Practice history, flashcards and review, the daily hour,
+your test date and the lessons you have learned live on the PC, so both
+devices show the same record. Each device keeps its own copy of the question
+bank and its own settings (dark mode, the calculator). The tutor works from
+the phone too, and its key stays on the PC. When you come back to the app on
+one device after using the other, Today, Lessons, Skills and Progress refresh.
+
+**On a phone-sized screen** the links move to a tab bar at the bottom: Today,
+Lessons, Practice, Review and More. More holds Skills, Progress, the strategy
+guide, the test date and dark mode. In practice, after you answer, the page
+scrolls to a short result: the right answer, why your choice was wrong, and why
+the answer is right. The full explanation and every choice's note open with a
+tap, and **Ask tutor why** opens the tutor with the question typed in (it sends
+nothing until you tap Send). A PC browser looks exactly as before.
+
+**Security.** `serve.py` still listens only on the PC itself; Tailscale passes
+the phone's requests to it. The progress and tutor endpoints accept requests
+only from `localhost` and from this PC's own `ts.net` name, which `serve.py`
+reads from Tailscale. They refuse every other address, including other
+machines' `ts.net` names. If you open the app at an address it doesn't accept,
+progress stays in that browser and the app says so.
 
 ## Ask tutor (optional)
 
@@ -63,7 +128,7 @@ until you reload or close the page.
 **It won't tell you the answer.** Until the app has shown you the answer, three
 things keep the tutor from giving it away. In practice the answer shows once
 you answer; in a timed module, when you see your results. A worked example
-counts once its last step is showing, and a flashcard once you flip it.
+counts once its last step is showing, and a flashcard once you answer it.
 
 1. The answer key and explanation aren't sent to it at all.
 2. It is told to coach: hints, questions, checking your steps. It must never
@@ -234,7 +299,9 @@ today's skill.
   real test asks.
 
 Nothing is quizzed before it has been taught, so on day one there are no
-questions on topics you haven't met. Quizzes are matched to your level in
+questions on topics you haven't met, and an hour's quiz stays locked until
+that hour's lessons are done. The same rule holds outside the hour (see
+[Staying on the course](#staying-on-the-course)). Quizzes are matched to your level in
 each skill: mostly easy on a new skill, mostly hard near Mastered. The course
 keeps the two sections level, gives every skill its first lesson before any
 skill gets a second, avoids the skill of either of the last two days when it
@@ -275,9 +342,27 @@ growing intervals while you keep getting it right. A right answer that was slow
 **Flashcards** (383 of them in 8 decks: 200 Words in Context vocabulary cards,
 weighted toward common words in their less common sense the way the test asks
 them, plus punctuation, grammar, transitions, reading question types, Math
-formulas, Desmos tricks and test-day strategy) are graded Again / Hard / Good /
-Easy, with each button showing when the card will return. New cards are
-introduced 15 a day, interleaved across decks. The Review page lists every
+formulas, Desmos tricks and test-day strategy) are four-choice questions, the
+way the test asks. Pick an answer and it is marked at once: the right choice in
+green, yours in red if it was wrong, then the explanation. A right answer comes
+back in a few days (the card says when); a miss comes back before the set ends
+and again ten minutes later. If you got one right by guessing, "I guessed"
+counts it as a miss. The choices are shuffled every time, so you learn the
+answer rather than its position.
+
+**A vocabulary word gets its definition first, then four questions.** The card
+turns over to show what the word means and a sentence using it; a new word
+turns by itself, and one you have met before waits so you can try to remember
+it. Then the definition goes away and you answer four questions on that word:
+what it means in a sentence, which situation is an example of it, which of
+four sentences it fits, and which of four SAT-style texts it belongs in. Four
+right is a pass, three brings the word back sooner, and two or fewer is a miss.
+A word counts as two items toward the 25 that finish the daily review, because
+it takes longer. If you stop halfway through a word, it isn't graded.
+
+A skill's method page asks its cards the same
+way, without grading them. New cards are introduced 15 a day, interleaved
+across decks. The Review page lists every
 deck with how much of it you have learned; open one to study only that deck.
 
 **Skills.** All 30 skills on the test, each with four bubbles:
@@ -296,9 +381,11 @@ skill page lists what the next level needs and every way to practise it.
 
 1. **Skill quiz.** Five questions on one skill, easiest first, explanation after
    each.
-2. **Mixed quiz.** Ten questions across the skills you most need.
-3. **Science set.** Only the science-context questions.
-4. **Drill.** Freshly generated Math questions for one skill.
+2. **Mixed quiz.** Ten questions across your four weakest skills in a section,
+   from the skills you have been taught.
+3. **Science set.** Only the science-context questions, on taught skills.
+4. **Drill.** Freshly generated Math questions, on taught Math skills (or one
+   skill from its page).
 5. **Review.** Re-solve the missed questions that are due.
 6. **Untimed by topic.** Filter by section, domain, difficulty, format and
    context. Full explanation immediately after each answer.
@@ -310,6 +397,26 @@ skill page lists what the next level needs and every way to practise it.
    modules, not per question.** Module 1 is the same mixed-difficulty form for
    everyone; overall Module 1 performance routes you to a harder or easier
    Module 2. Nothing re-adapts mid-module.
+
+### Staying on the course
+
+A short quiz only asks about skills you have been taught: a skill counts as
+taught once you have learned one of its SAT lessons, or reached Familiar
+through practice. Until then the app sends you to a lesson instead of a quiz.
+
+- **Practice.** Mixed quiz, Science set and Math drill draw only on taught
+  skills. With nothing taught in a section yet, the row reads "Learn first"
+  and opens that section's next lesson in the course.
+- **Skills.** "Suggested next" only suggests a quiz on a taught skill; before
+  any, it offers the next lesson. An untaught skill's page lists its lessons
+  and swaps the quiz, drill and flashcard rows for a link to its first
+  lesson.
+- **SAT lessons.** While a skill's basics lessons are unlearned, its SAT
+  lessons point back to them ("New to this?").
+
+Untimed practice by topic and the timed tests stay open, since you choose
+them on purpose; both say they cover the whole test, including skills you
+have not been taught yet.
 
 ### Scoring
 
@@ -419,9 +526,34 @@ hideable countdown timer.
 
 Per-domain accuracy, accuracy over a rolling window, median time per question,
 automatically flagged weak domains, accuracy on science-context questions, the
-state of your review queue, and score history across attempts. All local
-in IndexedDB — not localStorage, whose ~5–10 MB per-origin limit a real bank
-plus practice history blows straight past. Exportable as JSON.
+state of your review queue, and score history across attempts. With
+`serve.py` the record lives on the computer (SQLite, `progress_store.py`), so
+every device sees the same one. Otherwise it lives in the browser's IndexedDB —
+not localStorage, whose ~5–10 MB per-origin limit a real bank plus practice
+history blows straight past. Exportable as JSON.
+
+## 3D and speed
+
+Two small [three.js](https://threejs.org) scenes: the answer sheet at the top
+of Today, with one bubble per lesson, filled in as you learn them and the
+pencil at your next one; and a burst of bubbles when you finish a set. They
+load after the page is up, draw only while something moves, and don't appear at
+all if your device asks for reduced motion or has no WebGL. Nothing moves
+during a test. The vocabulary card's turn is plain CSS.
+
+three.js is bundled in `js/vendor/three.min.js` (MIT licence beside it), so it
+works offline. To rebuild it, put the classes `js/scene.js` uses in an
+`entry.js` (`export { WebGLRenderer, Scene, ... } from 'three';`), then:
+
+```
+npm install three@0.188.0
+npx esbuild@0.25 entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=three.min.js
+```
+
+`serve.py` compresses files and lets the browser keep its copy, checking each
+time whether it has changed, so edits still show on the next load. `index.html`
+lists the modules needed at the start so they load together; if you add or
+remove an import, `tests/static.test.mjs` tells you what to change.
 
 ## Keyboard shortcuts
 
@@ -434,14 +566,16 @@ plus practice history blows straight past. Exportable as JSON.
 | `Alt+C` | Calculator (Math only) |
 | `Alt+R` | Reference sheet (Math only) |
 | `Alt+T` | Open or close the tutor panel |
-| `Space` | Flashcards: show the answer |
-| `1` `2` `3` `4` | Flashcards: Again / Hard / Good / Easy |
+| `A` `B` `C` `D` or `1` `2` `3` `4` | Flashcards: pick that choice |
+| `Enter` | Flashcards: next card, or the next step of a vocabulary word |
 
 ## Layout
 
 ```
 index.html            shell
-serve.py              local server, plus the tutor's endpoints (key, chat)
+serve.py              local server, the tutor's endpoints (key, chat) and
+                      shared progress (/api/progress)
+progress_store.py     the progress record on the computer (SQLite)
 tutor.py              the tutor: prompt, Claude call, giveaway check
 css/styles.css        all styling; no external fonts
 js/
@@ -451,6 +585,10 @@ js/
   framework.js        official blueprint constants
   session.js          session state machine, grading
   srs.js              FSRS-4.5 scheduling for questions, skills and flashcards
+  cardquiz.js         one flashcard as a four-choice question
+  vocab.js            a vocabulary word: definition, then four questions
+  scene.js            the three.js scenes (loaded only when shown)
+  vendor/             three.js, bundled
   mastery.js          skill levels and what to practise next
   hour.js             the daily hour: today's plan and any extra hours,
                       which steps are done, the streak, the course order
@@ -486,6 +624,7 @@ js/
 data/
   questions.json      the shipped bank
   flashcards.json     the flashcard deck
+  vocab.json          definitions and extra questions for the vocabulary cards
   buckets/            per-domain-per-difficulty source files
   quarantine.json     items rejected by validation, with reasons
 tools/
@@ -494,6 +633,7 @@ tools/
 tests/
   run-all.sh          runs every suite
   syntax.test.mjs     every module parses as ESM
+  static.test.mjs     index.html's preload list matches the real imports
   grading.test.mjs    grading, scaling, routing
   expr.test.mjs       expression evaluator
   bank.test.mjs       bank structure, format mix, answer-key balance
@@ -515,7 +655,12 @@ tests/
   daily.test.mjs      the daily hour in the browser: day one, basics
                       lessons and their check, another hour the same
                       day, pacing day, phone width
+  vocab.test.mjs      a vocabulary word from card to grade, the 3D scenes,
+                      and doing without them
   tutor_server.test.py  the giveaway check, prompt building, tutor endpoints
+  progress_store.test.py  the progress record and its address checks
+  phone.test.mjs      the phone layout: tab bar, More, quiz, short result
+  shared.test.mjs     progress shared by a PC and a phone, copy-up, reset
   tutor.test.mjs      tutor panel, snapshot, answer hiding (fake mode)
 docs/
   BASICS.md           the basics lessons: who they are for, their format
@@ -536,9 +681,10 @@ already on the port). Individually:
 
 ```
 node tests/syntax.test.mjs      # every module parses as an ES module
+node tests/static.test.mjs      # the preload list in index.html
 node tests/expr.test.mjs        # expression evaluator
 node tests/grading.test.mjs     # grading, scaling, adaptive routing
-node tests/bank.test.mjs        # bank structure, format mix, key balance
+node tests/bank.test.mjs        # bank structure, format mix, key balance, flashcard choices
 node tests/srs.test.mjs         # spaced-repetition scheduling
 node tests/hour.test.mjs        # the daily hour's plan, step status, course order
 node tests/lessons.test.mjs     # Reading and Writing lessons and the course
@@ -547,14 +693,22 @@ node tests/gen.test.mjs         # Math generators: 81 templates x 250 seeds
 python3 tools/verify_math.py    # every Math answer key
 python3 tools/build_bank.py --report --strict   # full validation, writes nothing
 python3 tests/tutor_server.test.py  # giveaway check + tutor endpoints (fake mode)
+python3 tests/progress_store.test.py  # the progress record + its address checks
 
-python3 serve.py 8123 &         # the browser suites need a server
+python3 serve.py 8123 --local-progress &   # the browser suites need a server
 node tests/smoke.test.mjs       # full walkthrough + offline assertion
 node tests/math.test.mjs        # math rendering, calculator, grid-in, timing
 node tests/adaptive.test.mjs    # routing, stage order, module composition
 node tests/daily.test.mjs       # the daily hour, basics, another hour, pacing day, phone width
+node tests/vocab.test.mjs       # vocabulary words and the 3D scenes
 node tests/tutor.test.mjs       # tutor panel; starts its own fake-mode server
+node tests/phone.test.mjs       # phone layout (390x844) and the PC view beside it
+node tests/shared.test.mjs      # shared progress; starts its own server on 8131
 ```
+
+The browser suites run against `--local-progress`, and `run-all.sh` refuses to
+reuse a server on the port that keeps progress on the computer, so tests never
+write into your real record. `shared.test.mjs` uses a throwaway record file.
 
 The tutor suites run in fake mode (`SAT_TUTOR_FAKE=1`): canned replies, a
 throwaway key file, and nothing sent to Anthropic, so they need no key and
@@ -567,7 +721,7 @@ whatever Chromium is already installed rather than downloading one.
 answer keys verified programmatically, 153 lessons (42 basics, then 111 SAT
 lessons: 31 Reading and Writing, 80 Math), 81 generator templates (21 with
 figures) each checked on 250 seeds (20,250 generated questions, steps and
-figures included), and 795 further assertions passing across seventeen
+figures included), and 878 further assertions passing across eighteen
 suites.**
 
 ## Adding questions
