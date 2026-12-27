@@ -1,7 +1,8 @@
 /**
  * The daily hour: one routine the Today page walks you through.
  *
- *   Review (10 min)   due missed questions and flashcards, always first
+ *   Review (10 min)   due lesson checks, missed questions and flashcards,
+ *                     always first
  *   then three slots, picked from where you are in the course:
  *
  *   A new skill (a unit day): its basics lessons (15 min each) and its first
@@ -32,6 +33,7 @@
 
 import * as db from './db.js';
 import { ALL_SKILLS, SCORED_MODES } from './framework.js';
+import { lastReviewed } from './srs.js';
 import { rankSkills, mixedQuizSkills, sectionSummary } from './mastery.js';
 
 export const MINUTES = { review: 10, learn: 10, basics: 15, skill: 15, mixed: 25, timed: 50 };
@@ -41,6 +43,8 @@ export const MIXED_QUIZ_SIZE = 12;
 export const REVIEW_ENOUGH = 25;
 /** A vocabulary word is a definition and four questions, so it counts as this many. */
 export const WORD_WEIGHT = 2;
+/** So does a lesson check: a full question, not a flashcard. */
+export const LESSON_CHECK_WEIGHT = 2;
 const WORD_DECK = 'Words in context';
 /** A pacing day comes when timed practice is this many days old... */
 export const PACING_EVERY_DAYS = 7;
@@ -472,7 +476,8 @@ export function stepStatus(plan, { today = startOfDay(), sessions = [], srsItems
   const extraForWords = (WORD_WEIGHT - 1) * doneCards.filter((i) => i.deck === WORD_DECK).length;
   const reSolvedToday = todays.filter((s) => s.mode === 'review')
     .reduce((n, s) => n + Object.keys(s.responses || {}).length, 0);
-  const reviewedToday = cardsToday + reSolvedToday;
+  const lessonsToday = srsItems.filter((i) => i.kind === 'lesson' && lastReviewed(i) >= today).length;
+  const reviewedToday = cardsToday + reSolvedToday + lessonsToday;
 
   const sessionSection = (s) => s.stages?.find((st) => st.questionIds?.length)?.section || null;
   const learnedToday = (slot) => {
@@ -486,7 +491,7 @@ export function stepStatus(plan, { today = startOfDay(), sessions = [], srsItems
   };
 
   const out = {
-    review: !review.due && !review.newLeft ? true : reviewedToday + extraForWords >= REVIEW_ENOUGH,
+    review: !review.due && !review.newLeft ? true : reviewedToday + extraForWords + (LESSON_CHECK_WEIGHT - 1) * lessonsToday >= REVIEW_ENOUGH,
     reviewedToday,
     timed: todays.some((s) => SCORED_MODES.has(s.mode)),
   };

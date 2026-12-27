@@ -33,18 +33,3 @@ export function routeFromModule1(correct, total) {
 export function routeLabel(route) {
   return route === 'upper' ? 'Harder second module' : 'Easier second module';
 }
-
-/** Sentence shown on the routing screen, stating the approximation plainly. */
-export function routeExplanation(decision) {
-  const pct = Math.round(decision.accuracy * 100);
-  const need = Math.round(decision.threshold * 100);
-  const direction = decision.route === 'upper' ? 'the harder' : 'the easier';
-
-  return (
-    `You answered ${decision.correct} of ${decision.total} Module 1 questions correctly (${pct}%), ` +
-    `which routes you to ${direction} second module.\n\n` +
-    `The real test uses this same between-module structure, but College Board does not publish ` +
-    `its routing threshold. This app routes at ${need}%, a reasonable proxy within the 60–70% range ` +
-    `that is commonly inferred. Treat the specific cutoff as an approximation, not an official value.`
-  );
-}

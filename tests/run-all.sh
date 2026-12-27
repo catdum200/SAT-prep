@@ -77,6 +77,7 @@ if node -e "require.resolve('playwright')" >/dev/null 2>&1; then
   run "browser: math"     node tests/math.test.mjs
   run "browser: adaptive" node tests/adaptive.test.mjs
   run "browser: daily hour" node tests/daily.test.mjs
+  run "browser: lesson checks" node tests/recheck.test.mjs
   run "browser: words + scenes" node tests/vocab.test.mjs
   run "browser: phone"    node tests/phone.test.mjs
   # Starts its own servers with a throwaway progress file.

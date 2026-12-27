@@ -402,6 +402,10 @@ eq(stepStatus(slotted, { today: TODAY, srsItems: oldCards, review: { due: 80, ne
 const reSolve = [{ mode: 'review', finishedAt: TODAY + 5000, responses: Object.fromEntries(Array.from({ length: REVIEW_ENOUGH }, (_, i) => [`q${i}`, {}])) }];
 eq(stepStatus(slotted, { today: TODAY, sessions: reSolve, review: { due: 80, newLeft: 0 } }).review, true, 're-solved questions count toward review');
 
+const checks = (n, t) => Array.from({ length: n }, () => ({ kind: 'lesson', last: TODAY + 1, history: t ? [{ t, g: 3 }] : [] }));
+eq(reviewDone(checks(Math.ceil(REVIEW_ENOUGH / 2), TODAY + 1000)), true, 'a lesson check counts as two review items');
+eq(reviewDone(checks(REVIEW_ENOUGH, null)), false, 'learning a lesson today is not reviewing it');
+
 const mixedSession = (section) => ({ mode: 'mixed', finishedAt: TODAY + 1, stages: [{ section, questionIds: ['a'] }] });
 eq(stepStatus(slotted, { today: TODAY, sessions: [mixedSession('math')] }).mixed, true, 'mixed quiz in the planned section counts');
 eq(stepStatus(slotted, { today: TODAY, sessions: [mixedSession('rw')] }).mixed, false, 'mixed quiz in the other section does not');

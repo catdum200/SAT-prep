@@ -31,6 +31,18 @@ order — Craft and Structure, then Information and Ideas, then Standard English
 Conventions, then Expression of Ideas — and are arranged easiest to hardest
 within each group.
 
+### Skill mix and order, counted from official tests
+
+Counted on 2026-12-27 from the paper versions of practice tests 4-11 (66 R&W
+questions each; a script classified them by question wording, so counts are
+approximate except Cross-Text). Average per test: Words in Context 10.3, Text
+Structure and Purpose 6.9, Cross-Text 1 (every test), Central Ideas 3.8, Command
+of Evidence 8.5, Inferences 4.1, Conventions 15.5, Transitions 7.4, Rhetorical
+Synthesis 7.1. They run in that order in every module. `RW_MODULE_PLANS` in
+`js/framework.js` scales this to 54 questions.
+Source: satsuite.collegeboard.org/media/pdf/sat-practice-test-N-digital.pdf, and
+scoring-sat-practice-test-N-digital.pdf for the score tables.
+
 ## Math — operational question distribution
 
 | Domain | Official count | Share | Skill/knowledge testing points |

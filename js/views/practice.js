@@ -10,12 +10,12 @@
 import { el, clear, formatClock, formatDuration, confirmDialog, modal, toast, LETTERS } from '../util.js';
 import * as session from '../session.js';
 import { STAGE } from '../session.js';
-import { SECTIONS } from '../framework.js';
+import { SECTIONS, PRACTICE_MODES } from '../framework.js';
 import { renderStimulus, renderQuestionPane, PHONE_QUERY } from './question.js';
 import { Timer, createTimerDisplay } from '../timer.js';
 import { getCalculator } from '../calculator.js';
 import { openReference } from '../reference.js';
-import { routeExplanation, routeLabel } from '../adaptive.js';
+import { lockTutor } from '../tutor.js';
 
 export async function renderPractice(ctx, sessionId) {
   const stored = await session.loadSession(sessionId);
@@ -53,10 +53,12 @@ class PracticeController {
       this.ctx.navigate(`#/results/${this.session.id}`);
       return;
     }
+    lockTutor(Boolean(PRACTICE_MODES[this.session.mode]?.timed));
     await this.enterStage();
   }
 
   teardown() {
+    lockTutor(false);
     this.commitTime();
     this.timer?.stop();
     document.removeEventListener('keydown', this.onKey);
@@ -144,13 +146,21 @@ class PracticeController {
       this.timerDisplay.root, hideBtn));
 
     this.timer = new Timer(stage.durationMs, {
-      onTick: (remaining, total) => this.timerDisplay.update(remaining, total),
+      onTick: (remaining, total) => {
+        this.timerDisplay.update(remaining, total);
+        const left = document.getElementById('reviewClock');
+        if (left) left.textContent = formatClock(remaining);
+      },
       onExpire: () => this.onTimeExpired(),
     });
     this.timer.start(state.elapsedMs || 0);
   }
 
   async onTimeExpired() {
+    // Close a question that is still open, such as "Submit with blanks?".
+    if (!document.getElementById('modalHost').hidden) {
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    }
     this.commitTime();
     await session.save(this.session);
     await modal({
@@ -265,6 +275,9 @@ class PracticeController {
   }
 
   commitTime() {
+    if (this.timer && (this.phase === 'question' || this.phase === 'review')) {
+      this.state.elapsedMs = this.timer.elapsedMs;
+    }
     if (this.phase !== 'question' || !this.questionShownAt || !this.question) return;
     const elapsed = Date.now() - this.questionShownAt;
     this.questionShownAt = Date.now();
@@ -283,8 +296,6 @@ class PracticeController {
         struck: [],
       };
     }
-
-    if (this.timer) this.state.elapsedMs = this.timer.elapsedMs;
   }
 
   async go(index) {
@@ -426,8 +437,7 @@ class PracticeController {
   async enterReview({ forced = false } = {}) {
     this.commitTime();
     await session.save(this.session);
-    this.phase = 'review';
-    this.timer?.pause();
+    this.phase = 'review'; // the clock keeps running, as on the real test
 
     const stage = this.stage;
     const total = this.questions.length;
@@ -449,7 +459,7 @@ class PracticeController {
         class: 'navcell',
         type: 'button',
         disabled: forced || undefined,
-        onclick: () => { this.phase = 'question'; this.timer?.resume(); this.go(i); },
+        onclick: () => { this.questionShownAt = null; this.phase = 'question'; this.go(i); },
       }, String(i + 1));
       if (answered) cell.classList.add('is-answered');
       if (response?.flagged) cell.classList.add('is-flagged');
@@ -467,7 +477,7 @@ class PracticeController {
       el('div', { class: 'grid grid--3', style: 'margin-bottom:24px' },
         statTile('Answered', `${total - unanswered.length} / ${total}`),
         statTile('Marked for review', String(flagged.length)),
-        statTile('Time remaining', this.timer ? formatClock(this.timer.remainingMs) : '—')),
+        statTile('Time remaining', this.timer ? formatClock(this.timer.remainingMs) : '—', null, 'reviewClock')),
 
       unanswered.length
         ? el('div', { class: 'weak', style: 'margin-bottom:22px' },
@@ -492,23 +502,23 @@ class PracticeController {
         forced ? null : el('button', {
           class: 'btn',
           type: 'button',
-          onclick: () => { this.phase = 'question'; this.timer?.resume(); this.renderQuestionView(); },
+          onclick: () => { this.phase = 'question'; this.renderQuestionView(); },
         }, 'Back to questions'),
         el('button', {
           class: 'btn btn--primary',
           type: 'button',
-          onclick: () => this.submitStage(),
+          onclick: () => this.submitStage({ forced }),
         }, isLastStage ? 'Finish and see results' : 'Submit module'))));
   }
 
-  async submitStage() {
+  async submitStage({ forced = false } = {}) {
     const stage = this.stage;
     const unanswered = this.questions.filter((q) => {
       const r = session.getResponse(this.session, q.id);
       return !r || r.value === null || r.value === undefined || r.value === '';
     }).length;
 
-    if (unanswered > 0) {
+    if (unanswered > 0 && !forced) {
       const proceed = await confirmDialog(
         'Submit with blanks?',
         `${unanswered} question${unanswered === 1 ? ' is' : 's are'} still blank. Once you submit ${stage.label} you cannot return to it.`,
@@ -518,6 +528,7 @@ class PracticeController {
     }
 
     this.timer?.stop();
+    this.timer = null;
     const next = await session.advanceStage(this.session);
     if (!next) {
       await this.finish();
@@ -571,33 +582,20 @@ class PracticeController {
 
   /* ------------------------------------------------------------- routing */
 
+  /** Module 2 is already chosen, but the real test never says which, so neither does this. */
   renderRoute(stage) {
-    const decision = stage.decision || this.session.routes[stage.section];
-    this.ctx.setTopbarCtx(`${SECTIONS[stage.section].name} — routing`);
+    this.ctx.setTopbarCtx(SECTIONS[stage.section].name);
     this.ctx.setTopbarCenter(null);
     this.ctx.setTopbarExtras(null);
 
-    const pct = Math.round((decision?.accuracy || 0) * 100);
-
     this.ctx.setView(el('div', { class: 'page' },
-      el('h1', { text: 'Module 2 selected' }),
-      el('p', { class: 'lede', text: `Based on your Module 1 performance, you have been routed to the ${decision?.route === 'upper' ? 'harder' : 'easier'} second module.` }),
-
-      el('div', { class: 'grid grid--3', style: 'margin-bottom:22px' },
-        statTile('Module 1 score', `${decision?.correct ?? 0} / ${decision?.total ?? 0}`),
-        statTile('Accuracy', `${pct}%`),
-        statTile('Route', routeLabel(decision?.route))),
-
-      el('div', { class: 'callout callout--warn', style: 'white-space:pre-wrap' },
-        routeExplanation(decision || { accuracy: 0, correct: 0, total: 0, threshold: 0.65, route: 'lower' })),
-
-      el('div', { class: 'callout' },
-        'On the real test you never see this screen — routing happens silently between modules. It is shown here so you can see the mechanism at work.'),
-
+      el('h1', { text: 'Module 1 is over' }),
+      el('p', { class: 'lede', text: 'Your answers are saved, and you can no longer change them. The clock starts when you start Module 2. Your results come at the end of the test.' }),
       el('button', {
         class: 'btn btn--primary',
         type: 'button',
-        onclick: async () => {
+        onclick: async (event) => {
+          event.target.disabled = true;
           await session.advanceStage(this.session);
           await this.enterStage();
         },
@@ -657,10 +655,10 @@ class PracticeController {
 
 /* ------------------------------------------------------------------ bits */
 
-function statTile(label, value, sub) {
+function statTile(label, value, sub, id) {
   return el('div', { class: 'stat' },
     el('div', { class: 'stat__label', text: label }),
-    el('div', { class: 'stat__value', text: value }),
+    el('div', { class: 'stat__value', text: value, ...(id ? { id } : {}) }),
     sub ? el('div', { class: 'stat__sub', text: sub }) : null);
 }
 

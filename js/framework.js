@@ -60,6 +60,43 @@ export const DOMAINS = {
   ],
 };
 
+/**
+ * Reading and Writing questions per skill in each module.
+ *
+ * College Board publishes counts per domain only. These come from counting the
+ * questions in its eight published practice tests (4-11, paper versions, 66 R&W
+ * questions each) and scaling to 54. Every one of them has exactly one
+ * Cross-Text question, in either module, so the two plans can run in either
+ * order: `a` holds the Cross-Text question and `b` does not.
+ */
+export const RW_MODULE_PLANS = {
+  a: {
+    'Words in Context': 4, 'Text Structure and Purpose': 3, 'Cross-Text Connections': 1,
+    'Central Ideas and Details': 2, 'Command of Evidence (Textual)': 2, 'Command of Evidence (Quantitative)': 1, Inferences: 2,
+    Boundaries: 3, 'Form, Structure, and Sense': 3,
+    Transitions: 3, 'Rhetorical Synthesis': 3,
+  },
+  b: {
+    'Words in Context': 5, 'Text Structure and Purpose': 3, 'Cross-Text Connections': 0,
+    'Central Ideas and Details': 1, 'Command of Evidence (Textual)': 1, 'Command of Evidence (Quantitative)': 2, Inferences: 2,
+    Boundaries: 4, 'Form, Structure, and Sense': 3,
+    Transitions: 3, 'Rhetorical Synthesis': 3,
+  },
+};
+
+/** The order question types appear in, the same in both modules of all eight tests. */
+export const RW_SKILL_GROUPS = [
+  ['Words in Context'],
+  ['Text Structure and Purpose'],
+  ['Cross-Text Connections'],
+  ['Central Ideas and Details'],
+  ['Command of Evidence (Textual)', 'Command of Evidence (Quantitative)'],
+  ['Inferences'],
+  ['Boundaries', 'Form, Structure, and Sense'],
+  ['Transitions'],
+  ['Rhetorical Synthesis'],
+];
+
 /** Flat list of every domain across both sections. */
 export const ALL_DOMAINS = [...DOMAINS.rw, ...DOMAINS.math];
 
@@ -72,13 +109,6 @@ export function domainByName(name) {
 
 export function domainById(id) {
   return DOMAIN_BY_ID.get(id) || null;
-}
-
-/** Domain display order within a module, matching the real test's ordering. */
-export function domainOrderIndex(section, domainName) {
-  const list = DOMAINS[section] || [];
-  const i = list.findIndex((d) => d.name === domainName);
-  return i === -1 ? list.length : i;
 }
 
 export const DIFFICULTIES = [

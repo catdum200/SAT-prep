@@ -3,7 +3,7 @@
 A locally-hosted digital SAT practice app. Original questions, a course that
 starts from plain arithmetic and works up to every kind of question on the
 test, a daily study hour that works through it, spaced repetition
-for missed questions and flashcards, skill-by-skill mastery levels, timed
+for lessons, missed questions and flashcards, skill-by-skill mastery levels, timed
 modules, real between-module adaptive routing, the Desmos calculator the real
 test uses (with a built-in calculator for offline use), and progress tracking.
 Everything runs on your own computer: the browser does the work, and
@@ -112,8 +112,9 @@ progress stays in that browser and the app says so.
 The **Ask tutor** button in the top bar (or `Alt+T`) opens a chat panel beside
 the page. The tutor is Claude Sonnet 5.5, running on your own Anthropic API
 key. Ask it for a hint, to explain an idea, or to check your reasoning on
-whatever is on screen. It answers in a few short paragraphs, and more briefly
-while a timed module is running (the timer keeps going while you chat).
+whatever is on screen. It answers in a few short paragraphs. It is switched off
+during timed modules and full tests, as on test day, and comes back with your
+results.
 
 **What it sees.** Each message sends a snapshot of the page with it: which
 page and mode you are on, the question with its passage, table and choices,
@@ -280,9 +281,9 @@ The app opens on **Today**, which lays out **your hour**: about 60 minutes to
 do every day, built from your own history. Do the steps in order. Each one ticks
 itself off when you finish it, and the header counts down the minutes left.
 
-**Review, 10 minutes, always first.** Missed questions and flashcards that
-have come back. It counts as done once nothing is due, or after 25 items; the
-rest can wait.
+**Review, 10 minutes, always first.** Learned lessons, missed questions and
+flashcards that have come back. It counts as done once nothing is due, or after
+25 items (a lesson check or a vocabulary word counts as two); the rest can wait.
 
 The rest of the hour depends on where you are in the course (see
 [Lessons](#lessons-the-whole-course)). The next lesson in the course sets
@@ -339,6 +340,17 @@ so everything comes back at least twice before test day.
 recall. Every question you miss is scheduled to come back: a day later, then at
 growing intervals while you keep getting it right. A right answer that was slow
 (over 1.5 times the real pace) or flagged counts as Hard and comes back sooner.
+
+**Lessons you learned** come back too, one question each, without the method on
+screen: the day after you learn one, then after about 4 days, two weeks and
+seven weeks while you keep getting it right. Math asks a newly generated
+question, Reading and Writing one you have not answered while any are left, and
+a basics lesson takes its four check questions in turn. Miss one (or press "I
+guessed") and the lesson comes back tomorrow, first in line, and says "needs a
+refresh" in the lesson lists until you get a later check right. It still counts
+as learned, so the course does not reshuffle. At most six are offered a day.
+Lessons learned before these checks existed join in at four a day.
+
 **Flashcards** (383 of them in 8 decks: 200 Words in Context vocabulary cards,
 weighted toward common words in their less common sense the way the test asks
 them, plus punctuation, grammar, transitions, reading question types, Math
@@ -398,6 +410,15 @@ skill page lists what the next level needs and every way to practise it.
    everyone; overall Module 1 performance routes you to a harder or easier
    Module 2. Nothing re-adapts mid-module.
 
+**How close the timed tests are.** The Reading and Writing skill mix and question
+order were counted from College Board's eight published practice tests (4-11): for
+example 9 Words in Context and exactly 1 Cross-Text question per test. Math
+follows the published domain shares, spread evenly over the skills. The clock
+keeps running on the review page, it cannot be hidden in the last five minutes,
+and your Module 1 score and route stay hidden until the results. Questions you
+have not answered come first; about three tests are mostly fresh before the
+bank starts repeating, Math first.
+
 ### Staying on the course
 
 A short quiz only asks about skills you have been taught: a skill counts as
@@ -421,9 +442,10 @@ have not been taught yet.
 ### Scoring
 
 Estimated section scores (200–800) and a combined total (400–1600), labelled as
-estimates everywhere they appear. College Board does not publish the equating
-tables that convert raw to scaled scores, and they differ from form to form, so
-this can only approximate the real scale — it is not presented as
+estimates everywhere they appear. The base curve is the average of the score
+tables College Board publishes for paper practice tests 4-11. College Board does
+not publish how the adaptive test is scored, so the harder and easier routes are
+adjusted from that curve with a simple model. It is not presented as
 official-equivalent.
 
 What the scoring *does* model faithfully is the adaptive design: the Module 2
@@ -620,7 +642,8 @@ js/
   timer.js            countdown that survives tab throttling
   views/              today, home (practice + setup), review, skills, learn
                       (the lessons course), method (a skill's method as a
-                      self-test), practice, question, results, progress, guide
+                      self-test), lessoncheck (a learned lesson back as one
+                      question), practice, question, results, progress, guide
 data/
   questions.json      the shipped bank
   flashcards.json     the flashcard deck
@@ -655,6 +678,8 @@ tests/
   daily.test.mjs      the daily hour in the browser: day one, basics
                       lessons and their check, another hour the same
                       day, pacing day, phone width
+  recheck.test.mjs    learned lessons coming back in Review: right, missed,
+                      guessed, and what Today counts
   vocab.test.mjs      a vocabulary word from card to grade, the 3D scenes,
                       and doing without them
   tutor_server.test.py  the giveaway check, prompt building, tutor endpoints
@@ -700,6 +725,7 @@ node tests/smoke.test.mjs       # full walkthrough + offline assertion
 node tests/math.test.mjs        # math rendering, calculator, grid-in, timing
 node tests/adaptive.test.mjs    # routing, stage order, module composition
 node tests/daily.test.mjs       # the daily hour, basics, another hour, pacing day, phone width
+node tests/recheck.test.mjs     # learned lessons coming back in Review
 node tests/vocab.test.mjs       # vocabulary words and the 3D scenes
 node tests/tutor.test.mjs       # tutor panel; starts its own fake-mode server
 node tests/phone.test.mjs       # phone layout (390x844) and the PC view beside it
@@ -721,7 +747,7 @@ whatever Chromium is already installed rather than downloading one.
 answer keys verified programmatically, 153 lessons (42 basics, then 111 SAT
 lessons: 31 Reading and Writing, 80 Math), 81 generator templates (21 with
 figures) each checked on 250 seeds (20,250 generated questions, steps and
-figures included), and 878 further assertions passing across eighteen
+figures included), and 930 further assertions passing across nineteen
 suites.**
 
 ## Adding questions
@@ -756,7 +782,7 @@ does not read them.
 
 ## What this app does not claim
 
-- **Scores are estimates.** The real equating tables are not public.
+- **Scores are estimates.** The adaptive test's real scoring is not public.
 - **The adaptive routing threshold is an approximation.** College Board does not
   publish it. This app routes at 65% correct on Module 1, within the commonly
   cited 60–70% range, and says so on screen.

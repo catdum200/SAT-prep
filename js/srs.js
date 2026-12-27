@@ -1,10 +1,11 @@
 /**
  * Spaced repetition — FSRS-4.5 with the published default weights.
  *
- * Three kinds of item share one schedule (IndexedDB store `srs`):
+ * Four kinds of item share one schedule (IndexedDB store `srs`):
  *   question  — a bank question you missed (or flagged); comes back to re-solve
  *   skill     — a generated-math skill you missed; comes back as a fresh variant
  *   card      — a flashcard from data/flashcards.json
+ *   lesson    — a lesson you learned; comes back as one question on it
  *
  * Retrievability  R(t, S) = (1 + 19/81 · t/S)^-0.5
  * Next interval   I = (81/19) · S · (r^-2 − 1), with desired retention r = 0.9
@@ -26,6 +27,12 @@ export const DESIRED_RETENTION = 0.9;
 export const GRADE = { again: 1, hard: 2, good: 3, easy: 4 };
 export const GRADE_NAMES = { 1: 'Again', 2: 'Hard', 3: 'Good', 4: 'Easy' };
 export const NEW_CARDS_PER_DAY = 15;
+/** Lesson checks offered in a day; the rest wait, so Review stays short. */
+export const LESSON_CHECKS_PER_DAY = 6;
+/** Lessons learned before they were scheduled join the rotation this many a day. */
+export const OLD_LESSONS_PER_DAY = 4;
+/** Days of memory a lesson starts with: checks at about 1, 4, 14 and 47 days. */
+const LESSON_STABILITY = 1;
 
 const DAY = 86_400_000;
 const FACTOR = 19 / 81;
@@ -243,8 +250,10 @@ export async function noteQuestionOutcome(question, response) {
 
 /** Applies a review grade to an item and saves it. */
 export async function gradeItem(item, grade) {
-  const againDelayMs = item.kind === 'card' ? 10 * 60_000 : DAY;
-  const next = schedule(item, grade, await opts({ againDelayMs }));
+  const now = Date.now();
+  // A missed lesson waits for the next morning rather than a full 24 hours.
+  const againDelayMs = item.kind === 'card' ? 10 * 60_000 : item.kind === 'lesson' ? dayStart(now, 1) - now : DAY;
+  const next = schedule(item, grade, await opts({ now, againDelayMs }));
   await db.srsPut(next);
   return next;
 }
@@ -263,14 +272,61 @@ export function newCardItem(card) {
   });
 }
 
-export async function dueItems(now = Date.now()) {
-  const rows = await db.srsDue(now);
-  return rows.sort((a, b) => a.due - b.due);
+export async function dueCount(now = Date.now()) {
+  const items = await db.srsAll();
+  return items.filter((i) => i.kind !== 'lesson' && i.due <= now).length + dueLessons(items, now).length;
 }
 
-export async function dueCount(now = Date.now()) {
-  const rows = await db.srsDue(now);
-  return rows.length;
+/* --------------------------------------------------------- lesson checks */
+
+/** A lesson just learned, with its first check `days` days from now. */
+export function newLessonItem(lesson, { now = Date.now(), days = 1 } = {}) {
+  return baseItem('lesson', lesson.id, {
+    section: lesson.section,
+    domain: lesson.domain,
+    skill: lesson.skill,
+    difficulty: lesson.difficulty,
+    created: now,
+    // Learning it was the first repetition.
+    reps: 1,
+    S: LESSON_STABILITY,
+    D: initDifficulty(GRADE.good),
+    last: now,
+    due: dayStart(now, days),
+    ivl: days,
+  });
+}
+
+/** Whether you missed this lesson's last check. */
+export const needsRefresh = (item) => item.kind === 'lesson' && item.lastGrade === GRADE.again;
+
+/** When an item was last reviewed; learning a lesson is not a review of it. */
+export const lastReviewed = (item) => (item.kind === 'lesson' ? item.history?.at(-1)?.t || 0 : item.last || 0);
+
+/**
+ * The lesson checks to offer now: ones that need a refresh first, then the
+ * longest overdue, up to what is left of the day's limit.
+ */
+export function dueLessons(items, now = Date.now()) {
+  const lessons = items.filter((i) => i.kind === 'lesson');
+  const doneToday = lessons.filter((i) => lastReviewed(i) >= dayStart(now, 0)).length;
+  return lessons
+    .filter((i) => i.due <= now)
+    .sort((a, b) => Number(needsRefresh(b)) - Number(needsRefresh(a)) || a.due - b.due)
+    .slice(0, Math.max(0, LESSON_CHECKS_PER_DAY - doneToday));
+}
+
+/** New items for learned lessons that have none yet, a few on each coming day. */
+export function lessonsToEnroll(learned, items, { now = Date.now() } = {}) {
+  const have = new Set(items.map((i) => i.id));
+  return learned
+    .filter((l) => !have.has(`l:${l.id}`))
+    .map((l, i) => newLessonItem(l, { now, days: 1 + Math.floor(i / OLD_LESSONS_PER_DAY) }));
+}
+
+/** Puts learned lessons that are not scheduled yet into the rotation. */
+export async function enrollLessons(learned) {
+  for (const item of lessonsToEnroll(learned, await db.srsAll())) await db.srsPut(item);
 }
 
 /* ------------------------------------------------------- flashcard deck */
@@ -356,7 +412,7 @@ export async function stats(now = Date.now()) {
   const out = {
     total: items.length,
     due: 0,
-    dueByKind: { question: 0, skill: 0, card: 0 },
+    dueByKind: { question: 0, skill: 0, card: 0, lesson: 0 },
     cardsLearned: 0,
     cardsTotal: cards.length,
     questionsScheduled: 0,
@@ -365,13 +421,14 @@ export async function stats(now = Date.now()) {
   };
   let rSum = 0;
   let rN = 0;
+  const lessons = new Set(dueLessons(items, now));
   for (const item of items) {
     if (item.kind === 'card') out.cardsLearned += 1;
-    else out.questionsScheduled += 1;
-    if (item.due <= now) {
+    else if (item.kind !== 'lesson') out.questionsScheduled += 1;
+    if (item.kind === 'lesson' ? lessons.has(item) : item.due <= now) {
       out.due += 1;
       out.dueByKind[item.kind] = (out.dueByKind[item.kind] || 0) + 1;
-    } else if (item.due <= now + 7 * DAY) {
+    } else if (item.due > now && item.due <= now + 7 * DAY) {
       out.dueNextWeek += 1;
     }
     if (item.reps && item.S) {

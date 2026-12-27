@@ -801,7 +801,17 @@ function build() {
   document.getElementById('tutorHost').appendChild(panel);
 }
 
+let locked = false;
+
+/** Turned on during timed tests: no help, as on test day. */
+export function lockTutor(on) {
+  if (on && panel && !panel.hidden) toggle(false);
+  locked = on;
+  document.body.classList.toggle('tutor-locked', on);
+}
+
 export function toggle(force) {
+  if (locked) return;
   if (!panel) build();
   const open = force ?? panel.hidden;
   panel.hidden = !open;

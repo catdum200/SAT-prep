@@ -1645,7 +1645,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 }
 .lessonrow:hover { background: var(--surface-2); }
 .lessonrow:hover .lessonrow__title { text-decoration: underline; text-underline-offset: 3px; }
-.lessonrow__lvl { font-size: 13px; color: var(--ink-3); }
+.lessonrow__lvl { font-size: 13px; color: var(--ink-3); text-align: right; }
+.lessonrow__refresh { margin-right: 10px; color: var(--warn); }
 
 .lesson { max-width: 840px; }
 .backlink { display: inline-block; margin: 0 0 14px -11px; text-decoration: none; color: inherit; }
@@ -1880,6 +1881,7 @@ math { font-size: 1.04em; }
 
 :root { --tutor-w: 400px; }
 
+.tutor-locked .tutor-btn { display: none; }
 .tutor-btn[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent-line); }
 
 .tutor {

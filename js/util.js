@@ -199,6 +199,7 @@ export function modal({ title, body, actions = [], dismissible = true }) {
   return new Promise((resolve) => {
     const finish = (value) => {
       document.removeEventListener('keydown', onKey);
+      host.removeEventListener('click', onBackdrop);
       host.hidden = true;
       clear(host);
       resolve(value);
@@ -209,6 +210,10 @@ export function modal({ title, body, actions = [], dismissible = true }) {
         event.preventDefault();
         finish(null);
       }
+    };
+
+    const onBackdrop = (event) => {
+      if (event.target === host) finish(null);
     };
 
     const buttons = actions.map((action) => el('button', {
@@ -226,11 +231,7 @@ export function modal({ title, body, actions = [], dismissible = true }) {
     host.appendChild(card);
     host.hidden = false;
 
-    if (dismissible) {
-      host.addEventListener('click', (event) => {
-        if (event.target === host) finish(null);
-      }, { once: true });
-    }
+    if (dismissible) host.addEventListener('click', onBackdrop);
 
     document.addEventListener('keydown', onKey);
 

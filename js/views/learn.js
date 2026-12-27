@@ -31,6 +31,7 @@ import { setRich, toPlainText } from '../mathtext.js';
 import { GENERATORS, MATH_SKILLS, generate } from '../gen/index.js';
 import { gradeQuestion, recordLessonAnswer } from '../session.js';
 import * as db from '../db.js';
+import * as srs from '../srs.js';
 import { getQuestions } from '../bank.js';
 import { getCalculator } from '../calculator.js';
 import { openReference } from '../reference.js';
@@ -156,17 +157,23 @@ export function lessonLevel(lesson) {
   return isBasics(lesson) ? 'basics' : lesson.difficulty;
 }
 
-/** One row of a lesson list: bubble (filled once learned), title, level. */
-export function lessonRow(lesson, solved) {
+/**
+ * One row of a lesson list: bubble (filled once learned), title, level.
+ * `refresh` holds the ids of lessons whose last check in Review was missed.
+ */
+export function lessonRow(lesson, solved, refresh = new Set()) {
   const learned = solved.has(lesson.id);
+  const stale = learned && refresh.has(lesson.id);
   return el('a', {
     class: `lessonrow${isBasics(lesson) ? ' lessonrow--basics' : ''}`,
     href: `#/learn/${lesson.id}`,
-    'aria-label': `${toPlainText(lesson.title)}, ${lessonLevel(lesson)}${learned ? ', learned' : ''}`,
+    'aria-label': `${toPlainText(lesson.title)}, ${lessonLevel(lesson)}${learned ? ', learned' : ''}${stale ? ', needs a refresh' : ''}`,
   },
     el('span', { class: `bubble${learned ? ' is-filled' : ''}`, 'aria-hidden': 'true' }),
     setRich(el('span', { class: 'lessonrow__title' }), lesson.title),
-    el('span', { class: 'lessonrow__lvl', text: lessonLevel(lesson) }));
+    el('span', { class: 'lessonrow__lvl' },
+      stale ? el('span', { class: 'lessonrow__refresh', text: 'needs a refresh' }) : null,
+      lessonLevel(lesson)));
 }
 
 export function solvedSet() {
@@ -180,6 +187,24 @@ function markSolved(id) {
   try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch { /* private mode */ }
   // With shared progress the computer keeps the list too, so a phone sees it.
   db.shareLesson(id).catch((error) => toast(`This lesson wasn't saved to your computer: ${error.message}`, 6000));
+  // If this fails, Today and Review try again (enrollLearned).
+  srs.enrollLessons([findLesson(id)]).catch((error) => console.warn('Could not schedule the lesson check:', error));
+}
+
+/** Schedules a check for every learned lesson that has none, such as ones learned before checks existed. */
+export async function enrollLearned() {
+  const solved = solvedSet();
+  try {
+    await srs.enrollLessons(courseLessons().filter((l) => solved.has(l.id)));
+  } catch (error) {
+    console.warn('Could not schedule lesson checks:', error);
+  }
+}
+
+/** Ids of the lessons whose last check was missed. */
+export async function lessonsToRefresh() {
+  const items = await db.srsAll().catch(() => []);
+  return new Set(items.filter(srs.needsRefresh).map((i) => i.ref));
 }
 
 function formatLabel(lesson) {
@@ -188,7 +213,7 @@ function formatLabel(lesson) {
   return forms.has('spr') ? 'Grid-in' : 'Multiple choice';
 }
 
-function toolButtons() {
+export function toolButtons() {
   return el('div', { style: 'display:flex;gap:8px' },
     el('button', { class: 'btn btn--sm', type: 'button', onclick: () => getCalculator().toggle() }, 'Calculator'),
     el('button', { class: 'btn btn--sm', type: 'button', onclick: () => openReference() }, 'Reference'));
@@ -196,8 +221,9 @@ function toolButtons() {
 
 /* ------------------------------------------------------------------ index */
 
-export function renderLessons(ctx) {
+export async function renderLessons(ctx) {
   ctx.setTopbarCtx('');
+  const refresh = await lessonsToRefresh();
   const course = courseLessons();
   const solved = solvedSet();
 
@@ -214,7 +240,7 @@ export function renderLessons(ctx) {
 
   const done = course.filter((l) => solved.has(l.id)).length;
   page.appendChild(el('div', { class: 'lessons-top' },
-    el('span', { class: 'muted', text: `You have learned ${done} of ${course.length} lessons. A lesson counts as learned once you get one of its practice questions right, or three of the four check questions in a basics lesson.` })));
+    el('span', { class: 'muted', text: `You have learned ${done} of ${course.length} lessons. A lesson counts as learned once you get one of its practice questions right, or three of the four check questions in a basics lesson. Learned lessons come back in Review as one question, to check you still know them.` })));
 
   for (const section of SECTION_ORDER) {
     const inSection = course.filter((l) => l.section === section);
@@ -236,7 +262,7 @@ export function renderLessons(ctx) {
         const rows = inDomain.filter((l) => l.skill === skill);
         if (!rows.length) continue;
         sheet.appendChild(el('h4', { class: 'sheet__group', text: skill }));
-        for (const l of rows) sheet.appendChild(lessonRow(l, solved));
+        for (const l of rows) sheet.appendChild(lessonRow(l, solved, refresh));
       }
       sheets.appendChild(sheet);
     }
@@ -474,6 +500,22 @@ function basicsExample(x, lesson) {
   return wrap;
 }
 
+/** Question `i` of a basics lesson's check, its choices in a new order. */
+export function basicsCheckQuestion(lesson, i) {
+  const c = lesson.check[i];
+  const order = shuffle(c.choices.map((_, k) => k));
+  return basicsQuestion(lesson, {
+    id: `${lesson.id}-check-${i + 1}`,
+    format: 'mc',
+    prompt: c.prompt,
+    stimulus: c.passage || null,
+    figure: c.figure || null,
+    choices: order.map((k) => c.choices[k]),
+    answer: order.indexOf(c.answer),
+    explanation: c.why,
+  });
+}
+
 /**
  * The four-question check, one question at a time, each with its reason once
  * answered. Choices are shuffled every time it starts, so a retry tests the
@@ -485,19 +527,7 @@ function basicsCheck(host, lesson, hour) {
   let right = 0;
 
   const start = () => {
-    questions = lesson.check.map((c, i) => {
-      const order = shuffle(c.choices.map((_, k) => k));
-      return basicsQuestion(lesson, {
-        id: `${lesson.id}-check-${i + 1}`,
-        format: 'mc',
-        prompt: c.prompt,
-        stimulus: c.passage || null,
-        figure: c.figure || null,
-        choices: order.map((k) => c.choices[k]),
-        answer: order.indexOf(c.answer),
-        explanation: c.why,
-      });
-    });
+    questions = lesson.check.map((_, i) => basicsCheckQuestion(lesson, i));
     at = 0;
     right = 0;
     ask();
@@ -575,6 +605,16 @@ function basicsCheck(host, lesson, hour) {
 
 /* ------------------------------------------------- Reading and Writing */
 
+/** Your latest attempt at each question, by question id. */
+export function lastAttempts(attempts) {
+  const last = new Map();
+  for (const a of attempts) {
+    const prev = last.get(a.questionId);
+    if (!prev || a.ts > prev.ts) last.set(a.questionId, a);
+  }
+  return last;
+}
+
 async function renderRwLesson(ctx, lesson) {
   ctx.setTopbarCtx('Lessons');
   const [questions, attempts] = await Promise.all([
@@ -584,11 +624,7 @@ async function renderRwLesson(ctx, lesson) {
 
   // Questions you have not answered first, then ones you missed, then the
   // rest; easiest first within each.
-  const last = new Map();
-  for (const a of attempts) {
-    const prev = last.get(a.questionId);
-    if (!prev || a.ts > prev.ts) last.set(a.questionId, a);
-  }
+  const last = lastAttempts(attempts);
   const tier = (q) => { const a = last.get(q.id); return a ? (a.correct ? 2 : 1) : 0; };
   const pool = questions.sort((a, b) => tier(a) - tier(b) || DIFF_ORDER[a.difficulty] - DIFF_ORDER[b.difficulty]);
 

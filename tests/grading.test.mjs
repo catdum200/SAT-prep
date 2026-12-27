@@ -70,6 +70,17 @@ eq(scaleSection('rw', 54, 'upper'), 800, 'upper route reaches 800');
 ok(scaleSection('rw', 40, 'upper') > scaleSection('rw', 40, 'lower'), 'upper route scores higher at same raw');
 ok(scaleSection('math', 44, 'lower') <= 620, 'math lower route bounded');
 
+// The non-adaptive curve follows College Board's own tables: average midpoint of
+// the published range on practice tests 4-11, at the same share correct.
+for (const [sec, raw, official] of [
+  ['rw', 20, 390], ['rw', 28, 467], ['rw', 36, 558], ['rw', 44, 662], ['rw', 48, 717],
+  ['math', 12, 356], ['math', 20, 432], ['math', 28, 541], ['math', 36, 662], ['math', 40, 741],
+]) {
+  const got = scaleSection(sec, raw, null);
+  ok(Math.abs(got - official) <= 10, `${sec} ${raw} correct is within 10 of the official ${official} (got ${got})`);
+  ok(scaleSection(sec, raw, 'upper') >= got && scaleSection(sec, raw, 'lower') <= got, `${sec} ${raw}: harder route worth more, easier less`);
+}
+
 // monotonicity across the whole domain, every curve
 for (const [sec, max] of [['rw', 54], ['math', 44]]) {
   for (const route of [null, 'upper', 'lower']) {

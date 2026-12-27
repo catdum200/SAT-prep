@@ -11,7 +11,7 @@ import { DOMAINS, SECTIONS, skillBySlug } from '../framework.js';
 import { skillStats, rankSkills, LEVELS } from '../mastery.js';
 import { setRich } from '../mathtext.js';
 import { launch, generatorSkills } from './launch.js';
-import { lessonsForSkill, lessonRow, solvedSet, taughtNow, nextLessonFor } from './learn.js';
+import { lessonsForSkill, lessonRow, solvedSet, taughtNow, nextLessonFor, lessonsToRefresh } from './learn.js';
 
 /* ------------------------------------------------------------ shared bits */
 
@@ -188,9 +188,10 @@ export async function renderSkill(ctx, slug) {
   const lessons = lessonsForSkill(meta.skill);
   if (lessons.length) {
     const solved = solvedSet();
+    const refresh = await lessonsToRefresh();
     page.append(
       el('h2', { text: 'Learn it step by step' }),
-      el('div', { class: 'sheet sheet--lessons' }, lessons.map((l) => lessonRow(l, solved))));
+      el('div', { class: 'sheet sheet--lessons' }, lessons.map((l) => lessonRow(l, solved, refresh))));
   }
 
   // Nothing is quizzed before it is taught: until then this points to the first lesson.

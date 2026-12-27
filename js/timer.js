@@ -108,6 +108,7 @@ export function createTimerDisplay() {
   root.setAttribute('aria-live', 'off');
   root.append(time, bar);
 
+  let hidden = false;
   return {
     root,
     update(remainingMs, durationMs) {
@@ -118,9 +119,12 @@ export function createTimerDisplay() {
       fill.style.width = `${durationMs ? Math.max(0, (remainingMs / durationMs) * 100) : 0}%`;
       root.classList.toggle('is-crit', remainingMs <= 60_000);
       root.classList.toggle('is-warn', remainingMs > 60_000 && remainingMs <= 300_000);
+      // As on the real test, the clock cannot stay hidden for the last 5 minutes.
+      root.classList.toggle('is-hidden', hidden && remainingMs > 300_000);
     },
-    setHidden(hidden) {
-      root.classList.toggle('is-hidden', hidden);
+    setHidden(value) {
+      hidden = value;
+      root.classList.toggle('is-hidden', hidden && !root.matches('.is-warn, .is-crit'));
     },
   };
 }

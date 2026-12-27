@@ -15,9 +15,14 @@
  *    the upper module starts from a higher floor. That is a real property of
  *    the design, not a curve artefact.
  *
- * The anchor points below approximate the shape of released digital SAT
- * practice-test conversions: near-linear through the middle, compressed at both
- * ends. Treat any single estimate as ±30–40 points.
+ * Where the numbers come from. CURVE_FLAT is the average midpoint of the score
+ * ranges College Board publishes for its paper practice tests 4-11, read at the
+ * same share of questions correct. Those forms are not adaptive. CURVE_UPPER and
+ * CURVE_LOWER adjust it for a harder or easier second module with a simple
+ * item-response model of this app's difficulty mixes: the same raw score is
+ * worth more on harder questions. The easier route's ceiling (about 600) is
+ * what tutors report, not a College Board figure. Treat any single estimate as
+ * ±30–40 points.
  */
 
 import { SECTIONS } from './framework.js';
@@ -26,24 +31,24 @@ import { clamp } from './util.js';
 /** [rawCorrect, scaledScore] anchors for a full section, upper (harder) route. */
 const CURVE_UPPER = {
   rw: [
-    [0, 350], [10, 400], [15, 440], [20, 490], [25, 540],
-    [30, 590], [35, 640], [40, 690], [45, 740], [50, 780], [54, 800],
+    [0, 200], [8, 270], [12, 320], [16, 370], [20, 420], [24, 470], [28, 520],
+    [32, 570], [36, 620], [40, 665], [44, 705], [48, 745], [52, 780], [54, 800],
   ],
   math: [
-    [0, 330], [6, 380], [10, 430], [14, 480], [18, 530],
-    [22, 580], [26, 630], [30, 680], [34, 730], [38, 770], [41, 790], [44, 800],
+    [0, 200], [4, 235], [8, 310], [12, 375], [16, 425], [20, 485], [24, 545],
+    [28, 600], [32, 655], [36, 715], [40, 765], [42, 785], [44, 800],
   ],
 };
 
 /** Lower (easier) route. Ceiling is bounded — this is the adaptive design. */
 const CURVE_LOWER = {
   rw: [
-    [0, 200], [10, 250], [15, 290], [20, 330], [25, 370],
-    [30, 410], [35, 450], [40, 490], [45, 530], [50, 570], [54, 600],
+    [0, 200], [8, 240], [12, 290], [16, 345], [20, 375], [24, 405], [28, 445],
+    [32, 480], [36, 525], [40, 565], [44, 600], [54, 600],
   ],
   math: [
-    [0, 200], [6, 250], [10, 290], [14, 330], [18, 370],
-    [22, 410], [26, 450], [30, 490], [34, 530], [38, 570], [41, 590], [44, 610],
+    [0, 200], [4, 220], [8, 280], [12, 345], [16, 375], [20, 410], [24, 450],
+    [28, 505], [32, 565], [36, 610], [44, 610],
   ],
 };
 
@@ -54,13 +59,12 @@ const CURVE_LOWER = {
  */
 const CURVE_FLAT = {
   rw: [
-    [0, 200], [5, 240], [10, 290], [15, 350], [20, 410], [25, 460],
-    [30, 510], [35, 560], [40, 620], [45, 680], [50, 740], [54, 800],
+    [0, 200], [4, 215], [8, 250], [12, 295], [16, 355], [20, 390], [24, 430], [28, 465],
+    [32, 510], [36, 560], [40, 610], [44, 660], [48, 715], [52, 770], [54, 800],
   ],
   math: [
-    [0, 200], [3, 240], [6, 280], [9, 330], [12, 380], [15, 430],
-    [18, 480], [21, 520], [24, 560], [27, 600], [30, 640], [33, 680],
-    [36, 720], [39, 760], [42, 790], [44, 800],
+    [0, 200], [4, 225], [8, 295], [12, 355], [16, 395], [20, 430], [24, 485],
+    [28, 540], [32, 595], [36, 660], [40, 740], [43, 785], [44, 800],
   ],
 };
 

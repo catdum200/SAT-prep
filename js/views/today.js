@@ -15,7 +15,7 @@ import { SECTIONS, PRACTICE_MODES, ALL_SKILLS, slugify } from '../framework.js';
 import { skillStats, mixedQuizSkills } from '../mastery.js';
 import { setRich } from '../mathtext.js';
 import { skillSheet, whyNext } from './skills.js';
-import { courseLessons, findLesson, solvedSet } from './learn.js';
+import { courseLessons, findLesson, solvedSet, enrollLearned } from './learn.js';
 import { launch } from './launch.js';
 import * as hour from '../hour.js';
 
@@ -29,6 +29,7 @@ const isLessonSlot = (slot) => slot.kind === 'lesson' || slot.kind === 'method';
 
 export async function renderToday(ctx) {
   ctx.setTopbarCtx('');
+  await enrollLearned();
 
   const [attempts, srsStats, srsItems, active, sessions, testDate, introduced] = await Promise.all([
     db.allAttempts(),
@@ -59,9 +60,10 @@ export async function renderToday(ctx) {
 
   const dueQ = (srsStats.dueByKind.question || 0) + (srsStats.dueByKind.skill || 0);
   const dueC = srsStats.dueByKind.card || 0;
+  const dueL = srsStats.dueByKind.lesson || 0;
   const newLeft = Math.max(0, Math.min(srs.NEW_CARDS_PER_DAY - introduced, unseen.length));
   const status = hour.stepStatus(plan, {
-    today, sessions, srsItems, review: { due: dueQ + dueC, newLeft },
+    today, sessions, srsItems, review: { due: dueL + dueQ + dueC, newLeft },
   });
   const left = hour.minutesLeft(plan, status);
   const finished = left === 0;
@@ -88,7 +90,7 @@ export async function renderToday(ctx) {
 
   const intro = el('p', { class: 'hourintro', text: introText(plan, slots) });
 
-  const steps = buildSteps(ctx, plan, status, { stats, dueQ, dueC, newLeft });
+  const steps = buildSteps(ctx, plan, status, { stats, dueL, dueQ, dueC, newLeft });
   const firstOpen = steps.find((s) => !s.done);
   const tasks = el('ol', { class: 'tasks hour', 'aria-label': 'Your hour' });
   for (const s of steps) tasks.appendChild(task({ ...s, current: s === firstOpen }));
@@ -151,16 +153,17 @@ function introText(plan, slots) {
 
 /* ------------------------------------------------------------------ steps */
 
-function buildSteps(ctx, plan, status, { stats, dueQ, dueC, newLeft }) {
+function buildSteps(ctx, plan, status, { stats, dueL, dueQ, dueC, newLeft }) {
   const out = [];
   const go = (label, onclick) => ({ label, onclick });
 
   // 1. Review.
   const parts = [];
+  if (dueL) parts.push(`${dueL} ${dueL === 1 ? 'lesson' : 'lessons'} to check`);
   if (dueQ) parts.push(`${dueQ} missed ${dueQ === 1 ? 'question' : 'questions'} to re-solve`);
   if (dueC) parts.push(`${dueC} ${dueC === 1 ? 'flashcard' : 'flashcards'} due`);
   if (newLeft) parts.push(`${newLeft} new ${newLeft === 1 ? 'flashcard' : 'flashcards'}`);
-  const stillDue = dueQ + dueC + newLeft;
+  const stillDue = dueL + dueQ + dueC + newLeft;
   out.push({
     id: 'review',
     done: status.review,
@@ -170,7 +173,7 @@ function buildSteps(ctx, plan, status, { stats, dueQ, dueC, newLeft }) {
       ? (status.reviewedToday
         ? `${status.reviewedToday} ${status.reviewedToday === 1 ? 'item' : 'items'} reviewed today.${stillDue ? ` ${stillDue} more can wait until tomorrow.` : ''}`
         : 'Nothing is due today.')
-      : `${listJoin(parts)}. Recalling things just as you start to forget them is what makes them stick.${stillDue > hour.REVIEW_ENOUGH ? ` Stop after about ${hour.REVIEW_ENOUGH}, counting each vocabulary word as two; the rest can wait.` : ''}`,
+      : `${listJoin(parts)}. Recalling things just as you start to forget them is what makes them stick.${stillDue > hour.REVIEW_ENOUGH ? ` Stop after about ${hour.REVIEW_ENOUGH}, counting each lesson or vocabulary word as two; the rest can wait.` : ''}`,
     action: status.review && !stillDue ? null : go(status.review ? 'Review more' : 'Start review', () => ctx.navigate('#/review')),
   });
 

@@ -7,6 +7,7 @@ import {
   nextDifficulty, recallStability, forgetStability, intervalDays, schedule,
   previewIntervals, formatInterval, gradeFromOutcome,
 } from '../js/srs.js';
+import * as srs from '../js/srs.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('FAIL:', msg); } };
@@ -112,6 +113,45 @@ eq(gradeFromOutcome({ correct: true, timeMs: 40_000, section: 'rw' }), GRADE.goo
 eq(gradeFromOutcome({ correct: true, timeMs: 200_000, section: 'rw' }), GRADE.hard, 'right but slow -> Hard');
 eq(gradeFromOutcome({ correct: true, timeMs: 130_000, section: 'math' }), GRADE.good, 'math has a longer par');
 eq(gradeFromOutcome({ correct: true, timeMs: 10_000, flagged: true }), GRADE.hard, 'flagged -> Hard');
+
+/* ---------- lesson re-checks ---------- */
+if (!srs.newLessonItem) ok(false, 'lesson re-checks exist');
+else {
+  const { newLessonItem, dueLessons, needsRefresh, lessonsToEnroll, LESSON_CHECKS_PER_DAY, OLD_LESSONS_PER_DAY } = srs;
+  const lesson = { id: 'L1', section: 'math', domain: 'Algebra', skill: 'Linear functions', difficulty: 'easy' };
+  const midnight = (n) => new Date(2026, 10, 30 + n).getTime();
+
+  const first = newLessonItem(lesson, { now: NOW });
+  eq(first.id, 'l:L1', 'a lesson has its own kind of id');
+  eq(first.due, midnight(1), 'the first check is the day after the lesson');
+  eq(dueLessons([first], NOW).length, 0, 'not the same day');
+  eq(dueLessons([first], midnight(1)).length, 1, 'but the next');
+  const gaps = [];
+  let it = first;
+  for (let i = 0; i < 4; i++) { it = schedule(it, GRADE.good, { now: it.due }); gaps.push(it.ivl); }
+  ok(gaps[0] >= 2 && gaps[0] <= 5, `the second check is a few days later (got ${gaps[0]})`);
+  ok(gaps.every((g, i) => !i || g > gaps[i - 1]), `gaps keep growing (got ${gaps})`);
+
+  const missed = schedule(first, GRADE.again, { now: midnight(1) + 1000, againDelayMs: DAY });
+  eq([needsRefresh(first), needsRefresh(missed)].join(), 'false,true', 'a missed check marks the lesson for a refresh');
+  eq(needsRefresh(schedule(missed, GRADE.good, { now: midnight(2) + 1000 })), false, 'a right answer clears it');
+  eq(needsRefresh({ kind: 'card', lastGrade: GRADE.again }), false, 'flashcards are never marked');
+
+  const many = Array.from({ length: 20 }, (_, i) => ({ ...newLessonItem({ ...lesson, id: `m${i}` }, { now: NOW - 9 * DAY }), due: NOW - (20 - i) * 1000 }));
+  many[19].lastGrade = GRADE.again;
+  const offered = dueLessons(many, NOW);
+  eq(offered.length, LESSON_CHECKS_PER_DAY, 'a backlog is offered a day at a time');
+  eq(offered[0].ref, 'm19', 'lessons that need a refresh come first');
+  eq(offered[1].ref, 'm0', 'then the longest overdue');
+  const oneDone = [{ ...many[0], ...schedule(many[0], GRADE.good, { now: NOW - 1000 }) }, ...many.slice(1)];
+  eq(dueLessons(oneDone, NOW).length, LESSON_CHECKS_PER_DAY - 1, 'checks done today use up the daily limit');
+
+  const learned = Array.from({ length: 10 }, (_, i) => ({ ...lesson, id: `o${i}` }));
+  const added = lessonsToEnroll(learned, [{ id: 'l:o0' }], { now: NOW });
+  eq(added.length, 9, 'lessons learned earlier are added once');
+  eq(added.filter((i) => i.due === midnight(1)).length, OLD_LESSONS_PER_DAY, 'spread over the coming days');
+  eq(Math.max(...added.map((i) => i.due)), midnight(Math.ceil(9 / OLD_LESSONS_PER_DAY)), 'with the last ones latest');
+}
 
 console.log(`srs: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

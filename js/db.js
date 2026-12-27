@@ -407,11 +407,6 @@ export async function srsAll() {
   return getAll(STORE.srs);
 }
 
-/** Items whose due time is at or before `now`, in due order (the index sorts them). */
-export async function srsDue(now) {
-  return getAllByIndex(STORE.srs, 'due', IDBKeyRange.upperBound(now));
-}
-
 /* ------------------------------------------------------------------ admin */
 
 /** Wipes practice history but keeps the question bank. */

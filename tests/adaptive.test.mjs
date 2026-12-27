@@ -243,6 +243,106 @@ await step('R&W modules run in the official domain order', async () => {
   }
 });
 
+console.log('\n== realism (measured on official practice tests 4-11) ==');
+await step('each test has the official Reading and Writing skill mix, in order', async () => {
+  const bad = await page.evaluate(async () => {
+    const bank = await import('/js/bank.js');
+    const { RW_SKILL_GROUPS } = await import('/js/framework.js');
+    const RANK = { easy: 0, medium: 1, hard: 2 };
+    const out = [];
+    for (let i = 0; i < 25; i += 1) {
+      const m1 = await bank.buildModule('rw', {});
+      const m2 = await bank.buildModule2('rw', i % 2 ? 'upper' : 'lower', { exclude: new Set(m1.map((q) => q.id)) });
+      const n = (skill) => [...m1, ...m2].filter((q) => q.skill === skill).length;
+      if (n('Cross-Text Connections') !== 1) out.push('cross-text ' + n('Cross-Text Connections'));
+      if (n('Words in Context') !== 9) out.push('words ' + n('Words in Context'));
+      if (n('Transitions') !== 6) out.push('transitions ' + n('Transitions'));
+      for (const m of [m1, m2]) {
+        if (m.length !== 27) out.push('size ' + m.length);
+        const keys = m.map((q) => RW_SKILL_GROUPS.findIndex((g) => g.includes(q.skill)) * 10 + RANK[q.difficulty]);
+        if (keys.some((k, j) => j && k < keys[j - 1])) out.push('order');
+      }
+    }
+    return out;
+  });
+  if (bad.length) throw new Error([...new Set(bad)].join('; '));
+});
+
+await step('Math spreads across skills', async () => {
+  const bad = await page.evaluate(async () => {
+    const bank = await import('/js/bank.js');
+    const { DOMAINS } = await import('/js/framework.js');
+    const out = [];
+    for (let i = 0; i < 25; i += 1) {
+      const m1 = await bank.buildModule('math', {});
+      const m2 = await bank.buildModule2('math', 'upper', { exclude: new Set(m1.map((q) => q.id)) });
+      for (const d of DOMAINS.math) {
+        const counts = d.skills.map((k) => [...m1, ...m2].filter((q) => q.skill === k).length);
+        if (Math.max(...counts) - Math.min(...counts) > 1) out.push(d.id + ' ' + counts);
+      }
+    }
+    return out;
+  });
+  if (bad.length) throw new Error(bad.slice(0, 3).join('; '));
+});
+
+await step('a new test avoids questions already answered', async () => {
+  const shared = await page.evaluate(async () => {
+    const session = await import('/js/session.js');
+    const ids = [];
+    for (let t = 0; t < 2; t += 1) {
+      const s = await session.createSession({ mode: 'module', section: 'rw' });
+      ids.push(s.stages[0].questionIds);
+      for (const q of await session.stageQuestions(s, s.stages[0])) await session.recordResponse(s, q, q.answer);
+      await session.finishSession(s);
+    }
+    return ids[1].filter((id) => ids[0].includes(id)).length;
+  });
+  if (shared) throw new Error(shared + ' repeated');
+});
+
+console.log('\n== test conditions ==');
+await step('the clock runs on the review page, and time running out locks it', async () => {
+  const id = await page.evaluate(async () => {
+    const session = await import('/js/session.js');
+    const s = await session.createSession({ mode: 'adaptive', withBreak: false });
+    session.stageState(s, s.stages[0]).elapsedMs = 32 * 60_000 - 9000;
+    await session.save(s);
+    return s.id;
+  });
+  await page.goto(`${BASE}#/practice/${id}`);
+  await page.waitForSelector('#navPillBtn');
+  if (await page.locator('#tutorBtn').isVisible()) throw new Error('tutor offered in a timed test');
+  await page.keyboard.press('Alt+t');
+  if (await page.locator('#tutorPanel').isVisible().catch(() => false)) throw new Error('Alt+T opened the tutor');
+  await page.click('#topbarCenter .iconbtn');
+  if (/is-hidden/.test(await page.getAttribute('.timer', 'class'))) throw new Error('timer hidden in the last 5 minutes');
+  await page.click('#navPillBtn');
+  await page.click('button:has-text("Go to Review Page")');
+  await page.waitForSelector('h1:has-text("Check your work")');
+  // Leave the "blanks" question open while the clock runs out.
+  await page.click('button:has-text("Submit module")');
+  await page.waitForSelector('.modal:has-text("Submit with blanks?")');
+  await page.waitForSelector('.modal:has-text("Time is up")', { timeout: 15000 });
+  await page.click('.modal button:has-text("Continue")');
+  await page.waitForSelector('h1:has-text("Time expired")');
+  await page.click('button:has-text("Submit module")');
+});
+
+await step('nothing about Module 1 is revealed before Module 2', async () => {
+  await page.waitForSelector('button:has-text("Start Module 2")', { timeout: 8000 });
+  const text = await page.textContent('#view') + await page.textContent('#topbar');
+  if (/harder|easier|rout|accuracy|%|\d+ \/ \d+/i.test(text)) throw new Error('reveals: ' + text.slice(0, 200));
+  await page.click('button:has-text("Start Module 2")');
+  await page.waitForSelector('#navPillBtn');
+});
+
+await step('the tutor comes back after the test', async () => {
+  await page.goto(`${BASE}#/practice`);
+  await page.goto(`${BASE}#/`);
+  await page.locator('#tutorBtn').waitFor({ state: 'visible', timeout: 8000 });
+});
+
 console.log('\n== non-adaptive full test ==');
 await step('full test has no routing stages', async () => {
   const kinds = await page.evaluate(async () => {

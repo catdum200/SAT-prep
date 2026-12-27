@@ -1,6 +1,7 @@
 /**
  * Review: everything the spaced-repetition scheduler says is due.
  *
+ * Lessons you learned come back as one question each (lessoncheck.js).
  * Missed questions come back as a short untimed set (Math ones as a fresh
  * generated variant where a generator exists). Flashcards are studied right
  * here as four-choice questions, like the test: pick one and it is marked at
@@ -15,12 +16,14 @@
  */
 
 import { el, clear } from '../util.js';
+import * as db from '../db.js';
 import * as srs from '../srs.js';
 import { skillBySlug, slugify } from '../framework.js';
 import { cardQuestion } from '../cardquiz.js';
 import { loadVocab, wordQuiz } from '../vocab.js';
 import { launch } from './launch.js';
-import { taughtNow } from './learn.js';
+import { taughtNow, enrollLearned, findLesson } from './learn.js';
+import { checkLessons } from './lessoncheck.js';
 
 const MAX_QUESTIONS = 20;
 
@@ -30,9 +33,10 @@ const MAX_QUESTIONS = 20;
  */
 export async function renderReview(ctx, slug = null) {
   ctx.setTopbarCtx('');
+  await enrollLearned();
 
-  const [due, deck, introduced, all, words] = await Promise.all([
-    srs.dueItems(),
+  const [items, deck, introduced, all, words] = await Promise.all([
+    db.srsAll(),
     srs.loadDeck(),
     srs.newCardsIntroducedToday(),
     srs.stats(),
@@ -53,7 +57,12 @@ export async function renderReview(ctx, slug = null) {
   const taught = filtered ? null : await taughtNow();
   const fresh = taught ? unseen.filter((c) => srs.taughtCard(c, taught)) : unseen;
 
-  const dueQuestions = due.filter((i) => i.kind !== 'card' && (!skill || i.skill === skill));
+  const now = Date.now();
+  const due = items.filter((i) => i.due <= now).sort((a, b) => a.due - b.due);
+  const dueLessons = srs.dueLessons(items, now)
+    .map((item) => ({ item, lesson: findLesson(item.ref) }))
+    .filter(({ item, lesson }) => lesson && (!skill || item.skill === skill));
+  const dueQuestions = due.filter((i) => (i.kind === 'question' || i.kind === 'skill') && (!skill || i.skill === skill));
   const allDueCards = due.filter((i) => i.kind === 'card' && cardsById.has(i.ref));
   const dueCards = allDueCards.filter((i) => (!skill || i.skill === skill)
     && (!deckName || cardsById.get(i.ref).deck === deckName));
@@ -72,7 +81,31 @@ export async function renderReview(ctx, slug = null) {
     el('h1', { text: deckName ? `Flashcards: ${deckName}` : skill ? `Review: ${skill}` : 'Review' }),
     el('p', { class: 'lede', text: deckName
       ? `${deckName === srs.VOCAB_DECK ? 'Each word shows its definition, then asks you four questions about it. ' : ''}Only this deck. New cards still count toward the daily limit, so the rest of your review stays short.`
-      : 'Questions you missed and flashcards you are learning come back here just before you would forget them. A few minutes a day beats a long session once a week.' }));
+      : 'Lessons you learned, questions you missed and flashcards come back here just before you would forget them. A few minutes a day beats a long session once a week.' }));
+
+  /* ---------------- lesson checks ---------------- */
+
+  const scheduled = items.filter((i) => i.kind === 'lesson' && (!skill || i.skill === skill)).length;
+  if (!deckName) page.appendChild(el('h2', { text: 'Lessons you learned' }));
+  if (deckName) {
+    // Deck pages are flashcards only.
+  } else if (dueLessons.length) {
+    const n = dueLessons.length;
+    const lessonHost = el('div', {});
+    lessonHost.appendChild(el('div', { class: 'resume' },
+      el('div', { class: 'resume__text' },
+        el('div', { class: 'resume__title', text: `${n} ${n === 1 ? 'lesson' : 'lessons'} to check` }),
+        el('div', { class: 'resume__sub', text: 'One question each, without the method on screen. Get it right and the lesson stays away longer each time.' })),
+      el('button', {
+        class: 'btn btn--primary', type: 'button',
+        onclick: () => checkLessons(ctx, lessonHost, dueLessons, () => ctx.navigate(window.location.hash || '#/review', { reload: true })),
+      }, 'Check them')));
+    page.appendChild(lessonHost);
+  } else {
+    page.appendChild(el('p', { class: 'muted', text: scheduled
+      ? `Nothing to check now. ${scheduled} learned ${scheduled === 1 ? 'lesson' : 'lessons'} will come back on later days.`
+      : 'Nothing yet. Each lesson you learn comes back here the next day, then at longer and longer gaps.' }));
+  }
 
   /* ---------------- missed questions ---------------- */
 

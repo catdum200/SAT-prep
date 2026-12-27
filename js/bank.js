@@ -10,7 +10,7 @@
 import * as db from './db.js';
 import {
   DOMAINS, SECTIONS, DIFFICULTY_RANK, MODULE1_MIX, MODULE2_MIX,
-  SPR_TARGET_SHARE, domainOrderIndex,
+  SPR_TARGET_SHARE, RW_MODULE_PLANS, RW_SKILL_GROUPS,
 } from './framework.js';
 import { shuffle, makeRng, groupBy } from './util.js';
 
@@ -221,48 +221,41 @@ function allocate(total, weights) {
   return out;
 }
 
-/**
- * Draws `n` questions from `pool` following `mix` (difficulty → share).
- *
- * When a difficulty tier runs dry it borrows from the nearest available tier
- * rather than returning a short module — a thin bucket should degrade the mix,
- * not break the mode.
- */
-function drawWithMix(pool, n, mix, rng, used) {
-  const byDifficulty = groupBy(pool.filter((q) => !used.has(q.id)), (q) => q.difficulty);
-  for (const [key, list] of byDifficulty) byDifficulty.set(key, shuffle(list, rng));
-
-  const tiers = ['easy', 'medium', 'hard'];
-  const wanted = allocate(n, tiers.map((t) => mix[t] || 0));
-
-  const picked = [];
-
-  tiers.forEach((tier, i) => {
-    const list = byDifficulty.get(tier) || [];
-    for (let k = 0; k < wanted[i] && list.length; k += 1) {
-      const q = list.shift();
-      picked.push(q);
-      used.add(q.id);
+/** When each question was last answered: question id -> timestamp. */
+async function lastAnswered() {
+  const last = new Map();
+  try {
+    for (const a of await db.allAttempts()) {
+      if (a.answered === false) continue;
+      last.set(a.questionId, Math.max(last.get(a.questionId) || 0, a.ts || 1));
     }
-  });
-
-  // Backfill from whatever is left, nearest difficulty first.
-  if (picked.length < n) {
-    const shortfall = n - picked.length;
-    const leftovers = tiers
-      .flatMap((t) => byDifficulty.get(t) || [])
-      .filter((q) => !used.has(q.id));
-    for (const q of shuffle(leftovers, rng).slice(0, shortfall)) {
-      picked.push(q);
-      used.add(q.id);
-    }
+  } catch {
+    // No history to read: treat every question as new.
   }
+  return last;
+}
 
-  return picked;
+/** How many questions of each skill a domain contributes: { skill: count }. */
+function skillSlots(section, domain, count, excluded, plan, rng) {
+  if (plan) return new Map(domain.skills.map((skill) => [skill, plan[skill] || 0]));
+
+  // Math: as even as possible, counting what an earlier module already used.
+  const before = new Map(domain.skills.map((k) => [k, excluded.filter((q) => q.skill === k).length]));
+  const slots = new Map(domain.skills.map((k) => [k, 0]));
+  for (let i = 0; i < count; i += 1) {
+    const [next] = shuffle(domain.skills, rng)
+      .sort((x, y) => (before.get(x) + slots.get(x)) - (before.get(y) + slots.get(y)));
+    slots.set(next, slots.get(next) + 1);
+  }
+  return slots;
 }
 
 /**
  * Assembles one module to blueprint.
+ *
+ * Each slot has a skill and a difficulty. It is filled by the question of that
+ * skill nearest that difficulty, preferring one you have never answered, then
+ * the one you answered longest ago.
  *
  * @param {'rw'|'math'} section
  * @param {object} opts
@@ -277,102 +270,100 @@ export async function buildModule(section, {
   exclude = new Set(),
   rng = Math.random,
 } = {}) {
-  const questions = await allQuestions();
-  const sectionPool = questions.filter((q) => q.section === section);
+  const sectionPool = (await allQuestions()).filter((q) => q.section === section);
+  const seen = await lastAnswered();
   const domains = DOMAINS[section];
+  const excluded = sectionPool.filter((q) => exclude.has(q.id));
 
-  const slots = allocate(count, domains.map((d) => d.weight));
-  const used = new Set(exclude);
-  const picked = [];
-
-  domains.forEach((domain, i) => {
-    const pool = sectionPool.filter((q) => q.domain === domain.name);
-    picked.push(...drawWithMix(pool, slots[i], mix, rng, used));
-  });
-
-  // If some domain was too thin, top up from the rest of the section.
-  if (picked.length < count) {
-    const rest = sectionPool.filter((q) => !used.has(q.id));
-    for (const q of shuffle(rest, rng).slice(0, count - picked.length)) {
-      picked.push(q);
-      used.add(q.id);
-    }
+  let plan = null;
+  if (section === 'rw' && count === SECTIONS.rw.questionsPerModule) {
+    // The second module gets whichever plan the first did not.
+    const hadCrossText = excluded.some((q) => q.skill === 'Cross-Text Connections');
+    if (excluded.length) plan = hadCrossText ? RW_MODULE_PLANS.b : RW_MODULE_PLANS.a;
+    else plan = rng() < 0.5 ? RW_MODULE_PLANS.a : RW_MODULE_PLANS.b;
   }
 
-  if (section === 'math') balanceSprShare(picked, sectionPool, used, rng);
+  const perDomain = plan
+    ? domains.map((d) => d.skills.reduce((n, skill) => n + (plan[skill] || 0), 0))
+    : allocate(count, domains.map((d) => d.weight));
+
+  const used = new Set(exclude);
+  const picked = [];
+  const take = (q) => { picked.push(q); used.add(q.id); };
+  const tiers = ['easy', 'medium', 'hard'];
+
+  domains.forEach((domain, i) => {
+    const skills = [...skillSlots(section, domain, perDomain[i], excluded, plan, rng)]
+      .flatMap(([skill, n]) => Array(n).fill(skill));
+    const difficulties = shuffle(
+      allocate(perDomain[i], tiers.map((t) => mix[t] || 0)).flatMap((n, t) => Array(n).fill(tiers[t])),
+      rng,
+    );
+    skills.forEach((skill, k) => {
+      const want = DIFFICULTY_RANK[difficulties[k]];
+      const [best] = shuffle(sectionPool.filter((q) => q.skill === skill && !used.has(q.id)), rng)
+        .sort((x, y) => Math.abs(DIFFICULTY_RANK[x.difficulty] - want) - Math.abs(DIFFICULTY_RANK[y.difficulty] - want)
+          || (seen.get(x.id) || 0) - (seen.get(y.id) || 0));
+      if (best) take(best);
+    });
+  });
+
+  // If some skill was too thin, top up from the rest of the section.
+  if (picked.length < count) {
+    const rest = shuffle(sectionPool.filter((q) => !used.has(q.id)), rng);
+    rest.slice(0, count - picked.length).forEach(take);
+  }
+
+  if (section === 'math') balanceSprShare(picked, sectionPool, used, rng, seen);
 
   return orderModule(section, picked);
 }
 
 /**
  * Nudges the module toward the ~25% student-produced-response share of a real
- * Math module by swapping same-domain, same-difficulty items where possible.
+ * Math module by swapping same-skill, same-difficulty items where possible.
  */
-function balanceSprShare(picked, sectionPool, used, rng) {
+function balanceSprShare(picked, sectionPool, used, rng, seen) {
   const target = Math.round(picked.length * SPR_TARGET_SHARE);
   let current = picked.filter((q) => q.format === 'spr').length;
-  if (current === target) return;
 
   const swapIn = (fromFormat, toFormat) => {
-    // Try every candidate, not just the first: a given domain/difficulty pair
-    // may have no counterpart in the other format, and giving up on the first
-    // miss would leave the module short of the target share.
-    const candidates = shuffle(
-      picked.map((q, i) => ({ q, i })).filter(({ q }) => q.format === fromFormat),
-      rng,
-    );
-
-    for (const { q: current, i } of candidates) {
-      const replacement = shuffle(
-        sectionPool.filter((c) => c.format === toFormat
-          && !used.has(c.id)
-          && c.domain === current.domain
-          && c.difficulty === current.difficulty),
-        rng,
-      )[0];
-
-      if (replacement) {
-        used.delete(current.id);
-        used.add(replacement.id);
-        picked[i] = replacement;
-        return true;
+    // Rank every possible swap: some skills have no counterpart in the other
+    // format, and one you have not answered beats one you have.
+    const swaps = [];
+    picked.forEach((q, i) => {
+      if (q.format !== fromFormat) return;
+      for (const c of sectionPool) {
+        if (c.format === toFormat && !used.has(c.id) && c.skill === q.skill && c.difficulty === q.difficulty) {
+          swaps.push({ i, c });
+        }
       }
-    }
-    return false;
+    });
+    const [best] = shuffle(swaps, rng).sort((x, y) => (seen.get(x.c.id) || 0) - (seen.get(y.c.id) || 0));
+    if (!best) return false;
+    used.delete(picked[best.i].id);
+    used.add(best.c.id);
+    picked[best.i] = best.c;
+    return true;
   };
 
-  let guard = 0;
-  while (current < target && guard < 40) {
-    if (!swapIn('mc', 'spr')) break;
-    current += 1;
-    guard += 1;
-  }
-  while (current > target && guard < 40) {
-    if (!swapIn('spr', 'mc')) break;
-    current -= 1;
-    guard += 1;
-  }
+  while (current < target && swapIn('mc', 'spr')) current += 1;
+  while (current > target && swapIn('spr', 'mc')) current -= 1;
 }
+
+const RW_GROUP_INDEX = new Map(RW_SKILL_GROUPS.flatMap((skills, i) => skills.map((skill) => [skill, i])));
 
 /**
  * Orders a module the way the real test does.
  *
- * Reading and Writing groups by domain — Craft and Structure, then Information
- * and Ideas, then Standard English Conventions, then Expression of Ideas — and
- * runs easiest to hardest inside each group. Math is not domain-grouped, so it
- * just runs roughly easiest to hardest.
+ * Reading and Writing groups similar question types together, in a fixed order,
+ * easiest to hardest inside each group. Math is not grouped, so it just runs
+ * roughly easiest to hardest.
  */
 function orderModule(section, questions) {
-  if (section === 'rw') {
-    return [...questions].sort((a, b) => {
-      const domainDelta = domainOrderIndex('rw', a.domain) - domainOrderIndex('rw', b.domain);
-      if (domainDelta !== 0) return domainDelta;
-      return (DIFFICULTY_RANK[a.difficulty] || 2) - (DIFFICULTY_RANK[b.difficulty] || 2);
-    });
-  }
-  return [...questions].sort(
-    (a, b) => (DIFFICULTY_RANK[a.difficulty] || 2) - (DIFFICULTY_RANK[b.difficulty] || 2),
-  );
+  const rank = (q) => DIFFICULTY_RANK[q.difficulty] || 2;
+  const group = (q) => (section === 'rw' ? RW_GROUP_INDEX.get(q.skill) ?? RW_SKILL_GROUPS.length : 0);
+  return [...questions].sort((a, b) => group(a) - group(b) || rank(a) - rank(b));
 }
 
 /** Module 2 for the given route. See framework.js for how the mixes are set. */

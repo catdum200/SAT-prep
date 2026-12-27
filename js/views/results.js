@@ -53,7 +53,7 @@ export async function renderResults(ctx, sessionId) {
   if (report) {
     page.appendChild(el('div', { class: 'disclaimer' },
       el('strong', { text: 'This is an estimate. ' }),
-      'College Board does not publish the equating tables that convert raw scores to the 200–800 scale, and those tables differ from form to form. Treat this as a rough band, not an official-equivalent score.',
+      'It is based on the score tables College Board publishes for its paper practice tests, adjusted for the adaptive test. College Board does not publish how the adaptive test itself is scored, so treat this as a rough band, not an official score.',
       ...Object.values(report.sections)
         .map((s) => routeNote(s.route))
         .filter(Boolean)
