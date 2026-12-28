@@ -43,6 +43,7 @@ import { slugify, DOMAINS, SECTIONS, SECTION_ORDER } from '../framework.js';
 import { registerPane } from '../tutor-context.js';
 import { noteLearned, isTodaysLearn, taughtSkills, nextLesson } from '../hour.js';
 import { skillStats } from '../mastery.js';
+import { knownLessons, lessonsForQuestion } from '../taught.js';
 import { RW_LESSONS } from '../rw-lessons.js';
 import { BASICS, UNIT_ORDER, isBasics } from '../basics/index.js';
 import { renderFigure } from '../figure.js';
@@ -112,6 +113,34 @@ export function findLesson(id) {
 export async function taughtNow(stats = null) {
   const levels = stats || skillStats(await db.allAttempts());
   return taughtSkills({ lessons: courseLessons(), solved: solvedSet(), stats: levels });
+}
+
+/**
+ * Ids of the lessons you have been taught (taught.js), which quizzes and
+ * review keep to. `also` adds lessons gone through today but not learned:
+ * the hour opens its quiz after a lesson even if you missed its question.
+ */
+export async function knownNow({ attempts = null, also = [] } = {}) {
+  const stats = skillStats(attempts || await db.allAttempts());
+  return knownLessons({ lessons: courseLessons(), solved: new Set([...solvedSet(), ...also]), stats });
+}
+
+/** Links to lessons, as "A, B and C". */
+export function lessonLinks(ids) {
+  const links = ids.map(findLesson).filter(Boolean)
+    .map((l) => setRich(el('a', { href: `#/learn/${l.id}` }), l.title));
+  return links.flatMap((link, i) => (i ? [i === links.length - 1 ? ' and ' : ', ', link] : [link]));
+}
+
+/** What happens next with a question you missed: on hold until its lesson, or more practice. */
+export function missNote(question, known, { holdOnly = false } = {}) {
+  const need = lessonsForQuestion(question);
+  if (!need.length || !known) return null;
+  const open = need.filter((id) => !known.has(id));
+  if (!open.length && holdOnly) return null;
+  return open.length
+    ? el('p', { class: 'feedback__next' }, 'You have not been taught this yet, so it is on hold and will not come back until you learn ', lessonLinks(open), '.')
+    : el('p', { class: 'feedback__next' }, 'Your next quizzes will give you more practice on ', lessonLinks(need), '.');
 }
 
 /**

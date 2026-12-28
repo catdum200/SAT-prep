@@ -337,8 +337,11 @@ Set your test date and the plan counts down to it; review intervals are capped
 so everything comes back at least twice before test day.
 
 **Review (spaced repetition).** Scheduling uses FSRS-4.5 with a 90% target
-recall. Every question you miss is scheduled to come back: a day later, then at
-growing intervals while you keep getting it right. A right answer that was slow
+recall. Every question you miss on something you have been taught is scheduled to
+come back: a day later, then at growing intervals while you keep getting it right.
+A question you miss before its lesson has been taught is held instead: Review
+lists the lessons it is waiting for, and it comes back the day after you learn
+them. A right answer that was slow
 (over 1.5 times the real pace) or flagged counts as Hard and comes back sooner.
 
 **Lessons you learned** come back too, one question each, without the method on
@@ -421,9 +424,20 @@ bank starts repeating, Math first.
 
 ### Staying on the course
 
-A short quiz only asks about skills you have been taught: a skill counts as
-taught once you have learned one of its SAT lessons, or reached Familiar
-through practice. Until then the app sends you to a lesson instead of a quiz.
+A short quiz only asks about lessons you have been taught. A skill opens for
+quizzes once you have learned one of its SAT lessons, or reached Familiar
+through practice, and its quiz then keeps to questions whose lessons you have
+learned (`js/taught.js` matches every question to its lessons). If you reached
+Familiar without learning any of a skill's lessons, the whole skill counts as
+taught. Until a skill opens, the app sends you to a lesson instead of a quiz.
+
+What a wrong answer does depends on whether you had been taught it:
+
+- **Taught.** Your next quizzes that cover the skill give that lesson up to three extra
+  questions, until you get two in a row right. Missed lessons share at most
+  half of a quiz.
+- **Not taught yet.** The question goes on hold, and the answer card links the
+  lesson it needs. This can only happen in practice by topic and timed tests.
 
 - **Practice.** Mixed quiz, Science set and Math drill draw only on taught
   skills. With nothing taught in a section yet, the row reads "Learn first"
@@ -612,6 +626,7 @@ js/
   scene.js            the three.js scenes (loaded only when shown)
   vendor/             three.js, bundled
   mastery.js          skill levels and what to practise next
+  taught.js           which lessons each question needs, and what is on hold
   hour.js             the daily hour: today's plan and any extra hours,
                       which steps are done, the streak, the course order
                       and pace
@@ -661,6 +676,8 @@ tests/
   expr.test.mjs       expression evaluator
   bank.test.mjs       bank structure, format mix, answer-key balance
   srs.test.mjs        spaced-repetition scheduling
+  taught.test.mjs     which questions count as taught, missed lessons, holds
+  taughtquiz.test.mjs quizzes keep to learned lessons (browser)
   hour.test.mjs       the daily hour's plan, step status, streak, and a
                       day-by-day run of the whole course at one hour
                       a day and at two
@@ -711,6 +728,7 @@ node tests/expr.test.mjs        # expression evaluator
 node tests/grading.test.mjs     # grading, scaling, adaptive routing
 node tests/bank.test.mjs        # bank structure, format mix, key balance, flashcard choices
 node tests/srs.test.mjs         # spaced-repetition scheduling
+node tests/taught.test.mjs      # what counts as taught, and what is on hold
 node tests/hour.test.mjs        # the daily hour's plan, step status, course order
 node tests/lessons.test.mjs     # Reading and Writing lessons and the course
 node tests/basics.test.mjs      # every basics lesson, its math, figures and check
@@ -726,6 +744,7 @@ node tests/math.test.mjs        # math rendering, calculator, grid-in, timing
 node tests/adaptive.test.mjs    # routing, stage order, module composition
 node tests/daily.test.mjs       # the daily hour, basics, another hour, pacing day, phone width
 node tests/recheck.test.mjs     # learned lessons coming back in Review
+node tests/taughtquiz.test.mjs  # quizzes keep to learned lessons
 node tests/vocab.test.mjs       # vocabulary words and the 3D scenes
 node tests/tutor.test.mjs       # tutor panel; starts its own fake-mode server
 node tests/phone.test.mjs       # phone layout (390x844) and the PC view beside it
@@ -747,7 +766,7 @@ whatever Chromium is already installed rather than downloading one.
 answer keys verified programmatically, 153 lessons (42 basics, then 111 SAT
 lessons: 31 Reading and Writing, 80 Math), 81 generator templates (21 with
 figures) each checked on 250 seeds (20,250 generated questions, steps and
-figures included), and 930 further assertions passing across nineteen
+figures included), and 987 further assertions passing across twenty-one
 suites.**
 
 ## Adding questions

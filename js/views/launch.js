@@ -5,14 +5,28 @@
 
 import { toast } from '../util.js';
 import * as session from '../session.js';
+import * as db from '../db.js';
 import { PRACTICE_MODES } from '../framework.js';
+import { weakLessons } from '../taught.js';
+import { knownNow } from './learn.js';
+
+/** Sets that ask only about what you have been taught. Topic practice and timed tests cover everything. */
+const TAUGHT_ONLY = new Set(['skill', 'mixed', 'science', 'drill', 'review']);
+
+/** Adds what you have been taught and which lessons need more practice. */
+async function withTaught({ alsoTaught = [], ...config }) {
+  if (!TAUGHT_ONLY.has(config.mode)) return config;
+  const attempts = await db.allAttempts();
+  const known = await knownNow({ attempts, also: alsoTaught });
+  return { ...config, known, weak: weakLessons(attempts, known) };
+}
 
 export async function launch(ctx, config, event) {
   const button = event?.currentTarget || null;
   if (button) button.disabled = true;
   try {
     await settleUntimed();
-    const s = await session.createSession(config);
+    const s = await session.createSession(await withTaught(config));
     ctx.navigate(`#/practice/${s.id}`);
   } catch (error) {
     console.error(error);

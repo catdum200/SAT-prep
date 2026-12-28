@@ -11,6 +11,7 @@ import { SECTIONS, DOMAINS, PRACTICE_MODES } from '../framework.js';
 import { scoreRange, routeNote } from '../scoring.js';
 import { routeLabel } from '../adaptive.js';
 import { renderStimulus, renderQuestionPane } from './question.js';
+import { knownNow, missNote } from './learn.js';
 
 export async function renderResults(ctx, sessionId) {
   const sess = await session.loadSession(sessionId);
@@ -209,6 +210,7 @@ async function buildReview(sess, host) {
   const listHost = el('div', {});
 
   const stages = sess.stages.filter((s) => s.kind === STAGE.module && s.questionIds);
+  const known = await knownNow().catch(() => null);
   const entries = [];
 
   for (const stage of stages) {
@@ -265,7 +267,7 @@ async function buildReview(sess, host) {
         currentStageId = entry.stage.id;
         listHost.appendChild(el('h3', { text: entry.stage.label, style: 'margin-top:26px' }));
       }
-      listHost.appendChild(reviewCard(entry));
+      listHost.appendChild(reviewCard(entry, known));
     }
   };
 
@@ -275,7 +277,7 @@ async function buildReview(sess, host) {
   return host;
 }
 
-function reviewCard(entry) {
+function reviewCard(entry, known) {
   const { question, response, index } = entry;
   const answered = response && response.value !== null && response.value !== undefined && response.value !== '';
 
@@ -312,6 +314,7 @@ function reviewCard(entry) {
       response,
       readOnly: true,
       showFeedback: true,
+      next: missNote(question, known, { holdOnly: true }),
       toolsEnabled: false,
       showMeta: true,
     });

@@ -345,6 +345,50 @@ await step('correct answer is graded correct', async () => {
   await page.waitForTimeout(500);
 });
 
+/** The grid-in on screen, as the app has it. */
+const onScreen = () => page.evaluate(async () => {
+  const { paneInfo } = await import('/js/tutor-context.js');
+  const q = paneInfo(document.querySelector('.pane--right [data-tutor-pane]')).question;
+  return { id: q.id, answer: String(q.acceptedAnswers?.[0] ?? q.answerValue) };
+});
+const missScheduled = (id) => page.evaluate(async (x) => Boolean(await (await import('/js/db.js')).srsGet(`q:${x}`)), id);
+
+await step('typing does not submit: nothing is marked until you check', async () => {
+  const q = await onScreen();
+  await page.click('.spr__input');
+  await page.keyboard.type('98.76', { delay: 60 });
+  await page.waitForTimeout(300);
+  if (await page.locator('.feedback').count()) throw new Error('marked while typing');
+  if (await page.inputValue('.spr__input') !== '98.76') throw new Error('field reads ' + await page.inputValue('.spr__input'));
+  if (await missScheduled(q.id)) throw new Error('scheduled as a miss while typing');
+});
+await step('an entry the test would not accept is not submitted', async () => {
+  await page.fill('.spr__input', '50%');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
+  if (await page.locator('.feedback').count()) throw new Error('marked');
+});
+await step('Check answer marks the whole answer, then locks it', async () => {
+  const q = await onScreen();
+  await page.fill('.spr__input', '');
+  await page.click('.spr__input');
+  await page.keyboard.type(q.answer, { delay: 60 });
+  await page.click('button:has-text("Check answer")', { timeout: 3000 });
+  await page.waitForSelector('.feedback', { timeout: 3000 });
+  if (!await page.locator('.spr__input').isDisabled()) throw new Error('still editable after the solution shows');
+  if (await missScheduled(q.id)) throw new Error('a right answer was scheduled as a miss');
+});
+await step('Enter checks too, and a wrong answer is scheduled', async () => {
+  await page.click('.bottombar__right button:last-child');
+  await page.waitForSelector('.spr__input:not([disabled])', { timeout: 3000 });
+  const q = await onScreen();
+  await page.click('.spr__input');
+  await page.keyboard.type('98.76', { delay: 60 });
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.feedback', { timeout: 3000 });
+  if (!await missScheduled(q.id)) throw new Error('the miss was not scheduled');
+});
+
 console.log('\n== timed module ==');
 await step('timed math module starts with a running clock', async () => {
   await page.goto(BASE + '#/', { waitUntil: 'networkidle' });

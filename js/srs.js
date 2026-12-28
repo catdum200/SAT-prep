@@ -4,6 +4,7 @@
  * Four kinds of item share one schedule (IndexedDB store `srs`):
  *   question  — a bank question you missed (or flagged); comes back to re-solve
  *   skill     — a generated-math skill you missed; comes back as a fresh variant
+ *               of the kind of question you missed (`template`)
  *   card      — a flashcard from data/flashcards.json
  *   lesson    — a lesson you learned; comes back as one question on it
  *
@@ -17,6 +18,7 @@
  */
 
 import * as db from './db.js';
+import { splitHeld } from './taught.js';
 
 export const W = [
   0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474,
@@ -244,6 +246,7 @@ export async function noteQuestionOutcome(question, response) {
     difficulty: question.difficulty,
   });
   const next = schedule(item, grade, await opts());
+  if (question.generated && question.templateId && (!existing || grade === GRADE.again)) next.template = question.templateId;
   await db.srsPut(next);
   return next;
 }
@@ -272,8 +275,13 @@ export function newCardItem(card) {
   });
 }
 
-export async function dueCount(now = Date.now()) {
-  const items = await db.srsAll();
+/**
+ * How many items to offer now. With `known` (ids of the lessons you have been
+ * taught), a missed question whose lesson is not known yet waits (taught.js).
+ */
+export async function dueCount(now = Date.now(), known = null) {
+  const all = await db.srsAll();
+  const items = known ? splitHeld(all, known, now).ready : all;
   return items.filter((i) => i.kind !== 'lesson' && i.due <= now).length + dueLessons(items, now).length;
 }
 
@@ -407,7 +415,8 @@ export async function unseenCards({ deck = null, skills = [], allowed = null } =
 
 /* ---------------------------------------------------------------- stats */
 
-export async function stats(now = Date.now()) {
+/** Counts for the pages. `known` works as in dueCount; `held` counts the misses that wait. */
+export async function stats(now = Date.now(), known = null) {
   const [items, cards] = await Promise.all([db.srsAll(), loadDeck()]);
   const out = {
     total: items.length,
@@ -416,16 +425,21 @@ export async function stats(now = Date.now()) {
     cardsLearned: 0,
     cardsTotal: cards.length,
     questionsScheduled: 0,
+    held: 0,
     meanRetrievability: null,
     dueNextWeek: 0,
   };
   let rSum = 0;
   let rN = 0;
   const lessons = new Set(dueLessons(items, now));
+  const held = new Set(known ? splitHeld(items, known, now).held : []);
+  out.held = held.size;
   for (const item of items) {
     if (item.kind === 'card') out.cardsLearned += 1;
     else if (item.kind !== 'lesson') out.questionsScheduled += 1;
-    if (item.kind === 'lesson' ? lessons.has(item) : item.due <= now) {
+    if (held.has(item)) {
+      // Not offered until its lesson is learned.
+    } else if (item.kind === 'lesson' ? lessons.has(item) : item.due <= now) {
       out.due += 1;
       out.dueByKind[item.kind] = (out.dueByKind[item.kind] || 0) + 1;
     } else if (item.due > now && item.due <= now + 7 * DAY) {

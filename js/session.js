@@ -19,6 +19,7 @@ import { routeFromModule1 } from './adaptive.js';
 import { buildScoreReport } from './scoring.js';
 import { makeId, makeRng, randomSeed, shuffle } from './util.js';
 import { difficultyMix } from './mastery.js';
+import { isTaught, knownTemplates, lessonsForQuestion, lessonTemplates } from './taught.js';
 
 export const STAGE = {
   module: 'module',
@@ -118,6 +119,10 @@ export function gradeQuestion(question, response) {
  *   `skills` — skill names for skill / mixed / drill modes
  *   `difficulty` — optional single difficulty for skill quizzes and drills
  *   `questionIds`, `genSkills` — what is due, for review mode
+ *   `genTemplates` — { skill: template id } for due generated questions, so the
+ *     same kind of question comes back
+ *   `known` — ids of the lessons you have been taught: quizzes keep to them
+ *   `weak` — known lessons you keep missing, which get extra questions
  *   `limit` — question cap for untimed modes
  *   `immediateFeedback` — show the explanation after each answer
  *   `withBreak` — include the 10-minute break in a full-length run
@@ -170,7 +175,11 @@ export async function createSession(config) {
 
   if (PRACTICE_MODES[config.mode] && !PRACTICE_MODES[config.mode].timed) {
     const { questions, generated } = await buildUntimedSet(config, seed, rng);
-    if (!questions.length) throw new Error('No questions match those settings.');
+    if (!questions.length) {
+      throw new Error(config.known && config.mode !== 'topic'
+        ? 'Nothing here is on a lesson you have learned yet. Learn the next one first.'
+        : 'No questions match those settings.');
+    }
     if (generated.length) {
       session.generated = Object.fromEntries(generated.map((q) => [q.id, q]));
     }
@@ -254,14 +263,18 @@ async function buildUntimedSet(config, seed, rng) {
     const byId = new Map(fromBank.map((q) => [q.id, q]));
     const due = (config.questionIds || []).map((id) => byId.get(id)).filter(Boolean);
     const generated = [];
+    const known = config.known ? knownTemplates(config.known) : null;
     for (const [i, skill] of (config.genSkills || []).entries()) {
-      generated.push(...await generateQuestions({ skill, count: 1, seed: seed + i }));
+      const own = config.genTemplates?.[skill];
+      generated.push(...await generateQuestions({ skill, templates: own ? [own] : known, count: 1, seed: seed + i }));
     }
     // Mix the two kinds so review is interleaved rather than blocked.
     const questions = shuffle([...due, ...generated], rng).slice(0, limit);
     const kept = new Set(questions.map((q) => q.id));
     return { questions, generated: generated.filter((q) => kept.has(q.id)) };
   }
+
+  if (config.known && mode !== 'topic') return buildTaughtSet(config, limit, seed, rng);
 
   if (mode === 'drill') {
     const generated = await generateQuestions({
@@ -319,6 +332,128 @@ async function buildUntimedSet(config, seed, rng) {
   return { questions: pool.slice(0, limit), generated: [] };
 }
 
+/** Extra questions a missed lesson gets in one quiz. */
+const EXTRA_PER_LESSON = 3;
+
+/**
+ * A quiz on lessons you have been taught (`config.known`), in this order:
+ *  1. up to half of it on lessons you keep missing (`config.weak`);
+ *  2. questions you have not seen, chosen the way the mode asks, with freshly
+ *     generated Math ones where the bank has no more;
+ *  3. only then, questions you have seen;
+ *  4. for a set on one difficulty, other difficulties if that is still short.
+ */
+async function buildTaughtSet(config, limit, seed, rng) {
+  const { mode, known } = config;
+  const weak = config.weak || [];
+  const skills = config.skills || [];
+  const levels = config.levels || null;
+  const seen = new Set((await db.allAttempts().catch(() => [])).map((a) => a.questionId));
+  const { questionSig } = await import('./gen/index.js');
+
+  const fit = levels
+    ? (q) => Math.abs(DIFFICULTY_ORDER.indexOf(q.difficulty) - levelTarget(levels[q.skill] ?? 0))
+    : null;
+  const bankPool = async (difficulty) => {
+    if (mode === 'drill') return [];
+    const filters = { ...(config.filters || {}) };
+    if (skills.length) filters.skills = skills;
+    if (mode === 'science') filters.contexts = ['science'];
+    if (difficulty) filters.difficulties = [difficulty];
+    const pool = await bank.selectByFilter(filters, { seed });
+    return preferUnseen(pool.filter((q) => isTaught(q, known)), fit);
+  };
+  // The generators have no science context to ask for.
+  const templatesAt = (difficulty) => (mode === 'science' ? [] : [...known].flatMap(lessonTemplates))
+    .filter((g) => (!skills.length || skills.includes(g.skill)) && (!difficulty || g.difficulty === difficulty));
+
+  let difficulty = config.difficulty || null;
+  let pool = await bankPool(difficulty);
+  let templates = templatesAt(difficulty);
+  if (difficulty && !pool.length && !templates.length) {
+    difficulty = null;
+    pool = await bankPool(null);
+    templates = templatesAt(null);
+  }
+
+  const picks = [];
+  const have = new Set();
+  const add = (list, max = limit) => {
+    for (const q of list) {
+      const key = q.generated ? questionSig(q) : q.id;
+      if (picks.length >= max || have.has(key)) continue;
+      have.add(key);
+      picks.push(q);
+    }
+  };
+  const left = () => limit - picks.length;
+  const unseen = () => pool.filter((q) => !seen.has(q.id) && !have.has(q.id));
+  // Asks for spares, since a new one can match one already picked.
+  const fresh = (from, count, options = {}) => (from.length && count > 0
+    ? generateQuestions({ skills: [...new Set(from.map((g) => g.skill))], templates: from.map((g) => g.id), count: count + picks.length, ...options })
+    : []);
+
+  /* 1: lessons you keep missing, taking turns */
+  const extra = [];
+  for (const [i, id] of weak.entries()) {
+    if (extra.length >= limit / 2) break;
+    const own = unseen().filter((q) => lessonsForQuestion(q).includes(id)).slice(0, EXTRA_PER_LESSON);
+    const made = await fresh(templates.filter((g) => lessonTemplates(id).includes(g)), EXTRA_PER_LESSON - own.length, { seed: seed + 101 + i });
+    if (own.length + made.length) extra.push([...own, ...made].slice(0, EXTRA_PER_LESSON));
+  }
+  for (let turn = 0; turn < EXTRA_PER_LESSON; turn += 1) {
+    add(extra.map((list) => list[turn]).filter(Boolean), Math.floor(limit / 2));
+  }
+
+  /* 2: the rest of the quiz */
+  if (mode === 'skill' && Number.isInteger(config.level) && !difficulty) {
+    const want = difficultyMix(config.level, limit);
+    for (const q of picks) {
+      const d = [q.difficulty, ...NEAREST[q.difficulty]].find((x) => want[x] > 0);
+      if (d) want[d] -= 1;
+    }
+    const { picked, generated } = await levelMatched(unseen(), want, skills, seed, templates.map((g) => g.id));
+    add([...picked, ...generated]);
+  } else if (mode === 'skill') {
+    add(roundRobin(unseen(), (q) => q.difficulty, ['medium', 'hard', 'easy'], left()));
+  } else if (mode === 'mixed' || mode === 'science') {
+    // An even share for each skill, so one with few questions is not crowded out.
+    const rest = unseen();
+    const names = [...new Set([...rest, ...templates].map((x) => x.skill))];
+    const share = Math.ceil(left() / Math.max(1, names.length));
+    const queue = [];
+    // A lesson that just got extra questions leaves the rest to the skill's others.
+    const extraIds = new Set(picks.flatMap(lessonsForQuestion));
+    for (const [i, skill] of names.entries()) {
+      const all = templates.filter((g) => g.skill === skill);
+      const others = all.filter((g) => !lessonsForQuestion({ templateId: g.id }).some((id) => extraIds.has(id)));
+      const own = rest.filter((q) => q.skill === skill).slice(0, share);
+      const made = await fresh(others.length ? others : all, share - own.length, {
+        difficulty: levels ? DIFFICULTY_ORDER[levelTarget(levels[skill] ?? 0)] : null, seed: seed + 11 + i,
+      });
+      const spare = made.filter((q) => !have.has(questionSig(q)));
+      queue.push(...own, ...spare.slice(0, share - own.length));
+    }
+    add(roundRobin(queue, (q) => q.skill, null, left()));
+    add(unseen());
+  }
+  add(await fresh(templates, left(), { seed: seed + 1 }));
+
+  /* 3 and 4: only if that was not enough */
+  add(pool);
+  if (left() > 0 && difficulty) {
+    pool = await bankPool(null);
+    add(unseen());
+    add(await fresh(templatesAt(null), left(), { seed: seed + 2 }));
+    add(pool);
+  }
+
+  const questions = mode === 'skill'
+    ? picks.sort((a, b) => DIFFICULTY_ORDER.indexOf(a.difficulty) - DIFFICULTY_ORDER.indexOf(b.difficulty))
+    : shuffle(picks, rng);
+  return { questions, generated: questions.filter((q) => q.generated) };
+}
+
 /** The difficulty (0 easy, 1 medium, 2 hard) that suits a skill level. */
 function levelTarget(level) {
   if (level <= 1) return 0;
@@ -334,7 +469,7 @@ const NEAREST = { easy: ['medium', 'hard'], medium: ['easy', 'hard'], hard: ['me
  * bank has run out of; anything still missing comes from the nearest
  * difficulty left.
  */
-async function levelMatched(pool, want, skills, seed) {
+async function levelMatched(pool, want, skills, seed, templates = null) {
   const byDiff = { easy: [], medium: [], hard: [] };
   for (const q of pool) byDiff[q.difficulty]?.push(q);
   const picked = [];
@@ -348,7 +483,7 @@ async function levelMatched(pool, want, skills, seed) {
   if (skills?.length === 1) {
     for (const [i, d] of DIFFICULTY_ORDER.entries()) {
       if (short[d] <= 0) continue;
-      const made = await generateQuestions({ skill: skills[0], difficulty: d, count: short[d], seed: seed + i });
+      const made = await generateQuestions({ skill: skills[0], difficulty: d, templates, count: short[d], seed: seed + i });
       generated.push(...made);
       short[d] -= made.length;
     }
@@ -417,10 +552,10 @@ async function preferUnseen(pool, fit = null) {
  * Fresh Math questions from the template generators. Loaded on demand so a
  * missing or broken generator only affects the modes that use it.
  */
-async function generateQuestions({ skill = null, skills = [], difficulty = null, count = 10, seed }) {
+async function generateQuestions({ skill = null, skills = [], difficulty = null, templates = null, count = 10, seed }) {
   try {
     const gen = await import('./gen/index.js');
-    const list = gen.generateSet({ skill, skills, difficulty, count, seed });
+    const list = gen.generateSet({ skill, skills, difficulty, templates, count, seed });
     return (list || []).filter(Boolean).map((q) => ({ ...q, generated: true }));
   } catch (error) {
     console.warn('Question generators unavailable:', error);
@@ -697,6 +832,8 @@ export async function advanceStage(session) {
 
 /** Jumps straight to results — used by "end test early". */
 export async function finishSession(session) {
+  // Submitting the last module already finished it; a second save would count every answer twice.
+  if (session.status === 'complete' && session.results) return session.results;
   session.status = 'complete';
   session.finishedAt = Date.now();
   session.stageIndex = session.stages.length;

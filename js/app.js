@@ -21,7 +21,7 @@ import { renderPractice } from './views/practice.js';
 import { renderResults } from './views/results.js';
 import { renderProgress } from './views/progress.js';
 import { renderGuide } from './views/guide.js';
-import { renderLessons, renderLesson } from './views/learn.js';
+import { renderLessons, renderLesson, knownNow } from './views/learn.js';
 import { renderMethod } from './views/method.js';
 import { initTutor } from './tutor.js';
 
@@ -83,7 +83,7 @@ const ctx = {
   /** Updates the due count on the Review tab. */
   async refreshBadge() {
     try {
-      const n = await dueCount();
+      const n = await dueCount(Date.now(), await knownNow());
       reviewBadge.textContent = n ? String(n > 99 ? '99+' : n) : '';
       reviewBadge.setAttribute('aria-label', `${n} ${n === 1 ? 'item' : 'items'} due`);
     } catch {

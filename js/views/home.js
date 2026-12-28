@@ -13,7 +13,8 @@ import { DOMAINS, SECTIONS, DIFFICULTIES, ROUTING_THRESHOLD, BREAK_MINUTES, PRAC
 import { mixedQuizSkills } from '../mastery.js';
 import { loadSkillStats } from './skills.js';
 import { launch, generatorSkills } from './launch.js';
-import { taughtNow, nextLessonFor } from './learn.js';
+import { isTaught } from '../taught.js';
+import { taughtNow, knownNow, nextLessonFor } from './learn.js';
 
 /* --------------------------------------------------------------- icons */
 
@@ -61,8 +62,9 @@ export async function renderModes(ctx) {
   const taught = await taughtNow(skillStats);
   const taughtIn = (section) => new Set([...taught].filter((s) => skillStats.get(s)?.section === section));
   const drillSkills = [...taughtIn('math')].filter((s) => gen.has(s));
+  const known = await knownNow();
   const scienceTaught = taught.size
-    ? (await bank.selectByFilter({ contexts: ['science'], skills: [...taught] })).length
+    ? (await bank.selectByFilter({ contexts: ['science'], skills: [...taught] })).filter((q) => isTaught(q, known)).length
     : 0;
   const learnFirst = ({ icon: path, title, section, then }) => {
     const lesson = nextLessonFor({ section, stats: skillStats });
@@ -111,7 +113,7 @@ export async function renderModes(ctx) {
       icon: ICONS.science,
       title: PRACTICE_MODES.science.name,
       desc: 'Ten questions built on experiments, studies and data, from the skills you have been taught. They are the likeliest source of the Science Practices score that reports add in spring 2027.',
-      meta: scienceTaught ? `${scienceTaught} ${scienceTaught === 1 ? 'question' : 'questions'} on taught skills` : 'None on taught skills yet',
+      meta: scienceTaught ? `${scienceTaught} ${scienceTaught === 1 ? 'question' : 'questions'} on learned lessons` : 'None on learned lessons yet',
       disabled: !scienceTaught,
       onClick: (e) => launch(ctx, { mode: 'science', skills: [...taught] }, e),
     }) : learnFirst({ icon: ICONS.science, title: PRACTICE_MODES.science.name, then: 'Once you have learned one, this asks science questions on what you have been taught.' }),

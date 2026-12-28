@@ -11,6 +11,7 @@ import * as db from '../db.js';
 import * as srs from '../srs.js';
 import { DOMAINS, SECTIONS, DIFFICULTIES } from '../framework.js';
 import { barChart } from './results.js';
+import { knownNow } from './learn.js';
 
 export async function renderProgress(ctx) {
   ctx.setTopbarCtx('');
@@ -20,7 +21,7 @@ export async function renderProgress(ctx) {
     db.allAttempts(),
     db.completedSessions(),
     db.estimateUsage(),
-    srs.stats().catch(() => null),
+    knownNow().then((known) => srs.stats(Date.now(), known)).catch(() => null),
   ]);
 
   const page = el('div', { class: 'page page--wide' });

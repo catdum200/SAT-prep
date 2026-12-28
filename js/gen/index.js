@@ -155,9 +155,9 @@ function toSeed(seed) {
   return h >>> 0;
 }
 
-function candidates(skillNames, difficulty) {
+function candidates(skillNames, difficulty, templates = null) {
   const set = new Set(skillNames);
-  const bySkill = GENERATORS.filter((g) => set.has(g.skill));
+  const bySkill = GENERATORS.filter((g) => set.has(g.skill) && (!templates || templates.has(g.id)));
   if (!difficulty) return bySkill;
   const exact = bySkill.filter((g) => g.difficulty === difficulty);
   return exact.length ? exact : bySkill;
@@ -200,8 +200,9 @@ export function regenerate(id) {
 /**
  * A set of `count` questions. `skills` (or the single `skill`) limits the
  * topics; an empty or missing list means every skill with a generator, and a
- * null difficulty means a mix. Templates rotate so consecutive questions
- * differ, and no two questions share a prompt.
+ * null difficulty means a mix. `templates` (ids) limits it to those kinds of
+ * question. Templates rotate so consecutive questions differ, and no two
+ * questions share a prompt.
  */
 /**
  * What makes two generated questions "the same" for a practice set: the
@@ -212,7 +213,7 @@ export function questionSig(q) {
   return `${q.prompt}|${q.table ? JSON.stringify(q.table.rows) : ''}|${q.figure ? JSON.stringify(q.figure) : ''}`;
 }
 
-export function generateSet({ skill, skills, difficulty, count = 10, seed } = {}) {
+export function generateSet({ skill, skills, difficulty, templates = null, count = 10, seed } = {}) {
   const base = toSeed(seed);
   const rng = makeRng(base);
   let names = [];
@@ -222,7 +223,7 @@ export function generateSet({ skill, skills, difficulty, count = 10, seed } = {}
   if (!names.length && (skill || (Array.isArray(skills) && skills.length))) return [];
   if (!names.length) names = skillsWithGenerators();
 
-  const pool = candidates(names, difficulty);
+  const pool = candidates(names, difficulty, templates && new Set(templates));
   if (!pool.length) return [];
 
   // Group by skill, shuffle within each group, then rotate through the skills.

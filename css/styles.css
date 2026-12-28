@@ -1054,6 +1054,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 }
 .spr__input:focus { background: var(--accent-soft); outline: none; box-shadow: 0 2px 0 0 var(--ink); }
 .spr__preview { margin-top: 9px; font-size: 15px; color: var(--ink-3); min-height: 1.4em; }
+.spr__check { margin: 4px 0 16px; }
 .spr__preview.is-bad { color: var(--bad); }
 .spr__rules {
   margin-top: 16px;
@@ -2129,6 +2130,8 @@ math { font-size: 1.04em; }
 
 /* The result card on a phone: the reason first, the rest one tap away. */
 .feedback--compact { margin-top: 16px; }
+.feedback__next { margin: 0 0 16px; line-height: 1.55; color: var(--ink-2); }
+.feedback--compact .feedback__next { margin: 14px 0 0; }
 .feedback__why + .feedback__why { margin-top: 10px; }
 .feedback--compact .feedback__steps { margin-top: 12px; }
 .feedback--compact .feedback__body { padding: 14px; }

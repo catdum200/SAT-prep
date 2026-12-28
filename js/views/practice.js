@@ -16,6 +16,7 @@ import { Timer, createTimerDisplay } from '../timer.js';
 import { getCalculator } from '../calculator.js';
 import { openReference } from '../reference.js';
 import { lockTutor } from '../tutor.js';
+import { knownNow, missNote } from './learn.js';
 
 export async function renderPractice(ctx, sessionId) {
   const stored = await session.loadSession(sessionId);
@@ -54,6 +55,7 @@ class PracticeController {
       return;
     }
     lockTutor(Boolean(PRACTICE_MODES[this.session.mode]?.timed));
+    this.known = await knownNow().catch(() => null);
     await this.enterStage();
   }
 
@@ -196,14 +198,21 @@ class PracticeController {
 
     const stimulus = renderStimulus(question);
 
+    const instant = Boolean(this.session.config.immediateFeedback);
+    const revealed = Boolean(instant && response?.revealed);
+    const typed = question.format === 'spr';
+
     const pane = renderQuestionPane(question, {
       index: this.index + 1,
       response,
-      readOnly: false,
-      showFeedback: Boolean(this.session.config.immediateFeedback && response?.revealed),
+      // A typed answer locks once its solution shows.
+      readOnly: typed && revealed,
+      showFeedback: revealed,
+      next: revealed ? missNote(question, this.known) : null,
       toolsEnabled: this.session.config.toolsEnabled !== false,
       showMeta: !stage.durationMs,
       onAnswer: (value) => this.answer(value),
+      onCheck: instant && typed ? (value) => this.answer(value, { check: true }) : undefined,
       onFlag: () => this.flag(),
       onStrike: (i) => this.strike(i),
     });
@@ -307,12 +316,17 @@ class PracticeController {
     document.querySelector('.pane--left')?.scrollTo(0, 0);
   }
 
-  async answer(value) {
+  /**
+   * Saves an answer. With instant feedback a clicked choice is marked at once,
+   * but a typed answer only when you check it: every keystroke comes through
+   * here, and half an answer is not a wrong answer.
+   */
+  async answer(value, { check = false } = {}) {
     const question = this.question;
     this.commitTime();
     await session.recordResponse(this.session, question, value);
 
-    if (this.session.config.immediateFeedback) {
+    if (this.session.config.immediateFeedback && (check || question.format === 'mc')) {
       await session.markRevealed(this.session, question.id);
       this.renderQuestionView();
       this.showResultOnPhone();

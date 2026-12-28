@@ -344,12 +344,28 @@ export async function recordAttempts(attempts) {
   return putMany(STORE.attempts, attempts);
 }
 
+/**
+ * One row per question in a session. Quizzes used to be saved twice when they
+ * were finished, and those rows are still in people's records. Answers given
+ * on lesson pages belong to no session, so all of them count.
+ */
+function oncePerSession(rows) {
+  const seen = new Set();
+  return rows.filter((a) => {
+    if (!a.sessionId) return true;
+    const key = `${a.sessionId}|${a.questionId}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export async function allAttempts() {
-  return getAll(STORE.attempts);
+  return oncePerSession(await getAll(STORE.attempts));
 }
 
 export async function attemptsForSession(sessionId) {
-  return getAllByIndex(STORE.attempts, 'sessionId', sessionId);
+  return oncePerSession(await getAllByIndex(STORE.attempts, 'sessionId', sessionId));
 }
 
 export async function attemptsForQuestion(questionId) {

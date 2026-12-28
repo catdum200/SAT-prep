@@ -22,7 +22,8 @@ import { skillBySlug, slugify } from '../framework.js';
 import { cardQuestion } from '../cardquiz.js';
 import { loadVocab, wordQuiz } from '../vocab.js';
 import { launch } from './launch.js';
-import { taughtNow, enrollLearned, findLesson } from './learn.js';
+import { splitHeld, lessonsForQuestion } from '../taught.js';
+import { taughtNow, knownNow, enrollLearned, findLesson, lessonLinks } from './learn.js';
 import { checkLessons } from './lessoncheck.js';
 
 const MAX_QUESTIONS = 20;
@@ -35,11 +36,12 @@ export async function renderReview(ctx, slug = null) {
   ctx.setTopbarCtx('');
   await enrollLearned();
 
+  const known = await knownNow();
   const [items, deck, introduced, all, words] = await Promise.all([
     db.srsAll(),
     srs.loadDeck(),
     srs.newCardsIntroducedToday(),
-    srs.stats(),
+    srs.stats(Date.now(), known),
     loadVocab(),
   ]);
   const deckNames = [...new Set(deck.map((c) => c.deck))];
@@ -62,7 +64,10 @@ export async function renderReview(ctx, slug = null) {
   const dueLessons = srs.dueLessons(items, now)
     .map((item) => ({ item, lesson: findLesson(item.ref) }))
     .filter(({ item, lesson }) => lesson && (!skill || item.skill === skill));
-  const dueQuestions = due.filter((i) => (i.kind === 'question' || i.kind === 'skill') && (!skill || i.skill === skill));
+  // A question you missed before its lesson was taught waits for that lesson.
+  const { held, ready } = splitHeld(items, known, now);
+  const offered = new Set(ready);
+  const dueQuestions = due.filter((i) => (i.kind === 'question' || i.kind === 'skill') && offered.has(i) && (!skill || i.skill === skill));
   const allDueCards = due.filter((i) => i.kind === 'card' && cardsById.has(i.ref));
   const dueCards = allDueCards.filter((i) => (!skill || i.skill === skill)
     && (!deckName || cardsById.get(i.ref).deck === deckName));
@@ -115,7 +120,9 @@ export async function renderReview(ctx, slug = null) {
   } else if (dueQuestions.length) {
     const take = dueQuestions.slice(0, MAX_QUESTIONS);
     const questionIds = take.filter((i) => i.kind === 'question').map((i) => i.ref);
-    const genSkills = take.filter((i) => i.kind === 'skill').map((i) => i.ref);
+    const skillItems = take.filter((i) => i.kind === 'skill');
+    const genSkills = skillItems.map((i) => i.ref);
+    const genTemplates = Object.fromEntries(skillItems.filter((i) => i.template).map((i) => [i.ref, i.template]));
     page.appendChild(el('div', { class: 'resume' },
       el('div', { class: 'resume__text' },
         el('div', { class: 'resume__title', text: `${dueQuestions.length} ${dueQuestions.length === 1 ? 'question is' : 'questions are'} due` }),
@@ -124,12 +131,17 @@ export async function renderReview(ctx, slug = null) {
           : 'Solve each one again without looking at the old explanation first.' })),
       el('button', {
         class: 'btn btn--primary', type: 'button',
-        onclick: (e) => launch(ctx, { mode: 'review', questionIds, genSkills, limit: MAX_QUESTIONS }, e),
+        onclick: (e) => launch(ctx, { mode: 'review', questionIds, genSkills, genTemplates, limit: MAX_QUESTIONS }, e),
       }, 'Re-solve them')));
   } else {
-    page.appendChild(el('p', { class: 'muted', text: all.questionsScheduled
-      ? `Nothing due. ${all.questionsScheduled} missed ${all.questionsScheduled === 1 ? 'question is' : 'questions are'} scheduled to come back later.`
-      : 'Nothing yet. Any question you miss in practice is scheduled to come back here.' }));
+    const later = all.questionsScheduled - all.held;
+    page.appendChild(el('p', { class: 'muted', text: later
+      ? `Nothing due. ${later} missed ${later === 1 ? 'question is' : 'questions are'} scheduled to come back later.`
+      : all.held ? 'Nothing due.' : 'Nothing yet. Any question you miss in practice is scheduled to come back here.' }));
+  }
+  if (!deckName) {
+    const note = heldNote(held.filter((i) => !skill || i.skill === skill), known);
+    if (note) page.appendChild(note);
   }
 
   /* ---------------- flashcards ---------------- */
@@ -172,6 +184,19 @@ export async function renderReview(ctx, slug = null) {
   overview();
   if (!filtered) page.appendChild(deckList(deck, unseen, allDueCards, cardsById));
   ctx.setView(page);
+}
+
+/** Misses on lessons not taught yet: how many wait, and for which lessons (the first few). */
+function heldNote(held, known) {
+  if (!held.length) return null;
+  const n = held.length;
+  const lessons = [...new Set(held.flatMap((i) => lessonsForQuestion(i.kind === 'skill' ? { templateId: i.template } : { id: i.ref })))]
+    .filter((id) => !known.has(id));
+  const shown = lessons.slice(0, 3);
+  const more = lessons.length - shown.length;
+  return el('p', { class: 'muted held' },
+    `${n} missed ${n === 1 ? 'question is' : 'questions are'} waiting until the day after you learn ${n === 1 ? 'its lesson' : 'their lessons'}`,
+    shown.length ? [': ', ...lessonLinks(shown), more ? `, and ${more} more` : ''] : '', '.');
 }
 
 /** One row per deck: how much of it is learned and what is due, linking to that deck alone. */

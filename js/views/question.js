@@ -122,8 +122,12 @@ export function renderStimulus(question) {
  *   response            stored response record, if any
  *   readOnly            review mode — choices are not clickable
  *   showFeedback        reveal correctness and the explanation
+ *   next                node shown with a wrong answer: what happens with it next
  *   toolsEnabled        show the strikethrough tool
  *   onAnswer, onFlag, onStrike
+ *   onCheck             grid-ins: adds a Check answer button (Enter works too),
+ *                       for modes that mark each answer. onAnswer still runs on
+ *                       every keystroke, so it must not mark the answer itself.
  */
 export function renderQuestionPane(question, opts = {}) {
   const {
@@ -133,6 +137,7 @@ export function renderQuestionPane(question, opts = {}) {
     showFeedback = false,
     toolsEnabled = true,
     onAnswer,
+    onCheck,
     onFlag,
     onStrike,
     showMeta = false,
@@ -164,7 +169,7 @@ export function renderQuestionPane(question, opts = {}) {
 
   /* ---- answer area ---- */
   if (question.format === 'spr') {
-    wrap.appendChild(renderSpr(question, { response, readOnly, showFeedback, onAnswer }));
+    wrap.appendChild(renderSpr(question, { response, readOnly, showFeedback, onAnswer, onCheck }));
   } else {
     wrap.appendChild(renderChoices(question, {
       response, readOnly, showFeedback, toolsEnabled, onAnswer, onStrike,
@@ -173,7 +178,7 @@ export function renderQuestionPane(question, opts = {}) {
 
   /* ---- feedback ---- */
   if (showFeedback) {
-    wrap.appendChild(renderFeedback(question, response));
+    wrap.appendChild(renderFeedback(question, response, opts.next));
   }
 
   if (showMeta) {
@@ -239,7 +244,7 @@ function renderChoices(question, { response, readOnly, showFeedback, toolsEnable
   return list;
 }
 
-function renderSpr(question, { response, readOnly, showFeedback, onAnswer }) {
+function renderSpr(question, { response, readOnly, showFeedback, onAnswer, onCheck }) {
   const wrap = el('div', { class: 'spr' });
 
   wrap.appendChild(el('div', { class: 'spr__label', text: 'Enter your answer:' }));
@@ -293,6 +298,23 @@ function renderSpr(question, { response, readOnly, showFeedback, onAnswer }) {
 
   wrap.append(input, preview);
 
+  if (!readOnly && onCheck) {
+    const check = () => {
+      // An entry the real test would not take is not marked; the line above says why.
+      const parsed = parseSprInput(input.value);
+      if (parsed.ok && !parsed.overLimit) onCheck(input.value);
+      else input.focus();
+    };
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      check();
+    });
+    wrap.appendChild(el('button', {
+      class: 'btn btn--primary spr__check', type: 'button', onclick: check,
+    }, 'Check answer'));
+  }
+
   if (showFeedback) {
     const correctText = (question.acceptedAnswers && question.acceptedAnswers[0]) ?? String(question.answerValue);
     const alternates = (question.acceptedAnswers || []).slice(1);
@@ -316,8 +338,8 @@ function renderSpr(question, { response, readOnly, showFeedback, onAnswer }) {
   return wrap;
 }
 
-function renderFeedback(question, response) {
-  if (globalThis.matchMedia?.(PHONE_QUERY).matches) return renderCompactFeedback(question, response);
+function renderFeedback(question, response, next = null) {
+  if (globalThis.matchMedia?.(PHONE_QUERY).matches) return renderCompactFeedback(question, response, next);
   const answered = response && response.value !== null && response.value !== undefined && response.value !== '';
   const correct = Boolean(response?.correct);
 
@@ -331,6 +353,7 @@ function renderFeedback(question, response) {
     el('span', { text: headText })));
 
   const body = el('div', { class: 'feedback__body' });
+  if (next && answered && !correct) body.appendChild(next);
 
   body.appendChild(el('div', { class: 'feedback__section' },
     el('div', { class: 'feedback__h', text: question.section === 'math' ? 'Worked solution' : 'Explanation' }),
@@ -366,7 +389,7 @@ function renderFeedback(question, response) {
  * picked (and on the key), then the full explanation and every choice's note
  * one tap away, and a button that opens the tutor with the question typed in.
  */
-function renderCompactFeedback(question, response) {
+function renderCompactFeedback(question, response, next = null) {
   const answered = response && response.value !== null && response.value !== undefined && response.value !== '';
   const correct = Boolean(response?.correct);
   const mc = question.format === 'mc';
@@ -413,6 +436,7 @@ function renderCompactFeedback(question, response) {
 
   const steps = stepsDetails(question);
   if (steps) body.appendChild(el('div', { class: 'feedback__steps' }, steps));
+  if (next && answered && !correct) body.appendChild(next);
 
   let ask = 'Can you walk me through how to get the answer to this question?';
   if (mc && picked !== null && !correct) ask = `Why is ${key} the answer and not ${LETTERS[picked]}?`;

@@ -15,7 +15,7 @@ import { SECTIONS, PRACTICE_MODES, ALL_SKILLS, slugify } from '../framework.js';
 import { skillStats, mixedQuizSkills } from '../mastery.js';
 import { setRich } from '../mathtext.js';
 import { skillSheet, whyNext } from './skills.js';
-import { courseLessons, findLesson, solvedSet, enrollLearned } from './learn.js';
+import { courseLessons, findLesson, solvedSet, enrollLearned, knownNow } from './learn.js';
 import { launch } from './launch.js';
 import * as hour from '../hour.js';
 
@@ -33,7 +33,7 @@ export async function renderToday(ctx) {
 
   const [attempts, srsStats, srsItems, active, sessions, testDate, introduced] = await Promise.all([
     db.allAttempts(),
-    srs.stats(),
+    knownNow().then((known) => srs.stats(Date.now(), known)),
     db.srsAll(),
     session.findActiveSession(),
     db.completedSessions(),
@@ -241,6 +241,9 @@ function slotStep(ctx, plan, slot, status, stats, lessonsLeft = 0) {
     };
   }
 
+  // Lessons gone through today count as taught for the quizzes after them.
+  const alsoTaught = hour.planSlots(plan).filter((s) => s.kind === 'lesson' && status[s.step]).map((s) => s.id);
+
   if (slot.kind === 'skill') {
     const stat = stats.get(slot.skill);
     const level = stat?.level ?? 0;
@@ -249,7 +252,7 @@ function slotStep(ctx, plan, slot, status, stats, lessonsLeft = 0) {
       title: `Practise: ${slot.skill}`,
       why: `${slot.size} questions pitched at your level, easiest first, with the explanation after each.${stat ? ` ${whyNext(stat)}` : ''}${wait}`,
       action: go(done ? 'Another set' : 'Start quiz',
-        (e) => launch(ctx, { mode: 'skill', skills: [slot.skill], limit: slot.size, level }, e), locked),
+        (e) => launch(ctx, { mode: 'skill', skills: [slot.skill], limit: slot.size, level, alsoTaught }, e), locked),
     };
   }
 
@@ -259,7 +262,7 @@ function slotStep(ctx, plan, slot, status, stats, lessonsLeft = 0) {
     title: `Mixed quiz: ${SECTIONS[slot.section].name}`,
     why: `${slot.size} questions across ${listJoin(slot.skills.map(shortSkill))}, each pitched at your level in that skill. Mixing skills trains you to spot which method a question needs, the way the real test does.${wait}`,
     action: go(done ? 'Another set' : 'Start quiz',
-      (e) => launch(ctx, { mode: 'mixed', skills: slot.skills, limit: slot.size, levels }, e), locked),
+      (e) => launch(ctx, { mode: 'mixed', skills: slot.skills, limit: slot.size, levels, alsoTaught }, e), locked),
   };
 }
 
@@ -287,8 +290,8 @@ function doneCard(attempts, today, hours = 1) {
   return el('div', { class: 'hourdone' },
     el('strong', { text: hours > 1 ? `That is ${hours} hours today.` : 'That is your hour.' }),
     el('span', { text: todays.length
-      ? ` You answered ${todays.length} ${todays.length === 1 ? 'question' : 'questions'} today and got ${right} right. Anything you missed comes back in review in a day or so.`
-      : ' Anything you miss in practice comes back in review in a day or so.' }),
+      ? ` You answered ${todays.length} ${todays.length === 1 ? 'question' : 'questions'} today and got ${right} right. Anything you missed comes back in review in a day or so, or once you have learned its lesson.`
+      : ' Anything you miss in practice comes back in review in a day or so, or once you have learned its lesson.' }),
     el('span', { text: ' Still unsure about one? Open it from the results page and ask the tutor why.' }));
 }
 
