@@ -120,6 +120,38 @@ await step('a word you know waits for you, and two misses bring it back', async 
   const total = (s) => Number(s.split(' of ')[1]);
   await page.waitForFunction((n) => document.querySelector('.review__bar span').textContent.endsWith(` of ${n}`), total(before) + 1);
 });
+await step('a set stops when the 10 minutes of review are used up', async () => {
+  // Ten words done today leave room for two more and one repeat.
+  await page.evaluate(async () => {
+    const db = await import('/js/db.js');
+    const srs = await import('/js/srs.js');
+    await db.resetProgress();
+    const deck = (await srs.loadDeck()).filter((c) => c.deck === 'Words in context');
+    const t = Date.now();
+    for (const [i, c] of deck.slice(0, 14).entries()) {
+      await db.srsPut(i < 10
+        ? { ...srs.newCardItem(c), last: t, reps: 1, S: 3, D: 5, due: t + 3 * 86400000, history: [{ t, g: 3 }] }
+        : { ...srs.newCardItem(c), last: t - 3 * 86400000, reps: 1, S: 1, D: 5, due: t - 1000, history: [{ t: t - 3 * 86400000, g: 3 }] });
+    }
+  });
+  await openDeck(page);
+  is(await text(page, '.review__bar span'), '1 of 2', 'set size');
+  for (let run = 0; run < 3; run++) {
+    await page.waitForSelector('.wordcard__word');
+    const word = words.get(await text(page, '.wordcard__word'));
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('.wordcard.is-turned');
+    for (let i = 0; i < 4; i++) {
+      await page.keyboard.press('Enter');
+      await answer(page, word, i, false);
+    }
+    await page.waitForSelector('.cardq__when');
+    await page.keyboard.press('Enter');
+  }
+  await page.waitForSelector('.resume__sub:has-text("enough for this set")');
+  await page.click('button:has-text("Back to review")');
+  await page.waitForSelector('.resume__sub:has-text("10 minutes of review are done")');
+});
 await step('without data/vocab.json the cards are single questions, as before', async () => {
   const p = await newPage();
   await p.route('**/data/vocab.json', (r) => r.abort());

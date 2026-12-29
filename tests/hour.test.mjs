@@ -6,7 +6,7 @@ import {
   MINUTES, SKILL_QUIZ_SIZE, MIXED_QUIZ_SIZE, REVIEW_ENOUGH, PACING_AFTER_HOURS, PACING_EVERY_DAYS,
   PACING_TAUGHT_SHARE, dayKey, addDays, difficultyForLevel, pickLesson, choosePlan, planSlots, stepIds,
   stepMinutes, stepStatus, minutesLeft, streak, weekStrip, daysSinceTimed, nextLesson, courseProgress,
-  unitLessons, taughtSkills, anotherHour, recentFocusAfter,
+  unitLessons, taughtSkills, anotherHour, recentFocusAfter, reviewSpent, nextCardSet, EXTRA_SET,
 } from '../js/hour.js';
 import { skillStats, rankSkills } from '../js/mastery.js';
 import { ALL_SKILLS } from '../js/framework.js';
@@ -403,8 +403,24 @@ const reSolve = [{ mode: 'review', finishedAt: TODAY + 5000, responses: Object.f
 eq(stepStatus(slotted, { today: TODAY, sessions: reSolve, review: { due: 80, newLeft: 0 } }).review, true, 're-solved questions count toward review');
 
 const checks = (n, t) => Array.from({ length: n }, () => ({ kind: 'lesson', last: TODAY + 1, history: t ? [{ t, g: 3 }] : [] }));
-eq(reviewDone(checks(Math.ceil(REVIEW_ENOUGH / 2), TODAY + 1000)), true, 'a lesson check counts as two review items');
+eq([reviewDone(checks(REVIEW_ENOUGH, TODAY + 1000)), reviewDone(checks(REVIEW_ENOUGH - 1, TODAY + 1000))], [true, false], 'a lesson check counts as one review item');
 eq(reviewDone(checks(REVIEW_ENOUGH, null)), false, 'learning a lesson today is not reviewing it');
+
+// Review stops at its 10 minutes, so everything that takes time has to count.
+const runs = (deck, ...at) => ({ kind: 'card', deck, last: at.at(-1), history: at.map((t) => ({ t, g: 1 })) });
+const spent = (srsItems, sessions = []) => reviewSpent({ today: TODAY, srsItems, sessions });
+eq(spent([runs('Words in context', TODAY + 1, TODAY + 2, TODAY + 3)]), 6, 'every repeat of a missed word counts');
+eq(spent([runs('Words in context', TODAY - DAY, TODAY + 2)]), 2, 'runs from earlier days do not');
+eq(spent([runs('Test-day strategy', TODAY + 1)]), 1, 'any other card counts as one');
+eq(spent([], [{ mode: 'review', finishedAt: TODAY + 5, responses: { a: {}, b: {} } }]), 4, 're-solving a question counts as two');
+const pile = (deck, n) => Array.from({ length: n }, (_, i) => ({ id: `${deck}${i}`, deck }));
+const wordPile = pile('Words in context', 40);
+eq(nextCardSet(wordPile, 0).cards.length, 10, 'a full set is ten words, which leaves time for repeats');
+eq(nextCardSet(wordPile, 0).budget, REVIEW_ENOUGH, 'and may use the whole ten minutes');
+eq(nextCardSet(wordPile, 15).cards.map((c) => c.id), wordPile.slice(0, 4).map((c) => c.id), 'work done earlier today shrinks it, first cards first');
+eq([nextCardSet(wordPile, REVIEW_ENOUGH + 9).budget, nextCardSet(wordPile, REVIEW_ENOUGH + 9).cards.length], [EXTRA_SET, 4], 'after the ten minutes, a short extra set');
+eq(nextCardSet(wordPile, REVIEW_ENOUGH - 1).cards.length, 1, 'never an empty set');
+eq(nextCardSet(pile('Test-day strategy', 5), 0).cards.length, 5, 'a short pile is taken whole');
 
 const mixedSession = (section) => ({ mode: 'mixed', finishedAt: TODAY + 1, stages: [{ section, questionIds: ['a'] }] });
 eq(stepStatus(slotted, { today: TODAY, sessions: [mixedSession('math')] }).mixed, true, 'mixed quiz in the planned section counts');

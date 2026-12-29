@@ -39,12 +39,19 @@ import { rankSkills, mixedQuizSkills, sectionSummary } from './mastery.js';
 export const MINUTES = { review: 10, learn: 10, basics: 15, skill: 15, mixed: 25, timed: 50 };
 export const SKILL_QUIZ_SIZE = 8;
 export const MIXED_QUIZ_SIZE = 12;
-/** Review items that fill the 10 minutes; anything still due waits for tomorrow. */
+/**
+ * Review items that fill the 10 minutes, about 24 seconds each; anything still
+ * due waits for tomorrow. The weights come from timing real reviews: a word
+ * (a definition and four questions) takes about 45 seconds, a re-solved
+ * question with its explanation about the same, a lesson check about 20.
+ */
 export const REVIEW_ENOUGH = 25;
-/** A vocabulary word is a definition and four questions, so it counts as this many. */
 export const WORD_WEIGHT = 2;
-/** So does a lesson check: a full question, not a flashcard. */
-export const LESSON_CHECK_WEIGHT = 2;
+export const RESOLVE_WEIGHT = 2;
+/** Items in a set you choose to start after the 10 minutes are up. */
+export const EXTRA_SET = 10;
+/** Share of a flashcard set planned up front; the rest is for repeats of misses. */
+const PLANNED_SHARE = 0.8;
 const WORD_DECK = 'Words in context';
 /** A pacing day comes when timed practice is this many days old... */
 export const PACING_EVERY_DAYS = 7;
@@ -471,9 +478,7 @@ export function stepStatus(plan, { today = startOfDay(), sessions = [], srsItems
   const since = Math.max(today, plan.startedAt || 0);
   const thisHour = todays.filter((s) => (s.finishedAt || 0) >= since);
 
-  const doneCards = srsItems.filter((i) => i.kind === 'card' && (i.last || 0) >= today);
-  const cardsToday = doneCards.length;
-  const extraForWords = (WORD_WEIGHT - 1) * doneCards.filter((i) => i.deck === WORD_DECK).length;
+  const cardsToday = srsItems.filter((i) => i.kind === 'card' && (i.last || 0) >= today).length;
   const reSolvedToday = todays.filter((s) => s.mode === 'review')
     .reduce((n, s) => n + Object.keys(s.responses || {}).length, 0);
   const lessonsToday = srsItems.filter((i) => i.kind === 'lesson' && lastReviewed(i) >= today).length;
@@ -491,12 +496,48 @@ export function stepStatus(plan, { today = startOfDay(), sessions = [], srsItems
   };
 
   const out = {
-    review: !review.due && !review.newLeft ? true : reviewedToday + extraForWords + (LESSON_CHECK_WEIGHT - 1) * lessonsToday >= REVIEW_ENOUGH,
+    review: !review.due && !review.newLeft ? true : reviewSpent({ srsItems, sessions, today }) >= REVIEW_ENOUGH,
     reviewedToday,
     timed: todays.some((s) => SCORED_MODES.has(s.mode)),
   };
   for (const slot of planSlots(plan)) out[slot.step] = done(slot);
   return out;
+}
+
+export const cardWeight = (deck) => (deck === WORD_DECK ? WORD_WEIGHT : 1);
+
+/** Review done today, in items of about 24 seconds. Repeats of a missed card count too. */
+export function reviewSpent({ srsItems = [], sessions = [], today = startOfDay() } = {}) {
+  let spent = 0;
+  for (const item of srsItems) {
+    if (item.kind === 'lesson') {
+      if (lastReviewed(item) >= today) spent += 1;
+    } else if (item.kind === 'card' && (item.last || 0) >= today) {
+      const runs = (item.history || []).filter((h) => h.t >= today).length;
+      spent += cardWeight(item.deck) * Math.max(1, runs);
+    }
+  }
+  for (const s of sessions) {
+    if (s.mode === 'review' && (s.finishedAt || 0) >= today) spent += RESOLVE_WEIGHT * Object.keys(s.responses || {}).length;
+  }
+  return spent;
+}
+
+/**
+ * The next flashcard set: as many of `cards`, in order, as fit in what is left
+ * of today's 10 minutes with room for repeats. Once the time is used up it is a
+ * short extra set. The set should end when `budget` items have been done.
+ */
+export function nextCardSet(cards, spent) {
+  const budget = spent < REVIEW_ENOUGH ? REVIEW_ENOUGH - spent : EXTRA_SET;
+  const set = [];
+  let planned = 0;
+  for (const card of cards) {
+    planned += cardWeight(card.deck);
+    if (set.length && planned > budget * PLANNED_SHARE) break;
+    set.push(card);
+  }
+  return { cards: set, budget };
 }
 
 /** Minutes of the hour still ahead. */

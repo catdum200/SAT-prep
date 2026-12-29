@@ -173,7 +173,7 @@ function buildSteps(ctx, plan, status, { stats, dueL, dueQ, dueC, newLeft }) {
       ? (status.reviewedToday
         ? `${status.reviewedToday} ${status.reviewedToday === 1 ? 'item' : 'items'} reviewed today.${stillDue ? ` ${stillDue} more can wait until tomorrow.` : ''}`
         : 'Nothing is due today.')
-      : `${listJoin(parts)}. Recalling things just as you start to forget them is what makes them stick.${stillDue > hour.REVIEW_ENOUGH ? ` Stop after about ${hour.REVIEW_ENOUGH}, counting each lesson or vocabulary word as two; the rest can wait.` : ''}`,
+      : `${listJoin(parts)}. Recalling things just as you start to forget them is what makes them stick.${stillDue > hour.REVIEW_ENOUGH ? ' Flashcard sets stop when the 10 minutes are up; the rest can wait.' : ''}`,
     action: status.review && !stillDue ? null : go(status.review ? 'Review more' : 'Start review', () => ctx.navigate('#/review')),
   });
 

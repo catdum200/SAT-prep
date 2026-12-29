@@ -283,7 +283,10 @@ itself off when you finish it, and the header counts down the minutes left.
 
 **Review, 10 minutes, always first.** Learned lessons, missed questions and
 flashcards that have come back. It counts as done once nothing is due, or after
-25 items (a lesson check or a vocabulary word counts as two); the rest can wait.
+25 items of about 24 seconds (a vocabulary word or a re-solved question counts
+as two, and so does each repeat of a missed word). Flashcard sets are sized to
+the time left and stop when it is used up, due cards first; the rest can wait.
+Missed questions come five at a time.
 
 The rest of the hour depends on where you are in the course (see
 [Lessons](#lessons-the-whole-course)). The next lesson in the course sets

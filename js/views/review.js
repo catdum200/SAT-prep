@@ -18,6 +18,7 @@
 import { el, clear } from '../util.js';
 import * as db from '../db.js';
 import * as srs from '../srs.js';
+import { REVIEW_ENOUGH, cardWeight, nextCardSet, reviewSpent } from '../hour.js';
 import { skillBySlug, slugify } from '../framework.js';
 import { cardQuestion } from '../cardquiz.js';
 import { loadVocab, wordQuiz } from '../vocab.js';
@@ -26,7 +27,8 @@ import { splitHeld, lessonsForQuestion } from '../taught.js';
 import { taughtNow, knownNow, enrollLearned, findLesson, lessonLinks } from './learn.js';
 import { checkLessons } from './lessoncheck.js';
 
-const MAX_QUESTIONS = 20;
+/** Missed questions re-solved in one go: about four minutes with the explanations. */
+const MAX_QUESTIONS = 5;
 
 /**
  * `slug` narrows the page: a skill slug ("boundaries") or a flashcard deck
@@ -37,12 +39,13 @@ export async function renderReview(ctx, slug = null) {
   await enrollLearned();
 
   const known = await knownNow();
-  const [items, deck, introduced, all, words] = await Promise.all([
+  const [items, deck, introduced, all, words, sessions] = await Promise.all([
     db.srsAll(),
     srs.loadDeck(),
     srs.newCardsIntroducedToday(),
     srs.stats(Date.now(), known),
     loadVocab(),
+    db.completedSessions(),
   ]);
   const deckNames = [...new Set(deck.map((c) => c.deck))];
   const deckName = slug?.startsWith('deck-')
@@ -155,6 +158,16 @@ export async function renderReview(ctx, slug = null) {
   const host = el('div', {});
   page.appendChild(host);
 
+  // One set fits in what is left of today's 10 minutes. Due cards come first.
+  const spent = reviewSpent({ srsItems: items, sessions });
+  const entries = [
+    ...dueCards.map((item) => ({ item, card: cardsById.get(item.ref) })),
+    ...newCards.map((card) => ({ item: srs.newCardItem(card), card, isNew: true })),
+  ].map((entry) => ({ ...entry, deck: entry.card.deck, word: words.get(entry.card.id) || null }));
+  const set = nextCardSet(entries, spent);
+  const setSize = `${set.cards.length} ${set.cards.length === 1 ? 'card' : 'cards'}`;
+  const waiting = entries.length - set.cards.length;
+
   const overview = () => {
     clear(host);
     if (!dueCards.length && !newCards.length) {
@@ -169,13 +182,12 @@ export async function renderReview(ctx, slug = null) {
           dueCards.length ? `${dueCards.length} due` : null,
           newCards.length ? `${newCards.length} new` : null,
         ].filter(Boolean).join(' and ') }),
-        el('div', { class: 'resume__sub', text: `${scopeLearned} of ${scopeTotal} cards learned. New cards are capped at ${srs.NEW_CARDS_PER_DAY} a day so reviews stay short.` })),
+        el('div', { class: 'resume__sub', text: spent >= REVIEW_ENOUGH
+          ? `Today's 10 minutes of review are done, so these can wait. If you want more, the next set is ${setSize}.`
+          : `The next set is ${setSize}, sized to fit today's 10 minutes.${waiting ? ` The other ${waiting} can wait.` : ''} ${scopeLearned} of ${scopeTotal} cards learned.` })),
       el('button', {
         class: 'btn btn--primary', type: 'button',
-        onclick: () => study(ctx, host, [
-          ...dueCards.map((item) => ({ item, card: cardsById.get(item.ref) })).filter((x) => x.card),
-          ...newCards.map((card) => ({ item: srs.newCardItem(card), card, isNew: true })),
-        ].map((entry) => ({ ...entry, word: words.get(entry.card.id) || null })), overviewAfter),
+        onclick: () => study(ctx, host, set.cards, set.budget, overviewAfter),
       }, 'Study flashcards')));
   };
 
@@ -232,7 +244,8 @@ function deckList(deck, unseen, dueCards, cardsById) {
 
 const KEY_INDEX = { a: 0, b: 1, c: 2, d: 3, 1: 0, 2: 1, 3: 2, 4: 3 };
 
-function study(ctx, host, queue, onDone) {
+function study(ctx, host, queue, budget, onDone) {
+  let spent = 0; // items done in this set, counted as in reviewSpent()
   let index = 0;
   let word = null; // the vocabulary word on screen, until its four questions are done
   let current = null; // the card question or word on screen
@@ -279,7 +292,7 @@ function study(ctx, host, queue, onDone) {
     document.removeEventListener('keydown', onKey);
   });
 
-  const finish = async () => {
+  const finish = async ({ timeUp = false } = {}) => {
     const halfway = Boolean(word);
     word?.stop();
     word = null;
@@ -296,12 +309,12 @@ function study(ctx, host, queue, onDone) {
           ? `Done: ${right} of ${answered} ${answered === 1 ? 'question' : 'questions'} right`
           : 'Stopped before the first card' }),
         el('div', { class: 'resume__sub', text: answered
-          ? `Each card comes back just before you would forget it; the ones you missed come back first.${halfway ? ' The word you stopped on was not graded.' : ''}`
+          ? `${timeUp ? 'That is enough for this set. ' : ''}Each card comes back just before you would forget it; the ones you missed come back first.${halfway ? ' The word you stopped on was not graded.' : ''}`
           : 'Nothing was graded. The cards are still waiting.' })),
       el('button', { class: 'btn btn--primary', type: 'button', onclick: onDone }, 'Back to review')));
     ctx.refreshBadge?.();
     // Only for a set seen through to the end, and never after leaving the page.
-    if (index >= queue.length && answered && !left) import('../scene.js').then((scene) => scene.burst());
+    if ((timeUp || index >= queue.length) && answered && !left) import('../scene.js').then((scene) => scene.burst());
   };
 
   const draw = () => {
@@ -318,7 +331,7 @@ function study(ctx, host, queue, onDone) {
     bar.append(
       count,
       el('div', { class: 'review__track' }, fill),
-      el('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: finish }, 'Stop'));
+      el('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => finish() }, 'Stop'));
 
     const label = entry.isNew ? `${data.deck}, new card` : entry.again ? `${data.deck}, again` : data.deck;
     clear(slot);
@@ -359,7 +372,7 @@ function study(ctx, host, queue, onDone) {
   /** Saves the grade for the card or word just finished and offers the next one. */
   function onGraded(entry, grade) {
     const correct = grade !== srs.GRADE.again;
-    const note = el('p', { class: 'cardq__when', text: correct ? 'Saving…' : `${entry.word ? 'Two or more missed, so the word' : 'It'} comes back before this set ends, and again in 10 minutes.` });
+    const note = el('p', { class: 'cardq__when', text: correct ? 'Saving…' : `${entry.word ? 'Two or more missed, so the word' : 'It'} comes back later in this set if there is time, or in your next one.` });
     const nextButton = el('button', { class: 'btn btn--primary', type: 'button', onclick: () => next() },
       'Next card ', el('kbd', { text: 'Enter' }));
     const guessButton = correct ? el('button', {
@@ -376,6 +389,7 @@ function study(ctx, host, queue, onDone) {
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     controls.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
 
+    spent += cardWeight(entry.card.deck);
     const before = entry.item;
     pending = (async () => {
       if (entry.isNew) {
@@ -409,7 +423,7 @@ function study(ctx, host, queue, onDone) {
       entry.item = await srs.gradeItem(entry.before, srs.GRADE.again);
       if (!entry.word) right -= 1;
       requeue(entry);
-      note.textContent = 'Counted as a miss: it comes back before this set ends, and again in 10 minutes.';
+      note.textContent = 'Counted as a miss: it comes back later in this set if there is time, or in your next one.';
       guessButton.remove();
       nextButton.focus({ preventScroll: true });
     })().catch((error) => {
@@ -427,7 +441,9 @@ function study(ctx, host, queue, onDone) {
       moving = false;
     }
     index += 1;
-    draw();
+    // Time is up: repeats that did not fit stay due.
+    if (index < queue.length && spent >= budget) finish({ timeUp: true });
+    else draw();
   }
 
   draw();
