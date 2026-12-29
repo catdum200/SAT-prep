@@ -1718,7 +1718,7 @@
         "amplify",
         "repeat"
       ],
-      "back": "Limit or moderate a statement by adding conditions. It can also mean 'to meet requirements', so check the sentence. Near-synonym: temper."
+      "back": "Limit or moderate a statement by adding conditions. It can also mean 'to meet requirements', so check the sentence. Near-synonym: temper (soften)."
     },
     {
       "id": "fc-wic-012",
@@ -1861,14 +1861,14 @@
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
-      "front": "In \"The inspector will check the supports before the bridge reopens\" and \"The new law will check the spread of fraud,\" what do the two uses of \"check\" mean?",
-      "right": "examine, then restrain",
+      "front": "In \"The new law will check the spread of fraud.\", what does \"check\" most nearly mean?",
+      "right": "restrain",
       "wrong": [
-        "restrain, then examine",
-        "examine, then allow",
-        "approve, then delay"
+        "examine",
+        "encourage",
+        "report"
       ],
-      "back": "First: examine or verify. Second: slow or stop (restrain). Context decides. Near-synonyms: inspect; curb."
+      "back": "Hold back or slow. In other sentences 'check' can mean 'examine', so read the sentence. Near-synonym: curb."
     },
     {
       "id": "fc-wic-022",
@@ -1876,14 +1876,14 @@
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
-      "front": "In \"The council voted to sanction the new festival,\" what does \"sanction\" mean? What would it mean in \"sanction the country\"?",
-      "right": "approve; penalize",
+      "front": "In \"The council voted to sanction the new festival.\", what does \"sanction\" most nearly mean?",
+      "right": "approve",
       "wrong": [
-        "penalize; approve",
-        "approve; reward",
-        "ban; penalize"
+        "penalize",
+        "postpone",
+        "advertise"
       ],
-      "back": "In the first, approve or authorize. In the second, penalize. Unusually, it can mean opposite things, so rely on context. Near-synonym: approve (first use)."
+      "back": "Give official permission. In other sentences, such as 'sanction the country', it can mean the opposite: to punish. Near-synonym: authorize."
     },
     {
       "id": "fc-wic-023",
@@ -2078,7 +2078,7 @@
         "distracting",
         "affordable"
       ],
-      "back": "Found everywhere. Near-synonym: omnipresent."
+      "back": "Found everywhere. Near-synonym: omnipresent (present everywhere)."
     },
     {
       "id": "fc-wic-036",
@@ -2108,7 +2108,7 @@
         "secret",
         "hasty"
       ],
-      "back": "Not final; subject to change. Near-synonym: provisional."
+      "back": "Not final; subject to change. Near-synonym: provisional (for now, and open to change)."
     },
     {
       "id": "fc-wic-038",
@@ -3582,7 +3582,7 @@
         "ornate",
         "silent"
       ],
-      "back": "Plain and severe, without decoration or comfort. Near-synonym: spartan."
+      "back": "Plain and severe, without decoration or comfort. Near-synonym: spartan (plain and without comforts)."
     },
     {
       "id": "fc-wic-053",
@@ -4197,7 +4197,7 @@
         "predict",
         "reflect"
       ],
-      "back": "Hold back or obstruct. Near-synonym: hamper."
+      "back": "Hold back or obstruct. Near-synonym: hamper (get in the way of)."
     },
     {
       "id": "fc-wic-094",
@@ -4362,7 +4362,7 @@
         "uneven",
         "late"
       ],
-      "back": "Small in amount and inadequate. Near-synonym: scanty."
+      "back": "Small in amount and inadequate. Near-synonym: scanty (too small in amount)."
     },
     {
       "id": "fc-wic-105",
@@ -4527,7 +4527,7 @@
         "uncertain",
         "distant"
       ],
-      "back": "About to happen. Near-synonym: impending."
+      "back": "About to happen. Near-synonym: impending (about to happen)."
     },
     {
       "id": "fc-wic-116",
@@ -4587,7 +4587,7 @@
         "incurable",
         "aggressive"
       ],
-      "back": "Harmful in a gradual, hidden way. Near-synonym: stealthy."
+      "back": "Harmful in a gradual, hidden way. Near-synonym: stealthy (hidden and hard to notice)."
     },
     {
       "id": "fc-wic-120",
@@ -4617,7 +4617,7 @@
         "protected from",
         "limited to"
       ],
-      "back": "Likely to be affected by (not 'a topic of study'). Near-synonym: liable."
+      "back": "Likely to be affected by (not 'a topic of study'). Near-synonym: liable (likely to be affected)."
     },
     {
       "id": "fc-wic-122",
@@ -4857,7 +4857,7 @@
         "abundant",
         "lightweight"
       ],
-      "back": "Easily shaped or bent without breaking. Near-synonym: pliable."
+      "back": "Easily shaped or bent without breaking. Near-synonym: pliable (easy to bend)."
     },
     {
       "id": "fc-wic-138",
@@ -4971,13 +4971,13 @@
       "domain": "Craft and Structure",
       "skill": "Words in Context",
       "front": "In \"The lean years after the crop failures forced many families to sell their land.\", what does \"lean\" most nearly mean?",
-      "right": "scarce",
+      "right": "difficult",
       "wrong": [
-        "thin",
+        "slender",
         "tilted",
         "streamlined"
       ],
-      "back": "Scarce and hard (not 'thin' or 'slanting'). Near-synonym: scarce."
+      "back": "Hard, with too little to go around (not 'slender' or 'slanting'). Near-synonym: meager."
     },
     {
       "id": "fc-wic-146",
@@ -5052,7 +5052,7 @@
         "temporary",
         "predictable"
       ],
-      "back": "Never done or known before. Near-synonym: unparalleled."
+      "back": "Never done or known before. Near-synonym: unparalleled (with nothing like it)."
     },
     {
       "id": "fc-wic-151",
@@ -5262,7 +5262,7 @@
         "burden",
         "density"
       ],
-      "back": "Importance or credit given to something (not 'heaviness'). Near-synonym: credence."
+      "back": "Importance or credit given to something (not 'heaviness'). Near-synonym: credence (belief or trust)."
     },
     {
       "id": "fc-wic-165",

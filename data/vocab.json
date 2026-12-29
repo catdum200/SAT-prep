@@ -1732,13 +1732,13 @@
     "why": "A lie would cause a visible flicker of disapproval, and register means to show a feeling. The others call for actions like cutting, blocking and sewing."
    },
    "fit2": {
-    "right": "Even a faint tremor will ______ on a seismograph, whose needle traces a jagged line whenever the ground shakes beneath it.",
+    "right": "Even a seasoned diplomat's voice may ______ alarm for a moment when a treaty that took years to write suddenly falls apart.",
     "wrong": [
      "Engineers will ______ the old dam with steel cables, since the concrete has cracked and could fail during the next flood.",
      "Historians will ______ the manuscript with a modern edition to find where the medieval copyist introduced errors.",
      "The council will ______ the road to traffic during the festival, since thousands of pedestrians are expected downtown."
     ],
-    "why": "The needle traces a line whenever the ground shakes, so the instrument shows even a faint tremor. The other texts call for reinforcing, comparing and closing."
+    "why": "Alarm is a feeling, and here it shows in the diplomat's voice. The other texts call for reinforce, compare and close."
    }
   },
   {
@@ -2210,11 +2210,11 @@
    "fit2": {
     "right": "The senator's ______ refusal to compromise ended the negotiations, since she would not consider even the smallest change to the bill.",
     "wrong": [
-     "The senator's ______ praise for the rival's plan surprised everyone, since she gave it warm and unreserved support in front of the press.",
+     "The senator's ______ answer left everyone guessing, since she neither accepted the bill nor turned it down in her long speech.",
      "The senator's ______ doubts about the plan were never spoken aloud, though her aides noticed that she paused before every vote.",
      "The senator's ______ reputation for honesty led voters to believe her promises, since no scandal had ever touched her career."
     ],
-    "why": "Not considering even the smallest change makes the refusal complete and absolute. The other texts call for generous, private and spotless."
+    "why": "Not considering even the smallest change makes the refusal complete and absolute. The other texts call for vague, private and spotless."
    }
   },
   {
@@ -2661,9 +2661,9 @@
     "wrong": [
      "Under pressure from the council, the aging queen finally ______ her claim to the northern provinces by sending an army across the river to take them.",
      "Under pressure from the council, the aging queen finally ______ a new tax on the northern provinces, hoping to pay for her wars.",
-     "Under pressure from the council, the aging queen finally ______ her entire fortune in the northern provinces, building roads, schools, and granaries."
+     "Under pressure from the council, the aging queen finally ______ a school in the northern provinces, laying its first stone with her own hands."
     ],
-    "why": "Withdrawing to a quiet estate shows she gave up her claim. The other texts call for asserted, imposed and invested.",
+    "why": "Withdrawing to a quiet estate shows she gave up her claim. The other texts call for asserted, imposed and founded.",
     "form": "relinquished"
    }
   },
@@ -2899,8 +2899,8 @@
     "right": "The neon billboard, glowing above the quiet medieval square, looked ______ to visitors who had traveled there to admire its ancient stones.",
     "wrong": [
      "The neon billboard, glowing above the busy shopping street, looked ______ to visitors, who found it perfectly suited to the district's loud, modern spirit.",
-     "The neon billboard, glowing above the quiet square, looked ______ to visitors, who could read its message from the far side of the plaza.",
-     "The neon billboard, glowing above the medieval square, looked ______ in the heavy rain, its colors blurring into streaks of pink and blue."
+     "The neon billboard, one of many around the busy square, looked ______ to visitors, who could read its message from the far side of the plaza.",
+     "The neon billboard, one of dozens just like it on the busy street, looked ______ in the heavy rain, its colors blurring into streaks of pink and blue."
     ],
     "why": "A neon sign over an ancient square clashes with its surroundings. The other texts call for appropriate, bright and blurred."
    }
@@ -3001,7 +3001,7 @@
     "right": "The geologists issued a ______ message that the fault line could rupture within decades, endangering millions of people who lived nearby.",
     "wrong": [
      "The geologists issued a ______ message that the fault line was perfectly stable, and that residents had nothing at all to fear.",
-     "The geologists issued a ______ report of only two lines, hardly longer than a newspaper headline, and then left the meeting.",
+     "The geologists issued a ______ report of only two lines, saying that nothing had changed all year and that all was well.",
      "The geologists issued a ______ report in a joking tone that made the audience laugh, even though the data were sound."
     ],
     "why": "A possible rupture endangering millions is a worrying, weighty matter. The other texts call for reassuring, brief and humorous."
@@ -3118,11 +3118,11 @@
    "scene": {
     "right": "Detectives chased the thief for years, but he always slipped away just before they reached him.",
     "wrong": [
-     "Scholars argued loudly in journals for decades over the poem's date, each side publishing rebuttals.",
+     "Scholars agreed at once on the poem's date, which was written clearly at the foot of its last page.",
      "The thief was armed and had hurt several guards during robberies.",
      "Everyone in town had known the thief since childhood and greeted him daily."
     ],
-    "why": "A thief who always slips away just before capture is hard to catch. The others are about debate, danger and familiarity."
+    "why": "A thief who always slips away just before capture is hard to catch. The others are about something easy to find, danger and familiarity."
    },
    "fit": {
     "right": "The meaning of the poem remains ______; each reading seems to miss something.",
@@ -3648,7 +3648,7 @@
    "fit2": {
     "right": "To ______ the thin written record, historians have turned to archaeology, pollen samples, and surviving tools.",
     "wrong": [
-     "To ______ the fragile wall against further erosion, workers laid a thick layer of protective stone along its base.",
+     "To ______ the village from the rising river, workers laid a thick layer of protective stone along its lower streets.",
      "To ______ the long debate, the moderator rang a bell at nine o'clock and thanked each of the speakers.",
      "To ______ the ancient fresco, restorers removed centuries of soot with cotton swabs and gentle solvent."
     ],
@@ -4822,9 +4822,9 @@
     "wrong": [
      "Quechua is the ______ language of a few highland villages, nearly extinct and spoken only by a handful of elders.",
      "Latin is the ______ language of the old poem, ancient and elevated, no longer spoken by anyone in the world.",
-     "French is the ______ language of the visiting delegation, spoken by diplomats and scholars who arrived from abroad."
+     "French is only a ______ language for the delegates, who grew up speaking Arabic and learned it late in school."
     ],
-    "why": "A language spoken by the great majority is the most common one. The other sentences call for rare, archaic, and foreign."
+    "why": "A language spoken by the great majority is the most common one. The other sentences call for rare, archaic, and second."
    }
   },
   {

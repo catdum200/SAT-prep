@@ -317,6 +317,14 @@ check('a word is not printed in its own choices, and its definition does not use
   }));
 });
 
+// The card teaches one meaning, so its question can only ask for that one.
+check('a word question asks for one meaning, in a sentence', () => {
+  firstFew(cards.filter((c) => c.deck === 'Words in context').flatMap((c) => [
+    ...(/two uses|What would it mean|\?.*\?/.test(c.front) ? [`${c.id} asks for two meanings`] : []),
+    ...([c.right, ...c.wrong].some((t) => /[;,]/.test(t)) ? [`${c.id} has a choice with two meanings`] : []),
+  ]));
+});
+
 check('the right choice is not reliably the longest in any word question', () => {
   firstFew(PARTS.map((k) => [k, vocab.filter((w) => w[k].wrong.every((t) => w[k].right.length > t.length)).length / vocab.length])
     .filter(([, share]) => share > 0.36).map(([k, share]) => `${k} ${Math.round(share * 100)}%`));
