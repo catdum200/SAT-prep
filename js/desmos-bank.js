@@ -5,8 +5,9 @@
  * TYPE_TIP_FITS: the idea for the question's type (js/desmos-lessons.js) was
  * read against that very question and works on it as written.
  * BANK_TIPS: it does not, so the question has a tip of its own.
- * A question in neither shows no tip: a tip that does not work is worse than
- * none. tests/desmos.test.mjs fails when a new question has not been checked.
+ * NOTHING_TO_TYPE: it asks what a study shows, so there is no tip.
+ * Every Math question is in exactly one of them; tests/desmos.test.mjs fails
+ * when a new one is in none, and until then it shows no tip.
  *
  * Every calculation in BANK_TIPS was run on the College Board's own Desmos page
  * and compared with the answer key.
@@ -23,6 +24,11 @@ export const TYPE_TIP_FITS = new Set([
   'geo-easy-014', 'geo-easy-015', 'geo-easy-016', 'geo-easy-018', 'geo-medium-003', 'geo-medium-006',
   'psda-easy-002', 'psda-easy-006', 'psda-easy-007', 'psda-easy-008', 'psda-easy-013', 'psda-easy-014',
   'psda-medium-012', 'psda-medium-017',
+].map((id) => `math-${id}`));
+
+export const NOTHING_TO_TYPE = new Set([
+  'psda-easy-010', 'psda-easy-017', 'psda-hard-009', 'psda-hard-017', 'psda-hard-018',
+  'psda-medium-006', 'psda-medium-018',
 ].map((id) => `math-${id}`));
 
 const TIPS = {
@@ -48,6 +54,25 @@ const TIPS = {
   'adv-medium-013': 'Both sides are equal when one divided by the other is 1. Type $f(x) = 9^{x - 1} / 27^{x + 2}$, then type $f$ of each choice, such as $f(4)$. The answer is the one that gives 1.',
   'adv-medium-016': 'Type $y = (x - 2)(x + 6)$ without the $a$ and click the lowest point. Its $y$ is $-16$. The real lowest value is $-32$, so type $-32 / -16$ to get $a$.',
   'adv-medium-017': 'The ball lands when its height is 0. Type $y = -3(x - 2)^{2} + 27$ and click the point on the right where the graph crosses the x-axis. Its $x$ is the time. The top of the graph is the highest point, not the landing.',
+  'adv-easy-003': 'Type $y = x^{3} - 4x$, then $y = $ each choice. The answer is the choice whose graph lands exactly on top of the first one.',
+  'adv-easy-004': 'Type the equation with x1 for $x$ and ~ for the equals sign: $\\sqrt{2x_1 - 1} \\sim 5$. Type sqrt for the root. Desmos shows $x_1$.',
+  'adv-easy-005': 'Type both equations as printed. They cross at two points. Click them and pick the one that is in the choices.',
+  'adv-easy-008': 'Type $f(x) = x^{2} + 6$ and $g(x) = 3x - 1$, each on its own line. Then type $f(g(2))$ and read the value.',
+  'adv-easy-010': 'Type $y = 2x^{2} - 50$. The solutions are where it crosses the x-axis. Click the crossing on the right for the positive one.',
+  'adv-easy-011': 'Test with a number. Type $f(x) = \\sqrt{50x^{2}}$, then $f(2)$. Then type each choice with 2 in place of $x$ and match the value.',
+  'adv-easy-014': 'Use $x$ for the width, so the length is $x + 3$. Type $y = x(x + 3)$ and $y = 40$, zoom out until you see them cross, and click the crossing on the right. Its $x$ is the width.',
+  'adv-hard-001': 'Type the top as $f(x) = 6x^{2} - 5x - 12$. The leftover $b$ is the top\'s value where $2x + 3$ is 0, so type $f(-3 / 2)$. At $x = 0$ the top is $3a + b$, so $a$ is $(f(0) - f(-3 / 2)) / 3$. Type that and add the two.',
+  'adv-hard-002': 'Test with numbers. Let $a$ stand for $x$. Type $a = 2$ and $h = 3$, then type $(1 / a - 1 / (a + h)) / h$. Type each choice with $a$ in place of $x$ and match the value.',
+  'adv-hard-003': 'Compare the two forms at $t = 12$. The first multiplies by $(1 / 2)^{12 / 24}$ and the second by $1 - r$. Type $1 - (1 / 2)^{12 / 24}$ to get $r$, then type each choice and match the decimal.',
+  'adv-hard-005': 'Meeting at one point means the parabola minus the line just touches the x-axis. Leave out $c$: type $y = 2x^{2} - 12x - (4x - 21)$ and click its lowest point. It is at $-11$, and $c$ has to lift it to 0.',
+  'adv-hard-006': 'Type $f(x) = $ the left side minus the right side. Then type $f$ of each choice, such as $f(4)$. The answer gives 0. The choices 3 and $-3$ show undefined, because they make a bottom equal 0.',
+  'adv-hard-008': 'Type $f(x) = (x - 3)(x + 7)$, then $g(x) = f(x - 2) + 5$. Zoom out, click the lowest point of $g$, and read its $y$.',
+  'adv-hard-009': 'Crossing at 2 means $q(2) = 0$. Type $2^{3} + 2^{2}x_1 - 11(2) + 30 \\sim 0$, with $x_1$ standing for $k$. Then type $y = x^{3} + kx^{2} - 11x + 30$ with that number for $k$ and click the crossing farthest to the right.',
+  'adv-hard-010': 'Equal values at 2 and 10 put the top halfway between, at $x = 6$, where $P$ is 30. Type $30 + x_1(2 - 6)^{2} \\sim 14$. Then type $30 + x_1(4 - 6)^{2}$ on the next line to get $P(4)$.',
+  'adv-hard-016': 'Zeros at $-1$ and 5 mean $f(x) = a(x + 1)(x - 5)$. Use $f(2) = 18$: type $x_1(2 + 1)(2 - 5) \\sim 18$, with $x_1$ standing for $a$. Then type $x_1(0 + 1)(0 - 5)$ on the next line to get $f(0)$.',
+  'adv-medium-006': 'Type $f(x) = x^{2} - 3$ and $g(x) = x - 4$, then $h(x) = f(g(x)) + 5$. Type each choice as $y = $ and pick the one whose graph lands exactly on top of $h$.',
+  'adv-medium-009': 'Use $x$ for the height, so the length is $2x + 5$. Type $y = x(2x + 5)$ and $y = 12$, zoom out until you see them cross, and click the crossing on the right. Its $x$ is the height.',
+  'adv-medium-015': 'In one hour the pumps drain $1 / x$ and $1 / (x + 2)$ of the pond, and together $1 / 2.4$. Type $y = 1 / x + 1 / (x + 2)$ and $y = 1 / 2.4$, and click the crossing where $x$ is positive.',
 
   /* ------------------------------------------------------------ algebra */
   'alg-easy-004': 'The slope is the change in $y$ over the change in $x$. Type $(5 - (-4)) / (3 - 0)$ and read it.',
@@ -74,6 +99,21 @@ const TIPS = {
   'alg-medium-012': 'Use x1 for the minutes pump A runs. Pump B runs 6 minutes less. Type $4x_1 + 6(x_1 - 6) \\sim 104$ and read $x_1$.',
   'alg-medium-017': 'Put in the 5 microphones and find where the money runs out: type $35x_1 + 60(5) \\sim 400$. Then round $x_1$ down.',
   'alg-medium-018': 'Put in the 6 soil crates and find where the cooler is full: type $7.5(6) + 12x_1 \\sim 90$. Then round $x_1$ down.',
+  'alg-easy-001': 'Type the equation with x1 for $x$ and ~ for the equals sign: $7x_1 - 5 \\sim 30$. Desmos shows $x_1$.',
+  'alg-easy-002': 'Type the equation with x1 for $T$ and ~ for the equals sign: $3(x_1 - 4) \\sim 24$. Desmos shows $x_1$.',
+  'alg-easy-003': 'Type $f(x) = 6x + 10$. The cost of one more hour is the change from one hour to the next: type $f(1) - f(0)$.',
+  'alg-easy-005': 'You know the output, 12, and need the input. Type $\\frac{x_1}{4} + 3 \\sim 12$ and read $x_1$.',
+  'alg-easy-008': 'A graph crosses the x-axis where $y = 0$. Type $4x_1 + 5(0) \\sim 60$ and read $x_1$.',
+  'alg-easy-009': 'Find the edge first: type $4x_1 + 9 \\sim 41$. Because the sign is $\\le$, the edge itself counts, and it is the greatest value that works.',
+  'alg-easy-014': 'Type $C(t) = 4t + 3$, then $C(5)$, and read the cost of 5 hours.',
+  'alg-hard-002': 'No solution means the $x$ parts match and the plain numbers do not. The left side has $\\frac{3}{4} * 8$ of $x$ and the right side has $c + \\frac{1}{2}$. Type $\\frac{3}{4} * 8 - \\frac{1}{2}$ to get $c$.',
+  'alg-hard-003': 'Parallel lines written as $ax + by = c$ have the same $a / b$. For $5x - 2y = 8$ that is 5 over $-2$. Type $5 / (-2)$ and match it with the choices. The point is not needed.',
+  'alg-hard-006': 'Add the two orders together: 11 crates of apples and 11 crates of pears. So one of each costs the total divided by 11. Type $(258 + 237) / 11$.',
+  'alg-hard-012': 'Lines are perpendicular when the $x$ numbers multiplied, plus the $y$ numbers multiplied, make 0. Type $4 * 3 + x_1 * (-2) \\sim 0$, with $x_1$ standing for $k$.',
+  'alg-hard-013': 'The slope of $6x + 3y = 11$ is $-6 / 3$, and a parallel line has the same slope. Start at $f(-2) = 7$ and go to 5: type $7 + (-6 / 3)(5 - (-2))$.',
+  'alg-hard-017': 'The fewest wooden markers means exactly 35 in all, with the rest steel. Type $2.5x_1 + 4(35 - x_1) \\sim 120$. Round $x_1$ up this time, because fewer wooden ones would go over the budget.',
+  'alg-medium-013': 'Type the equation as printed and click the two points where the line crosses the axes. Then type the $x$ of the first minus the $y$ of the second, with the negative in parentheses.',
+  'alg-medium-016': 'Type both equations as printed and click the point where the lines cross. The question asks for its $x$.',
 
   /* ----------------------------------------------------------- geometry */
   'geo-easy-002': 'The second tank has radius $2 * 5 = 10$ and height 8. Type $\\pi * 10^{2} * 8$, then type each choice and match the decimal. Type pi for $\\pi$.',
@@ -102,6 +142,22 @@ const TIPS = {
   'geo-medium-015': 'Tangent is the height over the 80 meters. Set Desmos to degrees first: click the wrench and choose Degrees. Then type $80 * \\tan(55)$.',
   'geo-medium-017': 'Type the equation as printed and click the top and bottom points of the circle, $(4, 5)$ and $(4, -7)$. The center is halfway between them and the radius is half the distance. Add the three numbers.',
   'geo-medium-018': 'The area of a sector is half the radius times the arc. Type $\\frac{1}{2} * 12 * 15$.',
+  'geo-easy-011': 'Use the depth of the water, 30, not the height of the tank. Type $60 * 30 * 30 / 1000$ to get liters.',
+  'geo-easy-012': 'A cube has 6 equal faces, so one edge is $\\sqrt{150 / 6}$. Type $(\\sqrt{150 / 6})^{3}$ to get the volume.',
+  'geo-hard-002': 'The solvent makes a smaller cone of the same shape, $8 / 12$ as big. Volume goes by the cube, so the empty part is $1 - (8 / 12)^{3}$. Type that, then type each choice and match the decimal.',
+  'geo-hard-006': 'The altitude squared equals the two pieces multiplied. If the short piece is $s$, then $4s^{2} = 6^{2}$, so $s = \\sqrt{6^{2} / 4}$. The whole side is 5 of those: type $5\\sqrt{6^{2} / 4}$.',
+  'geo-hard-008': 'The two tangents make right angles with the radii, so the angle at the center is $180 - 50$. Type $(180 - 50) / 360 * 2\\pi * 9$, then type each choice and match the decimal.',
+  'geo-hard-009': 'The big triangle has side $6 + 4 = 10$, so its area is $45 * (10 / 6)^{2}$. Take away the small triangle: type $45 * (10 / 6)^{2} - 45$.',
+  'geo-hard-011': 'The sphere is 6 across, and that is the corner-to-corner length of the small cube, which is its edge times $\\sqrt{3}$. Type $(6 / \\sqrt{3})^{3}$, then type each choice and match the decimal.',
+  'geo-hard-013': 'Cut the triangle in half from $A$. Each half has an 18 degree angle and a longest side of 1. Set Desmos to degrees with the wrench, then type $2\\sin(18)$ and round to three decimals.',
+  'geo-hard-014': 'The small triangle\'s side is 2 parts out of $2 + 3 = 5$, so its area is $(2 / 5)^{2}$ of the whole. The 63 is the rest: type $63 / (1 - (2 / 5)^{2})$.',
+  'geo-hard-015': 'In the small triangle with angle $A$, the altitude 12 is across from $A$, so $AC = 12 / (3 / 5) = 20$. With sine $\\frac{3}{5}$, cosine is $\\frac{4}{5}$, and $AB$ is $AC$ over the cosine: type $20 / (4 / 5)$.',
+  'geo-hard-016': 'At 45 degrees the height equals the distance to the tree. So at first she was the height plus 24 away. Type $\\frac{x_1}{x_1 + 24} \\sim \\frac{3}{5}$ and read $x_1$.',
+  'geo-hard-017': 'Type the circle and click its top and bottom points. The center is halfway between them, $(2, -3)$. The radius to $(6, 0)$ has slope $\\frac{3}{4}$, so the tangent has slope $-\\frac{4}{3}$. Type $y = -\\frac{4}{3}(x - 6)$ and click where it crosses the y-axis.',
+  'geo-medium-012': 'First get the height from the slant height and half the base: $\\sqrt{10^{2} - 6^{2}}$. Then type $12^{2} * \\sqrt{10^{2} - 6^{2}} / 3$.',
+  'geo-medium-013': 'The angle at $R$ inside the triangle is $180 - 112$, and the angle at $Q$ is the same because $PQ = PR$. Type $180 - 2(180 - 112)$.',
+  'geo-medium-014': 'Areas go by the ratio of the sides, squared. The triangle you want goes on top: type $45 * (6 / 9)^{2}$.',
+  'geo-medium-016': '$A$ and $B$ add to 90, so $\\sin A = \\cos B$. Type $2x_1 - 0.2 \\sim x_1 + 0.2$, then $s = 2x_1 - 0.2$ on the next line to get the sine. The cosine is $\\sqrt{1 - s^{2}}$, so type $s / \\sqrt{1 - s^{2}}$ for the tangent.',
 
   /* ------------------------------------------------------ data analysis */
   'psda-easy-001': 'The speed is per second, so turn 4 minutes into seconds on the same line: type $3 * 4 * 60$.',
@@ -128,6 +184,21 @@ const TIPS = {
   'psda-medium-013': 'The removed sample is the old total minus the new total: type $9 * 14 - 8 * 12.5$.',
   'psda-medium-015': 'The line of best fit goes through the two means, $(70, 130)$. Start there and go up by the slope: type $130 + 3.2(85 - 70)$.',
   'psda-medium-016': '"Or" means count everyone who fits either one, but only once. That is all the blue seedlings plus the red ones that germinated, out of all 240: type $(150 + 63) / 240$. Then type each choice and match the decimal.',
+  'psda-easy-003': '15% off leaves 85%. Type $80 * 0.85$.',
+  'psda-easy-005': 'Type the list, $L = [41, 55, 47, 38, 52, 44, 49, 43]$, then max(L) - min(L).',
+  'psda-easy-009': 'The interval is the estimate minus the margin, up to the estimate plus the margin. Type $42 - 3$ and $42 + 3$.',
+  'psda-easy-012': 'Down 15% leaves 85%. Type $8000 * 0.85$.',
+  'psda-easy-016': 'The margin of error is half the width of the interval. Type $(11.7 - 8.3) / 2$.',
+  'psda-hard-001': 'Test with easy numbers: $r = 1$ and $k = 1$. The pump has to push out $1000 / 0.8$ liters at 1 liter per second, and there are 3600 seconds in an hour. Type $1000 / 0.8 / 3600$, then type each choice with 1 for $k$ and $r$ and match the decimal.',
+  'psda-hard-003': 'Find the new percent, then take away the old one. The racers grew to $3200 * 0.45 * 1.6$ and the club to $3200 * 1.25$. Type $100 * \\frac{3200 * 0.45 * 1.6}{3200 * 1.25} - 45$.',
+  'psda-hard-004': 'With 70 guests, the middle ones are the 35th and 36th. Count up from the smallest: type $14 + 19$ for the guests who stayed 1 or 2 nights, then $14 + 19 + 11$ to add the ones who stayed 3. See which group holds the 35th and 36th.',
+  'psda-hard-008': 'Get the range for one tree, then multiply by all the trees. Type $5000(46.5 - 3.2)$ and $5000(46.5 + 3.2)$.',
+  'psda-hard-010': 'Copper is 3 of the 8 parts in alloy X and 7 of the 10 parts in alloy Y. The copper has to be half of everything: type $\\frac{3}{8} * 400 + \\frac{7}{10}x_1 \\sim 0.5(400 + x_1)$ and read $x_1$.',
+  'psda-hard-014': 'Count ordered pairs. Both black is $5 * 4$. All pairs are $8 * 7$, and the ones with no black are $3 * 2$. Type $\\frac{5 * 4}{8 * 7 - 3 * 2}$.',
+  'psda-hard-015': 'Find where the two ranges come closest. Type $54 - 3.5$ for the bottom of Ardmore\'s and $49 + 3.4$ for the top of Belton\'s. If the bottom of one is below the top of the other, they overlap, and the two cities could be the same.',
+  'psda-medium-002': 'Find the team entries in each division, add them, and divide by all the entries. Type $100 * \\frac{0.35 * 240 + 0.55 * 160}{240 + 160}$.',
+  'psda-medium-005': 'Type $5.6 - 0.45$ and $5.6 + 0.45$ to get the interval. It is about the mean for all households in the city, not about each household, and not about the whole state.',
+  'psda-medium-014': 'Each hour multiplies the count by the same number: type $600 / 500$, which is 1.2. Then type $500 * 1.2^{5}$ for 5 hours.',
 };
 
 export const BANK_TIPS = Object.fromEntries(Object.entries(TIPS).map(([id, text]) => [`math-${id}`, text]));

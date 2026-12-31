@@ -10,7 +10,7 @@ import { GENERATORS, generate } from '../js/gen/index.js';
 import { isKnownCommand } from '../js/mathtext.js';
 import { mainSteps } from '../js/steps.js';
 import { DESMOS_LESSONS, DESMOS_BASICS, desmosTipFor } from '../js/desmos-lessons.js';
-import { BANK_TIPS, TYPE_TIP_FITS } from '../js/desmos-bank.js';
+import { BANK_TIPS, NOTHING_TO_TYPE, TYPE_TIP_FITS } from '../js/desmos-bank.js';
 import { lessonsForQuestion } from '../js/taught.js';
 import { BASICS } from '../js/basics/index.js';
 import { courseLessons } from '../js/views/learn.js';
@@ -141,17 +141,17 @@ check('a bank question gets its own Desmos tip, or its type\'s when that was che
   assert(!desmosTipFor({ id: 'rw-1', section: 'rw' }, ['rw-bnd-join']), 'Reading and Writing got a tip');
 });
 
-check('every bank question whose type has a Desmos lesson was checked', () => {
+check('every Math question in the bank has a checked Desmos tip, unless there is nothing to type', () => {
   for (const q of bankMath) {
-    const ids = lessonsForQuestion(q);
-    if (ids.length !== 1 || !DESMOS_LESSONS[ids[0]]) continue;
-    assert(TYPE_TIP_FITS.has(q.id) !== Boolean(BANK_TIPS[q.id]), `${q.id} needs exactly one of a tip or a "fits" mark`);
+    const marks = [TYPE_TIP_FITS.has(q.id), Boolean(BANK_TIPS[q.id]), NOTHING_TO_TYPE.has(q.id)].filter(Boolean).length;
+    assert(marks === 1, `${q.id} is marked ${marks} times`);
+    assert(Boolean(desmosTipFor(q, lessonsForQuestion(q))) !== NOTHING_TO_TYPE.has(q.id), `${q.id} shows the wrong thing`);
   }
 });
 
 check('bank tips name real questions and their math is well formed', () => {
   const known = new Set(bankMath.map((q) => q.id));
-  for (const id of [...TYPE_TIP_FITS, ...Object.keys(BANK_TIPS)]) assert(known.has(id), `${id} is not in the bank`);
+  for (const id of [...TYPE_TIP_FITS, ...NOTHING_TO_TYPE, ...Object.keys(BANK_TIPS)]) assert(known.has(id), `${id} is not in the bank`);
   for (const [id, t] of Object.entries(BANK_TIPS)) assert(!badMath(t), `${id}: ${badMath(t)}`);
 });
 
