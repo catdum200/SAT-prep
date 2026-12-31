@@ -9,17 +9,17 @@ import * as db from '../db.js';
 import { PRACTICE_MODES } from '../framework.js';
 import { isAttempted } from '../check.js';
 import { weakLessons } from '../taught.js';
-import { knownNow } from './learn.js';
+import { knownNow, checkNow } from './learn.js';
 
 /** Sets that ask only about what you have been taught. Topic practice and timed tests cover everything. */
 const TAUGHT_ONLY = new Set(['skill', 'mixed', 'science', 'drill', 'review']);
 
-/** Adds what you have been taught and which lessons need more practice. */
+/** Adds what you have been taught, which lessons need more practice, and which to keep fresh. */
 async function withTaught({ alsoTaught = [], ...config }) {
   if (!TAUGHT_ONLY.has(config.mode)) return config;
   const attempts = await db.allAttempts();
   const known = await knownNow({ attempts, also: alsoTaught });
-  return { ...config, known, weak: weakLessons(attempts, known) };
+  return { ...config, known, weak: weakLessons(attempts, known), warm: [...(await checkNow(attempts)).passed] };
 }
 
 export async function launch(ctx, config, event) {

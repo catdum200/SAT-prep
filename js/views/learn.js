@@ -44,6 +44,7 @@ import { registerPane } from '../tutor-context.js';
 import { noteLearned, isTodaysLearn, taughtSkills, nextLesson } from '../hour.js';
 import { skillStats } from '../mastery.js';
 import { knownLessons, lessonsForQuestion } from '../taught.js';
+import { checkResults } from '../check.js';
 import { RW_LESSONS } from '../rw-lessons.js';
 import { BASICS, UNIT_ORDER, isBasics } from '../basics/index.js';
 import { renderFigure } from '../figure.js';
@@ -105,14 +106,20 @@ export function findLesson(id) {
   return courseLessons().find((l) => l.id === id) || null;
 }
 
+/** What your "What do I know?" tests say about each lesson (check.js). */
+export async function checkNow(attempts = null) {
+  return checkResults(attempts || await db.allAttempts(), courseLessons());
+}
+
 /**
- * Skills you have been taught so far: an SAT lesson learned, or Familiar or
- * better from practice (hour.taughtSkills). New flashcards and the hour's
+ * Skills you have been taught so far: an SAT lesson learned, or known from
+ * "What do I know?", or Familiar or better from practice (hour.taughtSkills). New flashcards and the hour's
  * quizzes stick to these.
  */
 export async function taughtNow(stats = null) {
-  const levels = stats || skillStats(await db.allAttempts());
-  return taughtSkills({ lessons: courseLessons(), solved: solvedSet(), stats: levels });
+  const attempts = await db.allAttempts();
+  const { passed } = await checkNow(attempts);
+  return taughtSkills({ lessons: courseLessons(), solved: new Set([...solvedSet(), ...passed]), stats: stats || skillStats(attempts) });
 }
 
 /**
@@ -121,8 +128,10 @@ export async function taughtNow(stats = null) {
  * the hour opens its quiz after a lesson even if you missed its question.
  */
 export async function knownNow({ attempts = null, also = [] } = {}) {
-  const stats = skillStats(attempts || await db.allAttempts());
-  return knownLessons({ lessons: courseLessons(), solved: new Set([...solvedSet(), ...also]), stats });
+  const all = attempts || await db.allAttempts();
+  return knownLessons({
+    lessons: courseLessons(), solved: new Set([...solvedSet(), ...also]), stats: skillStats(all), check: await checkNow(all),
+  });
 }
 
 /** Links to lessons, as "A, B and C". */
@@ -148,14 +157,14 @@ export function missNote(question, known, { holdOnly = false } = {}) {
  * you have not learned (basics first), or else the course's next lesson, the
  * one the daily hour would teach, in one section or in both.
  */
-export function nextLessonFor({ skill = null, section = null, stats = new Map() } = {}) {
+export function nextLessonFor({ skill = null, section = null, stats = new Map(), check = null } = {}) {
   const solved = solvedSet();
   if (skill) {
     const own = lessonsForSkill(skill);
     return own.find((l) => !solved.has(l.id)) || own[0] || null;
   }
   const lessons = courseLessons().filter((l) => !section || l.section === section);
-  return nextLesson({ lessons, solved, stats });
+  return nextLesson({ lessons, solved, stats, check });
 }
 
 /** On an SAT lesson, a pointer back to the skill's basics while any are unlearned. */

@@ -141,6 +141,30 @@ export function taughtSkills({ lessons = [], solved = new Set(), stats = new Map
   return out;
 }
 
+/** Your "What do I know?" results (check.js, checkResults) before any test. */
+const NO_CHECK = { verdicts: new Map(), passed: new Set(), ts: 0 };
+
+/** Lessons left for last because you know them already, while others are open. */
+function setAside(lessons, solved, { passed }) {
+  return lessons.some((l) => !solved.has(l.id) && !passed.has(l.id)) ? passed : new Set();
+}
+
+/** How much you need an SAT lesson: 0 missed, 1 not checked, 2 shaky. */
+const ownNeed = (l, { verdicts }) => ({ dont: 0, shaky: 2 })[verdicts.get(l.id)] ?? 1;
+
+/**
+ * A skill's first unit (unitLessons), but after a test the SAT lesson that
+ * goes with the basics is the one you need most, not simply the first.
+ */
+function unitToTeach(lessons, skill, solved, results) {
+  const unit = unitLessons(lessons, skill);
+  if (!results.verdicts.size) return unit;
+  const sat = lessons.filter((l) => l.skill === skill && !isBasics(l));
+  const best = sat.find((l) => solved.has(l.id))
+    || sat.filter((l) => !results.passed.has(l.id)).sort((a, b) => ownNeed(a, results) - ownNeed(b, results))[0];
+  return [...unit.filter(isBasics), ...(best ? [best] : [])];
+}
+
 /**
  * The course is every lesson in both sections: for each skill, its basics
  * (the idea from scratch, for someone who knows only arithmetic), then its
@@ -161,31 +185,43 @@ export function taughtSkills({ lessons = [], solved = new Set(), stats = new Map
  *      before; then the highest-value weakest skill. Without a ready one, the
  *      easiest of the rest.
  *
+ * With `check`, your "What do I know?" results come before all of this but 1:
+ * types you missed are taught first, then ones not checked, then shaky ones,
+ * and what you know waits until the rest is learned.
+ *
  * Returns null once every lesson is learned.
  *   lessons      every lesson in course order [{ id, skill, section?, difficulty, kind? }]
  *   solved       ids of learned lessons
  *   stats        Map of skill stats (mastery.skillStats)
  *   recentFocus  skills taught on the last few days, newest first
  */
-export function nextLesson({ lessons = [], solved = new Set(), stats = new Map(), recentFocus = [] } = {}) {
-  const open = lessons.filter((l) => !solved.has(l.id));
+export function nextLesson({ lessons = [], solved = new Set(), stats = new Map(), recentFocus = [], check = null } = {}) {
+  const results = check || NO_CHECK;
+  const done = new Set([...solved, ...setAside(lessons, solved, results)]);
+  const open = lessons.filter((l) => !done.has(l.id));
   if (!open.length) return null;
+
+  // Basics count as needed as the neediest lesson after them.
+  const needOf = (l) => (isBasics(l)
+    ? Math.min(...open.filter((x) => x.skill === l.skill && !isBasics(x)).map((x) => ownNeed(x, results)), 2)
+    : ownNeed(l, results));
 
   const order = rankSkills(stats).map((s) => s.skill);
   const rankOf = (skill) => { const i = order.indexOf(skill); return i < 0 ? order.length : i; };
   const share = (section) => {
     const all = lessons.filter((l) => sectionOf(l) === section);
-    return all.filter((l) => solved.has(l.id)).length / all.length;
+    return all.filter((l) => done.has(l.id)).length / all.length;
   };
+  const onlyShaky = (section) => Number(open.filter((l) => sectionOf(l) === section).every((l) => needOf(l) === 2));
   const bestRank = (section) => Math.min(...open.filter((l) => sectionOf(l) === section).map((l) => rankOf(l.skill)));
   const sections = [...new Set(open.map(sectionOf))]
-    .sort((a, b) => share(a) - share(b) || bestRank(a) - bestRank(b));
+    .sort((a, b) => onlyShaky(a) - onlyShaky(b) || share(a) - share(b) || bestRank(a) - bestRank(b));
 
   for (const section of sections) {
     for (const skill of new Set(lessons.filter((l) => sectionOf(l) === section).map((l) => l.skill))) {
-      const unit = unitLessons(lessons, skill);
-      const rest = unit.filter((l) => !solved.has(l.id));
-      if (rest.length && rest.length < unit.length) return rest[0];
+      const unit = unitToTeach(lessons, skill, solved, results);
+      const rest = unit.filter((l) => !done.has(l.id));
+      if (rest.length && unit.some((l) => solved.has(l.id))) return rest[0];
     }
   }
 
@@ -193,9 +229,9 @@ export function nextLesson({ lessons = [], solved = new Set(), stats = new Map()
   const candidates = (section, avoidRecent) => {
     const firstOpen = new Map();
     for (const l of open) {
-      if (sectionOf(l) !== section || firstOpen.has(l.skill)) continue;
-      if (avoidRecent && skip.has(l.skill)) continue;
-      firstOpen.set(l.skill, l);
+      if (sectionOf(l) !== section || (avoidRecent && skip.has(l.skill))) continue;
+      const have = firstOpen.get(l.skill);
+      if (!have || (!isBasics(have) && needOf(l) < needOf(have))) firstOpen.set(l.skill, l);
     }
     return [...firstOpen.values()];
   };
@@ -207,28 +243,35 @@ export function nextLesson({ lessons = [], solved = new Set(), stats = new Map()
   }
   if (!pool.length) pool = candidates(sections[0], false);
 
-  const firstSat = (skill) => lessons.find((x) => x.skill === skill && !isBasics(x));
+  const firstSat = (skill) => lessons.find((x) => x.skill === skill && !isBasics(x) && (solved.has(x.id) || !done.has(x.id)));
   const ready = (l) => {
     const level = stats.get(l.skill)?.level ?? 0;
     return isBasics(l) || firstSat(l.skill) === l
       || (DIFF_RANK[l.difficulty] ?? 0) <= DIFF_RANK[difficultyForLevel(level)];
   };
-  const learnedIn = (skill) => lessons.filter((x) => x.skill === skill && !isBasics(x) && solved.has(x.id)).length;
+  const learnedIn = (skill) => lessons.filter((x) => x.skill === skill && !isBasics(x) && done.has(x.id)).length;
   const posOf = (skill) => lessons.findIndex((x) => x.skill === skill);
   return pool
     .map((l) => ({
       l,
+      need: needOf(l),
       ready: ready(l),
       learned: learnedIn(l.skill),
       pos: posOf(l.skill),
       diff: DIFF_RANK[l.difficulty] ?? 0,
       rank: rankOf(l.skill),
     }))
-    .sort((a, b) => (b.ready - a.ready)
+    .sort((a, b) => (a.need - b.need)
+      || (b.ready - a.ready)
       || (a.ready ? a.learned - b.learned : a.diff - b.diff)
       || (a.ready && a.learned === 0 ? a.pos - b.pos : 0)
       || a.rank - b.rank
       || a.diff - b.diff)[0].l;
+}
+
+/** Skills with an SAT lesson you know from "What do I know?". */
+export function skillsPassed(lessons, { passed }) {
+  return new Set(lessons.filter((l) => !isBasics(l) && passed.has(l.id)).map((l) => l.skill));
 }
 
 /** About one day in seven is a pacing day, which has no lesson. */
@@ -291,6 +334,7 @@ export function courseProgress({ lessons = [], solved = new Set(), testDate = nu
  *   solved        ids of learned lessons
  *   hoursDone     finished hours before today
  *   daysSinceTimed  whole days since the last timed module or test, or null
+ *   check         your "What do I know?" results (check.js, checkResults), or null
  *
  * Today's first lesson is the course's next one (nextLesson), and its skill
  * is the focus. Once the course is done, the focus goes back to the weakest
@@ -303,8 +347,10 @@ export function courseProgress({ lessons = [], solved = new Set(), testDate = nu
  */
 export function choosePlan({
   day, stats, recentFocus = [], lessons = [], lessonsFor = null, solved = new Set(),
-  hoursDone = 0, daysSinceTimed = null,
+  hoursDone = 0, daysSinceTimed = null, check = null,
 }) {
+  const results = check || NO_CHECK;
+  const aside = setAside(lessons, solved, results);
   const recent = recentFocus.slice(0, RECENT_FOCUS);
   const forSkill = lessonsFor || ((skill) => lessons.filter((l) => l.skill === skill));
   const taken = new Set(solved);
@@ -337,13 +383,13 @@ export function choosePlan({
 
   // Today's lesson. A basics lesson brings the rest of its unit along.
   let focus;
-  const next = nextLesson({ lessons, solved, stats, recentFocus: recent });
+  const next = nextLesson({ lessons, solved, stats, recentFocus: recent, check });
   if (next) {
     focus = { skill: next.skill, section: sectionOf(next) };
     addLesson(next);
     if (isBasics(next)) {
-      for (const l of unitLessons(lessons, next.skill)) {
-        if (!taken.has(l.id) && lessonCount < MAX_LESSONS) addLesson(l);
+      for (const l of unitToTeach(lessons, next.skill, taken, results)) {
+        if (!taken.has(l.id) && !aside.has(l.id) && lessonCount < MAX_LESSONS) addLesson(l);
       }
     }
   } else {
@@ -360,7 +406,7 @@ export function choosePlan({
   }
 
   // Practice on today's skill, once it is taught (after an SAT lesson, not basics alone).
-  const taught = taughtSkills({ lessons, solved: taken, stats });
+  const taught = taughtSkills({ lessons, solved: new Set([...taken, ...results.passed]), stats });
   const focusTaught = !next || taught.has(focus.skill);
   if (slots.length === 1 && focusTaught) addQuiz(focus.skill, focus.section, 'skill');
 
@@ -371,7 +417,7 @@ export function choosePlan({
     const quizzed = slots.some((s) => s.kind === 'skill' && s.skill === focus.skill);
     const addMixed = (section) => {
       const allowed = new Set(taughtIn(section));
-      const picked = mixedQuizSkills(stats, { section, count: 4, allowed });
+      const picked = mixedQuizSkills(stats, { section, count: 4, allowed, keep: skillsPassed(lessons, results) });
       slots.push({
         step: 'mixed',
         kind: 'mixed',
@@ -401,7 +447,7 @@ export function choosePlan({
       choice[1]();
     } else {
       // Nothing taught to practise yet: the next lesson instead.
-      const more = nextLesson({ lessons, solved: taken, stats, recentFocus: [focus.skill, ...recent] });
+      const more = nextLesson({ lessons, solved: taken, stats, recentFocus: [focus.skill, ...recent], check });
       if (more) addLesson(more);
     }
   }
@@ -430,6 +476,9 @@ export function choosePlan({
     learn: slots[0],
     slots,
     pacing,
+    // Today's lessons are here because the test showed you need them.
+    fromTest: slots.some((s) => results.verdicts.get(s.id) === 'dont'),
+    checkTs: results.ts,
     learned: {},
     learnedAt: null,
     recentFocus: recentFocus.slice(0, RECENT_FOCUS),
@@ -626,11 +675,25 @@ export function daysSinceTimed(sessions, now = Date.now()) {
 /**
  * Today's plan: the saved one if it was made today, otherwise a new one built
  * from `inputs` (everything choosePlan takes except day and recentFocus).
+ * Finishing a "What do I know?" test rebuilds today's lessons around it, unless
+ * one is done already; then it counts from the next hour.
  */
 export async function todaysPlan(inputs) {
   const today = dayKey();
   const saved = await db.getMeta(PLAN_KEY, null);
-  if (saved && saved.day === today) return saved;
+  if (saved && saved.day === today) {
+    const newTest = (inputs.check?.ts || 0) > (saved.checkTs || 0);
+    if (!newTest || saved.pacing || lessonsWorked(saved).length) return saved;
+    const { number, startedAt, pacingSkipped } = saved;
+    const rebuilt = {
+      ...choosePlan({ ...inputs, day: today, recentFocus: saved.recentFocus || [] }),
+      pacing: null,
+      ...(number ? { number, startedAt } : {}),
+      ...(pacingSkipped ? { pacingSkipped } : {}),
+    };
+    await db.setMeta(PLAN_KEY, rebuilt);
+    return rebuilt;
+  }
   const days = await finishedDays();
   const plan = choosePlan({
     ...inputs,

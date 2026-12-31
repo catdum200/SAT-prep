@@ -50,6 +50,39 @@ export function reviewOutcome(r) {
 }
 
 /**
+ * What your tests say about each lesson, from every answer you have given:
+ *   verdicts  Map of lesson id to 'know', 'shaky' or 'dont' (latest test wins)
+ *   passed    ids of the lessons you know without being taught, plus a skill's
+ *             basics once you know at least half of its types that were asked
+ *   ts        when the latest test was finished, or 0
+ *
+ * One right answer is thin proof, so missing the same type later, in any quiz,
+ * turns "know" or "shaky" into "don't know".
+ */
+export function checkResults(attempts, lessons) {
+  const verdicts = new Map();
+  let ts = 0;
+  const inOrder = attempts
+    .filter((a) => a.answered !== false && a.mode !== 'lesson')
+    .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  for (const a of inOrder) {
+    const test = a.mode === 'check';
+    if (test) ts = a.ts || 0;
+    if (!test && a.correct) continue;
+    for (const id of lessonsForQuestion({ id: a.questionId })) {
+      if (test) verdicts.set(id, verdict({ value: true, correct: a.correct, knew: a.knew }));
+      else if (verdicts.has(id)) verdicts.set(id, 'dont');
+    }
+  }
+  const passed = new Set([...verdicts].filter(([, v]) => v === 'know').map(([id]) => id));
+  for (const basics of lessons.filter((l) => l.kind === 'basics')) {
+    const asked = lessons.filter((l) => l.skill === basics.skill && l.kind !== 'basics' && verdicts.has(l.id));
+    if (asked.length && asked.filter((l) => passed.has(l.id)).length * 2 >= asked.length) passed.add(basics.id);
+  }
+  return { verdicts, passed, ts };
+}
+
+/**
  * One question of each type: the first in `pool` that needs that lesson and no
  * other. `missing` lists the types the pool has no such question for.
  */

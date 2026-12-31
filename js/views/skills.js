@@ -11,7 +11,7 @@ import { DOMAINS, SECTIONS, skillBySlug } from '../framework.js';
 import { skillStats, rankSkills, LEVELS } from '../mastery.js';
 import { setRich } from '../mathtext.js';
 import { launch, generatorSkills } from './launch.js';
-import { lessonsForSkill, lessonRow, solvedSet, taughtNow, nextLessonFor, lessonsToRefresh } from './learn.js';
+import { lessonsForSkill, lessonRow, solvedSet, taughtNow, nextLessonFor, lessonsToRefresh, checkNow } from './learn.js';
 
 /* ------------------------------------------------------------ shared bits */
 
@@ -95,7 +95,7 @@ export async function renderSkills(ctx) {
         onclick: (e) => launch(ctx, { mode: 'skill', skills: [next.skill] }, e),
       }, 'Start skill quiz')));
   } else {
-    const lesson = nextLessonFor({ stats });
+    const lesson = nextLessonFor({ stats, check: await checkNow() });
     if (lesson) {
       page.appendChild(el('div', { class: 'resume' },
         el('div', { class: 'resume__text' },

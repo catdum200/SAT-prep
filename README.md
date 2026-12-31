@@ -404,6 +404,10 @@ it later. After each answer you rate how well you knew it from 1 to 5, or press
 "Just guessed"; "I don't know this at all" skips the answer. The results sort the
 types into know, shaky and don't know yet, each linked to its lesson. It does not
 change skill levels, and misses on lessons you have not learned stay on hold.
+From then on the daily hour teaches the types you missed first, then ones not
+checked, then shaky ones, and leaves what you know for last. What you know can
+come up in quizzes without a lesson, and a mixed quiz keeps about a quarter of
+its questions for it. Miss one of those later and it goes back to "don't know".
 
 1. **Skill quiz.** Five questions on one skill, easiest first, explanation after
    each.

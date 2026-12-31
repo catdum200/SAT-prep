@@ -124,6 +124,7 @@ export function gradeQuestion(question, response) {
  *     same kind of question comes back
  *   `known` — ids of the lessons you have been taught: quizzes keep to them
  *   `weak` — known lessons you keep missing, which get extra questions
+ *   `warm` — lessons you know from "What do I know?", kept fresh in mixed quizzes
  *   `limit` — question cap for untimed modes
  *   `immediateFeedback` — show the explanation after each answer
  *   `withBreak` — include the 10-minute break in a full-length run
@@ -348,12 +349,15 @@ async function buildUntimedSet(config, seed, rng) {
   return { questions: pool.slice(0, limit), generated: [] };
 }
 
+/** Share of a mixed quiz kept for lessons you knew in "What do I know?". */
+const WARM_SHARE = 1 / 4;
 /** Extra questions a missed lesson gets in one quiz. */
 const EXTRA_PER_LESSON = 3;
 
 /**
  * A quiz on lessons you have been taught (`config.known`), in this order:
- *  1. up to half of it on lessons you keep missing (`config.weak`);
+ *  1. up to half of it on lessons you keep missing (`config.weak`), then, in a
+ *     mixed quiz, a quarter on lessons you know already (`config.warm`);
  *  2. questions you have not seen, chosen the way the mode asks, with freshly
  *     generated Math ones where the bank has no more;
  *  3. only then, questions you have seen;
@@ -419,6 +423,17 @@ async function buildTaughtSet(config, limit, seed, rng) {
   }
   for (let turn = 0; turn < EXTRA_PER_LESSON; turn += 1) {
     add(extra.map((list) => list[turn]).filter(Boolean), Math.floor(limit / 2));
+  }
+
+  if (mode === 'mixed') {
+    const most = picks.length + Math.round(limit * WARM_SHARE);
+    const warm = shuffle((config.warm || []).filter((id) => !weak.includes(id)), rng);
+    for (const [i, id] of warm.entries()) {
+      if (picks.length >= most) break;
+      const own = unseen().filter((q) => lessonsForQuestion(q).includes(id));
+      add(own.length ? own.slice(0, 1)
+        : (await fresh(templates.filter((g) => lessonTemplates(id).includes(g)), 1, { seed: seed + 201 + i })).slice(0, 1), most);
+    }
   }
 
   /* 2: the rest of the quiz */

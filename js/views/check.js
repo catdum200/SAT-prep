@@ -120,7 +120,7 @@ export function checkSummary(entries) {
       el('div', { class: 'scorehero__label', text: 'You know' }),
       el('div', { class: 'scorehero__value', text: `${groups.know.length} of ${checked}` }),
       el('div', { class: 'scorehero__range', text: `types of question checked. ${groups.shaky.length} shaky, ${groups.dont.length} you don’t know yet.` })),
-    el('p', { class: 'muted', style: 'max-width:64ch', text: 'Each one links to its lesson. This is one question per type, so treat it as a first look. Anything you have not been taught stays out of Review until you learn its lesson.' }),
+    el('p', { class: 'muted', style: 'max-width:64ch', text: 'Each one links to its lesson. This is one question per type, so treat it as a first look. Your daily hour now teaches what you don’t know first and leaves what you know for last, and your quizzes still mix in some of what you know so it stays fresh. Anything you have not been taught stays out of Review until you learn its lesson.' }),
     GROUPS.filter((g) => groups[g.id].length).map((g) => el('section', { class: 'knowgroup', dataset: { group: g.id } },
       el('h2', { text: `${g.title} (${groups[g.id].length})` }),
       el('p', { class: 'muted small', text: g.note }),

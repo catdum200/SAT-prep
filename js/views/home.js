@@ -15,7 +15,8 @@ import { loadSkillStats } from './skills.js';
 import { launch, generatorSkills } from './launch.js';
 import { isTaught, questionTypes } from '../taught.js';
 import { renderCheckSetup } from './check.js';
-import { taughtNow, knownNow, nextLessonFor } from './learn.js';
+import { taughtNow, knownNow, checkNow, courseLessons, nextLessonFor } from './learn.js';
+import { skillsPassed } from '../hour.js';
 
 /* --------------------------------------------------------------- icons */
 
@@ -65,11 +66,13 @@ export async function renderModes(ctx) {
   const taughtIn = (section) => new Set([...taught].filter((s) => skillStats.get(s)?.section === section));
   const drillSkills = [...taughtIn('math')].filter((s) => gen.has(s));
   const known = await knownNow();
+  const check = await checkNow();
+  const keep = skillsPassed(courseLessons(), check);
   const scienceTaught = taught.size
     ? (await bank.selectByFilter({ contexts: ['science'], skills: [...taught] })).filter((q) => isTaught(q, known)).length
     : 0;
   const learnFirst = ({ icon: path, title, section, then }) => {
-    const lesson = nextLessonFor({ section, stats: skillStats });
+    const lesson = nextLessonFor({ section, stats: skillStats, check });
     const where = section ? SECTIONS[section].name : 'either section';
     return modeRow({
       icon: path,
@@ -115,7 +118,7 @@ export async function renderModes(ctx) {
         title,
         desc: 'Ten questions across the skills you have been taught in this section, weakest first, shuffled so you have to work out which method each one needs.',
         meta: '10 questions',
-        onClick: (e) => launch(ctx, { mode: 'mixed', skills: mixedQuizSkills(skillStats, { section, count: 4, allowed }) }, e),
+        onClick: (e) => launch(ctx, { mode: 'mixed', skills: mixedQuizSkills(skillStats, { section, count: 4, allowed, keep }) }, e),
       });
     }),
     taught.size ? modeRow({

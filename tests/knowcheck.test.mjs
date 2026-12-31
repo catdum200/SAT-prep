@@ -173,6 +173,49 @@ await step('it is saved the right way for levels and review', async () => {
   want(!saved.srs.includes(did.known.id), 'a known one was scheduled');
 });
 
+console.log('\n== what it changes ==');
+await step('today is rebuilt around what you missed, and known types join the quizzes', async () => {
+  const made = await page.evaluate(async () => {
+    const db = await import('/js/db.js');
+    const session = await import('/js/session.js');
+    const { lessonsForQuestion } = await import('/js/taught.js');
+    const { knownNow, checkNow, courseLessons } = await import('/js/views/learn.js');
+    // A finished test: everything known in Math but the last type.
+    const last = courseLessons().filter((l) => l.section === 'math' && l.kind !== 'basics').at(-1).id;
+    const s = await session.createSession({ mode: 'check' });
+    const qs = await session.resolveQuestions(s, s.stages[0].questionIds);
+    await db.recordAttempts(qs.map((q) => {
+      const known = lessonsForQuestion(q)[0] !== last;
+      return { sessionId: s.id, questionId: q.id, section: q.section, skill: q.skill, domain: q.domain, difficulty: q.difficulty, mode: 'check', answered: true, correct: known, knew: known ? 5 : 'none', guessed: false, ts: Date.now() };
+    }));
+    await session.abandonSession(s);
+    const check = await checkNow();
+    const quiz = await session.createSession({ mode: 'mixed', skills: ['Circles', 'Percentages', 'Linear functions', 'Area and volume'], limit: 12, known: await knownNow(), weak: [], warm: [...check.passed] });
+    const asked = (await session.resolveQuestions(quiz, quiz.stages[0].questionIds)).map(lessonsForQuestion);
+    await session.abandonSession(quiz);
+    return { last, asked, passed: [...check.passed] };
+  });
+  want(made.asked.length === 12, `${made.asked.length} questions`);
+  want(!made.asked.flat().includes(made.last), 'asked about the missed type before its lesson');
+  want(made.asked.filter((ids) => ids.every((id) => made.passed.includes(id))).length >= 3, 'too few on what you know');
+  await open('#/');
+  await page.waitForSelector('.hour');
+  const plan = await page.evaluate(async () => (await import('/js/db.js')).getMeta('hourPlan'));
+  want(plan.slots[0].id === made.last, `today teaches ${plan.slots[0].id}`);
+  want(/What do I know/.test(await page.locator('.hourintro').innerText()), 'does not say why');
+  await shot('today');
+  // Once a lesson is under way, a new test must not swap the plan.
+  const after = await page.evaluate(async (id) => {
+    const hour = await import('/js/hour.js');
+    const { courseLessons } = await import('/js/views/learn.js');
+    const { skillStats } = await import('/js/mastery.js');
+    await hour.noteLearned(id);
+    const p = await hour.todaysPlan({ stats: skillStats([]), lessons: courseLessons(), solved: new Set(), check: { ts: Date.now() + 1e6, passed: new Set(), verdicts: new Map() } });
+    return p.slots[0].id;
+  }, made.last);
+  want(after === made.last, 'the plan changed after a lesson was started');
+});
+
 console.log('\n== typed answers ==');
 await step('a typed answer turns the ratings on without losing your place', async () => {
   await start(/Math only/);

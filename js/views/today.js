@@ -11,7 +11,7 @@ import { el, formatDate, confirmDialog } from '../util.js';
 import * as db from '../db.js';
 import * as srs from '../srs.js';
 import * as session from '../session.js';
-import { isAttempted } from '../check.js';
+import { isAttempted, checkResults } from '../check.js';
 import { SECTIONS, PRACTICE_MODES, ALL_SKILLS, slugify } from '../framework.js';
 import { skillStats, mixedQuizSkills } from '../mastery.js';
 import { setRich } from '../mathtext.js';
@@ -47,12 +47,14 @@ export async function renderToday(ctx) {
   const lessons = courseLessons();
   const solved = solvedSet();
   // New flashcards and quizzes stick to the skills you have been taught.
-  const taught = hour.taughtSkills({ lessons, solved, stats });
+  const check = checkResults(attempts, lessons);
+  const taught = hour.taughtSkills({ lessons, solved: new Set([...solved, ...check.passed]), stats });
   const [plan, unseen] = await Promise.all([
     hour.todaysPlan({
       stats,
       lessons,
       solved,
+      check,
       daysSinceTimed: hour.daysSinceTimed(sessions),
     }),
     srs.unseenCards({ allowed: taught }),
@@ -89,7 +91,7 @@ export async function renderToday(ctx) {
       ? 'Done for today'
       : left === total ? `About ${total} minutes` : `About ${left} minutes left` }));
 
-  const intro = el('p', { class: 'hourintro', text: introText(plan, slots) });
+  const intro = el('p', { class: 'hourintro', text: introText(plan, slots) + (plan.fromTest && !plan.pacing ? ' Today’s lesson was picked because your “What do I know?” test showed you need it.' : '') });
 
   const steps = buildSteps(ctx, plan, status, { stats, dueL, dueQ, dueC, newLeft });
   const firstOpen = steps.find((s) => !s.done);
@@ -100,7 +102,7 @@ export async function renderToday(ctx) {
 
   if (finished) {
     leftCol.appendChild(doneCard(attempts, today, plan.number || 1));
-    const more = keepGoing(ctx, { plan, lessons, solved, stats, taught });
+    const more = keepGoing(ctx, { plan, lessons, solved, stats, taught, check });
     if (more) leftCol.appendChild(more);
   }
   const lessonsDone = slots.filter(isLessonSlot).every((s) => status[s.step]);
@@ -301,12 +303,12 @@ function doneCard(attempts, today, hours = 1) {
  * on its own (the one another hour would open with), and another quiz on
  * what you have been taught in today's skill's section.
  */
-function keepGoing(ctx, { plan, lessons, solved, stats, taught }) {
-  const first = hour.planSlots(hour.anotherHour(plan, { lessons, solved, stats }))[0];
+function keepGoing(ctx, { plan, lessons, solved, stats, taught, check }) {
+  const first = hour.planSlots(hour.anotherHour(plan, { lessons, solved, stats, check }))[0];
   const next = first?.kind === 'lesson' && !solved.has(first.id) ? findLesson(first.id) : null;
   const section = plan.focus.section;
   const allowed = new Set([...taught].filter((s) => stats.get(s)?.section === section));
-  const skills = allowed.size ? mixedQuizSkills(stats, { section, allowed }) : [];
+  const skills = allowed.size ? mixedQuizSkills(stats, { section, allowed, keep: hour.skillsPassed(lessons, check) }) : [];
   const levels = Object.fromEntries(skills.map((s) => [s, stats.get(s)?.level ?? 0]));
 
   const rows = el('ul', { class: 'keepgoing__list' });
@@ -315,7 +317,7 @@ function keepGoing(ctx, { plan, lessons, solved, stats, taught }) {
     onclick: async () => {
       another.disabled = true;
       try {
-        await hour.startAnotherHour({ lessons, solved, stats });
+        await hour.startAnotherHour({ lessons, solved, stats, check });
         ctx.navigate('#/', { reload: true });
       } catch (error) {
         console.warn('Could not start another hour:', error);

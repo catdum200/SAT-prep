@@ -123,9 +123,11 @@ export function recommendNext(stats, opts = {}) {
 /**
  * Three or four skills for an interleaved quiz: the weakest skills you have
  * started in one section, topped up with the next unstarted ones. `allowed`
- * (a Set of skill names) limits the quiz to skills you have been taught.
+ * (a Set of skill names) limits the quiz to skills you have been taught. One
+ * place goes to a skill from `keep`, the ones you know something of from "What
+ * do I know?", least recently practised first, so what you know stays fresh.
  */
-export function mixedQuizSkills(stats, { section, count = 4, allowed = null } = {}) {
+export function mixedQuizSkills(stats, { section, count = 4, allowed = null, keep = new Set() } = {}) {
   const ok = (s) => !allowed || allowed.has(s.skill);
   const pool = [...stats.values()].filter((s) => s.section === section && ok(s));
   const started = pool.filter((s) => s.level > 0 && s.level < 4)
@@ -134,6 +136,10 @@ export function mixedQuizSkills(stats, { section, count = 4, allowed = null } = 
   if (picked.length < count) {
     const rest = rankSkills(stats, { section, exclude: picked.map((s) => s.skill) }).filter(ok);
     picked.push(...rest.slice(0, count - picked.length));
+  }
+  if (picked.length > 1 && !picked.some((s) => keep.has(s.skill))) {
+    const warm = pool.filter((s) => keep.has(s.skill)).sort((a, b) => (a.lastTs || 0) - (b.lastTs || 0))[0];
+    if (warm) picked.splice(Math.min(picked.length, count - 1), 1, warm);
   }
   return picked.map((s) => s.skill);
 }

@@ -202,16 +202,21 @@ const isBasics = (lesson) => lesson.kind === 'basics';
  *    any SAT lesson there: you knew it already. Once you do learn one, only
  *    learned lessons count, or doing well on what you were taught would bring
  *    in what you were not.
+ *  - with `check` (check.js, checkResults), the lessons your "What do I
+ *    know?" test says you know. Those too switch off the rule above for their
+ *    skill, and a type you missed there is never let in by it.
  */
-export function knownLessons({ lessons, solved, stats = new Map() }) {
+export function knownLessons({ lessons, solved, stats = new Map(), check = null }) {
   const known = new Set();
   const bySkill = new Map();
   for (const l of lessons) bySkill.set(l.skill, [...(bySkill.get(l.skill) || []), l]);
   for (const [skill, own] of bySkill) {
     const satLearned = own.some((l) => !isBasics(l) && solved.has(l.id));
-    const testedOut = !satLearned && (stats?.get(skill)?.level ?? 0) >= 2;
+    const passedOne = own.some((l) => !isBasics(l) && check?.passed.has(l.id));
+    const testedOut = !satLearned && !passedOne && (stats?.get(skill)?.level ?? 0) >= 2;
     for (const l of own) {
-      if (solved.has(l.id) || testedOut || (satLearned && isBasics(l))) known.add(l.id);
+      const missed = check?.verdicts.has(l.id) && !check.passed.has(l.id);
+      if (solved.has(l.id) || check?.passed.has(l.id) || (testedOut && !missed) || (satLearned && isBasics(l))) known.add(l.id);
     }
   }
   return known;
@@ -233,23 +238,27 @@ const RECOVERED = 2;
  * Known lessons that need more practice: you missed a question on them and
  * have not had two right in a row since. Latest miss first. Answers on lesson
  * pages do not count, since the method was on screen, nor do lucky guesses.
+ * Right but shaky in "What do I know?" asks for practice too, after the misses.
  */
 export function weakLessons(attempts, known) {
   const run = new Map(); // lesson id -> { missedAt, right }
   const inOrder = attempts
-    .filter((a) => a.answered !== false && a.mode !== 'lesson' && !(a.guessed && a.correct))
+    .filter((a) => a.answered !== false && a.mode !== 'lesson')
     .sort((a, b) => (a.ts || 0) - (b.ts || 0));
   for (const a of inOrder) {
     const question = { id: a.questionId };
     if (!isTaught(question, known)) continue;
     for (const id of lessonsForQuestion(question)) {
-      if (!a.correct) run.set(id, { missedAt: a.ts || 0, right: 0 });
+      if (!a.correct) run.set(id, { missedAt: a.ts || 0, right: 0, shaky: false });
+      else if (a.guessed || a.knew <= 3) {
+        if (!run.has(id)) run.set(id, { missedAt: a.ts || 0, right: 0, shaky: true });
+      }
       else if (run.has(id)) run.get(id).right += 1;
     }
   }
   return [...run]
     .filter(([, r]) => r.right < RECOVERED)
-    .sort((a, b) => b[1].missedAt - a[1].missedAt)
+    .sort((a, b) => a[1].shaky - b[1].shaky || b[1].missedAt - a[1].missedAt)
     .map(([id]) => id);
 }
 
