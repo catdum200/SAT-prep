@@ -155,8 +155,14 @@ await step('worked example is guarded until its last step; figures go as PNGs', 
   if (!/\[Figure \d, attached as an image/.test(s.screen) && !/Figure: attached as Figure \d/.test(s.screen)) {
     throw new Error('figures not referenced in the text');
   }
+  if (!/Steps shown so far: 1 of [2-9]/.test(s.screen)) throw new Error('wrong step count');
+  await page.click('.example button:has-text("Show next step")');
+  s = await snap();
+  if (!s.guard.hidden || !/Steps shown so far: 2 of [2-9]/.test(s.screen)) throw new Error('step count did not follow the Desmos steps');
+  if (/Answer: choice/.test(s.screen)) throw new Error('the answer line leaked');
   await page.click('.example button:has-text("Show all steps")');
   s = await snap();
+  if (s.screen.indexOf('Steps with Desmos:') > s.screen.indexOf('Steps by hand:')) throw new Error('Desmos steps should come first');
   if (!s.screen.includes('Worked example, all steps shown: ANSWER SHOWN')) throw new Error('example not released');
 });
 await step('maths comes through as LaTeX', async () => {

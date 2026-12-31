@@ -5,8 +5,9 @@
  * Math: each question generator (js/gen) is one kind of problem and carries
  * the lesson text: what the problem looks like, the method, and the usual
  * trap. Its questions supply worked examples and practice with fresh numbers,
- * and every question carries its own steps, by hand and with Desmos, built
- * from the same numbers. A grid-in twin of a lesson (lesson.sameAs) is folded
+ * and every question carries its own steps, with Desmos and by hand, built
+ * from the same numbers. Where Desmos can do the problem, its idea, steps and
+ * trap (js/desmos-lessons.js) are the lesson, and by hand waits in a fold. A grid-in twin of a lesson (lesson.sameAs) is folded
  * into that lesson and shows up in its practice.
  *
  * Reading and Writing (js/rw-lessons.js): each lesson is one rule or method
@@ -37,8 +38,9 @@ import { getCalculator } from '../calculator.js';
 import { openReference } from '../reference.js';
 import { renderStimulus, renderQuestionPane } from './question.js';
 import {
-  stepList, stepFigure, desmosSwitch, showDesmosMethods, NO_DESMOS_NOTE,
+  stepList, stepFigure, desmosSwitch, showDesmosMethods, mainSteps, byHandFold, openDesmosButton, NO_DESMOS_NOTE,
 } from '../steps.js';
+import { DESMOS_LESSONS, DESMOS_BASICS } from '../desmos-lessons.js';
 import { slugify, DOMAINS, SECTIONS, SECTION_ORDER } from '../framework.js';
 import { registerPane } from '../tutor-context.js';
 import { noteLearned, isTodaysLearn, taughtSkills, nextLesson } from '../hour.js';
@@ -361,14 +363,19 @@ export function renderLesson(ctx, id) {
 
   const page = el('div', { class: 'page lesson' });
   const hour = lessonBack(ctx, page, lesson.id);
+  // The Desmos idea and trap are the lesson unless Desmos has nothing to do here or is switched off.
+  const desmos = DESMOS_LESSONS[lesson.id] || null;
+  const idea = el('p', { class: 'lesson__idea' });
+  const trap = el('span', {});
   page.append(
     el('div', { class: 'today__date', text: `${lesson.domain}, ${lesson.skill}` }),
     setRich(el('h1', {}), lesson.title),
     el('div', { class: 'metaline lesson__meta' },
       el('span', { class: `chip chip--${lesson.difficulty}`, text: lesson.difficulty }),
       el('span', { class: 'chip', text: formatLabel(lesson) }),
-      el('a', { class: 'chip chip--link', href: `#/skills/${slugify(lesson.skill)}`, text: 'Skill page' })),
-    setRich(el('p', { class: 'lesson__idea' }), lesson.idea));
+      el('a', { class: 'chip chip--link', href: `#/skills/${slugify(lesson.skill)}`, text: 'Skill page' }),
+      desmos ? desmosSwitch(() => drawMethod()) : null),
+    idea);
   const pointer = basicsFirst(lesson);
   if (pointer) page.appendChild(pointer);
 
@@ -376,7 +383,7 @@ export function renderLesson(ctx, id) {
   const exampleHost = el('div', {});
   let exampleSeed = 1;
   const showExample = () => {
-    exampleHost.replaceChildren(workedExample(lesson.id, exampleSeed));
+    exampleHost.replaceChildren(workedExample(lesson, exampleSeed));
   };
   page.append(
     el('div', { class: 'lesson__bar' },
@@ -386,11 +393,10 @@ export function renderLesson(ctx, id) {
         onclick: () => { exampleSeed += 1; showExample(); },
       }, 'Another example')),
     exampleHost);
-  showExample();
 
   /* ---- the trap ---- */
   page.appendChild(el('div', { class: 'callout callout--warn lesson__trap' },
-    el('strong', { text: 'Watch out. ' }), setRich(el('span', {}), lesson.trap)));
+    el('strong', { text: 'Watch out. ' }), trap));
 
   /* ---- practice ---- */
   const tryHost = el('div', { class: 'lesson-try' });
@@ -405,6 +411,16 @@ export function renderLesson(ctx, id) {
   };
   page.append(el('h2', { text: 'Try one yourself' }), tryHost);
   showTry();
+
+  /** Fills in the idea, example and trap for the method in use; again when the switch changes. */
+  function drawMethod() {
+    const words = desmos && showDesmosMethods() ? desmos : lesson;
+    setRich(idea, words.idea);
+    setRich(trap, words.trap);
+    showExample();
+    tryHost.firstElementChild?.dispatchEvent(new Event('methodchange'));
+  }
+  drawMethod();
 
   page.appendChild(pagerFor(lesson));
   ctx.setView(page);
@@ -425,6 +441,12 @@ function renderBasicsLesson(ctx, lesson) {
 
   const page = el('div', { class: 'page lesson lesson--basics' });
   const hour = lessonBack(ctx, page, lesson.id);
+  const desmos = DESMOS_BASICS[lesson.id] || null;
+  const desmosPart = desmos ? basicsPart({ heading: 'The Desmos way', ...desmos }, 'basics__desmos') : null;
+  if (desmosPart) {
+    desmosPart.appendChild(openDesmosButton());
+    desmosPart.hidden = !showDesmosMethods();
+  }
   // lesson-try hides the pane's own number; the check shows "Question n of 4" itself.
   const checkHost = el('div', { class: 'basicscheck lesson-try' });
   page.append(
@@ -436,13 +458,13 @@ function renderBasicsLesson(ctx, lesson) {
         class: 'chip chip--link', type: 'button',
         onclick: () => checkHost.scrollIntoView({ block: 'start' }),
       }, 'Go to the check'),
-      el('a', { class: 'chip chip--link', href: `#/skills/${slugify(lesson.skill)}`, text: 'Skill page' })),
+      el('a', { class: 'chip chip--link', href: `#/skills/${slugify(lesson.skill)}`, text: 'Skill page' }),
+      desmos ? desmosSwitch((on) => { desmosPart.hidden = !on; }) : null),
     setRich(el('p', { class: 'lesson__idea' }), lesson.idea));
+  if (desmosPart) page.appendChild(desmosPart);
 
   for (const part of lesson.sections) {
-    const block = el('section', { class: 'basics__part' }, setRich(el('h2', {}), part.heading));
-    for (const para of part.body) block.appendChild(setRich(el('p', {}), para));
-    if (part.list?.length) block.appendChild(el('ul', { class: 'basics__list' }, part.list.map((item) => setRich(el('li', {}), item))));
+    const block = basicsPart(part);
     const fig = part.figure ? renderFigure(part.figure) : null;
     if (fig) block.appendChild(fig);
     page.appendChild(block);
@@ -483,6 +505,14 @@ function renderBasicsLesson(ctx, lesson) {
 
   page.appendChild(pagerFor(lesson));
   ctx.setView(page);
+}
+
+/** One headed part of a basics lesson: paragraphs, then an optional list. */
+function basicsPart(part, cls = 'basics__part') {
+  const block = el('section', { class: cls }, setRich(el('h2', {}), part.heading));
+  for (const para of part.body) block.appendChild(setRich(el('p', {}), para));
+  if (part.list?.length) block.appendChild(el('ul', { class: 'basics__list' }, part.list.map((item) => setRich(el('li', {}), item))));
+  return block;
 }
 
 /** The shape the question pane and the tutor expect, built from a lesson's own data. */
@@ -792,12 +822,18 @@ function rwWorkedExample(q) {
   return wrap;
 }
 
-/** The example problem with its steps revealed one at a time. */
-function workedExample(templateId, seed) {
-  const q = generate({ templateId, seed });
+/**
+ * The example problem with its steps revealed one at a time: the Desmos ones
+ * where Desmos can do it, with the by-hand method in a fold once it is solved.
+ */
+function workedExample(lesson, seed) {
+  const q = generate({ templateId: lesson.id, seed });
+  const main = mainSteps(q);
+  const total = main.steps.length;
+  let shown = Math.min(1, total);
   const wrap = el('div', { class: 'example' });
   // Until the last step is shown, the tutor coaches instead of solving it.
-  registerPane(wrap, { kind: 'example', question: q, revealed: () => shown >= hand.length });
+  registerPane(wrap, { kind: 'example', question: q, revealed: () => shown >= total });
 
   const problem = el('div', { class: 'example__problem' });
   const stimulus = renderStimulus(q);
@@ -812,70 +848,49 @@ function workedExample(templateId, seed) {
       setRich(el('span', {}), c))));
     problem.appendChild(choices);
   } else {
-    const shown = (q.acceptedAnswers && q.acceptedAnswers[0]) ?? String(q.answerValue);
+    const answer = (q.acceptedAnswers && q.acceptedAnswers[0]) ?? String(q.answerValue);
     sprAnswer = el('p', { class: 'example__spr', text: 'Grid-in: you type the answer.' });
-    sprAnswer.dataset.answer = shown;
+    sprAnswer.dataset.answer = answer;
     problem.appendChild(sprAnswer);
   }
   wrap.appendChild(problem);
 
-  /* by hand */
-  const hand = q.steps?.hand || [];
-  let shown = Math.min(1, hand.length);
-  const list = stepList(hand, { revealed: shown });
+  const list = stepList(main.steps, { revealed: shown, main: true, desmos: main.desmos });
   const nextBtn = el('button', { class: 'btn btn--primary btn--sm', type: 'button' }, 'Show next step');
   const allBtn = el('button', { class: 'btn btn--sm', type: 'button' }, 'Show all steps');
   const counter = el('span', { class: 'muted small', 'aria-live': 'polite' });
-  // The sketch of the solution appears with the last step.
+  // The sketch of the solution and the by-hand method appear with the last step.
   const pic = stepFigure(q);
+  const byHand = main.desmos ? byHandFold(q, lesson) : null;
 
   const sync = () => {
     [...list.children].forEach((li, i) => { li.hidden = i >= shown; });
-    counter.textContent = `Step ${shown} of ${hand.length}`;
-    const done = shown >= hand.length;
+    counter.textContent = `Step ${shown} of ${total}`;
+    const done = shown >= total;
     nextBtn.hidden = done;
     allBtn.hidden = done;
     if (pic) pic.hidden = !done;
+    if (byHand) byHand.hidden = !done;
     if (done) {
       if (choices) choices.children[q.answer]?.classList.add('is-key');
       if (sprAnswer) sprAnswer.textContent = `Grid-in answer: ${sprAnswer.dataset.answer}`;
     }
   };
   nextBtn.addEventListener('click', () => {
-    shown = Math.min(hand.length, shown + 1);
+    shown = Math.min(total, shown + 1);
     sync();
   });
-  allBtn.addEventListener('click', () => { shown = hand.length; sync(); });
+  allBtn.addEventListener('click', () => { shown = total; sync(); });
 
-  wrap.append(
-    el('h3', { class: 'example__h', text: 'By hand' }),
+  wrap.append(...[
+    el('h3', { class: 'example__h', text: main.desmos ? 'With Desmos' : 'Step by step' }),
+    !main.desmos && showDesmosMethods() ? el('p', { class: 'muted small', text: NO_DESMOS_NOTE }) : null,
     list,
-    ...(pic ? [pic] : []),
-    el('div', { class: 'row example__controls' }, nextBtn, allBtn, counter));
+    pic,
+    el('div', { class: 'row example__controls' }, nextBtn, allBtn, main.desmos ? openDesmosButton() : null, counter),
+    byHand,
+  ].filter(Boolean));
   sync();
-
-  /* with Desmos */
-  const desmosHost = el('div', { class: 'example__desmos' });
-  const drawDesmos = () => {
-    if (!showDesmosMethods()) {
-      desmosHost.replaceChildren(el('p', { class: 'muted small', text: 'Desmos methods are hidden. Turn them back on with the switch above.' }));
-      return;
-    }
-    const steps = q.steps?.desmos || [];
-    desmosHost.replaceChildren(
-      steps.length ? stepList(steps, { desmos: true }) : el('p', { class: 'muted', text: NO_DESMOS_NOTE }),
-      steps.length ? el('button', {
-        class: 'btn btn--sm', type: 'button',
-        onclick: () => { const calc = getCalculator(); calc.open(); calc.setEngine('desmos'); },
-      }, 'Open Desmos') : null);
-  };
-  wrap.append(
-    el('div', { class: 'lesson__bar lesson__bar--sub' },
-      el('h3', { class: 'example__h', text: 'With Desmos' }),
-      desmosSwitch(drawDesmos)),
-    desmosHost);
-  drawDesmos();
-
   return wrap;
 }
 
@@ -911,6 +926,7 @@ function tryOne(q, lesson, onNext, hour = { active: false }, { record = false } 
         onclick: () => { if (value !== null && String(value).trim()) { checked = true; finish(); } },
       }, 'Check answer'));
     }
+    if (!checked && mainSteps(q).desmos) actions.appendChild(openDesmosButton());
     if (checked) {
       actions.appendChild(el('button', { class: 'btn btn--primary', type: 'button', onclick: onNext }, 'Try another'));
       if (hour.active) actions.appendChild(el('button', { class: 'btn', type: 'button', onclick: hour.back }, 'Back to my hour'));
@@ -927,5 +943,6 @@ function tryOne(q, lesson, onNext, hour = { active: false }, { record = false } 
   };
 
   draw();
+  host.addEventListener('methodchange', draw);
   return host;
 }

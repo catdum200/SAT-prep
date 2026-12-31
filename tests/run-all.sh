@@ -43,6 +43,7 @@ run "what do I know"   node tests/check.test.mjs
 run "daily hour"      node tests/hour.test.mjs
 run "lessons"         node tests/lessons.test.mjs
 run "basics lessons"  node tests/basics.test.mjs
+run "Desmos first"    node tests/desmos.test.mjs
 [ -f tests/gen.test.mjs ] && run "math generators" node tests/gen.test.mjs
 run "math answer keys" "$PY" tools/verify_math.py
 run "bank validation"  "$PY" tools/build_bank.py --report --strict

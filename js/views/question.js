@@ -9,7 +9,9 @@ import { el, clear, LETTERS } from '../util.js';
 import { setRich, renderRich } from '../mathtext.js';
 import { renderFigure, renderTable } from '../figure.js';
 import { parseSprInput } from '../session.js';
-import { stepsDetails } from '../steps.js';
+import { stepsDetails, showDesmosMethods } from '../steps.js';
+import { lessonsForQuestion } from '../taught.js';
+import { desmosTipFor } from '../desmos-lessons.js';
 import { registerPane, registerStimulus } from '../tutor-context.js';
 
 const BLANK = '______';
@@ -355,6 +357,10 @@ function renderFeedback(question, response, next = null) {
   const body = el('div', { class: 'feedback__body' });
   if (next && answered && !correct) body.appendChild(next);
 
+  // Math: the steps come first, with Desmos where it can do the question.
+  const steps = stepsDetails(question, { open: showDesmosMethods() }) || desmosTip(question);
+  if (steps) body.appendChild(el('div', { class: 'feedback__section' }, steps));
+
   body.appendChild(el('div', { class: 'feedback__section' },
     el('div', { class: 'feedback__h', text: question.section === 'math' ? 'Worked solution' : 'Explanation' }),
     setRich(el('div', { class: 'explanation' }), question.explanation)));
@@ -375,10 +381,6 @@ function renderFeedback(question, response, next = null) {
         list));
     }
   }
-
-  // Generated Math questions carry their own steps, by hand and with Desmos.
-  const steps = stepsDetails(question);
-  if (steps) body.appendChild(el('div', { class: 'feedback__section' }, steps));
 
   card.appendChild(body);
   return card;
@@ -434,7 +436,7 @@ function renderCompactFeedback(question, response, next = null) {
     body.appendChild(fold('Choice by choice', list));
   }
 
-  const steps = stepsDetails(question);
+  const steps = stepsDetails(question) || desmosTip(question);
   if (steps) body.appendChild(el('div', { class: 'feedback__steps' }, steps));
   if (next && answered && !correct) body.appendChild(next);
 
@@ -450,6 +452,17 @@ function renderCompactFeedback(question, response, next = null) {
 
   card.appendChild(body);
   return card;
+}
+
+/** For a Math question without steps of its own: how to do it, or its type, in Desmos. */
+function desmosTip(question) {
+  if (question.steps || !showDesmosMethods()) return null;
+  const tip = desmosTipFor(question, lessonsForQuestion(question));
+  if (!tip) return null;
+  return el('div', { class: 'desmostip' },
+    el('div', { class: 'feedback__h', text: tip.lesson ? 'Desmos on questions like this one' : 'How to do this one in Desmos' }),
+    setRich(el('p', {}), tip.idea),
+    tip.lesson ? el('a', { href: `#/learn/${tip.lesson}`, text: 'See the steps in the lesson' }) : null);
 }
 
 function fold(title, content) {

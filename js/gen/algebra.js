@@ -9,7 +9,7 @@
 
 import {
   reject, ri, pick, nz, chance, gcd, lcm, Q, qv, texQ, lin, poly, lineQ, sgnStr,
-  texNum, mc, spr, zoomHint, sliderSetup, desmosPoint, desmosRegression,
+  texNum, mc, spr, zoomHint, solverSteps, sliderSetup, desmosPoint, desmosRegression,
 } from './core.js';
 import {
   squareWindow, lineOfABC, neg, ptLabel,
@@ -80,9 +80,8 @@ const linValueOfExpression = {
           `So the value of $${target}$ is $${ans}$. There is no need to find $x$ itself.`,
         ],
         desmos: [
-          `Type $y = ${poly([[a, 'x'], [sg * e, '']])}$ on line 1 and $y = ${c}$ on line 2.`,
-          `Click the point where the two graphs cross (zoom out if you cannot see it). Its x-coordinate is $x = ${x0}$.`,
-          `The question asks for $${target}$, so type $${x0}${sgnStr(sg * b)}$ on line 3. Desmos shows the value $${ans}$.`,
+          ...solverSteps(poly([[a, 'x'], [sg * e, '']]), c, x0),
+          `The question asks for $${target}$, not $x$, so type $x_1${sgnStr(sg * b)}$ on the next line. Desmos shows $${ans}$.`,
         ],
       },
       _params: { a, e, c, sg, b },
@@ -148,9 +147,8 @@ const linFractions = {
             : `Divide both sides by ${A - B}: $x = ${s}$.`,
         ],
         desmos: [
-          `Type $y = \\frac{x${sgnStr(p)}}{${m}}$ on line 1 and $y = \\frac{x}{${n}}${sgnStr(q)}$ on line 2.`,
-          `Click the point where the two lines cross (zoom out if you cannot see it). Desmos shows $(${s}, ${u + q})$.`,
-          `The x-coordinate of the intersection, $${s}$, is the solution of the equation.`,
+          ...solverSteps(`\\frac{${lin(1, p)}}{${m}}`, `\\frac{x}{${n}}${sgnStr(q)}`, s),
+          `That is the solution, $x = ${s}$. There are no fractions to clear.`,
         ],
       },
       _params: { m, n, p, q },
@@ -326,9 +324,9 @@ const standardForm = {
           `The number of ${S.B} sold was ${b}.`,
         ],
         desmos: [
-          `Type $${p}x + ${q}y = ${T}$ on line 1. Desmos draws the line.`,
-          `Type $x = ${a}$ on line 2. This is a vertical line at the number of ${S.A} sold.`,
-          `Click the point where the two lines cross (use the zoom buttons if you cannot see it). Its y-coordinate, ${b}, is the number of ${S.B} sold.`,
+          `You know $x = ${a}$, the number of ${S.A}. Put it into the equation and call the other count $x_1$.`,
+          ...solverSteps(`${p}(${a}) + ${q}x`, T, b),
+          `So ${b} ${S.B} were sold.`,
         ],
       },
       _params: { p, q, a, T },
@@ -1132,9 +1130,9 @@ const linFeeRate = {
           `The answer is $${u}$ ${S.units}.`,
         ],
         desmos: [
-          `Type $y = ${R}x + ${F}$ on line 1 and $y = ${T}$ on line 2.`,
-          `Click the point where the two graphs cross (zoom out if you cannot see it). Desmos shows $(${u}, ${T})$.`,
-          `The x-coordinate, ${u}, is the number of ${S.units}.`,
+          `Say it as an equation: ${F} once, plus ${R} for each ${S.unit}, makes ${T}. The number of ${S.units} is $x$.`,
+          ...solverSteps(`${F} + ${R}x`, T, u),
+          `So the answer is ${u} ${S.units}.`,
         ],
       },
       _params: { F, R, T },

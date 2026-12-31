@@ -5,6 +5,107 @@
 
 export default [
   {
+    id: 'b-lin1-desmos',
+    kind: 'basics',
+    section: 'math',
+    domain: 'Algebra',
+    skill: 'Linear equations in 1 variable',
+    title: 'Desmos from zero',
+    opensSection: true, // taught before any other Math (js/hour.js)
+    minutes: 10, // shorter than other basics, so the first unit still fits the hour
+    idea: 'The real test has the Desmos calculator built in for every Math question, and it can do most of the work on a lot of them. After this lesson you can make it do arithmetic, solve an equation, find where two graphs cross, and check answer choices.',
+    sections: [
+      {
+        heading: 'Open it and type',
+        body: [
+          'Press Calculator at the top of this page. The list on the left is where you type, one thing on each line, and the grid on the right is where graphs appear. Press Enter for a new line. The + button at the top of the list adds a table.',
+          'Start with arithmetic. Type $19 * 16 - 25$ and Desmos shows 279 on the same line. You never have to do long multiplication on this test.',
+        ],
+        list: [
+          'Fraction: press /, type the bottom, then press the right arrow to get out of it.',
+          'Exponent: press ^ (Shift and 6), type it, then press the right arrow.',
+          'Square root: type sqrt. For $\\pi$, type pi.',
+        ],
+      },
+      {
+        heading: 'Solve an equation with x1 and ~',
+        body: [
+          'This is the trick to learn first. To solve $3x + 7 = 22$, type it with two changes: x1 in place of $x$, and ~ in place of the equals sign. So you type 3x1+7~22, and the line looks like $3x_1 + 7 \\sim 22$.',
+          'The ~ key is Shift and the key to the left of 1. Under the line Desmos shows $x_1 = 5$, and that is the answer. It works with fractions, decimals and $x$ on both sides.',
+          'Use it when the equation has one answer. If there is an $x^{2}$ or an absolute value there can be two answers, and Desmos would show only one of them. Use a graph for those.',
+        ],
+      },
+      {
+        heading: 'Use graphs to find answers',
+        body: [
+          'Type an equation with $x$ and $y$ and Desmos draws it. Type two, and the point where they cross makes both of them true. Click a line and grey dots appear at the points that matter; click a dot to read it.',
+          'A curve crosses the x-axis at its solutions, and its lowest or highest point is also a grey dot. If you cannot see what you need, press the − button at the side of the graph to zoom out.',
+        ],
+      },
+      {
+        heading: 'Let the answer choices help',
+        body: [
+          'If a question asks which expression is equal to another, graph the first one and then each choice. The right choice lands exactly on top.',
+          'If the choices are fractions or have $\\pi$ or a root in them, type each one to see its decimal, and match it to yours.',
+          'Your job is to turn the question into something to type. The Math lessons after this one show you what to type for each kind of question.',
+        ],
+      },
+    ],
+    terms: [
+      { term: 'expression line', meaning: 'One row of the list on the left in Desmos. Each thing you type gets its own line.' },
+      { term: '~ (tilde)', meaning: 'Typed in place of the equals sign, it tells Desmos to find the number that makes the line true.' },
+      { term: '$x_1$', meaning: 'What you see when you type x1. Use it for the unknown number when you use ~.' },
+      { term: 'intersection', meaning: 'The point where two graphs cross. It makes both equations true.' },
+      { term: 'slider', meaning: 'A bar Desmos offers when you type a letter it does not know, such as $k$. Drag it to change the number.' },
+    ],
+    examples: [
+      {
+        problem: 'Solve $5x - 8 = 2x + 19$ with Desmos.',
+        steps: [
+          'Type 5x1-8~2x1+19. The line shows $5x_1 - 8 \\sim 2x_1 + 19$.',
+          'Look under the line. Desmos shows $x_1 = 9$.',
+          'Check it: type $5(9) - 8$ and $2(9) + 19$. Both show 37.',
+        ],
+        answer: '$x = 9$',
+      },
+      {
+        problem: 'Where do the lines $x + y = 7$ and $y = 2x + 1$ cross?',
+        steps: [
+          'Type $x + y = 7$ on line 1.',
+          'Type $y = 2x + 1$ on line 2.',
+          'Click the point where the two lines cross. Desmos shows $(2, 5)$.',
+        ],
+        answer: '$(2, 5)$',
+      },
+    ],
+    check: [
+      {
+        prompt: 'You want Desmos to solve $4x + 9 = 33$. What do you type?',
+        choices: ['4x+9', '4x1+9~33', '4+9=33', 'x=4+9~33'],
+        answer: 1,
+        why: 'Type the whole equation with x1 for the unknown and ~ for the equals sign. Desmos then shows $x_1 = 6$ under the line.',
+      },
+      {
+        prompt: 'Use Desmos to solve $\\frac{x}{6} + 4 = 11$. What is $x$?',
+        choices: ['7', '90', '15', '42'],
+        answer: 3,
+        why: 'Type x1/6, press the right arrow to leave the fraction, then type +4~11. Desmos shows $x_1 = 42$. Check: $42 / 6 + 4 = 7 + 4 = 11$.',
+      },
+      {
+        prompt: 'You graph two lines and click the point where they cross. Desmos shows $(3, -2)$. What does that tell you?',
+        choices: ['$x = 3$ and $y = -2$ make both equations true', 'The slopes of the lines are 3 and $-2$', 'The equations have no solution', '$x = -2$ and $y = 3$ make both equations true'],
+        answer: 0,
+        why: 'A crossing point lies on both lines, so it makes both equations true. The first number is $x$ and the second number is $y$.',
+      },
+      {
+        prompt: 'Why should you graph $x^{2} - 5x + 6 = 0$ and not use ~ on it?',
+        choices: ['Desmos cannot draw curves', 'The ~ key only works with whole numbers', 'It has two solutions, and ~ shows only one of them', 'It has no solutions at all'],
+        answer: 2,
+        why: 'The curve crosses the x-axis at 2 and at 3, so there are two solutions. The graph shows both, while ~ stops at one of them.',
+      },
+    ],
+  },
+  {
     id: 'b-lin1-expressions',
     kind: 'basics',
     section: 'math',

@@ -170,7 +170,8 @@ function describeQuestion({ node, info, revealed }, figureNumber) {
   if (node.querySelector('.flagbtn[aria-pressed="true"]')) out.push('The student marked this question for review.');
 
   if (info.kind === 'example') {
-    const steps = [...node.querySelectorAll('.steps:not(.steps--desmos) > li')];
+    // The list being revealed; a folded by-hand method is not part of the count.
+    const steps = [...(node.querySelector('.steps--main') || node.querySelector('.steps'))?.children ?? []];
     const shown = steps.filter((li) => !li.hidden).length;
     out.push(`Steps shown so far: ${shown} of ${steps.length} (the page text below has them).`);
   }
@@ -188,8 +189,8 @@ function describeQuestion({ node, info, revealed }, figureNumber) {
       out.push('Choice by choice (shown):');
       q.distractorNotes.forEach((note, i) => out.push(`${LETTERS[i]}) ${note}`));
     }
-    if (q.steps?.hand?.length) out.push(`Steps by hand:\n${q.steps.hand.map((s, i) => `${i + 1}. ${s}`).join('\n')}`);
     if (q.steps?.desmos?.length) out.push(`Steps with Desmos:\n${q.steps.desmos.map((s, i) => `${i + 1}. ${s}`).join('\n')}`);
+    if (q.steps?.hand?.length) out.push(`Steps by hand:\n${q.steps.hand.map((s, i) => `${i + 1}. ${s}`).join('\n')}`);
   }
   return out.join('\n');
 }

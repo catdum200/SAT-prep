@@ -210,8 +210,8 @@ On top of the fixed bank, `js/gen/` builds fresh Math questions from 81
 templates covering all 19 Math skills (23 of them grid-in), with new numbers
 every time. Each template carries its own check that re-solves the question by
 a different route, so a generated key is verified the same way the bank's are.
-Each also carries a step-by-step solution built from the same numbers, by hand
-and with Desmos, and the lesson text behind the Math lessons below.
+Each also carries a step-by-step solution built from the same numbers, with
+Desmos and by hand, and the lesson text behind the Math lessons below.
 Math drill never runs out, and a missed generated question comes back in Review
 as a fresh variant rather than the one you already saw.
 
@@ -484,11 +484,11 @@ property of the test, not a curve artefact.
 
 ### Lessons: the whole course
 
-**Lessons** (`#/learn`) is the course: 153 lessons in all, grouped by section,
+**Lessons** (`#/learn`) is the course: 154 lessons in all, grouped by section,
 domain and skill. It assumes you know arithmetic and nothing else on the test,
 so each skill opens with **basics** before its SAT lessons:
 
-- **42 basics lessons** (13 Reading and Writing, 29 Math) teach what the SAT
+- **43 basics lessons** (13 Reading and Writing, 30 Math) teach what the SAT
   takes for granted: what makes a complete sentence, parts of speech, how to
   read a table or graph; letters that stand for numbers, solving an equation,
   slope, exponents, factoring, parabolas, percents, mean and median, area and
@@ -500,7 +500,7 @@ Every skill page links to its lessons, and any lesson can be opened at any
 time.
 
 **Basics lessons** explain the idea in plain words, define each new term
-(341 across the set), and work through examples one step at a time (110 in
+(346 across the set), and work through examples one step at a time (112 in
 all), with a figure where a picture helps. They end with **Check yourself**:
 four questions, and three right marks the lesson learned. The choices come in
 a new order each time; miss it and you reread and try again. Check answers
@@ -526,17 +526,23 @@ ones you have not answered or got wrong coming first. Answers there go into your
 history and come back in review like any other, but do not change your skill
 level, which comes from quizzes and tests.
 
-**Math lessons** are one per question generator. Each has the idea in a
-few sentences, a worked example whose steps you reveal one at a time, the same
-problem done in Desmos, the usual trap, and a practice question with fresh
-numbers that is checked on the spot and followed by its own steps. The
+**Math lessons** are one per question generator, and they teach Desmos first.
+Wherever the calculator can solve the question (77 of the 80 lessons), the idea,
+the worked example and the usual trap are about what to type and what to read
+off the screen, and the by-hand method is folded away under the finished
+example. One-answer equations use Desmos's own solver: `3x_1+7 ~ 22` shows
+`x_1 = 5`. The other three are about what a study shows, with nothing to type.
+The course opens Math with **Desmos from zero**, and the other Math basics start
+with a short Desmos part (js/desmos-lessons.js). Each lesson ends with a practice
+question with fresh numbers, checked on the spot and followed by its own steps. The
 **Picture it** sketch, where a lesson has one, appears with the last step.
 Practice here is not recorded; solving one marks the lesson learned.
 
 The steps are built from the question's own numbers, not written once for a
 sample, so "Another example" and "Try another" always come with a correct
-walkthrough. Generated questions in any practice mode show the same steps under
-the explanation. **Show Desmos methods** (on the lessons page) turns the Desmos
+walkthrough. Generated questions in any practice mode show the same steps after
+an answer, and bank questions of a known type show that type's Desmos idea with a
+link to its lesson. **Show Desmos methods** (in every Math lesson) turns the Desmos
 methods off everywhere for anyone who wants to learn and solve by hand.
 
 ### Calculator: real Desmos, plus an offline one
@@ -697,6 +703,7 @@ tests/
   taughtquiz.test.mjs quizzes keep to learned lessons (browser)
   check.test.mjs      "What do I know?": verdicts, levels, review
   knowcheck.test.mjs  the same test in the browser, PC and phone
+  desmos.test.mjs     Math teaches Desmos first: steps, ideas, basics, order
   hour.test.mjs       the daily hour's plan, step status, streak, and a
                       day-by-day run of the whole course at one hour
                       a day and at two
@@ -784,7 +791,7 @@ The browser suites need Playwright (`npm install playwright`); they use
 whatever Chromium is already installed rather than downloading one.
 
 **Current state: 624 questions (23 with figures), 0 rejected, 216/216 Math
-answer keys verified programmatically, 153 lessons (42 basics, then 111 SAT
+answer keys verified programmatically, 154 lessons (43 basics, then 111 SAT
 lessons: 31 Reading and Writing, 80 Math), 81 generator templates (21 with
 figures) each checked on 250 seeds (20,250 generated questions, steps and
 figures included), and 987 further assertions passing across twenty-one

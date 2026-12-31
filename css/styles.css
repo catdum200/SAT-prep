@@ -1658,8 +1658,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 
 .lesson__bar { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
 .lesson__bar h2 { margin-bottom: 14px; }
-.lesson__bar--sub { align-items: center; margin-top: 24px; }
-.lesson__bar--sub .example__h { margin: 0; }
 
 .example {
   background: var(--surface);
@@ -1673,7 +1671,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 .example__h { font-size: 16px; font-weight: 700; margin: 20px 0 6px; }
 .example__spr { margin: 0; color: var(--ink-2); font-size: 15px; }
 .example__controls { margin-top: 12px; }
-.example__desmos > .btn { margin-top: 12px; }
 
 .exchoices { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .exchoices li { display: flex; gap: 11px; align-items: center; font-size: 16px; }
@@ -1735,11 +1732,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 .chip--basics { background: transparent; border-color: var(--form); color: var(--form); }
 button.chip { font-family: inherit; line-height: inherit; cursor: pointer; }
 .lessonrow--basics .lessonrow__lvl { color: var(--form); }
-.basics__part { margin-top: 30px; }
-.basics__part h2 { margin-bottom: 10px; }
+.basics__part, .basics__desmos { margin-top: 30px; }
+.basics__part h2, .basics__desmos h2 { margin-bottom: 10px; }
 .basics__part p,
+.basics__desmos p,
 .basics__list li { font-family: var(--font-read); font-size: 17px; line-height: 1.7; max-width: 66ch; }
-.basics__part p { margin: 0 0 12px; }
+.basics__part p, .basics__desmos p { margin: 0 0 12px; }
 .basics__list { margin: 0 0 14px; padding-left: 1.3em; display: grid; gap: 6px; }
 .terms { margin: 0 0 8px; display: grid; gap: 0; border-top: 1px solid var(--line); }
 .terms__row {
@@ -1773,6 +1771,13 @@ button.chip { font-family: inherit; line-height: inherit; cursor: pointer; }
 .stepsbox__h { font-size: 14px; font-weight: 700; color: var(--form); margin: 14px 0 2px; }
 .stepfig .figure-wrap { margin: 8px 0 4px; }
 .stepsbox .steps > li { font-size: 15px; }
+
+/* The by-hand method, folded away behind the Desmos one. */
+.byhand { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.byhand > summary { cursor: pointer; font-size: 15px; font-weight: 700; color: var(--ink-2); padding: 2px 0; }
+.byhand > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.byhand > p { margin: 10px 0 4px; font-size: 15px; line-height: 1.6; max-width: 72ch; }
+.desmostip p { margin: 4px 0 8px; line-height: 1.6; max-width: 72ch; }
 
 .lessonpager {
   display: grid;

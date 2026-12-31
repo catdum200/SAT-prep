@@ -92,6 +92,23 @@ export function desmosRegression(x) {
   return String(Number(x.toFixed(places)));
 }
 
+/**
+ * Desmos steps that let the calculator solve an equation with one answer. With
+ * ~ for the equals sign and a subscript on the unknown, Desmos fits the value
+ * that makes the two sides equal and prints it under the line, so nothing has
+ * to be rearranged or found on a graph. Only for one-answer equations: given a
+ * quadratic it reports one solution and says nothing about the other.
+ */
+export function solverSteps(left, right, value) {
+  const named = (side) => String(side).replace(/x/g, 'x_1');
+  const shown = desmosRegression(value);
+  const arrow = /\\frac|\^/.test(`${left}${right}`) ? ' Press the right arrow to leave a fraction or an exponent.' : '';
+  return [
+    `Type $${named(left)} \\sim ${named(right)}$ on line 1. Type x1 for $x_1$, and ~ (Shift and the key left of 1) in place of the equals sign.${arrow}`,
+    `Desmos solves it: under the line it shows $x_1 ${Number(shown) === value ? '=' : '\\approx'} ${shown}$.`,
+  ];
+}
+
 /** Reduced fraction as tex: 3, -3, \frac{3}{4}, -\frac{3}{4}. */
 export function texQ(q) {
   if (q.d === 1) return String(q.n);

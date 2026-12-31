@@ -299,23 +299,35 @@ await step('lessons index lists both sections', async () => {
 await step('lesson reveals its steps one at a time', async () => {
   await page.click('.lessonsheets--math .lessonrow:not(.lessonrow--basics) >> nth=0');
   await page.waitForSelector('.example .steps li', { timeout: 8000 });
-  const hand = page.locator('.example .steps:not(.steps--desmos) li');
-  const total = await hand.count();
-  const before = await page.locator('.example .steps:not(.steps--desmos) li:visible').count();
+  // Desmos can do this one, so its steps are the worked example and by hand waits, folded.
+  const main = page.locator('.example .steps--main > li');
+  if (!await page.locator('.example .steps--main.steps--desmos').count()) throw new Error('Desmos is not the main method');
+  if (await page.locator('.example .byhand:visible').count()) throw new Error('by hand is offered before the example is finished');
+  const total = await main.count();
+  const before = await page.locator('.example .steps--main > li:visible').count();
   if (total < 2 || before !== 1) throw new Error(`visible ${before} of ${total}`);
   await page.click('.example button:has-text("Show next step")');
-  const after = await page.locator('.example .steps:not(.steps--desmos) li:visible').count();
+  const after = await page.locator('.example .steps--main > li:visible').count();
   if (after !== 2) throw new Error('after one click ' + after + ' visible');
   await page.click('.example button:has-text("Show all steps")');
-  await page.waitForSelector('.example .steps li.is-answer:visible', { timeout: 3000 });
+  await page.waitForSelector('.example .steps--main li.is-answer:visible', { timeout: 3000 });
+  if (!await page.locator('.example .byhand:visible').count()) throw new Error('no by-hand fold at the end');
+  if (await page.locator('.example .byhand .steps li:visible').count()) throw new Error('by hand is not folded');
+  await page.click('.example .byhand > summary');
+  await page.waitForSelector('.example .byhand .steps li:visible', { timeout: 3000 });
 });
 await step('Desmos methods can be switched off', async () => {
-  const desmosSteps = () => page.locator('.example__desmos .steps li').count();
+  const desmosSteps = () => page.locator('.lesson .steps--desmos li').count();
+  const idea = () => page.textContent('.lesson__idea');
   const hadDesmos = await desmosSteps();
-  await page.uncheck('.example .switch input');
+  const withIdea = await idea();
+  if (!hadDesmos) throw new Error('no Desmos steps to hide');
+  await page.uncheck('.lesson .switch input');
   if (await desmosSteps()) throw new Error('Desmos steps still shown');
-  await page.check('.example .switch input');
-  if (await desmosSteps() !== hadDesmos) throw new Error('Desmos steps did not come back');
+  if (!await page.locator('.example .steps--main > li:visible').count()) throw new Error('no by-hand steps');
+  if (await idea() === withIdea) throw new Error('the idea is still the Desmos one');
+  await page.check('.lesson .switch input');
+  if (await desmosSteps() !== hadDesmos || await idea() !== withIdea) throw new Error('Desmos did not come back');
 });
 await step('try one: answering shows feedback and the steps', async () => {
   if (await page.locator('.lesson-try .choice').count()) await page.click('.lesson-try .choice >> nth=0');
@@ -324,7 +336,8 @@ await step('try one: answering shows feedback and the steps', async () => {
     await page.click('.lesson-try button:has-text("Check answer")');
   }
   await page.waitForSelector('.lesson-try .feedback', { timeout: 5000 });
-  await page.waitForSelector('.lesson-try .stepsbox[open] .steps li', { timeout: 3000 });
+  await page.waitForSelector('.lesson-try .stepsbox[open] .steps--main.steps--desmos li', { timeout: 3000 });
+  if (await page.locator('.lesson-try .byhand .steps li:visible').count()) throw new Error('by hand is not folded');
   await page.click('.lesson-try button:has-text("Try another")');
   await page.waitForSelector('.lesson-try .feedback', { state: 'detached', timeout: 3000 });
 });
@@ -390,6 +403,20 @@ await step('graph lesson: figure, "Picture it" after the last step, figure in tr
   await page.click('.lesson-try .choice >> nth=0');
   await page.waitForSelector('.lesson-try .stepsbox[open] .stepfig svg', { timeout: 3000 });
   if (!await page.locator('.lesson-try .figure-wrap svg').count()) throw new Error('graph lost after answering');
+});
+await step('a reading question has no Desmos way and says so', async () => {
+  await page.goto(BASE + '#/learn/psda-moe-interpret', { waitUntil: 'networkidle' });
+  await page.waitForSelector('.example .steps--main:not(.steps--desmos) li', { timeout: 8000 });
+  if (!/nothing to type/i.test(await page.textContent('.example'))) throw new Error('no note');
+});
+await step('Math basics show their Desmos part first, and the switch hides it', async () => {
+  await page.goto(BASE + '#/learn/b-sys-basics', { waitUntil: 'networkidle' });
+  await page.waitForSelector('.basics__desmos:visible', { timeout: 8000 });
+  const first = await page.evaluate(() => !!(document.querySelector('.basics__desmos').compareDocumentPosition(document.querySelector('.basics__part')) & 4));
+  if (!first) throw new Error('Desmos part is not first');
+  await page.uncheck('.lesson .switch input');
+  if (await page.locator('.basics__desmos:visible').count()) throw new Error('still shown');
+  await page.check('.lesson .switch input');
 });
 await step('math skill page links to its lessons', async () => {
   await page.goto(BASE + '#/skills/linear-equations-in-1-variable', { waitUntil: 'networkidle' });

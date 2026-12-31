@@ -3,7 +3,8 @@
  * sense, written for someone who knows arithmetic (whole numbers, fractions,
  * decimals, negatives, order of operations) and nothing else on the test.
  *
- * Every skill has one or two. They come right before that skill's first SAT
+ * Every skill has one or two (the first Math skill also has "Desmos from zero",
+ * which the whole Math course leans on). They come right before that skill's first SAT
  * lesson in the course, and the daily hour teaches them together, as a unit.
  * A basics lesson ends with a four-question check; three right marks it
  * learned. The format is in docs/BASICS.md and tests/basics.test.mjs checks it.

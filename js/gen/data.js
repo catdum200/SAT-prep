@@ -4,7 +4,7 @@
  */
 
 import {
-  reject, ri, pick, nz, chance, shuffle, gcd, Q, qv, texNum, texFrac, lin, mc, spr, zoomHint,
+  reject, ri, pick, nz, chance, shuffle, gcd, Q, qv, texNum, texFrac, lin, mc, spr, zoomHint, solverSteps,
 } from './core.js';
 import { niceStep } from './pics.js';
 
@@ -81,8 +81,9 @@ function stepsProportion(a, b, c, key, S) {
       `Divide both sides by ${b}: $x = \\frac{${a * c}}{${b}} = ${T(key)}$, so the answer is $${T(key)}$ ${S.unit}.`,
     ],
     desmos: [
-      `The unknown is the rate times ${c}, so type $${a}*${c}/${b}$ on a new line.`,
-      `Desmos shows $${T(key)}$ on the right, which is the number of ${S.unit} needed.`,
+      `Write two equal fractions, ${S.unit} on top and ${S.per} on the bottom of both. The unknown number of ${S.unit} is $x_1$.`,
+      ...solverSteps(`\\frac{x}{${c}}`, `\\frac{${a}}{${b}}`, key),
+      `So the answer is $${T(key)}$ ${S.unit}.`,
     ],
   };
 }
@@ -102,8 +103,11 @@ function stepsOriginal(mode, d, P, O) {
       `Check: ${d}% of ${O} is ${amt}, and ${O} ${disc ? '-' : '+'} ${amt} = ${P}. So the ${disc ? 'original price' : 'price before tax'} is $${O}$ dollars.`,
     ],
     desmos: [
-      `The equation is $${mult}x = ${P}$, so $x$ is ${P} divided by ${mult}. Type $${P}/${mult}$ on a new line.`,
-      `Desmos shows $${O}$ on the right, which is the ${disc ? 'original' : 'pre-tax'} price in dollars.`,
+      disc
+        ? `After ${d}% off, the customer pays ${paid}% of the original price, which is ${mult} times it. The original price is $x_1$.`
+        : `With ${d}% tax, the customer pays ${paid}% of the price before tax, which is ${mult} times it. The price before tax is $x_1$.`,
+      ...solverSteps(`${mult}x`, P, O),
+      `So the ${disc ? 'original price' : 'price before tax'} was $${O}$ dollars.`,
     ],
   };
 }
@@ -142,8 +146,9 @@ function stepsReverseChain(p, q, F, O) {
       `Divide both sides by ${m}: $x = \\frac{${F}}{${m}} = ${O}$. The tablet cost $${O}$ dollars before the increase.`,
     ],
     desmos: [
-      `The overall multiplier is ${m}, so the original price is ${F} divided by ${m}. Type $${F}/${m}$ on a new line.`,
-      `Desmos shows $${O}$ on the right, which is the price before the increase.`,
+      `Up ${p}% is times ${m1}, and down ${q}% is times ${m2}. The price before both changes is $x_1$.`,
+      ...solverSteps(`${m1} \\cdot ${m2}x`, F, O),
+      `So the price before the increase was $${O}$ dollars.`,
     ],
   };
 }
@@ -157,8 +162,9 @@ function stepsMeanAdd(n, mu, M, x) {
       `So the absent student scored $${x}$.`,
     ],
     desmos: [
-      `Type $${n + 1}*${M} - ${n}*${mu}$ on a new line: the new total minus the old total.`,
-      `Desmos shows $${x}$, the absent student's score. To check, type $(${n * mu} + ${x})/${n + 1}$ and Desmos should show ${M}.`,
+      `The ${n} old scores total $${n} \\cdot ${mu}$. Add the new score, $x_1$, divide by ${n + 1}, and the mean has to be ${M}.`,
+      ...solverSteps(`\\frac{${n} \\cdot ${mu} + x}{${n + 1}}`, M, x),
+      `So the absent student scored $${x}$.`,
     ],
   };
 }
@@ -1376,9 +1382,9 @@ const pctChange = {
 /* ---------------------------------------------- interpreting a best-fit line */
 
 const FIT_SCENARIOS = [
-  { pre: 'A teacher recorded the number of hours each of 30 students studied for an exam and the score each student earned.', x: 'the number of hours a student studied', y: 'the predicted exam score, in points', xOne: 'each additional hour studied', at0: 'a student has studied for 0 hours', at1: 'a student has studied for 1 hour', yShort: 'exam score', unit: 'points', a: [3, 4, 5, 6, 7, 8], b: [35, 70], xs: [1, 9], xt: 'Hours studied', yt: 'Exam score (points)', ax: { min: 0, max: 10, step: 1 } },
-  { pre: 'A taxi company recorded the length of each of 50 rides and the fare charged for the ride.', x: 'the length of a ride, in miles', y: 'the predicted fare, in dollars', xOne: 'each additional mile', at0: 'a ride is 0 miles long', at1: 'a ride is 1 mile long', yShort: 'fare', unit: 'dollars', a: [1.5, 2, 2.5, 3, 3.5], b: [3, 8], xs: [1, 18], xt: 'Ride length (miles)', yt: 'Fare (dollars)', ax: { min: 0, max: 20, step: 2 } },
-  { pre: 'A forester measured the age and the trunk diameter of 40 trees of the same species.', x: 'the age of a tree, in years', y: 'the predicted trunk diameter, in centimeters', xOne: 'each additional year of age', at0: 'a tree is 0 years old', at1: 'a tree is 1 year old', yShort: 'trunk diameter', unit: 'centimeters', a: [1.5, 2, 2.5, 3, 3.5], b: [2, 9], xs: [3, 30], xt: 'Age (years)', yt: 'Trunk diameter (cm)', ax: { min: 0, max: 35, step: 5 } },
+  { pre: 'A teacher recorded the number of hours each of several students studied for an exam and the score each student earned.', x: 'the number of hours a student studied', y: 'the predicted exam score, in points', xOne: 'each additional hour studied', at0: 'a student has studied for 0 hours', at1: 'a student has studied for 1 hour', yShort: 'exam score', unit: 'points', a: [3, 4, 5, 6, 7, 8], b: [35, 70], xs: [1, 9], xt: 'Hours studied', yt: 'Exam score (points)', ax: { min: 0, max: 10, step: 1 } },
+  { pre: 'A taxi company recorded the length of each of several rides and the fare charged for the ride.', x: 'the length of a ride, in miles', y: 'the predicted fare, in dollars', xOne: 'each additional mile', at0: 'a ride is 0 miles long', at1: 'a ride is 1 mile long', yShort: 'fare', unit: 'dollars', a: [1.5, 2, 2.5, 3, 3.5], b: [3, 8], xs: [1, 18], xt: 'Ride length (miles)', yt: 'Fare (dollars)', ax: { min: 0, max: 20, step: 2 } },
+  { pre: 'A forester measured the age and the trunk diameter of several trees of the same species.', x: 'the age of a tree, in years', y: 'the predicted trunk diameter, in centimeters', xOne: 'each additional year of age', at0: 'a tree is 0 years old', at1: 'a tree is 1 year old', yShort: 'trunk diameter', unit: 'centimeters', a: [1.5, 2, 2.5, 3, 3.5], b: [2, 9], xs: [3, 30], xt: 'Age (years)', yt: 'Trunk diameter (cm)', ax: { min: 0, max: 35, step: 5 } },
   { pre: 'A student tracked the number of weeks a savings account had been open and the balance in the account.', x: 'the number of weeks the account has been open', y: 'the predicted account balance, in dollars', xOne: 'each additional week the account is open', at0: 'the account has been open for 0 weeks', at1: 'the account has been open for 1 week', yShort: 'account balance', unit: 'dollars', a: [15, 20, 25, 30, 35, 40], b: [40, 120], xs: [1, 19], xt: 'Weeks open', yt: 'Balance (dollars)', ax: { min: 0, max: 20, step: 2 } },
 ];
 

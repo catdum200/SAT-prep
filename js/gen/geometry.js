@@ -4,7 +4,7 @@
  */
 
 import {
-  reject, ri, pick, nz, chance, gcd, Q, qv, texNum, texQ, texPi, poly, lin, sgnStr, mc, spr, zoomHint,
+  reject, ri, pick, nz, chance, gcd, Q, qv, texNum, texQ, texPi, poly, lin, sgnStr, mc, spr, zoomHint, solverSteps,
 } from './core.js';
 
 const SK = {
@@ -26,12 +26,6 @@ const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
 /** Decimal rounded to 4 places, for "Desmos shows about ..." steps. */
 const dec = (x) => texNum(Math.round(x * 1e4) / 1e4);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
-/** Desmos steps for "two expressions are equal": graph both, click where they cross. */
-const crossAt = (e1, e2, x, y) => [
-  `Type $y = ${e1}$ on line 1 and $y = ${e2}$ on line 2.${zoomHint([[x, y]], 'The point where they cross')}`,
-  `Click the point where the two graphs cross. Desmos shows $(${x}, ${y})$.`,
-];
 
 /* ---------------------------------------------------------------- figures */
 // Question figures and "Picture it" sketches, as plain JSON specs for
@@ -784,9 +778,9 @@ function stepsCylinder({ rad, V }) {
       `The height of the cylinder is $${hgt}$ centimeters.`,
     ],
     desmos: [
-      `Cancel the $\\pi$ on both sides first: $${base}h = ${V}$. Desmos graphs in $x$, so let $x$ stand for $h$.`,
-      ...crossAt(`${base}x`, V, hgt, V),
-      `The $x$-coordinate of the crossing point is the height: $h = ${hgt}$ centimeters.`,
+      `Put the numbers into $V = \\pi r^{2} h$ from the reference sheet, with $x_1$ for the height. Type pi for $\\pi$.`,
+      ...solverSteps(`\\pi \\cdot ${rad}^{2}x`, `${V}\\pi`, hgt),
+      `So the height is $${hgt}$ centimeters.`,
     ],
   };
 }
@@ -846,9 +840,9 @@ function stepsDisplacement({ A, B, s }) {
       `The water level rises $${rise}$ centimeters.`,
     ],
     desmos: [
-      `Type $${s}^{3}$ on line 1 to get the volume of the cube. Desmos shows $${vol}$.`,
-      `Type $${vol} / (${A} * ${B})$ on line 2: the volume divided by the base area. Desmos shows $${rise}$.`,
-      `That is the rise in the water level: $${rise}$ centimeters.`,
+      `The cube pushes up its own volume of water, as a layer over the base: length times width times rise equals the volume of the cube. The rise is $x_1$.`,
+      ...solverSteps(`${A} \\cdot ${B}x`, `${s}^{3}`, rise),
+      `So the water level rises $${rise}$ centimeters.`,
     ],
   };
 }
@@ -973,9 +967,9 @@ function stepsParallel({ mode, a, b, c, d, x, relation }) {
         `So $x = ${x}$. Check: the angles are $${A1}^\\circ$ and $${A2}^\\circ$, and they add to $180^\\circ$.`,
       ],
       desmos: [
-        ...crossAt(e1, `180 - (${e2})`, x, A1),
-        `The second graph is 180 minus the second angle, so the graphs cross where the two angles add to 180.`,
-        `The $x$-coordinate of the crossing point is the answer: $x = ${x}$.`,
+        `Same-side interior angles add to $180^\\circ$, so the two expressions add to 180.`,
+        ...solverSteps(`(${e1}) + (${e2})`, 180, x),
+        `So $x = ${x}$.`,
       ],
     };
   }
@@ -988,8 +982,9 @@ function stepsParallel({ mode, a, b, c, d, x, relation }) {
       `So $x = ${x}$. Check: both angles measure $${A1}^\\circ$.`,
     ],
     desmos: [
-      ...crossAt(e1, e2, x, A1),
-      `The two angles are equal at the crossing point, and its $x$-coordinate is the answer: $x = ${x}$.`,
+      `${cap(relation)} formed by parallel lines are equal, so set the two expressions equal.`,
+      ...solverSteps(e1, e2, x),
+      `So $x = ${x}$.`,
     ],
   };
 }
@@ -1055,8 +1050,9 @@ function stepsSimilar({ AB, BC, DE, EF }) {
       `Divide: $EF = ${EF}$.`,
     ],
     desmos: [
-      `Type $${BC} * ${DE} / ${AB}$ on line 1. This is $${BC}$ times the scale factor $\\frac{${DE}}{${AB}}$.`,
-      `Desmos shows $${EF}$, so $EF = ${EF}$.`,
+      `Write two equal fractions of matching sides, with triangle $DEF$ on top in both: $EF$ over $BC$, and $DE$ over $AB$. $EF$ is $x_1$.`,
+      ...solverSteps(`\\frac{x}{${BC}}`, `\\frac{${DE}}{${AB}}`, EF),
+      `So $EF = ${EF}$.`,
     ],
   };
 }
@@ -1115,8 +1111,9 @@ function stepsExterior({ al, be, k, E, x }) {
       `So $x = ${x}$. Check: angle $A$ is $${x + al}^\\circ$ and angle $B$ is $${k * x + be}^\\circ$, and together they make $${E}^\\circ$.`,
     ],
     desmos: [
-      ...crossAt(`(${eA}) + (${eB})`, E, x, E),
-      `The first graph is the sum of the two remote angles and the second is the exterior angle, so the $x$-coordinate of the crossing point is the answer: $x = ${x}$.`,
+      `The exterior angle equals the two far inside angles added together, $A$ and $B$.`,
+      ...solverSteps(`(${eA}) + (${eB})`, E, x),
+      `So $x = ${x}$.`,
     ],
   };
 }
@@ -1193,10 +1190,10 @@ function stepsIsosceles({ a, b, c, d, x, base, apex }) {
       `Angle $A$ measures $${apex}^\\circ$.`,
     ],
     desmos: [
-      ...crossAt(lin(a, b), lin(c, d), x, base),
-      `Both base angles are equal at the crossing point, so each is the $y$-value: $${base}^\\circ$.`,
-      `Type $180 - 2 * ${base}$ on line 3. Desmos shows $${apex}$.`,
-      `Angle $A$ measures $${apex}^\\circ$.`,
+      `Sides $AB$ and $AC$ are equal, so the angles across from them, $B$ and $C$, are equal too.`,
+      ...solverSteps(lin(a, b), lin(c, d), x),
+      `The question asks for angle $A$. Type $180 - 2(${lin(a, b).replace('x', 'x_1')})$ on the next line: 180 minus the two equal angles. Desmos shows $${apex}$.`,
+      `So angle $A$ measures $${apex}^\\circ$.`,
     ],
   };
 }
@@ -1406,10 +1403,9 @@ function stepsCofunction({ k, c, x }) {
       `So $x = ${x}$. Check: the angles are $${k * x}^\\circ$ and $${x + c}^\\circ$, which add to $90^\\circ$.`,
     ],
     desmos: [
-      `Desmos starts in radians. Click the wrench icon, switch the angle unit to Degrees, and set the axis ranges to $0 \\le x \\le 90$ and $-3 \\le y \\le 3$ so you see the acute angles.`,
-      `Type $y = \\sin(${kx}) - \\cos(x ${cs} ${ca})$ on line 1.`,
-      `The graph crosses the $x$-axis many times. Click the crossing where both angles, $${kx}$ and $x ${cs} ${ca}$, are between $0$ and $90$.`,
-      `Desmos shows $(${x}, 0)$, so $x = ${x}$.`,
+      `When the sine of one acute angle equals the cosine of another, the two angles add to $90^\\circ$.`,
+      ...solverSteps(`${kx} + (x ${cs} ${ca})`, 90, x),
+      `So $x = ${x}$. You never type sin or cos, so degrees or radians does not matter.`,
     ],
   };
 }
@@ -2178,7 +2174,7 @@ const triStraight = {
     const vt = flip ? v0 : v1;
     const v = (val, note) => ({ t: String(val), v: val, note });
     const name = tri.join('');
-    let prompt; let explanation; let key; let wrongs; let hand;
+    let prompt; let explanation; let key; let wrongs; let hand; let desmos;
 
     if (ask === 'other') {
       prompt = `In triangle $${name}$, angle $${vg}$ measures $${g}^\\circ$. Angle $${v2}$ and angle $${W}$ are adjacent and together form a straight line, and angle $${W}$ measures $${s}^\\circ$. What is the measure, in degrees, of angle $${vt}$?`;
@@ -2200,6 +2196,11 @@ const triStraight = {
         `Combine: $x + ${g + R3} = 180$, so $x = 180 - ${g + R3} = ${t}$.`,
         `Angle $${vt}$ measures $${t}^\\circ$.`,
       ];
+      desmos = [
+        `Angles $${v2}$ and $${W}$ make a straight line, so type $180 - ${s}$ on line 1. Desmos shows $${R3}$, which is angle $${v2}$.`,
+        `The three angles of the triangle add to $180^\\circ$, so type $180 - ${g} - ${R3}$ on line 2. Desmos shows $${t}$.`,
+        `So angle $${vt}$ measures $${t}^\\circ$.`,
+      ];
     } else {
       prompt = `In triangle $${name}$, angle $${v0}$ measures $${p}^\\circ$ and angle $${v1}$ measures $${q2}^\\circ$. Angle $${v2}$ and angle $${W}$ are adjacent and together form a straight line. What is the measure, in degrees, of angle $${W}$?`;
       explanation = `The three angles of the triangle add to $180^\\circ$, so angle $${v2}$ measures $180 - ${p} - ${q2} = ${R3}$ degrees. Angle $${v2}$ and angle $${W}$ together form a straight line, so angle $${W}$ measures $180 - ${R3} = ${s}$ degrees. A shortcut is that angle $${W}$ equals the sum of the two other angles of the triangle: $${p} + ${q2} = ${s}$. Be careful not to stop at angle $${v2}$, which is inside the triangle, because the question asks about angle $${W}$.`;
@@ -2219,12 +2220,17 @@ const triStraight = {
         `Subtract: angle $${W}$ is $180 - ${R3} = ${s}$ degrees.`,
         `Angle $${W}$ measures $${s}^\\circ$.`,
       ];
+      desmos = [
+        `The three angles of the triangle add to $180^\\circ$, so type $180 - ${p} - ${q2}$ on line 1. Desmos shows $${R3}$, which is angle $${v2}$.`,
+        `Angles $${v2}$ and $${W}$ make a straight line, so type $180 - ${R3}$ on line 2. Desmos shows $${s}$.`,
+        `So angle $${W}$ measures $${s}^\\circ$.`,
+      ];
     }
     return {
       prompt,
       explanation,
       ...mc(r, key, wrongs),
-      steps: { hand, desmos: [] },
+      steps: { hand, desmos },
       figure: figTriStraight({ tri, W, p, q2, ask, g, s, vg }),
       _params: { ask, g, p, q2, s },
     };

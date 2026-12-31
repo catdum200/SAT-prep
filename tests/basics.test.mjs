@@ -192,8 +192,9 @@ if (!only) {
   const { UNIT_ORDER } = await import('../js/basics/index.js');
   const course = courseLessons();
 
-  check('every skill has one or two basics lessons', () => {
-    const bad = ALL_SKILLS.map((s) => [s.skill, lessons.filter((l) => l.skill === s.skill).length])
+  // "Desmos from zero" is for the whole Math course; it just has to sit in its first skill.
+  check('every skill has one or two basics lessons, besides the Desmos one', () => {
+    const bad = ALL_SKILLS.map((s) => [s.skill, lessons.filter((l) => l.skill === s.skill && l.id !== 'b-lin1-desmos').length])
       .filter(([, n]) => n < 1 || n > 2);
     assert(!bad.length, bad.map(([s, n]) => `${s}: ${n}`).join('; '));
   });

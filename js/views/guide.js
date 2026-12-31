@@ -240,21 +240,21 @@ function calculator() {
 
     el('p', {}, 'Every kind of Math question is taught step by step in ',
       el('a', { href: '#/learn', text: 'Lessons' }),
-      ', by hand first and then with Desmos. If you want to learn without Desmos, switch off “Show Desmos methods” there and only the by-hand method is shown, in the lessons and after every answer.'),
+      ', with Desmos first wherever it can do the problem. The by-hand method is folded away underneath. If you want to learn without Desmos, switch off “Show Desmos methods” in any Math lesson and only the by-hand method is shown, in the lessons and after every answer.'),
 
     el('h3', { text: 'When the calculator earns its time' }),
     el('ul', {},
+      el('li', {}, el('strong', { text: 'Equations with one answer. ' }), 'Type x1 for the letter and ~ for the equals sign: 3x1+7~22 shows ', m('x_1 = 5'), '. For ', m('x^2'), ' or an absolute value, graph it, because there can be two answers.'),
       el('li', {}, el('strong', { text: 'Systems of equations. ' }), 'Graph both and read the intersection. Much faster than substitution, and it cannot go wrong by an algebra slip.'),
       el('li', {}, el('strong', { text: 'Zeros of a quadratic or polynomial. ' }), 'Graph it and read the x-intercepts instead of factoring.'),
+      el('li', {}, el('strong', { text: 'Equivalent expressions. ' }), 'Graph the expression and each choice. The right one lands exactly on top.'),
       el('li', {}, el('strong', { text: 'Ugly arithmetic. ' }), 'Percent chains, rate conversions, and anything with decimals that do not terminate.'),
       el('li', {}, el('strong', { text: 'Verification. ' }), 'You solved it by hand and want ten seconds of confirmation before moving on.')),
 
     el('h3', { text: 'When it costs you time' }),
     el('ul', {},
-      el('li', {}, 'Questions asking for an equivalent ', el('em', { text: 'expression' }), ' rather than a value — factoring by eye is usually faster.'),
-      el('li', {}, 'Anything with only symbolic answer choices and no numbers to plug in.'),
-      el('li', {}, 'Simple linear equations. Typing ', m('3x + 7 = 22'), ' into a calculator is slower than solving it.'),
-      el('li', {}, 'Geometry where the work is recognising a relationship, not computing one.')),
+      el('li', {}, 'Questions about what a study or a margin of error shows. There is nothing to type.'),
+      el('li', {}, 'Typing before you know what the question asks for. Read it to the end first.')),
 
     el('div', { class: 'callout callout--warn' },
       el('strong', { text: 'Degrees vs. radians. ' }),

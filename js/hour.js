@@ -61,8 +61,13 @@ export const PACING_AFTER_HOURS = 3;
 export const PACING_TAUGHT_SHARE = 0.75;
 /** Focus skills from this many earlier plans are skipped, so the hour rotates. */
 const RECENT_FOCUS = 2;
-/** Lessons in one day's hour at most: two basics and an SAT lesson. */
-const MAX_LESSONS = 3;
+/**
+ * Lessons in one day's hour at most: a skill's basics and its first SAT lesson.
+ * Three, except the very first Math unit, which also has "Desmos from zero".
+ */
+const MAX_LESSONS = 4;
+/** With fewer things than this in the day, a mixed quiz fits as well. */
+const FULL_DAY = 3;
 
 const DAY = 86_400_000;
 const DIFF_RANK = { easy: 0, medium: 1, hard: 2 };
@@ -175,6 +180,7 @@ function unitToTeach(lessons, skill, solved, results) {
  *      learned, not all) is finished first.
  *   2. Otherwise the section that is further behind, as a share of its
  *      lessons, so both finish together.
+ *      A section's opening lesson ("Desmos from zero" in Math) goes first.
  *   3. In it, each skill offers its next unlearned lesson in course order,
  *      skipping the skills taught on the last two days when there is a choice.
  *   4. A lesson is ready if it is a basics lesson, the skill's first SAT
@@ -224,6 +230,10 @@ export function nextLesson({ lessons = [], solved = new Set(), stats = new Map()
       if (rest.length && unit.some((l) => solved.has(l.id))) return rest[0];
     }
   }
+
+  // "Desmos from zero" comes before any other Math: the rest is taught with it.
+  const opener = open.find((l) => l.opensSection && sectionOf(l) === sections[0]);
+  if (opener) return opener;
 
   const skip = new Set(recentFocus.slice(0, RECENT_FOCUS));
   const candidates = (section, avoidRecent) => {
@@ -369,7 +379,7 @@ export function choosePlan({
       title: l.title,
       difficulty: l.difficulty || null,
       basics: isBasics(l),
-      minutes: isBasics(l) ? MINUTES.basics : MINUTES.learn,
+      minutes: l.minutes || (isBasics(l) ? MINUTES.basics : MINUTES.learn),
     });
   };
   const addQuiz = (skill, section, step) => slots.push({
@@ -411,7 +421,7 @@ export function choosePlan({
   if (slots.length === 1 && focusTaught) addQuiz(focus.skill, focus.section, 'skill');
 
   // The last slot, 25 minutes, when there is room.
-  if (slots.length < MAX_LESSONS) {
+  if (slots.length < FULL_DAY) {
     const other = focus.section === 'math' ? 'rw' : 'math';
     const taughtIn = (section) => [...taught].filter((s) => sectionOfSkill(s) === section);
     const quizzed = slots.some((s) => s.kind === 'skill' && s.skill === focus.skill);

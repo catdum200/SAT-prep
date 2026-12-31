@@ -8,13 +8,18 @@ fractions, decimals, negative numbers, order of operations, and reading plain
 English. No algebra, no geometry beyond "a square has four equal sides", no
 statistics, no grammar terms.
 
-Each skill has one or two basics lessons. In the course they come right before
+Each skill has one or two basics lessons; the first Math skill also has "Desmos
+from zero", which the rest of the Math course leans on. In the course they come right before
 that skill's first SAT lesson, and the daily hour teaches them together as a
 unit. Skills are met in the order in `UNIT_ORDER` (js/basics/index.js), so a
 lesson may build on skills earlier in that order, but recap anything it uses
 from them in a sentence.
 
 A basics lesson ends with a four-question check. Three right marks it learned.
+
+Math is taught with Desmos first. A new Math basics lesson also needs an entry in
+`DESMOS_BASICS` (js/desmos-lessons.js), a short part shown above the rest that
+says how to do the same thing in Desmos. `tests/desmos.test.mjs` checks for it.
 
 ## Where they live
 
