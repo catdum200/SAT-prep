@@ -20,7 +20,7 @@ import { buildScoreReport } from './scoring.js';
 import { makeId, makeRng, randomSeed, shuffle } from './util.js';
 import { difficultyMix } from './mastery.js';
 import { hasAnswer, isAttempted, pickCheckQuestions, reviewOutcome } from './check.js';
-import { isTaught, knownTemplates, lessonsForQuestion, lessonTemplates } from './taught.js';
+import { isTaught, knownTemplates, lessonsForQuestion, lessonTemplates, questionTypes } from './taught.js';
 
 export const STAGE = {
   module: 'module',
@@ -276,10 +276,18 @@ async function buildUntimedSet(config, seed, rng) {
   }
 
   if (mode === 'check') {
-    // One question per skill, taught or not: medium ones you have not seen come first.
-    const all = await bank.selectByFilter({ sections: config.section ? [config.section] : [] }, { seed });
+    // One question of each type, taught or not: medium ones you have not seen come first.
+    const types = questionTypes().filter((t) => !config.section || t.section === config.section);
+    const all = await bank.selectByFilter({}, { seed });
     const pool = await preferUnseen(all, (q) => Math.abs(DIFFICULTY_ORDER.indexOf(q.difficulty) - 1));
-    return { questions: pickCheckQuestions(pool, (list) => shuffle(list, rng)), generated: [] };
+    const { picked, missing } = pickCheckQuestions(types, pool);
+    const generated = [];
+    for (const [i, t] of missing.entries()) {
+      const templates = lessonTemplates(t.id).map((g) => g.id);
+      generated.push(...await generateQuestions({ skill: t.skill, templates, count: 1, seed: seed + i }));
+    }
+    const questions = ['rw', 'math'].flatMap((section) => shuffle([...picked, ...generated].filter((q) => q.section === section), rng));
+    return { questions, generated };
   }
 
   if (config.known && mode !== 'topic') return buildTaughtSet(config, limit, seed, rng);

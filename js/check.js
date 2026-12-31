@@ -8,6 +8,8 @@
  * Kept free of DOM and database code so Node tests can import it.
  */
 
+import { lessonsForQuestion } from './taught.js';
+
 export const KNEW_SCALE = [1, 2, 3, 4, 5];
 
 export const hasAnswer = (r) => Boolean(r) && r.value !== null && r.value !== undefined && r.value !== '';
@@ -47,10 +49,18 @@ export function reviewOutcome(r) {
   return r.knew === 'guess' || r.knew <= 2 ? { ...r, flagged: true } : r;
 }
 
-/** The first question for each skill in `pool`, Reading and Writing before Math. */
-export function pickCheckQuestions(pool, shuffle) {
+/**
+ * One question of each type: the first in `pool` that needs that lesson and no
+ * other. `missing` lists the types the pool has no such question for.
+ */
+export function pickCheckQuestions(types, pool) {
   const first = new Map();
-  for (const q of pool) if (!first.has(q.skill)) first.set(q.skill, q);
-  const picked = [...first.values()];
-  return ['rw', 'math'].flatMap((section) => shuffle(picked.filter((q) => q.section === section)));
+  for (const q of pool) {
+    const need = lessonsForQuestion(q);
+    if (need.length === 1 && !first.has(need[0])) first.set(need[0], q);
+  }
+  return {
+    picked: types.filter((t) => first.has(t.id)).map((t) => first.get(t.id)),
+    missing: types.filter((t) => !first.has(t.id)),
+  };
 }

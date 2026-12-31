@@ -6,9 +6,9 @@
 import { el, toast } from '../util.js';
 import * as db from '../db.js';
 import * as session from '../session.js';
-import { ALL_SKILLS, SECTIONS } from '../framework.js';
+import { SECTIONS } from '../framework.js';
 import { KNEW_SCALE, hasAnswer, isAttempted, isRated, sortEntries, wasSure } from '../check.js';
-import { lessonsForQuestion } from '../taught.js';
+import { lessonsForQuestion, questionTypes } from '../taught.js';
 import { launch } from './launch.js';
 import { lessonLinks } from './learn.js';
 
@@ -18,12 +18,12 @@ export async function renderCheckSetup(ctx, page) {
   const active = (await db.allSessions())
     .filter((s) => s.mode === 'check' && s.status === 'active')
     .sort((a, b) => b.startedAt - a.startedAt)[0];
-  const count = (section) => ALL_SKILLS.filter((s) => !section || s.section === section).length;
+  const count = (section) => questionTypes().filter((t) => !section || t.section === section).length;
 
   page.append(
     el('h1', { text: 'What do I know?' }),
-    el('p', { class: 'lede', text: 'One question on each SAT skill, with no timer. After each one, say how well you knew it. At the end you get a list of what you know, what is shaky, and what you don’t know yet.' }),
-    el('p', { class: 'muted', style: 'max-width:64ch', text: 'It covers the whole test, so some of it will be things you have not been taught yet. That is fine: press “I don’t know this at all” and move on. Answers and explanations come at the end.' }));
+    el('p', { class: 'lede', text: 'A full-length SAT with one question of every type, and no timer. After each one, say how well you knew it. At the end you get a list of what you know, what is shaky, and what you don’t know yet.' }),
+    el('p', { class: 'muted', style: 'max-width:64ch', text: 'It is long, so stop whenever you like and resume from here later. It covers the whole test, so some of it will be things you have not been taught yet. That is fine: press “I don’t know this at all” and move on. Answers and explanations come at the end.' }));
 
   if (active) {
     const done = Object.values(active.responses || {}).filter(isRated).length;
@@ -106,21 +106,21 @@ export function checkSummary(entries) {
   const groups = sortEntries(entries);
   const checked = entries.length - groups.skipped.length;
   const row = ({ question, response }, group) => {
-    const links = lessonLinks(lessonsForQuestion(question));
+    const types = lessonLinks(lessonsForQuestion(question));
     const said = group === 'skipped' ? null
       : wasSure(response) ? `${knewText(response)}, but it was wrong. Look at this one first.`
         : `${knewText(response)}${hasAnswer(response) ? `, and it was ${response.correct ? 'right' : 'wrong'}` : ''}.`;
     return el('li', {},
-      el('strong', { text: question.skill }),
-      said ? el('div', { class: 'knowgroup__said', text: said }) : null,
-      group !== 'know' && links.length ? el('div', { class: 'knowgroup__learn' }, 'Lesson: ', links) : null);
+      el('strong', {}, types.length ? types : question.skill),
+      types.length ? el('div', { class: 'knowgroup__said', text: question.skill }) : null,
+      said ? el('div', { class: 'knowgroup__said', text: said }) : null);
   };
   return el('div', {},
     el('div', { class: 'scorehero' },
       el('div', { class: 'scorehero__label', text: 'You know' }),
       el('div', { class: 'scorehero__value', text: `${groups.know.length} of ${checked}` }),
-      el('div', { class: 'scorehero__range', text: `skills checked. ${groups.shaky.length} shaky, ${groups.dont.length} you don’t know yet.` })),
-    el('p', { class: 'muted', style: 'max-width:64ch', text: 'This is one question per skill, so treat it as a first look. Anything you have not been taught stays out of Review until you learn its lesson.' }),
+      el('div', { class: 'scorehero__range', text: `types of question checked. ${groups.shaky.length} shaky, ${groups.dont.length} you don’t know yet.` })),
+    el('p', { class: 'muted', style: 'max-width:64ch', text: 'Each one links to its lesson. This is one question per type, so treat it as a first look. Anything you have not been taught stays out of Review until you learn its lesson.' }),
     GROUPS.filter((g) => groups[g.id].length).map((g) => el('section', { class: 'knowgroup', dataset: { group: g.id } },
       el('h2', { text: `${g.title} (${groups[g.id].length})` }),
       el('p', { class: 'muted small', text: g.note }),

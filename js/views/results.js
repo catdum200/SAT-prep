@@ -93,7 +93,7 @@ export async function renderResults(ctx, sessionId) {
     }
   }
 
-  // One question per skill is too few for these; a check has its own list above.
+  // A check has its own list, type by type, above.
   const breakdown = sess.mode !== 'check';
   if (breakdown) page.append(el('h2', { text: 'By domain' }), el('div', { class: 'card' }, barChart(domainRows)));
 

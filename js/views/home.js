@@ -13,7 +13,7 @@ import { DOMAINS, SECTIONS, DIFFICULTIES, ROUTING_THRESHOLD, BREAK_MINUTES, PRAC
 import { mixedQuizSkills } from '../mastery.js';
 import { loadSkillStats } from './skills.js';
 import { launch, generatorSkills } from './launch.js';
-import { isTaught } from '../taught.js';
+import { isTaught, questionTypes } from '../taught.js';
 import { renderCheckSetup } from './check.js';
 import { taughtNow, knownNow, nextLessonFor } from './learn.js';
 
@@ -93,8 +93,8 @@ export async function renderModes(ctx) {
     modeRow({
       icon: ICONS.check,
       title: PRACTICE_MODES.check.name,
-      desc: 'One question on every skill, taught or not. Rate how well you knew each one, then see what you know and what to learn next. Explanations come at the end.',
-      meta: '30 questions',
+      desc: 'A full-length SAT with one question of every type, taught or not, and no timer. Rate how well you knew each one, then see what you know and what to learn next. Explanations come at the end.',
+      meta: `${questionTypes().length} questions`,
       onClick: () => ctx.navigate('#/setup/check'),
     }),
     modeRow({

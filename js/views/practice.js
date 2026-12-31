@@ -473,6 +473,7 @@ class PracticeController {
     document.body.appendChild(pop);
     this.navPopover = pop;
     this.positionNav();
+    pop.querySelector('.is-current')?.scrollIntoView({ block: 'nearest' });
     window.addEventListener('resize', this.positionNav);
   }
 

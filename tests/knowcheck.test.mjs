@@ -43,7 +43,7 @@ const current = () => page.evaluate(async () => {
   const stage = s.stages[0];
   const n = Number(/Question (\d+)/.exec(document.getElementById('navPillBtn').textContent)[1]) - 1;
   const [q] = await session.resolveQuestions(s, [stage.questionIds[n]]);
-  return { id: q.id, format: q.format, answer: q.answer, accepted: q.acceptedAnswers, skill: q.skill, response: s.responses[q.id] || null };
+  return { id: q.id, format: q.format, answer: q.answer, accepted: q.acceptedAnswers, skill: q.skill, title: (await import('/js/views/learn.js')).findLesson((await import('/js/taught.js')).lessonsForQuestion(q)[0]).title, response: s.responses[q.id] || null };
 });
 const answer = async (right) => {
   const q = await current();
@@ -69,14 +69,20 @@ await step('Practice lists it and opens its start page', async () => {
   want(/not been taught/.test(await page.locator('#view, main').first().innerText()), 'does not say it covers untaught skills');
   await shot('start');
 });
-await step('the whole test is one question on each of the 30 skills', async () => {
+await step('the whole test is one question of each of the 111 types', async () => {
   await start(/Everything/);
-  const skills = await page.evaluate(async () => {
+  const types = await page.evaluate(async () => {
     const session = await import('/js/session.js');
+    const { lessonsForQuestion } = await import('/js/taught.js');
     const s = await session.loadSession(location.hash.split('/').pop());
-    return (await session.resolveQuestions(s, s.stages[0].questionIds)).map((q) => q.skill);
+    return (await session.resolveQuestions(s, s.stages[0].questionIds)).map((q) => lessonsForQuestion(q).join());
   });
-  want(skills.length === 30 && new Set(skills).size === 30, `${skills.length} questions, ${new Set(skills).size} skills`);
+  want(types.length === 111 && new Set(types).size === 111, `${types.length} questions, ${new Set(types).size} types`);
+  await page.locator('#navPillBtn').click();
+  const box = await page.locator('.navpop').boundingBox();
+  want(box.y >= 0 && box.y + box.height <= 900, 'the question list runs off the screen ' + JSON.stringify(box));
+  await shot('nav');
+  await page.keyboard.press('Escape'); await page.locator('#navPillBtn').click();
 });
 
 console.log('\n== rating ==');
@@ -144,12 +150,12 @@ await step('results sort the skills into groups', async () => {
   await page.waitForURL(/results/);
   await page.waitForSelector('.knowgroup');
   const group = async (g) => page.locator(`.knowgroup[data-group="${g}"]`).innerText();
-  want((await group('know')).includes(did.known.skill), 'known');
+  want((await group('know')).includes(did.known.title), 'known');
   const dont = await group('dont');
-  for (const q of [sure, did.guessed, did.none]) want(dont.includes(q.skill), `missing from don't know: ${q.skill}`);
-  want(dont.indexOf(sure.skill) < dont.indexOf(did.none.skill), 'the one you were sure of is not first');
+  for (const q of [sure, did.guessed, did.none]) want(dont.includes(q.title), `missing from don't know: ${q.title}`);
+  want(dont.indexOf(sure.title) < dont.indexOf(did.none.title), 'the one you were sure of is not first');
   want(await page.locator('.knowgroup[data-group="dont"] a[href^="#/learn/"]').count() >= 3, 'no lesson links');
-  want(await page.locator('.knowgroup[data-group="skipped"] li').count() === 26, 'not checked');
+  want(await page.locator('.knowgroup[data-group="skipped"] li').count() === 107, 'not checked');
   await shot('results');
 });
 await step('it is saved the right way for levels and review', async () => {
@@ -158,7 +164,7 @@ await step('it is saved the right way for levels and review', async () => {
     return { results: (await db.getSession(location.hash.split('/').pop())).results, attempts: (await db.allAttempts()).filter((a) => a.mode === 'check'), srs: (await db.srsAll()).map((i) => i.ref) };
   });
   const a = (q) => saved.attempts.find((x) => x.questionId === q.id);
-  want(saved.attempts.length === 30, `${saved.attempts.length} attempts`);
+  want(saved.attempts.length === 111, `${saved.attempts.length} attempts`);
   want(saved.results.answered === 4 && saved.results.accuracy === 0.5, "accuracy leaves out don't know: " + JSON.stringify(saved.results));
   want(a(did.guessed).guessed && a(did.guessed).correct, 'guess');
   want(a(did.none).answered && !a(did.none).correct, "don't know should count as a miss");
@@ -171,7 +177,7 @@ console.log('\n== typed answers ==');
 await step('a typed answer turns the ratings on without losing your place', async () => {
   await start(/Math only/);
   let q = await current();
-  for (let i = 0; i < 19 && q.format !== 'spr'; i += 1) { await rate(/don.t know/).click(); await next(); await reach(i + 2); q = await current(); }
+  for (let i = 0; i < 79 && q.format !== 'spr'; i += 1) { await rate(/don.t know/).click(); await next(); await reach(i + 2); q = await current(); }
   if (q.format !== 'spr') { console.log('       (no typed question this time)'); return; }
   const box = page.locator('.pane--right input').first();
   await box.click();
@@ -186,6 +192,10 @@ console.log('\n== phone ==');
 await step('buttons fit, are big enough, and stay on screen after answering', async () => {
   await page.setViewportSize({ width: 390, height: 844 });
   await start(/Reading and Writing only/);
+  await page.locator('#navPillBtn').click();
+  const nav = await page.locator('.navpop').boundingBox();
+  want(nav.y >= 0 && nav.y + nav.height <= 844, 'the question list runs off the phone ' + JSON.stringify(nav));
+  await page.locator('#navPillBtn').click();
   await page.locator('.choice').nth(3).click();
   await page.waitForTimeout(200);
   const view = await page.evaluate(() => {

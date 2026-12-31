@@ -31,13 +31,14 @@ const RULES = [
 /**
  * Summary per skill name: counts, accuracy, level, and what the next level needs.
  * Answers given on a lesson page (mode 'lesson') are left out: the method was
- * on screen, so they say little about what you can do on your own. So are
- * right answers you said were guesses.
+ * on screen, so they say little about what you can do on your own. "What do I
+ * know?" (mode 'check') is left out too: it asks one question of each type, and
+ * getting most of a skill right must not count the types you missed as taught.
  */
 export function skillStats(attempts) {
   const bySkill = new Map(ALL_SKILLS.map((s) => [s.skill, []]));
   for (const a of attempts) {
-    if (a.answered === false || a.mode === 'lesson' || (a.guessed && a.correct)) continue;
+    if (a.answered === false || a.mode === 'lesson' || a.mode === 'check') continue;
     if (!bySkill.has(a.skill)) continue;
     bySkill.get(a.skill).push(a);
   }

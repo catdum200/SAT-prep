@@ -13,7 +13,7 @@
  */
 
 import { GENERATORS } from './gen/index.js';
-import { rwLessonFor } from './rw-lessons.js';
+import { RW_LESSONS, rwLessonFor } from './rw-lessons.js';
 
 /* ------------------------------------------------ what a question needs */
 
@@ -178,6 +178,17 @@ export function lessonsForQuestion({ id, templateId = null }) {
   if (MATH_QUESTION_LESSONS[id]) return MATH_QUESTION_LESSONS[id];
   const rw = rwLessonFor(id);
   return rw ? [rw.id] : [];
+}
+
+/**
+ * Every type of question on the test: one per SAT lesson, as { id, section, skill }.
+ * Basics are left out, since the SAT never asks them on their own.
+ */
+export function questionTypes() {
+  return [
+    ...RW_LESSONS.map((l) => ({ id: l.id, section: 'rw', skill: l.skill })),
+    ...GENERATORS.filter(isLesson).map((g) => ({ id: g.id, section: 'math', skill: g.skill })),
+  ];
 }
 
 /* -------------------------------------------------------- what you know */

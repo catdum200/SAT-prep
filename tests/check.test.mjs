@@ -6,7 +6,8 @@
  */
 import { verdict, isRated, reviewOutcome, sortEntries, pickCheckQuestions } from '../js/check.js';
 import { skillStats } from '../js/mastery.js';
-import { weakLessons } from '../js/taught.js';
+import { weakLessons, questionTypes, lessonsForQuestion, lessonTemplates } from '../js/taught.js';
+import { readFileSync } from 'node:fs';
 import { ALL_SKILLS } from '../js/framework.js';
 
 let pass = 0, fail = 0;
@@ -56,8 +57,8 @@ for (const k of [1, 2, 'guess']) ok(reviewOutcome(r(true, k)).flagged, `right bu
 {
   const skill = ALL_SKILLS[0].skill;
   const a = (o) => ({ skill, questionId: 'math-alg-easy-001', difficulty: 'medium', mode: 'check', answered: true, ts: 1, ...o });
-  eq(skillStats([a({ correct: true, guessed: true })]).get(skill).attempts, 0, 'a lucky guess does not raise a level');
-  eq(skillStats([a({ correct: false, guessed: true })]).get(skill).attempts, 1, 'a wrong guess still counts');
+  eq(skillStats([a({ correct: true }), a({ correct: false })]).get(skill).attempts, 0,
+    'levels leave the test out: most of a skill right must not make the types you missed count as taught');
   const known = new Set(['b-lin1-solving']);
   const run = (guessed) => weakLessons([a({ correct: false, ts: 1 }), a({ correct: true, guessed, ts: 2 }), a({ correct: true, guessed, ts: 3 })], known);
   eq(run(false), [], 'two right in a row end the extra practice');
@@ -66,11 +67,16 @@ for (const k of [1, 2, 'guess']) ok(reviewOutcome(r(true, k)).flagged, `right bu
 
 /* ---------- picking ---------- */
 {
-  const q = (id, section, skill) => ({ id, section, skill });
-  const math = ALL_SKILLS.find((s) => s.section === 'math').skill;
-  const rw = ALL_SKILLS.filter((s) => s.section === 'rw').map((s) => s.skill);
-  const picked = pickCheckQuestions([q('m1', 'math', math), q('r1', 'rw', rw[0]), q('m2', 'math', math), q('r2', 'rw', rw[1]), q('r3', 'rw', rw[0])], (l) => l);
-  eq(picked.map((x) => x.id), ['r1', 'r2', 'm1'], 'the first question for each skill, Reading and Writing before Math');
+  const types = questionTypes();
+  eq([types.filter((t) => t.section === 'rw').length, types.filter((t) => t.section === 'math').length], [31, 80], 'every SAT lesson is a type');
+  const bank = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url), 'utf8')).questions;
+  const { picked, missing } = pickCheckQuestions(types, bank);
+  ok(picked.every((q) => lessonsForQuestion(q).length === 1), 'a question that needs two lessons says little about either');
+  eq(new Set(picked.map((q) => lessonsForQuestion(q)[0])).size, picked.length, 'one of each type, none twice');
+  eq(picked.length + missing.length, types.length, 'every type is picked or reported');
+  eq(missing.filter((t) => !lessonTemplates(t.id).length), [], 'a type the bank lacks can be generated');
+  const first = bank.filter((q) => lessonsForQuestion(q).join() === lessonsForQuestion(picked[0]).join())[0];
+  eq(picked[0].id, first.id, 'the first in the pool wins, so its order decides');
 }
 
 console.log(`${pass} passed, ${fail} failed`);

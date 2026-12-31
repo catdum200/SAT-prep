@@ -398,12 +398,12 @@ skill page lists what the next level needs and every way to practise it.
 ### Practice modes
 
 **What do I know?** is the place to start if you want to see where you stand:
-one untimed question on each of the 30 skills (or just one section), taught or
-not. After each answer you rate how well you knew it from 1 to 5, or press
-"Just guessed"; "I don't know this at all" skips the answer. The results sort
-the skills into know, shaky and don't know yet, with the lesson each one needs.
-A right guess never raises a skill level, "don't know" counts as a miss, and
-misses on lessons you have not learned stay on hold.
+a full-length SAT with one question of every type, one per SAT lesson: 111 in
+all, or just Reading and Writing (31) or Math (80). No timer, and you can resume
+it later. After each answer you rate how well you knew it from 1 to 5, or press
+"Just guessed"; "I don't know this at all" skips the answer. The results sort the
+types into know, shaky and don't know yet, each linked to its lesson. It does not
+change skill levels, and misses on lessons you have not learned stay on hold.
 
 1. **Skill quiz.** Five questions on one skill, easiest first, explanation after
    each.
