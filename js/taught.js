@@ -221,12 +221,12 @@ const RECOVERED = 2;
 /**
  * Known lessons that need more practice: you missed a question on them and
  * have not had two right in a row since. Latest miss first. Answers on lesson
- * pages do not count, since the method was on screen.
+ * pages do not count, since the method was on screen, nor do lucky guesses.
  */
 export function weakLessons(attempts, known) {
   const run = new Map(); // lesson id -> { missedAt, right }
   const inOrder = attempts
-    .filter((a) => a.answered !== false && a.mode !== 'lesson')
+    .filter((a) => a.answered !== false && a.mode !== 'lesson' && !(a.guessed && a.correct))
     .sort((a, b) => (a.ts || 0) - (b.ts || 0));
   for (const a of inOrder) {
     const question = { id: a.questionId };

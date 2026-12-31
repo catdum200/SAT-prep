@@ -39,6 +39,7 @@ run "grading/scoring" node tests/grading.test.mjs
 run "bank structure"  node tests/bank.test.mjs
 run "spaced repetition" node tests/srs.test.mjs
 run "what is taught"   node tests/taught.test.mjs
+run "what do I know"   node tests/check.test.mjs
 run "daily hour"      node tests/hour.test.mjs
 run "lessons"         node tests/lessons.test.mjs
 run "basics lessons"  node tests/basics.test.mjs
@@ -80,6 +81,7 @@ if node -e "require.resolve('playwright')" >/dev/null 2>&1; then
   run "browser: daily hour" node tests/daily.test.mjs
   run "browser: lesson checks" node tests/recheck.test.mjs
   run "browser: taught quizzes" node tests/taughtquiz.test.mjs
+  run "browser: what do I know" node tests/knowcheck.test.mjs
   run "browser: words + scenes" node tests/vocab.test.mjs
   run "browser: phone"    node tests/phone.test.mjs
   # Starts its own servers with a throwaway progress file.

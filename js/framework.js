@@ -160,6 +160,8 @@ export const PRACTICE_MODES = {
   science:  { id: 'science',  name: 'Science set',        timed: false },
   drill:    { id: 'drill',    name: 'Math drill',         timed: false },
   review:   { id: 'review',   name: 'Review',             timed: false },
+  // Untimed, but a test: answers wait for the end, and it can be resumed later.
+  check:    { id: 'check',    name: 'What do I know?',    timed: false, test: true },
 };
 
 /** Modes that estimate a 200–800 score. Short untimed sets cannot support one. */

@@ -14,6 +14,7 @@ import { mixedQuizSkills } from '../mastery.js';
 import { loadSkillStats } from './skills.js';
 import { launch, generatorSkills } from './launch.js';
 import { isTaught } from '../taught.js';
+import { renderCheckSetup } from './check.js';
 import { taughtNow, knownNow, nextLessonFor } from './learn.js';
 
 /* --------------------------------------------------------------- icons */
@@ -31,6 +32,7 @@ function icon(path) {
 }
 
 const ICONS = {
+  check: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14h2v2h-2zm1-10a4 4 0 0 1 4 4c0 2.4-3 2.8-3 5h-2c0-3.2 3-3.4 3-5a2 2 0 0 0-4 0H8a4 4 0 0 1 4-4z',
   skill: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
   mixed: 'M2 6h4.5l9 10H19v-2.5l3.5 3.5-3.5 3.5V18h-4.4l-9-10H2zm0 10h3.6l2.2-2.4 1.3 1.5L6.5 18H2zm13.6-10H19V3.5L22.5 7 19 10.5V8h-2.5l-2.2 2.4-1.3-1.5z',
   science: 'M9 2h6v2h-1v5.2l5.6 9.7A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-3.1L10 9.2V4H9z',
@@ -82,12 +84,19 @@ export async function renderModes(ctx) {
   const page = el('div', { class: 'page' });
   page.append(
     el('h1', { text: 'Practice' }),
-    el('p', { class: 'lede', text: 'Short untimed sets show the explanation after every question. Timed tests work like the real one: explanations at the end, and a score.' }));
+    el('p', { class: 'lede', text: 'Short untimed sets show the explanation after every question, apart from “What do I know?”. Timed tests work like the real one: explanations at the end, and a score.' }));
 
   /* short sets */
   page.appendChild(el('h2', { text: 'Short sets' }));
   const short = el('div', { class: 'modes' });
   short.append(
+    modeRow({
+      icon: ICONS.check,
+      title: PRACTICE_MODES.check.name,
+      desc: 'One question on every skill, taught or not. Rate how well you knew each one, then see what you know and what to learn next. Explanations come at the end.',
+      meta: '30 questions',
+      onClick: () => ctx.navigate('#/setup/check'),
+    }),
     modeRow({
       icon: ICONS.skill,
       title: 'Skill quiz',
@@ -268,6 +277,7 @@ export async function renderSetup(ctx, mode) {
   }, '← Practice'));
 
   if (mode === 'topic') renderTopicSetup(ctx, page, stats, (await bank.selectByFilter({ contexts: ['science'] })).length);
+  else if (mode === 'check') await renderCheckSetup(ctx, page);
   else if (mode === 'module') renderModuleSetup(ctx, page, stats);
   else renderFullSetup(ctx, page, mode);
 

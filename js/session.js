@@ -19,6 +19,7 @@ import { routeFromModule1 } from './adaptive.js';
 import { buildScoreReport } from './scoring.js';
 import { makeId, makeRng, randomSeed, shuffle } from './util.js';
 import { difficultyMix } from './mastery.js';
+import { hasAnswer, isAttempted, pickCheckQuestions, reviewOutcome } from './check.js';
 import { isTaught, knownTemplates, lessonsForQuestion, lessonTemplates } from './taught.js';
 
 export const STAGE = {
@@ -114,7 +115,7 @@ export function gradeQuestion(question, response) {
  *
  * @param {object} config
  *   `mode` — any key of PRACTICE_MODES
- *   `section` — for single-module mode
+ *   `section` — for single-module mode, and optional for a check
  *   `filters` — for topic mode
  *   `skills` — skill names for skill / mixed / drill modes
  *   `difficulty` — optional single difficulty for skill quizzes and drills
@@ -142,7 +143,7 @@ export async function createSession(config) {
       skills: config.skills || null,
       difficulty: config.difficulty || null,
       level: Number.isInteger(config.level) ? config.level : null,
-      immediateFeedback: config.immediateFeedback ?? !PRACTICE_MODES[config.mode]?.timed,
+      immediateFeedback: config.immediateFeedback ?? !(PRACTICE_MODES[config.mode]?.timed || PRACTICE_MODES[config.mode]?.test),
       withBreak: config.withBreak ?? true,
       toolsEnabled: config.toolsEnabled ?? true,
     },
@@ -272,6 +273,13 @@ async function buildUntimedSet(config, seed, rng) {
     const questions = shuffle([...due, ...generated], rng).slice(0, limit);
     const kept = new Set(questions.map((q) => q.id));
     return { questions, generated: generated.filter((q) => kept.has(q.id)) };
+  }
+
+  if (mode === 'check') {
+    // One question per skill, taught or not: medium ones you have not seen come first.
+    const all = await bank.selectByFilter({ sections: config.section ? [config.section] : [] }, { seed });
+    const pool = await preferUnseen(all, (q) => Math.abs(DIFFICULTY_ORDER.indexOf(q.difficulty) - 1));
+    return { questions: pickCheckQuestions(pool, (list) => shuffle(list, rng)), generated: [] };
   }
 
   if (config.known && mode !== 'topic') return buildTaughtSet(config, limit, seed, rng);
@@ -660,6 +668,10 @@ export async function recordResponse(session, question, value, { timeMs = 0 } = 
     revealed: previous?.revealed || false,
     srsNoted: previous?.srsNoted || false,
   };
+  // A rating outlives a changed answer, but not a deleted one, and "don't know" ends once you answer.
+  if (previous?.knew && previous.knew !== 'none' && hasAnswer({ value })) {
+    session.responses[question.id].knew = previous.knew;
+  }
 
   await save(session);
   return session.responses[question.id];
@@ -673,6 +685,23 @@ export async function clearResponse(session, questionId) {
     value: null,
     correct: false,
     answeredAt: null,
+    ...(previous.knew ? { knew: null } : {}),
+  };
+  await save(session);
+}
+
+/**
+ * How well you say you knew a question (check.js): 1 to 5, 'guess', or 'none',
+ * which clears the answer.
+ */
+export async function recordKnew(session, questionId, knew) {
+  const previous = session.responses[questionId] || {
+    questionId, value: null, correct: false, timeMs: 0, flagged: false, struck: [],
+  };
+  session.responses[questionId] = {
+    ...previous,
+    knew,
+    ...(knew === 'none' ? { value: null, correct: false, answeredAt: Date.now() } : {}),
   };
   await save(session);
 }
@@ -717,7 +746,7 @@ export async function markRevealed(session, questionId) {
 /** Feeds an answer to the review scheduler. Never lets a scheduler error stop practice. */
 async function noteOutcome(question, response) {
   try {
-    await srs.noteQuestionOutcome(question, response);
+    await srs.noteQuestionOutcome(question, reviewOutcome(response));
   } catch (error) {
     console.warn('Could not schedule review:', error);
   }
@@ -862,11 +891,12 @@ export async function finishSession(session) {
         format: question.format,
         mode: session.mode,
         correct: Boolean(response?.correct),
-        answered: Boolean(response && response.value !== null && response.value !== undefined && response.value !== ''),
+        answered: isAttempted(response),
         timeMs: response?.timeMs || 0,
         flagged: Boolean(response?.flagged),
         context: question.context || null,
         generated: Boolean(question.generated),
+        ...(response?.knew ? { knew: response.knew, guessed: response.knew === 'guess' } : {}),
         ts: session.finishedAt,
       });
     }
@@ -896,9 +926,7 @@ export function buildResults(session) {
     ? buildScoreReport(sections)
     : null;
 
-  const answered = Object.values(session.responses).filter(
-    (r) => r.value !== null && r.value !== undefined && r.value !== '',
-  );
+  const answered = Object.values(session.responses).filter(isAttempted);
   const correct = answered.filter((r) => r.correct).length;
   const timeSpent = Object.values(session.responses).reduce((n, r) => n + (r.timeMs || 0), 0);
 

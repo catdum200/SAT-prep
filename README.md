@@ -397,6 +397,14 @@ skill page lists what the next level needs and every way to practise it.
 
 ### Practice modes
 
+**What do I know?** is the place to start if you want to see where you stand:
+one untimed question on each of the 30 skills (or just one section), taught or
+not. After each answer you rate how well you knew it from 1 to 5, or press
+"Just guessed"; "I don't know this at all" skips the answer. The results sort
+the skills into know, shaky and don't know yet, with the lesson each one needs.
+A right guess never raises a skill level, "don't know" counts as a miss, and
+misses on lessons you have not learned stay on hold.
+
 1. **Skill quiz.** Five questions on one skill, easiest first, explanation after
    each.
 2. **Mixed quiz.** Ten questions across your four weakest skills in a section,
@@ -630,6 +638,8 @@ js/
   vendor/             three.js, bundled
   mastery.js          skill levels and what to practise next
   taught.js           which lessons each question needs, and what is on hold
+  check.js            "What do I know?": sorting answers and ratings into
+                      know, shaky and don't know
   hour.js             the daily hour: today's plan and any extra hours,
                       which steps are done, the streak, the course order
                       and pace
@@ -661,7 +671,7 @@ js/
   views/              today, home (practice + setup), review, skills, learn
                       (the lessons course), method (a skill's method as a
                       self-test), lessoncheck (a learned lesson back as one
-                      question), practice, question, results, progress, guide
+                      question), check ("What do I know?"), practice, question, results, progress, guide
 data/
   questions.json      the shipped bank
   flashcards.json     the flashcard deck
@@ -681,6 +691,8 @@ tests/
   srs.test.mjs        spaced-repetition scheduling
   taught.test.mjs     which questions count as taught, missed lessons, holds
   taughtquiz.test.mjs quizzes keep to learned lessons (browser)
+  check.test.mjs      "What do I know?": verdicts, levels, review
+  knowcheck.test.mjs  the same test in the browser, PC and phone
   hour.test.mjs       the daily hour's plan, step status, streak, and a
                       day-by-day run of the whole course at one hour
                       a day and at two
@@ -732,6 +744,7 @@ node tests/grading.test.mjs     # grading, scaling, adaptive routing
 node tests/bank.test.mjs        # bank structure, format mix, key balance, flashcard choices
 node tests/srs.test.mjs         # spaced-repetition scheduling
 node tests/taught.test.mjs      # what counts as taught, and what is on hold
+node tests/check.test.mjs       # "What do I know?" rules
 node tests/hour.test.mjs        # the daily hour's plan, step status, course order
 node tests/lessons.test.mjs     # Reading and Writing lessons and the course
 node tests/basics.test.mjs      # every basics lesson, its math, figures and check
@@ -748,6 +761,7 @@ node tests/adaptive.test.mjs    # routing, stage order, module composition
 node tests/daily.test.mjs       # the daily hour, basics, another hour, pacing day, phone width
 node tests/recheck.test.mjs     # learned lessons coming back in Review
 node tests/taughtquiz.test.mjs  # quizzes keep to learned lessons
+node tests/knowcheck.test.mjs   # "What do I know?", start to results
 node tests/vocab.test.mjs       # vocabulary words and the 3D scenes
 node tests/tutor.test.mjs       # tutor panel; starts its own fake-mode server
 node tests/phone.test.mjs       # phone layout (390x844) and the PC view beside it

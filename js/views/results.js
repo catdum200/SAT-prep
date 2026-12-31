@@ -12,6 +12,7 @@ import { scoreRange, routeNote } from '../scoring.js';
 import { routeLabel } from '../adaptive.js';
 import { renderStimulus, renderQuestionPane } from './question.js';
 import { knownNow, missNote } from './learn.js';
+import { checkSummary, knewText } from './check.js';
 
 export async function renderResults(ctx, sessionId) {
   const sess = await session.loadSession(sessionId);
@@ -40,7 +41,11 @@ export async function renderResults(ctx, sessionId) {
 
   const report = results.scoreReport;
 
-  if (report && report.total !== null) {
+  if (sess.mode === 'check') {
+    const ids = sess.stages.flatMap((s) => s.questionIds || []);
+    const questions = await session.resolveQuestions(sess, ids);
+    page.appendChild(checkSummary(questions.map((question) => ({ question, response: sess.responses[question.id] || null }))));
+  } else if (report && report.total !== null) {
     page.appendChild(scoreHero(report));
   } else if (report) {
     page.appendChild(sectionOnlyHero(report));
@@ -77,8 +82,6 @@ export async function renderResults(ctx, sessionId) {
 
   /* ---------------- domain breakdown ---------------- */
 
-  page.appendChild(el('h2', { text: 'By domain' }));
-
   const byDomain = groupBy(attempts, (a) => a.domain);
   const domainRows = [];
   for (const section of ['rw', 'math']) {
@@ -90,10 +93,12 @@ export async function renderResults(ctx, sessionId) {
     }
   }
 
-  page.appendChild(el('div', { class: 'card' }, barChart(domainRows)));
+  // One question per skill is too few for these; a check has its own list above.
+  const breakdown = sess.mode !== 'check';
+  if (breakdown) page.append(el('h2', { text: 'By domain' }), el('div', { class: 'card' }, barChart(domainRows)));
 
   const weak = domainRows.filter((r) => r.total >= 2 && r.accuracy < 0.6).sort((a, b) => a.accuracy - b.accuracy);
-  if (weak.length) {
+  if (breakdown && weak.length) {
     page.appendChild(el('div', { class: 'weak', style: 'margin-top:16px' },
       el('h3', { text: 'Weakest domains in this attempt' }),
       el('ul', {}, weak.map((r) => el('li', {
@@ -112,7 +117,7 @@ export async function renderResults(ctx, sessionId) {
     })
     .filter((r) => r.total);
 
-  if (diffRows.length) {
+  if (breakdown && diffRows.length) {
     page.appendChild(el('h2', { text: 'By difficulty' }));
     page.appendChild(el('div', { class: 'card' }, barChart(diffRows)));
   }
@@ -296,6 +301,7 @@ function reviewCard(entry, known) {
     el('span', { class: `chip chip--${question.difficulty}`, text: question.difficulty }),
     el('span', { class: 'chip', text: shortDomain(question.domain) }),
     response?.timeMs ? el('span', { class: 'chip', text: formatDuration(response.timeMs) }) : null,
+    response?.knew ? el('span', { class: 'chip', text: knewText(response) }) : null,
     el('span', { class: 'chip', text: answered ? (response.correct ? 'Correct' : 'Incorrect') : 'Blank' }));
 
   const details = el('details', {

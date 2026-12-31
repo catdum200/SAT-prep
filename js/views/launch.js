@@ -7,6 +7,7 @@ import { toast } from '../util.js';
 import * as session from '../session.js';
 import * as db from '../db.js';
 import { PRACTICE_MODES } from '../framework.js';
+import { isAttempted } from '../check.js';
 import { weakLessons } from '../taught.js';
 import { knownNow } from './learn.js';
 
@@ -38,13 +39,13 @@ export async function launch(ctx, config, event) {
 /**
  * A short untimed set left half-done is closed before a new one starts: with
  * answers it is finished so they count, without any it is dropped. A timed
- * test is left alone so it can still be resumed.
+ * test, or a "What do I know?", is left alone so it can still be resumed.
  */
 async function settleUntimed() {
   const active = await session.findActiveSession();
-  if (!active || PRACTICE_MODES[active.mode]?.timed) return;
+  if (!active || PRACTICE_MODES[active.mode]?.timed || PRACTICE_MODES[active.mode]?.test) return;
   const answered = Object.values(active.responses || {})
-    .some((r) => r.value !== null && r.value !== undefined && r.value !== '');
+    .some(isAttempted);
   if (answered) await session.finishSession(active);
   else await session.abandonSession(active);
 }

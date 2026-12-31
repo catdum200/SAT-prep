@@ -17,6 +17,8 @@ import { getCalculator } from '../calculator.js';
 import { openReference } from '../reference.js';
 import { lockTutor } from '../tutor.js';
 import { knownNow, missNote } from './learn.js';
+import { ratingPanel } from './check.js';
+import { hasAnswer, isRated } from '../check.js';
 
 export async function renderPractice(ctx, sessionId) {
   const stored = await session.loadSession(sessionId);
@@ -54,7 +56,7 @@ class PracticeController {
       this.ctx.navigate(`#/results/${this.session.id}`);
       return;
     }
-    lockTutor(Boolean(PRACTICE_MODES[this.session.mode]?.timed));
+    lockTutor(Boolean(PRACTICE_MODES[this.session.mode]?.timed || this.checking));
     this.known = await knownNow().catch(() => null);
     await this.enterStage();
   }
@@ -81,6 +83,17 @@ class PracticeController {
 
   get state() {
     return session.stageState(this.session, this.stage);
+  }
+
+  /** "What do I know?": each question also asks how well you knew it. */
+  get checking() {
+    return this.session.mode === PRACTICE_MODES.check.id;
+  }
+
+  /** Answered, and in a check also rated. */
+  isDone(question) {
+    const response = session.getResponse(this.session, question.id);
+    return this.checking ? isRated(response) : hasAnswer(response);
   }
 
   async enterStage() {
@@ -210,16 +223,18 @@ class PracticeController {
       showFeedback: revealed,
       next: revealed ? missNote(question, this.known) : null,
       toolsEnabled: this.session.config.toolsEnabled !== false,
-      showMeta: !stage.durationMs,
+      showMeta: !stage.durationMs && !this.checking,
       onAnswer: (value) => this.answer(value),
       onCheck: instant && typed ? (value) => this.answer(value, { check: true }) : undefined,
       onFlag: () => this.flag(),
       onStrike: (i) => this.strike(i),
     });
 
+    this.rating = this.checking ? ratingPanel(response, (knew) => this.rate(knew)) : null;
+
     const body = el('div', { class: `test__body ${stimulus ? '' : 'test__body--single'}`.trim() },
       stimulus ? el('div', { class: 'pane pane--left' }, stimulus) : null,
-      el('div', { class: 'pane pane--right' }, pane));
+      el('div', { class: 'pane pane--right' }, pane, this.rating?.root));
 
     this.ctx.setView(el('div', { class: 'test' }, body));
     this.renderBottomBar();
@@ -252,7 +267,7 @@ class PracticeController {
 
   renderBottomBar() {
     const stage = this.stage;
-    const answered = session.answeredCount(this.session, stage);
+    const answered = this.questions.filter((q) => this.isDone(q)).length;
     const total = this.questions.length;
 
     const navBtn = el('button', {
@@ -274,13 +289,26 @@ class PracticeController {
     const nextBtn = el('button', {
       class: 'btn btn--primary',
       type: 'button',
-      onclick: () => (isLast ? this.enterReview({}) : this.go(this.index + 1)),
+      onclick: () => this.goNext(),
     }, isLast ? 'Review' : 'Next');
 
     this.ctx.setBottombar(el('div', { style: 'display:contents' },
-      el('div', { class: 'bottombar__left', text: `${answered} of ${total} answered` }),
+      el('div', { class: 'bottombar__left', text: `${answered} of ${total} ${this.checking ? 'done' : 'answered'}` }),
       navBtn,
       el('div', { class: 'bottombar__right' }, backBtn, nextBtn)));
+  }
+
+  /** The next question, or the review page. A check waits until this one is rated. */
+  goNext() {
+    if (this.checking && !this.isDone(this.question)) {
+      toast(hasAnswer(session.getResponse(this.session, this.question.id))
+        ? 'Say how well you knew it first: 1 to 5, or “Just guessed”.'
+        : 'Answer it, or press “I don’t know this at all”.');
+      this.rating.root.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    if (this.index === this.questions.length - 1) this.enterReview({});
+    else this.go(this.index + 1);
   }
 
   commitTime() {
@@ -333,9 +361,35 @@ class PracticeController {
     } else {
       // Re-render just the selection state; a full re-render would steal focus
       // from the grid-in field mid-typing.
-      if (question.format === 'mc') this.renderQuestionView();
-      else this.renderBottomBar();
+      if (question.format !== 'mc') {
+        this.renderBottomBar();
+        this.rating?.update(session.getResponse(this.session, question.id));
+      } else if (this.checking) this.redrawInPlace();
+      else this.renderQuestionView();
     }
+  }
+
+  /** Saves how well you knew it. "Don't know" clears the answer, so the question is redrawn. */
+  async rate(knew) {
+    this.commitTime();
+    const saved = session.recordKnew(this.session, this.question.id, knew);
+    if (knew === 'none') this.redrawInPlace();
+    else {
+      this.rating.update(session.getResponse(this.session, this.question.id));
+      this.renderBottomBar();
+    }
+    await saved;
+  }
+
+  /** Redraws the question without jumping to the top, then brings the rating into view. */
+  redrawInPlace() {
+    const y = window.scrollY;
+    const panes = ['.pane--left', '.pane--right'];
+    const tops = panes.map((p) => document.querySelector(p)?.scrollTop || 0);
+    this.renderQuestionView();
+    panes.forEach((p, i) => { const pane = document.querySelector(p); if (pane) pane.scrollTop = tops[i]; });
+    window.scrollTo(0, y);
+    this.rating?.root.scrollIntoView({ block: 'nearest' });
   }
 
   /**
@@ -382,7 +436,7 @@ class PracticeController {
 
     this.questions.forEach((question, i) => {
       const response = session.getResponse(this.session, question.id);
-      const answered = response && response.value !== null && response.value !== undefined && response.value !== '';
+      const answered = this.isDone(question);
 
       const cell = el('button', {
         class: 'navcell',
@@ -460,7 +514,7 @@ class PracticeController {
 
     this.questions.forEach((question, i) => {
       const response = session.getResponse(this.session, question.id);
-      const answered = response && response.value !== null && response.value !== undefined && response.value !== '';
+      const answered = this.isDone(question);
       if (!answered) unanswered.push(i);
       if (response?.flagged) flagged.push(i);
     });
@@ -468,7 +522,7 @@ class PracticeController {
     const grid = el('div', { class: 'navgrid', style: 'max-width:520px' });
     this.questions.forEach((question, i) => {
       const response = session.getResponse(this.session, question.id);
-      const answered = response && response.value !== null && response.value !== undefined && response.value !== '';
+      const answered = this.isDone(question);
       const cell = el('button', {
         class: 'navcell',
         type: 'button',
@@ -495,9 +549,11 @@ class PracticeController {
 
       unanswered.length
         ? el('div', { class: 'weak', style: 'margin-bottom:22px' },
-            el('h3', { text: `${unanswered.length} question${unanswered.length === 1 ? '' : 's'} left blank` }),
+            el('h3', { text: `${unanswered.length} question${unanswered.length === 1 ? '' : 's'} ${this.checking ? 'not finished' : 'left blank'}` }),
             el('p', { style: 'margin:0;font-size:14px',
-              text: 'There is no penalty for a wrong answer on the SAT, so a guess is always worth more than a blank.' }))
+              text: this.checking
+                ? 'Answer and rate them, or press “I don’t know this at all”. Any you leave are listed as not checked.'
+                : 'There is no penalty for a wrong answer on the SAT, so a guess is always worth more than a blank.' }))
         : null,
 
       el('div', { class: 'card' },
@@ -527,16 +583,13 @@ class PracticeController {
 
   async submitStage({ forced = false } = {}) {
     const stage = this.stage;
-    const unanswered = this.questions.filter((q) => {
-      const r = session.getResponse(this.session, q.id);
-      return !r || r.value === null || r.value === undefined || r.value === '';
-    }).length;
+    const unanswered = this.questions.filter((q) => !this.isDone(q)).length;
 
     if (unanswered > 0 && !forced) {
       const proceed = await confirmDialog(
-        'Submit with blanks?',
-        `${unanswered} question${unanswered === 1 ? ' is' : 's are'} still blank. Once you submit ${stage.label} you cannot return to it.`,
-        'Submit anyway',
+        this.checking ? 'Finish early?' : 'Submit with blanks?',
+        `${unanswered} question${unanswered === 1 ? ' is' : 's are'} ${this.checking ? 'not finished' : 'still blank'}. Once you submit ${stage.label} you cannot return to it.`,
+        this.checking ? 'Finish' : 'Submit anyway',
       );
       if (!proceed) return;
     }
@@ -642,8 +695,7 @@ class PracticeController {
 
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      if (this.index < this.questions.length - 1) this.go(this.index + 1);
-      else this.enterReview({});
+      this.goNext();
       return;
     }
     if (event.key === 'ArrowLeft') {

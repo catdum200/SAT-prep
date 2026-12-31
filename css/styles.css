@@ -2275,3 +2275,41 @@ math { font-size: 1.04em; }
 .learnfirst { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; }
 .learnfirst p { margin: 0; flex: 1 1 32ch; line-height: 1.55; }
 .lesson__basics { max-width: 64ch; margin: 14px 0 0; line-height: 1.55; }
+
+/* ---------- "What do I know?" ---------- */
+
+.checkstart { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+/* The rating under each question. */
+.knew { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin: 16px; }
+.knew__title { font-size: 16px; font-weight: 700; }
+.knew__hint { margin: 2px 0 10px; font-size: 14px; color: var(--ink-2); }
+.knew__scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.knew__ends { display: flex; justify-content: space-between; margin: 5px 2px 12px; font-size: 13px; color: var(--ink-3); }
+.knew__other { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.knew__btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 620;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.knew__btn:hover:not(:disabled) { border-color: var(--ink); }
+.knew__btn:disabled { opacity: .45; cursor: not-allowed; }
+.knew__btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* The list on the results page. */
+.knowgroup h2 { margin-bottom: 2px; }
+.knowgroup ul { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.knowgroup li { padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.knowgroup__said, .knowgroup__learn { margin-top: 2px; font-size: 14.5px; color: var(--ink-2); }
+
+@media (max-width: 620px) {
+  .checkstart { display: grid; }
+  .knew { margin-top: 16px; padding-top: 12px; scroll-margin: calc(var(--topbar-h, 56px) + 8px) 0 calc(var(--bottombar-h) + env(safe-area-inset-bottom) + 10px); }
+}

@@ -11,6 +11,7 @@ import { el, formatDate, confirmDialog } from '../util.js';
 import * as db from '../db.js';
 import * as srs from '../srs.js';
 import * as session from '../session.js';
+import { isAttempted } from '../check.js';
 import { SECTIONS, PRACTICE_MODES, ALL_SKILLS, slugify } from '../framework.js';
 import { skillStats, mixedQuizSkills } from '../mastery.js';
 import { setRich } from '../mathtext.js';
@@ -457,7 +458,7 @@ function saveBtn(save) {
 
 function resumeCard(ctx, active) {
   const stage = active.stages[active.stageIndex];
-  const answered = Object.values(active.responses || {}).filter((r) => r.value !== null && r.value !== undefined && r.value !== '').length;
+  const answered = Object.values(active.responses || {}).filter(isAttempted).length;
   const total = session.totalQuestions(active);
   return el('div', { class: 'resume' },
     el('div', { class: 'resume__text' },
